@@ -1,20 +1,169 @@
 generator client {
-  provider            = "prisma-client"
-  output              = "../src/generated/prisma"
-  moduleFormat        = "esm"
-  importFileExtension = "js"
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
 }
 
+enum UserRole {
+  STUDENT
+  ADMIN
+}
+
+enum Continent {
+  EUROPE
+  ASIA
+  AFRICA
+  NORTH_AMERICA
+  SOUTH_AMERICA
+  OCEANIA
+}
+
+enum EnglishScoreType {
+  TOEIC
+  IELTS
+}
+
 model User {
-  id        String   @id @default(uuid())
-  email     String   @unique
-  name      String?
+  id    String   @id @default(uuid())
+  email String   @unique
+  name  String
+  role  UserRole @default(STUDENT)
+
+  gpa               Decimal?          @db.Decimal(5, 2)
+  englishScoreType  EnglishScoreType?
+  englishScoreValue Decimal?          @db.Decimal(5, 1)
+  associativeSkill  Int?
+
+  defaultContinent    Continent?
+  preferredLanguage   String?
+  enableNotifications Boolean    @default(false)
+
+  wishes            Wish[]
+  assignmentResults AssignmentResult[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@map("users")
+}
+
+model University {
+  id                        String           @id @default(uuid())
+  name                      String           @unique
+  country                   String
+  city                      String
+  latitude                  Float
+  longitude                 Float
+  continent                 Continent        @default(EUROPE)
+  description               String           @db.Text
+  language                  String
+  placesAvailable           Int
+  minGpa                    Decimal          @db.Decimal(5, 2)
+  requiredEnglishLevelType  EnglishScoreType
+  requiredEnglishLevelScore Decimal?         @db.Decimal(5, 1)
+  durationMonths            Int
+  periodStart               DateTime
+  periodEnd                 DateTime
+  fees                      Decimal?         @db.Decimal(10, 2)
+
+  costAccommodation Decimal? @db.Decimal(8, 2)
+  costFood          Decimal? @db.Decimal(8, 2)
+  costTransport     Decimal? @db.Decimal(8, 2)
+  totalMonthlyCost  Decimal? @db.Decimal(8, 2)
+
+  photos Photo[]
+
+  wishes            Wish[]
+  assignmentResults AssignmentResult[]
+
+  @@map("universities")
+}
+
+model Photo {
+  id           String     @id @default(uuid())
+  universityId String
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  url          String
+  caption      String?
+  license      String?
+  author       String?
+  credit       String?
+
+  @@index([universityId])
+  @@map("photos")
+}
+
+model Wish {
+  id           String     @id @default(uuid())
+  userId       String
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  universityId String
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  rank         Int
+  createdAt    DateTime   @default(now())
+
+  @@unique([userId, universityId])
+  @@unique([userId, rank])
+  @@index([userId])
+  @@index([universityId])
+  @@map("wishes")
+}
+
+model RuleConfiguration {
+  id                String         @id @default(uuid())
+  name              String
+  description       String?
+  version           String
+  gpaWeight         Decimal        @default(10.0) @db.Decimal(5, 2)
+  englishWeight     Decimal        @default(8.0) @db.Decimal(5, 2)
+  associativeWeight Decimal        @default(7.0) @db.Decimal(5, 2)
+  minGpaThreshold   Decimal        @default(16.0) @db.Decimal(5, 2)
+  minEnglishLevel   Decimal        @default(450.0) @db.Decimal(5, 1)
+  hasBonusCriteria  Boolean        @default(false)
+  bonusWeight       Decimal        @default(0.0) @db.Decimal(5, 2)
+  isHistorical      Boolean        @default(false)
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  algorithmRuns     AlgorithmRun[]
+
+  @@map("rule_configurations")
+}
+
+model AlgorithmRun {
+  id                    String             @id @default(uuid())
+  algorithm             String
+  configurationId       String
+  configuration         RuleConfiguration  @relation(fields: [configurationId], references: [id], onDelete: Restrict)
+  studentCount          Int
+  successfulAssignments Int
+  firstChoicePercentage Decimal            @db.Decimal(6, 3)
+  nonAssignedPercentage Decimal            @db.Decimal(6, 3)
+  averageRank           Decimal            @db.Decimal(5, 2)
+  isStable              Boolean
+  startedAt             DateTime           @default(now())
+  completedAt           DateTime?
+  assignmentResults     AssignmentResult[]
+
+  @@index([configurationId])
+  @@map("algorithm_runs")
+}
+
+model AssignmentResult {
+  id             String       @id @default(uuid())
+  algorithmRunId String
+  algorithmRun   AlgorithmRun @relation(fields: [algorithmRunId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  universityId   String
+  university     University   @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  finalRank      Int
+  createdAt      DateTime     @default(now())
+
+  @@index([algorithmRunId])
+  @@index([userId])
+  @@index([universityId])
+  @@map("assignment_results")
 }
