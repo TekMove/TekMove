@@ -14,3 +14,17 @@ export class NotFoundError extends HttpError {
     this.name = 'NotFoundError'
   }
 }
+
+export class UnauthorizedError extends HttpError {
+  constructor(message = 'Unauthorized') {
+    super(401, message)
+    this.name = 'UnauthorizedError'
+  }
+}
+
+export class ForbiddenError extends HttpError {
+  constructor(message = 'Forbidden') {
+    super(403, message)
+    this.name = 'ForbiddenError'
+  }
+}

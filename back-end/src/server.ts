@@ -1,4 +1,5 @@
 import Fastify from 'fastify'
+import cookie from '@fastify/cookie'
 import swagger from '@fastify/swagger'
 import swaggerUi from '@fastify/swagger-ui'
 import {
@@ -25,8 +26,9 @@ await app.register(swagger, {
   transform: jsonSchemaTransform,
 })
 await app.register(swaggerUi, { routePrefix: '/docs' })
+await app.register(cookie)
 
-await app.register(routes)
+await app.register(routes, { prefix: '/api' })
 
 app.addHook('onClose', async () => {
   await prisma.$disconnect()

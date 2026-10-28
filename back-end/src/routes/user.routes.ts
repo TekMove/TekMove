@@ -2,9 +2,13 @@ import type { FastifyInstance } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import { z } from 'zod'
 import * as userController from '../controllers/user.controller.js'
+import { authenticate, requireRole } from '../middlewares/auth.middleware.js'
 import { createUserBody, updateUserBody, userIdParams, userSchema } from '../schemas/user.schema.js'
 
 export async function userRoutes(app: FastifyInstance) {
+  app.addHook('onRequest', authenticate)
+  app.addHook('onRequest', requireRole('ADMIN'))
+
   const router = app.withTypeProvider<ZodTypeProvider>()
 
   router.get(

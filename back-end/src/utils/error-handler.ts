@@ -18,6 +18,12 @@ export function errorHandler(error: FastifyError, request: FastifyRequest, reply
     }
   }
 
-  // Erreurs de validation Zod (400) et autres : gestion par défaut de Fastify
-  return reply.send(error)
+  // Erreurs de validation Zod (400) et autres 4xx : gestion par défaut de Fastify
+  if (error.statusCode && error.statusCode < 500) {
+    return reply.send(error)
+  }
+
+  // 5xx : détail dans les logs uniquement, jamais dans la réponse (chemins, requêtes Prisma, hôte DB)
+  request.log.error(error)
+  return reply.code(500).send({ statusCode: 500, message: 'Internal Server Error' })
 }
