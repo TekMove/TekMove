@@ -1,6 +1,7 @@
 name: tekmove
 
 services:
+
   db:
     image: postgres:18-alpine
     restart: unless-stopped
@@ -11,16 +12,17 @@ services:
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
-      # Postgres 18+ stocke ses données sous /var/lib/postgresql/<version>
       - pgdata:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 10
+    networks:
+      - backend
 
-  api:
-    build: .
+  backend:
+    build: ./back-end
     restart: unless-stopped
     depends_on:
       db:
@@ -32,6 +34,37 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER:-tekmove}:${POSTGRES_PASSWORD:-tekmove}@db:5432/${POSTGRES_DB:-tekmove}?schema=public
     ports:
       - "${PORT:-3000}:3000"
+    networks:
+      - frontend
+      - backend
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    networks:
+      - frontend
+
+  proxy:
+    image: nginx:1.31.8-alpine3.24
+    restart: unless-stopped
+    volumes:
+      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - backend
+    environment:
+      - API_URL=http://backend:3000
+    networks:
+      - frontend
+
+networks:
+  frontend:
+  backend:
+    internal: true
 
 volumes:
   pgdata:
