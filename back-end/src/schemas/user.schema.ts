@@ -35,8 +35,11 @@ export const userIdParams = z.object({
   id: z.uuid(),
 })
 
+export const passwordSchema = z.string().min(8).max(128)
+
 export const createUserBody = z.object({
-  email: z.email(),
+  email: z.email().toLowerCase(),
+  password: passwordSchema,
   name: z.string().min(1).max(100),
   role: userRoleEnum.optional().default('STUDENT'),
 
@@ -44,7 +47,8 @@ export const createUserBody = z.object({
 })
 
 export const updateUserBody = z.object({
-  email: z.email().optional(),
+  email: z.email().toLowerCase().optional(),
+  password: passwordSchema.optional(),
   name: z.string().min(1).max(100).optional(),
   role: userRoleEnum.optional(),
   studentProfile: updateStudentProfileBody.optional(),

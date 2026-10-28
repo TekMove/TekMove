@@ -1,6 +1,7 @@
 import { prisma } from '../lib/prisma.js'
 import type { CreateUserBody, UpdateUserBody } from '../schemas/user.schema.js'
 import { NotFoundError } from '../utils/http-error.js'
+import { hashPassword } from '../utils/password.js'
 
 export function findAll() {
   return prisma.user.findMany({ orderBy: { createdAt: 'desc' } })
@@ -14,12 +15,26 @@ export async function findById(id: string) {
   return user
 }
 
-export function create(data: CreateUserBody) {
-  return prisma.user.create({ data })
+export async function create({ password, studentProfile, ...data }: CreateUserBody) {
+  return prisma.user.create({
+    data: {
+      ...data,
+      passwordHash: await hashPassword(password),
+      student: studentProfile && { create: studentProfile },
+    },
+  })
 }
 
-export function update(id: string, data: UpdateUserBody) {
-  return prisma.user.update({ where: { id }, data })
+export async function update(id: string, { password, studentProfile, ...data }: UpdateUserBody) {
+  return prisma.user.update({
+    where: { id },
+    data: {
+      ...data,
+      passwordHash: password && (await hashPassword(password)),
+      sessions: password ? { deleteMany: {} } : undefined,
+      student: studentProfile && { update: studentProfile },
+    },
+  })
 }
 
 export async function remove(id: string) {
