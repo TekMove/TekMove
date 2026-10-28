@@ -2,129 +2,213 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/*
+ * Charte graphique ECCSYS : thème clair uniquement (pas de mode sombre).
+ * Seules les sections marine inversent les couleurs, via la classe `.on-navy`.
+ * Les paires de couleurs sont vérifiées par `npm run check:contrast`.
+ */
 
 @theme inline {
+  /* Polices : next/font injecte --font-inter et --font-montserrat sur <html> */
+  --font-sans: var(--font-inter), system-ui, Arial, sans-serif;
+  --font-heading: var(--font-montserrat), system-ui, Arial, sans-serif;
+
+  /* Couleurs shadcn */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Couleurs propres à la charte ECCSYS */
+  --color-surface: var(--surface);
+  --color-navy: var(--navy);
+  --color-subtle: var(--subtle);
+  --color-primary-text: var(--primary-text);
+  --color-primary-hover: var(--primary-hover);
+  --color-error: var(--error);
+  --color-success: var(--success);
+  --color-badge-fiction-bg: var(--badge-fiction-bg);
+  --color-badge-fiction-text: var(--badge-fiction-text);
+  --color-on-navy: var(--on-navy);
+  --color-on-navy-muted: var(--on-navy-muted);
+  --color-accent-on-navy: var(--accent-on-navy);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
   --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  color-scheme: light;
+
+  /* Jetons de la charte (section 2) */
+  --background: #FFFFFF;
+  --surface: #F5F6F8;
+  --navy: #0F2A43;
+  --foreground: #101828;
+  --muted-foreground: #475467;
+  --subtle: #5B6472;
+  --primary: #C2410C;
+  --primary-text: #B83A0B;
+  --primary-hover: #9A3412;
+  --primary-foreground: #FFFFFF;
+  --border-control: #667085;
+  --border-decorative: #D0D5DD;
+  --focus: #1D4ED8;
+  --error: #B42318;
+  --success: #067647;
+  --badge-fiction-bg: #FDEBD9;
+  --badge-fiction-text: #7A2E0E;
+  --on-navy: #FFFFFF;
+  --on-navy-muted: #CBD5E1;
+  --accent-on-navy: #FDBA74;
+
+  /* Rôles dérivés (changent dans une section marine) */
+  --heading: var(--navy);
+  --link: var(--primary-text);
+  --link-hover: var(--primary-hover);
+
+  /* Alias attendus par les composants shadcn */
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--surface);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--surface);
+  --accent: var(--surface);
+  --accent-foreground: var(--foreground);
+  --destructive: var(--error);
+  --border: var(--border-decorative);
+  --input: var(--border-control);
+  --ring: var(--focus);
+
+  --radius: 0.5rem;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+/* Section sombre : on inverse les jetons, les composants suivent automatiquement */
+.on-navy {
+  --background: var(--navy);
+  --foreground: var(--on-navy);
+  --muted-foreground: var(--on-navy-muted);
+  --surface: #17344F;
+  --border: #3D5873;
+  --input: var(--on-navy-muted);
+  --focus: var(--on-navy);
+  --heading: var(--on-navy);
+  --link: var(--accent-on-navy);
+  --link-hover: var(--on-navy);
+
+  background-color: var(--navy);
+  color: var(--on-navy);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
+
   html {
     @apply font-sans;
+    scroll-padding-top: 5rem; /* un en-tête collant ne doit jamais masquer le focus (WCAG 2.4.11) */
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-size: 1rem; /* 16 px minimum, en rem pour respecter le zoom du texte */
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+    color: var(--heading);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 1.75rem + 2vw, 2.75rem); /* 36 à 44 px */
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  h2 {
+    font-size: 1.75rem; /* 28 px */
+    line-height: 1.25;
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: 1.25rem; /* 20 px */
+    line-height: 1.35;
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  /* Lien dans un texte : souligné en permanence, jamais distingué par la couleur seule */
+  .link {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.2em;
+  }
+  .link:hover {
+    color: var(--link-hover);
+    text-decoration-thickness: 0.14em;
+  }
+}
+
+/*
+ * Focus clavier (charte) : anneau de 3 px, décalage de 2 px blanc.
+ * Règle volontairement HORS des @layer : elle l'emporte sur `outline-none`
+ * et sur les anneaux des composants shadcn, présents ou futurs.
+ * L'anneau est un `outline` (et non un box-shadow) pour rester visible en mode contraste élevé.
+ */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--background);
+}
+
+/* Cible de focus programmatique (ex. <main> après le lien d'évitement) : pas d'anneau */
+[tabindex="-1"]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
   }
 }
