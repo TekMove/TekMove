@@ -21,11 +21,6 @@ const FAQ = [
     answer:
       "Non. Vos vœux sont étudiés dans l’ordre où vous les avez classés : un vœu n’est examiné que si les précédents n’ont pas pu être satisfaits. Classez-les selon vos vraies préférences.",
   },
-  {
-    question: "Je n’ai pas reçu mon lien d’activation",
-    answer:
-      "Vérifiez le dossier des courriers indésirables de votre messagerie école. Si le message n’y est pas, contactez l’administration de l’école depuis la page d’aide.",
-  },
 ]
 
 export function AppAndFaq() {
