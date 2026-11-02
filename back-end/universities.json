@@ -1,0 +1,36 @@
+{
+  "$schema": "./universities-schema.json",
+  "universities": [
+    {
+      "name": "University of Tokyo",
+      "country": "Japan",
+      "city": "Tokyo",
+      "latitude": 35.6762,
+      "longitude": 139.6503,
+      "continent": "ASIA",
+      "description": "Leading research university located in Bunkyo, Tokyo.",
+      "language": "EN",
+      "placesAvailable": 5,
+      "minGpa": 3.40,
+      "requiredEnglishLevelType": "TOEIC",
+      "requiredEnglishLevelScore": 850,
+      "durationMonths": 6,
+      "periodStart": "2027-04-01T00:00:00.000Z",
+      "periodEnd": "2027-09-30T00:00:00.000Z",
+      "fees": 0.00,
+      "costAccommodation": 600.00,
+      "costFood": 350.00,
+      "costTransport": 100.00,
+      "totalMonthlyCost": 1050.00,
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/2024_Yasuda_Auditorium_-_Tokyo_University.jpg",
+          "caption": "Yasuda Auditorium of Tokyo University",
+          "license": "CC BY-SA 4.0",
+          "author": "Kakidai",
+          "credit": "https://commons.wikimedia.org/wiki/File:2024_Yasuda_Auditorium_-_Tokyo_University.jpg"
+        }
+      ]
+    }
+  ]
+}

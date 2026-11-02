@@ -1,0 +1,153 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UniversityDatasetWrapper",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Link to the JSON Schema for editor validation"
+    },
+    "universities": {
+      "type": "array",
+      "description": "List of universities to seed",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "continent": {
+            "type": "string",
+            "enum": [
+              "EUROPE",
+              "ASIA",
+              "AFRICA",
+              "NORTH_AMERICA",
+              "SOUTH_AMERICA",
+              "OCEANIA"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "placesAvailable": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minGpa": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 4.0
+          },
+          "requiredEnglishLevelType": {
+            "type": "string",
+            "enum": [
+              "TOEIC",
+              "IELTS"
+            ]
+          },
+          "requiredEnglishLevelScore": {
+            "type": ["number", "null"],
+            "minimum": 0
+          },
+          "durationMonths": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "periodStart": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "periodEnd": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fees": {
+            "type": ["number", "null"],
+            "minimum": 0
+          },
+          "costAccommodation": {
+            "type": ["number", "null"],
+            "minimum": 0
+          },
+          "costFood": {
+            "type": ["number", "null"],
+            "minimum": 0
+          },
+          "costTransport": {
+            "type": ["number", "null"],
+            "minimum": 0
+          },
+          "totalMonthlyCost": {
+            "type": ["number", "null"],
+            "minimum": 0
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "caption": {
+                  "type": ["string", "null"]
+                },
+                "license": {
+                  "type": ["string", "null"]
+                },
+                "author": {
+                  "type": ["string", "null"]
+                },
+                "credit": {
+                  "type": ["string", "null"]
+                }
+              },
+              "required": ["url"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "name",
+          "country",
+          "city",
+          "latitude",
+          "longitude",
+          "continent",
+          "description",
+          "language",
+          "placesAvailable",
+          "minGpa",
+          "requiredEnglishLevelType",
+          "durationMonths",
+          "periodStart",
+          "periodEnd"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["universities"],
+  "additionalProperties": false
+}
