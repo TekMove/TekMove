@@ -1,0 +1,160 @@
+{
+  "$schema": "./universities-schema.json",
+  "universities": [
+    {
+      "name": "University of Tokyo",
+      "country": "Japan",
+      "city": "Tokyo",
+      "latitude": 35.6762,
+      "longitude": 139.6503,
+      "continent": "ASIA",
+      "description": "Leading research university located in Bunkyo, Tokyo.",
+      "language": "EN",
+      "placesAvailable": 5,
+      "minGpa": 3.40,
+      "requiredEnglishLevelType": "TOEIC",
+      "requiredEnglishLevelScore": 850,
+      "durationMonths": 6,
+      "periodStart": "2027-04-01T00:00:00.000Z",
+      "periodEnd": "2027-09-30T00:00:00.000Z",
+      "fees": 0.00,
+      "costAccommodation": 600.00,
+      "costFood": 350.00,
+      "costTransport": 100.00,
+      "totalMonthlyCost": 1050.00,
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/2024_Yasuda_Auditorium_-_Tokyo_University.jpg",
+          "caption": "Yasuda Auditorium of Tokyo University",
+          "license": "CC BY-SA 4.0",
+          "author": "Kakidai",
+          "credit": "https://commons.wikimedia.org/wiki/File:2024_Yasuda_Auditorium_-_Tokyo_University.jpg"
+        }
+      ]
+    },
+    {
+      "name": "University of Edinburgh",
+      "country": "United Kingdom",
+      "city": "Edinburgh",
+      "latitude": 55.9474,
+      "longitude": -3.1872,
+      "continent": "EUROPE",
+      "description": "Prestigious public research university located in Edinburgh, Scotland.",
+      "language": "EN",
+      "placesAvailable": 5,
+      "minGpa": 3.40,
+      "requiredEnglishLevelType": "IELTS",
+      "requiredEnglishLevelScore": 6.5,
+      "durationMonths": 5,
+      "periodStart": "2027-09-20T00:00:00.000Z",
+      "periodEnd": "2028-01-22T00:00:00.000Z",
+      "fees": 500.00,
+      "costAccommodation": 650.00,
+      "costFood": 250.00,
+      "costTransport": 70.00,
+      "totalMonthlyCost": 970.00,
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Old_College%2C_Edinburgh_-_aerial_-_2025-04-19_02.jpg",
+          "caption": "Old College, Edinburgh aerial photograph",
+          "license": "CC BY-SA 4.0",
+          "author": "瑞丽江的河水",
+          "credit": "https://commons.wikimedia.org/wiki/File:Old_College,_Edinburgh_-_aerial_-_2025-04-19_02.jpg"
+        }
+      ]
+    },
+    {
+      "name": "University of Melbourne",
+      "country": "Australia",
+      "city": "Melbourne",
+      "latitude": -37.7964,
+      "longitude": 144.9613,
+      "continent": "OCEANIA",
+      "description": "Public research university located in Melbourne, Australia.",
+      "language": "EN",
+      "placesAvailable": 4,
+      "minGpa": 3.30,
+      "requiredEnglishLevelType": "IELTS",
+      "requiredEnglishLevelScore": 6.5,
+      "durationMonths": 6,
+      "periodStart": "2027-02-22T00:00:00.000Z",
+      "periodEnd": "2027-07-04T00:00:00.000Z",
+      "fees": 200.00,
+      "costAccommodation": 800.00,
+      "costFood": 400.00,
+      "costTransport": 120.00,
+      "totalMonthlyCost": 1320.00,
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/University_of_Melbourne%2C_Old_Arts_Building.jpg",
+          "caption": "University of Melbourne, Old Arts Building",
+          "license": "CC0 1.0 Universal",
+          "author": "Pixabay / Unknown author",
+          "credit": "https://commons.wikimedia.org/wiki/File:University_of_Melbourne,_Old_Arts_Building.jpg"
+        }
+      ]
+    },
+    {
+      "name": "University of Toronto",
+      "country": "Canada",
+      "city": "Toronto",
+      "latitude": 43.6629,
+      "longitude": -79.3957,
+      "continent": "NORTH_AMERICA",
+      "description": "Public research university in Toronto, Ontario, Canada.",
+      "language": "EN",
+      "placesAvailable": 6,
+      "minGpa": 3.50,
+      "requiredEnglishLevelType": "IELTS",
+      "requiredEnglishLevelScore": 7.0,
+      "durationMonths": 4,
+      "periodStart": "2027-09-07T00:00:00.000Z",
+      "periodEnd": "2027-12-21T00:00:00.000Z",
+      "fees": 1000.00,
+      "costAccommodation": 900.00,
+      "costFood": 450.00,
+      "costTransport": 130.00,
+      "totalMonthlyCost": 1480.00,
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Toronto_IMG_1363_%281879666025%29.jpg",
+          "caption": "The St. George campus at the University of Toronto",
+          "license": "CC BY-SA 4.0",
+          "author": "松林 L",
+          "credit": "https://commons.wikimedia.org/wiki/File:Toronto_IMG_1363_(1879666025).jpg"
+        }
+      ]
+    },
+    {
+      "name": "University of Cape Town",
+      "country": "South Africa",
+      "city": "Cape Town",
+      "latitude": -33.9576,
+      "longitude": 18.4612,
+      "continent": "AFRICA",
+      "description": "Public research university located in Cape Town, South Africa.",
+      "language": "EN",
+      "placesAvailable": 3,
+      "minGpa": 3.00,
+      "requiredEnglishLevelType": "IELTS",
+      "requiredEnglishLevelScore": 6.0,
+      "durationMonths": 6,
+      "periodStart": "2027-02-15T00:00:00.000Z",
+      "periodEnd": "2027-06-30T00:00:00.000Z",
+      "fees": 0.00,
+      "costAccommodation": 450.00,
+      "costFood": 250.00,
+      "costTransport": 60.00,
+      "totalMonthlyCost": 760.00,
+      "photos": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/UCT_Jammie_Plaza.jpg",
+          "caption": "Sarah Baartman Hall and Memorial Plaza, the focal point of Upper Campus.",
+          "license": "CC BY-SA 3.0",
+          "author": "Adrian Frith",
+          "credit": "https://commons.wikimedia.org/wiki/File:UCT_Jammie_Plaza.jpg"
+        }
+      ]
+    }
+  ]
+}

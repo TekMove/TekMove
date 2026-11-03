@@ -2,7 +2,7 @@ FROM node:22-alpine AS base
 RUN apk add --no-cache openssl
 WORKDIR /app
 
-# Dépendances complètes (dev incluses) pour le build
+# Dépendances complètes pour le build
 FROM base AS deps
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -19,9 +19,15 @@ FROM base AS runtime
 ENV NODE_ENV=production
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
+
+# Copie des artéfacts indispensables
+COPY --from=build /app/src/generated ./src/generated
 COPY --from=build /app/dist ./dist
 COPY prisma ./prisma
 COPY prisma.config.ts ./
+COPY universities.json ./universities.json
+
 USER node
 EXPOSE 3000
+
 CMD ["sh", "-c", "node_modules/.bin/prisma migrate deploy && node dist/server.js"]

@@ -12,6 +12,8 @@ import { env } from './config/env.js'
 import { prisma } from './lib/prisma.js'
 import { routes } from './routes/index.js'
 import { errorHandler } from './utils/error-handler.js'
+import dataset from '../universities.json' with { type: 'json' }
+import { Continent, EnglishScoreType } from './generated/prisma/enums.js'
 
 const app = Fastify({ logger: true }).withTypeProvider<ZodTypeProvider>()
 
@@ -43,8 +45,40 @@ for (const signal of ['SIGINT', 'SIGTERM'] as const) {
 }
 
 try {
+  await seedDB()
   await app.listen({ host: env.HOST, port: env.PORT })
 } catch (error) {
   app.log.error(error)
   process.exit(1)
+}
+
+async function seedDB()
+{
+  const rngSeed = Number(process.env.SEED) || 42
+  const studentCount = Number(process.env.STUDENT_COUNT) || 1000
+
+  await prisma.photo.deleteMany()
+  await prisma.university.deleteMany()
+
+  for (const uniData of dataset.universities) {
+    const {
+      photos,
+      periodStart,
+      periodEnd,
+      continent,
+      requiredEnglishLevelType,
+      ...rest
+    } = uniData
+
+    await prisma.university.create({
+      data: {
+        ...rest,
+        continent: continent as Continent,
+        requiredEnglishLevelType: requiredEnglishLevelType as EnglishScoreType,
+        periodStart: new Date(periodStart),
+        periodEnd: new Date(periodEnd),
+        photos: photos && photos.length > 0 ? { create: photos } : undefined,
+      },
+    })
+  }
 }
