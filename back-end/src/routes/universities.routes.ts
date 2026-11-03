@@ -7,7 +7,7 @@ import {
   createUniversityBody,
   universityIdParams,
   universityQuerySchema,
-  universitySchema
+  universitySchema,
 } from '../schemas/university.schema.js'
 
 export async function universitiesRoutes(app: FastifyInstance) {
@@ -19,10 +19,10 @@ export async function universitiesRoutes(app: FastifyInstance) {
       schema: {
         tags: ['universities'],
         querystring: universityQuerySchema,
-        response: { 200: z.array(universitySchema) }
-      }
+        response: { 200: z.array(universitySchema) },
+      },
     },
-    universityController.list,
+    universityController.list
   )
 
   router.get(
@@ -31,10 +31,10 @@ export async function universitiesRoutes(app: FastifyInstance) {
       schema: {
         tags: ['universities'],
         params: universityIdParams,
-        response: { 200: universitySchema }
-      }
+        response: { 200: universitySchema },
+      },
     },
-    universityController.getById,
+    universityController.getById
   )
 
   router.post(
@@ -44,10 +44,10 @@ export async function universitiesRoutes(app: FastifyInstance) {
       schema: {
         tags: ['universities'],
         body: createUniversityBody,
-        response: { 201: universitySchema }
-      }
+        response: { 201: universitySchema },
+      },
     },
-    universityController.create,
+    universityController.create
   )
 
   router.patch(
@@ -58,10 +58,10 @@ export async function universitiesRoutes(app: FastifyInstance) {
         tags: ['universities'],
         params: universityIdParams,
         body: createUniversityBody,
-        response: { 200: universitySchema }
-      }
+        response: { 200: universitySchema },
+      },
     },
-    universityController.update,
+    universityController.update
   )
 
   router.delete(
@@ -70,9 +70,9 @@ export async function universitiesRoutes(app: FastifyInstance) {
       onRequest: [authenticate, requireRole('ADMIN')],
       schema: {
         tags: ['universities'],
-        params: universityIdParams
-      }
+        params: universityIdParams,
+      },
     },
-    universityController.remove,
+    universityController.remove
   )
 }

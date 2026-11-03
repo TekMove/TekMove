@@ -11,7 +11,7 @@ export async function authRoutes(app: FastifyInstance) {
   router.post(
     '/login',
     { schema: { tags: ['auth'], body: loginBody, response: { 200: userSchema } } },
-    authController.login,
+    authController.login
   )
 
   router.post('/logout', { schema: { tags: ['auth'] } }, authController.logout)
@@ -19,6 +19,6 @@ export async function authRoutes(app: FastifyInstance) {
   router.get(
     '/me',
     { onRequest: [authenticate], schema: { tags: ['auth'], response: { 200: userSchema } } },
-    authController.me,
+    authController.me
   )
 }

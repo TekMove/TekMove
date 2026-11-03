@@ -4,7 +4,9 @@ import { HttpError } from './http-error.js'
 
 export function errorHandler(error: FastifyError, request: FastifyRequest, reply: FastifyReply) {
   if (error instanceof HttpError) {
-    return reply.code(error.statusCode).send({ statusCode: error.statusCode, message: error.message })
+    return reply
+      .code(error.statusCode)
+      .send({ statusCode: error.statusCode, message: error.message })
   }
 
   if (error instanceof Prisma.PrismaClientKnownRequestError) {

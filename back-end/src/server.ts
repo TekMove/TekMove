@@ -52,8 +52,7 @@ try {
   process.exit(1)
 }
 
-async function seedDB()
-{
+async function seedDB() {
   const rngSeed = Number(process.env.SEED) || 42
   const studentCount = Number(process.env.STUDENT_COUNT) || 1000
 
@@ -61,14 +60,7 @@ async function seedDB()
   await prisma.university.deleteMany()
 
   for (const uniData of dataset.universities) {
-    const {
-      photos,
-      periodStart,
-      periodEnd,
-      continent,
-      requiredEnglishLevelType,
-      ...rest
-    } = uniData
+    const { photos, periodStart, periodEnd, continent, requiredEnglishLevelType, ...rest } = uniData
 
     await prisma.university.create({
       data: {

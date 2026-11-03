@@ -17,6 +17,6 @@ export async function healthRoutes(app: FastifyInstance) {
         response: { 200: healthResponse, 503: healthResponse },
       },
     },
-    healthController.getHealth,
+    healthController.getHealth
   )
 }

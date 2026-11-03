@@ -10,7 +10,4 @@ export const continentEnum = z.enum([
   Continent.OCEANIA,
 ])
 
-export const englishScoreTypeEnum = z.enum([
-  EnglishScoreType.TOEIC,
-  EnglishScoreType.IELTS,
-])
+export const englishScoreTypeEnum = z.enum([EnglishScoreType.TOEIC, EnglishScoreType.IELTS])
