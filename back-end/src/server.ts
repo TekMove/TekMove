@@ -91,5 +91,5 @@ async function seedDB()
     })
   }
 
-    await generateStudents(42, 1000, 1, 1, 1, undefined)
+    await generateStudents(rngSeed, studentCount, 1, 1, 1, undefined)
 }
