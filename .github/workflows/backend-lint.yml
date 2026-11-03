@@ -9,15 +9,18 @@ on:
 jobs:
   eslint:
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pull-requests: read
+
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-      - run: npm ci
+      - name: Install Packages
+        run: cd back-end && npm i
       - uses: sibiraj-s/action-eslint@v4
         with:
-          eslint-args: '--ignore-path=.gitignore --quiet'
+          token: ${{ secrets.GITHUB_TOKEN }}
           extensions: 'js,jsx,ts,tsx'
           annotations: true
-          working-directory: ./back-end
+          working-directory: back-end
