@@ -23,6 +23,12 @@ export async function userRoutes(app: FastifyInstance) {
     userController.getById,
   )
 
+  router.get(
+    '/:id/student',
+    { schema: { tags: ['users'], params: userIdParams } },
+    userController.getStudentProfile,
+  )
+
   router.post(
     '/',
     { schema: { tags: ['users'], body: createUserBody, response: { 201: userSchema } } },
