@@ -15,6 +15,14 @@ export async function getById(
   return reply.send(user)
 }
 
+export async function getStudentProfile(
+  request: FastifyRequest<{ Params: UserIdParams }>,
+  reply: FastifyReply
+) {
+  const studentProfile = await userService.findStudentByUserId(request.params.id)
+  return reply.send(studentProfile)
+}
+
 export async function create(
   request: FastifyRequest<{ Body: CreateUserBody }>,
   reply: FastifyReply

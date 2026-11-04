@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import * as Common from './common.schema.js'
+import { createWishBody } from './wish.schema.js'
 
 export const userRoleEnum = z.enum(['STUDENT', 'ADMIN'])
 
@@ -17,6 +18,7 @@ export const createStudentProfileBody = z.object({
   englishScoreType: Common.englishScoreTypeEnum,
   englishScoreValue: z.number().min(0).max(990),
   associativeSkill: z.number().int().min(0).max(100),
+  wishes: z.array(createWishBody).optional(),
 })
 
 export const updateStudentProfileBody = createStudentProfileBody.partial()
@@ -42,7 +44,6 @@ export const createUserBody = z.object({
   password: passwordSchema,
   name: z.string().min(1).max(100),
   role: userRoleEnum.optional().default('STUDENT'),
-
   studentProfile: createStudentProfileBody.optional(),
 })
 

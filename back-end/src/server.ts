@@ -14,6 +14,7 @@ import { routes } from './routes/index.js'
 import { errorHandler } from './utils/error-handler.js'
 import dataset from '../universities.json' with { type: 'json' }
 import { Continent, EnglishScoreType } from './generated/prisma/enums.js'
+import { generateStudents } from './utils/students-generator.js'
 
 const app = Fastify({ logger: true }).withTypeProvider<ZodTypeProvider>()
 
@@ -53,18 +54,26 @@ try {
 }
 
 async function seedDB() {
+  console.log('Populating databse...')
+
   const rngSeed = Number(process.env.SEED) || 42
   const studentCount = Number(process.env.STUDENT_COUNT) || 1000
 
   await prisma.photo.deleteMany()
   await prisma.university.deleteMany()
+  await prisma.user.deleteMany()
+  await prisma.studentProfile.deleteMany()
+  await prisma.wish.deleteMany()
 
+  console.log(`Loading universities dataset...`)
   for (const uniData of dataset.universities) {
-    const { photos, periodStart, periodEnd, continent, requiredEnglishLevelType, ...rest } = uniData
-
+    const { photos, periodStart, periodEnd, continent, requiredEnglishLevelType, name, ...rest } =
+      uniData
+    console.log(`Loaded university ${name} from JSON`)
     await prisma.university.create({
       data: {
         ...rest,
+        name: name,
         continent: continent as Continent,
         requiredEnglishLevelType: requiredEnglishLevelType as EnglishScoreType,
         periodStart: new Date(periodStart),
@@ -73,4 +82,6 @@ async function seedDB() {
       },
     })
   }
+
+  await generateStudents(rngSeed, studentCount, 1, 1, 1, undefined)
 }
