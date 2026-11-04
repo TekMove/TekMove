@@ -53,30 +53,22 @@ try {
   process.exit(1)
 }
 
-async function seedDB()
-{
-  console.log("Populating databse...");
+async function seedDB() {
+  console.log('Populating databse...')
 
   const rngSeed = Number(process.env.SEED) || 42
   const studentCount = Number(process.env.STUDENT_COUNT) || 1000
 
   await prisma.photo.deleteMany()
   await prisma.university.deleteMany()
-  await prisma.user.deleteMany();
-  await prisma.studentProfile.deleteMany();
-  await prisma.wish.deleteMany();
+  await prisma.user.deleteMany()
+  await prisma.studentProfile.deleteMany()
+  await prisma.wish.deleteMany()
 
   console.log(`Loading universities dataset...`)
   for (const uniData of dataset.universities) {
-    const {
-      photos,
-      periodStart,
-      periodEnd,
-      continent,
-      requiredEnglishLevelType,
-      name,
-      ...rest
-    } = uniData
+    const { photos, periodStart, periodEnd, continent, requiredEnglishLevelType, name, ...rest } =
+      uniData
     console.log(`Loaded university ${name} from JSON`)
     await prisma.university.create({
       data: {
@@ -91,5 +83,5 @@ async function seedDB()
     })
   }
 
-    await generateStudents(rngSeed, studentCount, 1, 1, 1, undefined)
+  await generateStudents(rngSeed, studentCount, 1, 1, 1, undefined)
 }

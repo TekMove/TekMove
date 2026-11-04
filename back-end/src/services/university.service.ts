@@ -1,21 +1,18 @@
 import { prisma } from '../lib/prisma.js'
 import { NotFoundError } from '../utils/http-error.js'
-import { CreateUniversityBody, UniversityQuery, UpdateUniversityBody } from '../schemas/university.schema.js'
+import {
+  CreateUniversityBody,
+  UniversityQuery,
+  UpdateUniversityBody,
+} from '../schemas/university.schema.js'
 import { Continent } from '../generated/prisma/enums.js'
 
 export async function findAll(query?: UniversityQuery) {
   const where: any = {}
 
   if (query) {
-    const {
-      continent,
-      country,
-      language,
-      minRequiredGpa,
-      maxRequiredGpa,
-      maxMonthlyCost,
-      search,
-    } = query
+    const { continent, country, language, minRequiredGpa, maxRequiredGpa, maxMonthlyCost, search } =
+      query
 
     if (continent) {
       where.continent = continent

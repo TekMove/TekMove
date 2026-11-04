@@ -1,0 +1,26 @@
+name: Lint
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+
+jobs:
+  eslint:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pull-requests: read
+
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Packages
+        run: cd back-end && npm i
+      - uses: sibiraj-s/action-eslint@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          extensions: 'js,jsx,ts,tsx'
+          annotations: true
+          working-directory: back-end

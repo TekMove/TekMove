@@ -8,7 +8,10 @@ function formatStudent(student: any) {
   return {
     ...student,
     gpa: student.gpa !== null && student.gpa !== undefined ? Number(student.gpa) : student.gpa,
-    englishScoreValue: student.englishScoreValue !== null && student.englishScoreValue !== undefined ? Number(student.englishScoreValue) : student.englishScoreValue,
+    englishScoreValue:
+      student.englishScoreValue !== null && student.englishScoreValue !== undefined
+        ? Number(student.englishScoreValue)
+        : student.englishScoreValue,
   }
 }
 
@@ -65,21 +68,21 @@ export async function create({ password, studentProfile, ...data }: CreateUserBo
       passwordHash: await hashPassword(password),
       student: studentProfile
         ? {
-          create: {
-            gpa: studentProfile.gpa,
-            englishScoreType: studentProfile.englishScoreType,
-            englishScoreValue: studentProfile.englishScoreValue,
-            associativeSkill: studentProfile.associativeSkill,
-            wishes: studentProfile.wishes
-              ? {
-                create: studentProfile.wishes.map((wish) => ({
-                  universityId: wish.universityId,
-                  rank: wish.rank,
-                })),
-              }
-              : undefined,
-          },
-        }
+            create: {
+              gpa: studentProfile.gpa,
+              englishScoreType: studentProfile.englishScoreType,
+              englishScoreValue: studentProfile.englishScoreValue,
+              associativeSkill: studentProfile.associativeSkill,
+              wishes: studentProfile.wishes
+                ? {
+                    create: studentProfile.wishes.map((wish) => ({
+                      universityId: wish.universityId,
+                      rank: wish.rank,
+                    })),
+                  }
+                : undefined,
+            },
+          }
         : undefined,
     },
     include: {
@@ -101,38 +104,44 @@ export async function update(id: string, { password, studentProfile, ...data }: 
       sessions: password ? { deleteMany: {} } : undefined,
       student: studentProfile
         ? {
-          upsert: {
-            create: {
-              gpa: studentProfile.gpa ?? 0,
-              englishScoreType: studentProfile.englishScoreType ?? 'IELTS',
-              englishScoreValue: studentProfile.englishScoreValue ?? 0,
-              associativeSkill: studentProfile.associativeSkill ?? 0,
-              wishes: studentProfile.wishes
-                ? {
-                  create: studentProfile.wishes.map((wish) => ({
-                    universityId: wish.universityId,
-                    rank: wish.rank,
-                  })),
-                }
-                : undefined,
+            upsert: {
+              create: {
+                gpa: studentProfile.gpa ?? 0,
+                englishScoreType: studentProfile.englishScoreType ?? 'IELTS',
+                englishScoreValue: studentProfile.englishScoreValue ?? 0,
+                associativeSkill: studentProfile.associativeSkill ?? 0,
+                wishes: studentProfile.wishes
+                  ? {
+                      create: studentProfile.wishes.map((wish) => ({
+                        universityId: wish.universityId,
+                        rank: wish.rank,
+                      })),
+                    }
+                  : undefined,
+              },
+              update: {
+                ...(studentProfile.gpa !== undefined && { gpa: studentProfile.gpa }),
+                ...(studentProfile.englishScoreType !== undefined && {
+                  englishScoreType: studentProfile.englishScoreType,
+                }),
+                ...(studentProfile.englishScoreValue !== undefined && {
+                  englishScoreValue: studentProfile.englishScoreValue,
+                }),
+                ...(studentProfile.associativeSkill !== undefined && {
+                  associativeSkill: studentProfile.associativeSkill,
+                }),
+                wishes: studentProfile.wishes
+                  ? {
+                      deleteMany: {},
+                      create: studentProfile.wishes.map((wish) => ({
+                        universityId: wish.universityId,
+                        rank: wish.rank,
+                      })),
+                    }
+                  : undefined,
+              },
             },
-            update: {
-              ...(studentProfile.gpa !== undefined && { gpa: studentProfile.gpa }),
-              ...(studentProfile.englishScoreType !== undefined && { englishScoreType: studentProfile.englishScoreType }),
-              ...(studentProfile.englishScoreValue !== undefined && { englishScoreValue: studentProfile.englishScoreValue }),
-              ...(studentProfile.associativeSkill !== undefined && { associativeSkill: studentProfile.associativeSkill }),
-              wishes: studentProfile.wishes
-                ? {
-                  deleteMany: {},
-                  create: studentProfile.wishes.map((wish) => ({
-                    universityId: wish.universityId,
-                    rank: wish.rank,
-                  })),
-                }
-                : undefined,
-            },
-          },
-        }
+          }
         : undefined,
     },
     include: {
@@ -144,7 +153,6 @@ export async function update(id: string, { password, studentProfile, ...data }: 
 
   return formatUser(user)
 }
-
 
 export async function remove(id: string) {
   await prisma.user.delete({ where: { id } })

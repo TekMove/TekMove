@@ -14,36 +14,43 @@ export async function userRoutes(app: FastifyInstance) {
   router.get(
     '/',
     { schema: { tags: ['users'], response: { 200: z.array(userSchema) } } },
-    userController.list,
+    userController.list
   )
 
   router.get(
     '/:id',
     { schema: { tags: ['users'], params: userIdParams, response: { 200: userSchema } } },
-    userController.getById,
+    userController.getById
   )
 
   router.get(
     '/:id/student',
     { schema: { tags: ['users'], params: userIdParams } },
-    userController.getStudentProfile,
+    userController.getStudentProfile
   )
 
   router.post(
     '/',
     { schema: { tags: ['users'], body: createUserBody, response: { 201: userSchema } } },
-    userController.create,
+    userController.create
   )
 
   router.patch(
     '/:id',
-    { schema: { tags: ['users'], params: userIdParams, body: updateUserBody, response: { 200: userSchema } } },
-    userController.update,
+    {
+      schema: {
+        tags: ['users'],
+        params: userIdParams,
+        body: updateUserBody,
+        response: { 200: userSchema },
+      },
+    },
+    userController.update
   )
 
   router.delete(
     '/:id',
     { schema: { tags: ['users'], params: userIdParams } },
-    userController.remove,
+    userController.remove
   )
 }
