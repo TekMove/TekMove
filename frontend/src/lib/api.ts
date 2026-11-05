@@ -4,7 +4,7 @@ import type { ApiContinent, ApiSourceField, ApiUniversity } from "@/lib/types"
 
 /*
  * SOURCE DES DONNÉES PROVISOIRE : le site lit une copie locale du jeu de données
- * (src/data/universities.json, mise à jour avec `npm run sync:data`) tant que l'API
+ * (src/data/universities.json, recopiée depuis back-end/universities.json) tant que l'API
  * n'est pas branchée. Les composants appellent seulement `getUniversities()` :
  * pour passer à l'API, il suffira de remplacer le corps de cette fonction.
  */

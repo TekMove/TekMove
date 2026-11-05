@@ -10,7 +10,7 @@ Ce document décrit le jeu de données des 100 universités partenaires : d'où 
 |---|---|
 | [`back-end/universities.json`](../back-end/universities.json) | Jeu de données : les 100 universités, leurs photos et leurs sources |
 | [`back-end/universities-schema.json`](../back-end/universities-schema.json) | Schéma JSON (draft-07) qui valide le fichier ci-dessus, aussi utilisé par l'éditeur via `$schema` |
-| [`frontend/src/data/universities.json`](../frontend/src/data/universities.json) | Copie lue par le site tant que l'API n'est pas branchée. Ne pas la modifier à la main : `npm run sync:data` (dans `frontend/`) la régénère depuis le back-end |
+| [`frontend/src/data/universities.json`](../frontend/src/data/universities.json) | Copie lue par le site tant que l'API n'est pas branchée. Ne pas la modifier à la main : la recopier depuis le back-end après chaque modification (voir « Ajouter ou modifier une université ») |
 
 Le site affiche les universités sur l'accueil et les sources sur la page **Sources des données** (`/sources`), accessible depuis la barre de navigation et le pied de page. L'appel prévu à l'API est en commentaire dans [`frontend/src/lib/api.ts`](../frontend/src/lib/api.ts), avec un exemple de réponse.
 
@@ -213,14 +213,18 @@ Les données fictives n'ont pas de source. Les crédits photo restent dans `phot
 2. Ajouter deux photos (campus, puis ville) depuis Wikimedia Commons : vérifier la licence et l'auteur sur la page `File:`, renseigner `author`, `license`, `credit`, et écrire un `alt` en français.
 3. Pour chaque donnée réelle (identité, coordonnées, descriptif, coût de la vie), ajouter une entrée dans `sources` avec la date de consultation, en suivant la méthode ci-dessus.
 4. Calculer les données fictives avec les règles de la section « Données fictives ».
-5. Recopier le fichier dans le front : `npm run sync:data` dans `frontend/`.
+5. Recopier le fichier dans le front, depuis la racine du dépôt :
+
+   ```bash
+   cp back-end/universities.json frontend/src/data/universities.json
+   ```
 
 ## Changer le format des données
 
 Un nouveau champ doit être ajouté :
 
 1. à `back-end/universities-schema.json` (validation du fichier) ;
-2. à `frontend/src/lib/types.ts` (types utilisés par le site), puis `npm run sync:data` ;
+2. à `frontend/src/lib/types.ts` (types utilisés par le site), puis recopier le JSON dans le front ;
 3. côté base de données (équipe back-end) : modèle Prisma, migration, schémas Zod de l'API, et `seedDB()`.
 
 ## Générateur d'étudiants
