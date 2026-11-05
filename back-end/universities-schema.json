@@ -110,6 +110,11 @@
                   "type": "string",
                   "format": "uri"
                 },
+                "alt": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Texte alternatif (en français, langue du site) : ce que montre la photo, lu par les lecteurs d'écran"
+                },
                 "caption": {
                   "type": ["string", "null"]
                 },
@@ -123,7 +128,42 @@
                   "type": ["string", "null"]
                 }
               },
-              "required": ["url"],
+              "required": ["url", "alt"],
+              "additionalProperties": false
+            }
+          },
+          "sources": {
+            "type": "array",
+            "description": "Sources des données réelles de la fiche. Les attributs fictifs (places, GPA, anglais, durée, période, frais) n'ont pas de source ; les crédits photo sont dans photos[].credit.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fields": {
+                  "type": "array",
+                  "description": "Données de la fiche couvertes par cette source",
+                  "items": {
+                    "type": "string",
+                    "enum": ["IDENTITY", "COORDINATES", "DESCRIPTION", "COST_OF_LIVING"]
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Nom lisible de la source (ex. : page Wikipédia, site officiel, Numbeo)"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "accessedAt": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Date de consultation (AAAA-MM-JJ)"
+                }
+              },
+              "required": ["fields", "title", "url", "accessedAt"],
               "additionalProperties": false
             }
           }
@@ -142,7 +182,9 @@
           "requiredEnglishLevelType",
           "durationMonths",
           "periodStart",
-          "periodEnd"
+          "periodEnd",
+          "photos",
+          "sources"
         ],
         "additionalProperties": false
       }
