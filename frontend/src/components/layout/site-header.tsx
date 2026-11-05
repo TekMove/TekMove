@@ -7,6 +7,7 @@ import { buttonVariants } from "@/components/ui/button"
 const NAV_LINKS = [
   { href: "/#comment-ca-marche", label: "Comment ça marche" },
   { href: "/#faq", label: "Questions fréquentes" },
+  { href: "/sources", label: "Sources des données" },
 ]
 
 export function SiteHeader() {

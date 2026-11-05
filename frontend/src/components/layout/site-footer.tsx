@@ -5,7 +5,7 @@ import { FICTIVE_NOTICE } from "@/lib/constants"
 const FOOTER_LINKS = [
   { href: "/accessibilite", label: "Déclaration d’accessibilité" },
   { href: "/sources", label: "Sources des données" },
-  { href: "/credits-photos", label: "Crédits photos" },
+  { href: "/sources#par-universite", label: "Crédits photos" },
   { href: "/aide", label: "Aide et glossaire" },
 ]
 

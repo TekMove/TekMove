@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "check:contrast": "node scripts/check-contrast.mjs",
+    "sync:data": "node scripts/sync-data.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

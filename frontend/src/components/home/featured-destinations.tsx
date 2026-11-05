@@ -1,7 +1,41 @@
 import Link from "next/link"
+import { Suspense } from "react"
 
 import { DestinationCard } from "@/components/destinations/destination-card"
-import { featuredDestinations } from "@/lib/fixtures/destinations"
+import { getUniversities } from "@/lib/api"
+import { toDestinationSummary } from "@/lib/destinations"
+
+/* Trois destinations sur trois continents différents. Repli sur les trois premières si l'une manque. */
+const FEATURED_NAMES = ["University of Melbourne", "University of Cape Town", "Universidad de Chile"]
+
+async function FeaturedList() {
+  const universities = await getUniversities()
+
+  if (!universities || universities.length === 0) {
+    return (
+      <p className="mt-8 text-muted-foreground">
+        Les destinations sont momentanément indisponibles. Réessayez dans quelques instants.
+      </p>
+    )
+  }
+
+  const featured = FEATURED_NAMES.map((name) => universities.find((u) => u.name === name)).filter(
+    (u) => u !== undefined,
+  )
+  const destinations = (featured.length === FEATURED_NAMES.length ? featured : universities.slice(0, 3)).map(
+    toDestinationSummary,
+  )
+
+  return (
+    <ul role="list" className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {destinations.map((destination) => (
+        <li key={destination.slug}>
+          <DestinationCard destination={destination} />
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 export function FeaturedDestinations() {
   return (
@@ -15,13 +49,9 @@ export function FeaturedDestinations() {
           Voir les 100 destinations
         </Link>
       </div>
-      <ul role="list" className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {featuredDestinations.map((destination) => (
-          <li key={destination.slug}>
-            <DestinationCard destination={destination} />
-          </li>
-        ))}
-      </ul>
+      <Suspense fallback={<p className="mt-8 text-muted-foreground">Chargement des destinations…</p>}>
+        <FeaturedList />
+      </Suspense>
     </section>
   )
 }
