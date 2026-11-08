@@ -46,6 +46,17 @@ export const universitySchema = z.object({
   photos: z.array(photoSchema).optional(),
 })
 
+export const universitySummarySchema = universitySchema.pick({
+  id: true,
+  name: true,
+  city: true,
+  country: true,
+  continent: true,
+  minGpa: true,
+  requiredEnglishLevelType: true,
+  requiredEnglishLevelScore: true,
+})
+
 export const universityIdParams = z.object({
   id: z.uuid(),
 })
@@ -92,6 +103,7 @@ export type Photo = z.infer<typeof photoSchema>
 export type CreatePhotoBody = z.infer<typeof createPhotoBody>
 
 export type University = z.infer<typeof universitySchema>
+export type UniversitySummary = z.infer<typeof universitySummarySchema>
 export type UniversityIdParams = z.infer<typeof universityIdParams>
 export type CreateUniversityBody = z.infer<typeof createUniversityBody>
 export type UpdateUniversityBody = z.infer<typeof updateUniversityBody>
