@@ -41,6 +41,7 @@ Les étudiants sont tous générés : aucune donnée personnelle réelle n'est u
 | [Banque centrale européenne](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.fr.html) | Taux de change USD → EUR | Taux de référence du 5 novembre 2026 : 1 € = 1,1224 $ | Données publiques |
 | [Wikimedia Commons](https://commons.wikimedia.org/) | Photos du campus et de la ville | Une page `File:` par photo | Licence propre à chaque photo (CC BY, CC BY-SA, CC0, domaine public, Licence Art Libre, KOGL) |
 | [Natural Earth](https://www.naturalearthdata.com/) | Carte du monde en points de l'accueil | Terres émergées | Domaine public |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Fond de la carte interactive de la page `/destinations` | Tuiles standard (`tile.openstreetmap.org`), affichées avec la bibliothèque Leaflet | Données ODbL, attribution « © contributeurs OpenStreetMap » affichée sur la carte ; [politique d'usage des tuiles](https://operations.osmfoundation.org/policies/tiles/) à respecter (usage modéré) |
 
 Toutes les sources ont été consultées le 5 novembre 2026. Chaque fiche université liste les siennes dans `sources`, et la page `/sources` du site les affiche.
 
