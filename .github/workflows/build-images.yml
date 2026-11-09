@@ -23,10 +23,10 @@ jobs:
         with:
           context: back-end
           push: true
-          tags: ghcr.io/TekMove/tekmove-backend:${{ github.ref_name }}
+          tags: ghcr.io/tekmove/tekmove-backend:${{ github.ref_name }}
 
       - uses: docker/build-push-action@v7
         with:
           context: frontend
           push: true
-          tags: ghcr.io/TekMove/tekmove-frontend:${{ github.ref_name }}
+          tags: ghcr.io/tekmove/tekmove-frontend:${{ github.ref_name }}
