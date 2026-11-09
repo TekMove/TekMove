@@ -27,19 +27,19 @@ export function DestinationPhoto({ photo, placeholderLabel }: DestinationPhotoPr
   return (
     <figure>
       <div className="relative aspect-[16/9]">
-        <Image
-          src={photo.src}
-          alt={photo.alt}
-          fill
-          sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
-          className="object-cover"
-        />
+        {/* unoptimized : le navigateur charge directement la miniature Wikimedia, sans passer par
+            l'optimiseur Next, car Wikimedia limite le débit des requêtes venant d'un même serveur. */}
+        <Image src={photo.src} alt={photo.alt} fill unoptimized className="object-cover" />
       </div>
       <figcaption className="on-navy px-3 py-2 text-sm">
-        Photo : {photo.author}, {" "}
-        <a href={photo.licenseUrl} className="link">
-          {photo.license}
-        </a>
+        Photo : {photo.author},{" "}
+        {photo.licenseUrl ? (
+          <a href={photo.licenseUrl} className="link">
+            {photo.license}
+          </a>
+        ) : (
+          photo.license
+        )}
         , via{" "}
         <a href={photo.sourceUrl} className="link">
           {photo.sourceName}

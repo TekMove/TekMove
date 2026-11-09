@@ -1,9 +1,18 @@
 import Link from "next/link"
+import { Suspense } from "react"
 
 import { WorldDots } from "@/components/home/world-dots"
 import { buttonVariants } from "@/components/ui/button"
 import { InfoIcon } from "@/components/ui/icons"
-import { sampleDestinations } from "@/lib/fixtures/destinations"
+import { getUniversities } from "@/lib/api"
+import { slugify } from "@/lib/destinations"
+
+/* Un point par université du jeu de données ; carte vide si l'API ne répond pas (illustration décorative). */
+async function DestinationsMap() {
+  const universities = (await getUniversities()) ?? []
+  const points = universities.map((u) => ({ slug: slugify(u.name), lat: u.latitude, lon: u.longitude }))
+  return <WorldDots points={points} />
+}
 
 export function Hero() {
   return (
@@ -35,7 +44,9 @@ export function Hero() {
         </div>
 
         <div className="rounded-xl border border-border bg-background p-4">
-          <WorldDots points={sampleDestinations} />
+          <Suspense fallback={<WorldDots points={[]} />}>
+            <DestinationsMap />
+          </Suspense>
         </div>
       </div>
     </section>

@@ -35,7 +35,7 @@ export function WorldDots({ points }: WorldDotsProps) {
         return (
           <span
             key={point.slug}
-            className="absolute size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary ring-2 ring-background"
+            className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary ring-2 ring-background"
             style={{ left: `${left}%`, top: `${top}%` }}
           />
         )
