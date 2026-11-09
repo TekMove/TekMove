@@ -6,6 +6,31 @@ import {
   UpdateUniversityBody,
 } from '../schemas/university.schema.js'
 import { Continent } from '../generated/prisma/enums.js'
+import type { Prisma } from '../generated/prisma/client.js'
+
+export const universitySummarySelect = {
+  id: true,
+  name: true,
+  city: true,
+  country: true,
+  continent: true,
+  minGpa: true,
+  requiredEnglishLevelType: true,
+  requiredEnglishLevelScore: true,
+} satisfies Prisma.UniversitySelect
+
+export function formatUniversitySummary(
+  university: Prisma.UniversityGetPayload<{ select: typeof universitySummarySelect }>
+) {
+  return {
+    ...university,
+    minGpa: Number(university.minGpa),
+    requiredEnglishLevelScore:
+      university.requiredEnglishLevelScore !== null
+        ? Number(university.requiredEnglishLevelScore)
+        : null,
+  }
+}
 
 export async function findAll(query?: UniversityQuery) {
   const where: any = {}

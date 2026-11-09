@@ -28,3 +28,17 @@ export class ForbiddenError extends HttpError {
     this.name = 'ForbiddenError'
   }
 }
+
+export class BadRequestError extends HttpError {
+  constructor(message = 'Bad Request') {
+    super(400, message)
+    this.name = 'BadRequestError'
+  }
+}
+
+export class ConflictError extends HttpError {
+  constructor(message = 'Conflict') {
+    super(409, message)
+    this.name = 'ConflictError'
+  }
+}
