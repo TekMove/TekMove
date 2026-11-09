@@ -181,11 +181,19 @@ export default function SourcesPage() {
       <section aria-labelledby="illustrations" className="mt-12">
         <h2 id="illustrations">Illustrations du site</h2>
         <p className="mt-4 max-w-3xl">
-          La carte du monde en points de l’accueil est dessinée à partir des terres émergées de{" "}
+          La carte du monde en points de l’accueil est dessinée à partir des données de{" "}
           <a href="https://www.naturalearthdata.com/" className="link">
             Natural Earth
           </a>{" "}
-          (domaine public).
+          (domaine public). Le fond de la carte des destinations vient d’
+          <a href="https://www.openstreetmap.org/copyright" className="link">
+            OpenStreetMap
+          </a>{" "}
+          (© contributeurs OpenStreetMap, licence ODbL), affiché avec la bibliothèque libre{" "}
+          <a href="https://leafletjs.com/" className="link">
+            Leaflet
+          </a>
+          .
         </p>
       </section>
 

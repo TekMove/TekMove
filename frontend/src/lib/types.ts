@@ -48,6 +48,13 @@ export type ApiUniversity = {
   latitude: number
   longitude: number
   continent: ApiContinent
+  description: string
+  language: string
+  placesAvailable: number
+  minGpa: number
+  requiredEnglishLevelType: "TOEIC" | "IELTS"
+  requiredEnglishLevelScore: number | null
+  totalMonthlyCost: number | null
   photos?: ApiPhoto[]
   sources?: ApiSource[]
 }
@@ -64,6 +71,26 @@ export type Photo = {
   licenseUrl?: string
   sourceUrl: string
   sourceName: string
+}
+
+/** Ce qu'affiche la carte : un point et la carte de résumé ouverte au clic. */
+export type MapDestination = {
+  slug: string
+  name: string
+  city: string
+  country: string
+  continent: Continent
+  lat: number
+  lon: number
+  language: string
+  /** Données fictives (conditions d'accès) */
+  placesAvailable: number
+  englishLevel: string
+  /** Palier d'exigence en anglais, de 1 (IELTS 5,5 / TOEIC 700) à 5 (IELTS 7,5 / TOEIC 900), 0 si non exigé */
+  englishTier: number
+  /** Estimation réelle sourcée, en euros par mois */
+  monthlyCost: number | null
+  photo?: Photo
 }
 
 export type DestinationSummary = {

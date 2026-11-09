@@ -1,4 +1,62 @@
-import type { ApiContinent, ApiPhoto, ApiUniversity, Continent, DestinationSummary, Photo } from "@/lib/types"
+import type {
+  ApiContinent,
+  ApiPhoto,
+  ApiUniversity,
+  Continent,
+  DestinationSummary,
+  MapDestination,
+  Photo,
+} from "@/lib/types"
+
+/* Codes de langue du jeu de données → libellés affichés */
+const LANGUAGE_LABELS: Record<string, string> = {
+  DE: "Allemand",
+  EN: "Anglais",
+  ES: "Espagnol",
+  FR: "Français",
+  IT: "Italien",
+  PT: "Portugais",
+}
+
+export function languageLabel(code: string) {
+  return LANGUAGE_LABELS[code] ?? code
+}
+
+const decimalFormatter = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 })
+const euroFormatter = new Intl.NumberFormat("fr-FR", {
+  style: "currency",
+  currency: "EUR",
+  maximumFractionDigits: 0,
+})
+
+/** 1191 → « 1 191 € » (espace fine remplacée par une espace insécable, trop étroite avec Inter) */
+export function formatEuros(amount: number) {
+  return euroFormatter.format(amount).replace(/ /g, " ")
+}
+
+/*
+ * Paliers d'exigence en anglais, communs aux deux tests (voir docs/SOURCES.md, « Données fictives »).
+ * Ils servent au filtre « niveau d'anglais requis » de la carte et de la liste.
+ */
+export const ENGLISH_TIERS = [
+  { tier: 1, ielts: 5.5, toeic: 700 },
+  { tier: 2, ielts: 6, toeic: 750 },
+  { tier: 3, ielts: 6.5, toeic: 800 },
+  { tier: 4, ielts: 7, toeic: 850 },
+  { tier: 5, ielts: 7.5, toeic: 900 },
+] as const
+
+/** Palier d'une exigence : le plus haut palier dont le seuil est atteint (0 si non exigé). */
+export function englishTier(type: string, score: number | null) {
+  if (score === null) return 0
+  const tiers = ENGLISH_TIERS.filter((t) => score >= (type === "IELTS" ? t.ielts : t.toeic))
+  return tiers.at(-1)?.tier ?? 0
+}
+
+/** « TOEIC 800 », « IELTS 6,5 », ou « Non exigé » */
+export function englishLevelLabel(type: string, score: number | null) {
+  return score === null ? "Non exigé" : `${type} ${decimalFormatter.format(score)}`
+}
 
 export const CONTINENT_LABELS: Record<ApiContinent, Continent> = {
   EUROPE: "Europe",
@@ -97,6 +155,25 @@ export function toPhoto(photo: ApiPhoto): Photo {
     licenseUrl: licenseUrl(license),
     sourceUrl: photo.credit ?? photo.url,
     sourceName: "Wikimedia Commons",
+  }
+}
+
+export function toMapDestination(university: ApiUniversity): MapDestination {
+  const photo = university.photos?.[0]
+  return {
+    slug: slugify(university.name),
+    name: university.name,
+    city: university.city,
+    country: countryLabel(university.country),
+    continent: CONTINENT_LABELS[university.continent],
+    lat: university.latitude,
+    lon: university.longitude,
+    language: languageLabel(university.language),
+    placesAvailable: university.placesAvailable,
+    englishLevel: englishLevelLabel(university.requiredEnglishLevelType, university.requiredEnglishLevelScore),
+    englishTier: englishTier(university.requiredEnglishLevelType, university.requiredEnglishLevelScore),
+    monthlyCost: university.totalMonthlyCost,
+    photo: photo ? toPhoto(photo) : undefined,
   }
 }
 

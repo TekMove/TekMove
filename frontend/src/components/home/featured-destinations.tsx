@@ -5,8 +5,13 @@ import { DestinationCard } from "@/components/destinations/destination-card"
 import { getUniversities } from "@/lib/api"
 import { toDestinationSummary } from "@/lib/destinations"
 
-/* Trois destinations sur trois continents différents. Repli sur les trois premières si l'une manque. */
-const FEATURED_NAMES = ["University of Melbourne", "University of Cape Town", "Universidad de Chile"]
+/* Quatre destinations sur quatre continents différents. Repli sur les quatre premières si l'une manque. */
+const FEATURED_NAMES = [
+  "University of Melbourne",
+  "University of Cape Town",
+  "Universidad de Chile",
+  "Dankook University",
+]
 
 async function FeaturedList() {
   const universities = await getUniversities()
@@ -22,12 +27,12 @@ async function FeaturedList() {
   const featured = FEATURED_NAMES.map((name) => universities.find((u) => u.name === name)).filter(
     (u) => u !== undefined,
   )
-  const destinations = (featured.length === FEATURED_NAMES.length ? featured : universities.slice(0, 3)).map(
+  const destinations = (featured.length === FEATURED_NAMES.length ? featured : universities.slice(0, FEATURED_NAMES.length)).map(
     toDestinationSummary,
   )
 
   return (
-    <ul role="list" className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <ul role="list" className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {destinations.map((destination) => (
         <li key={destination.slug}>
           <DestinationCard destination={destination} />

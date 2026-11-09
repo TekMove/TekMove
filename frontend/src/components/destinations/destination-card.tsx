@@ -5,7 +5,7 @@ import type { DestinationSummary } from "@/lib/types"
 
 export function DestinationCard({ destination }: { destination: DestinationSummary }) {
   return (
-    <article className="relative overflow-hidden rounded-xl border border-border bg-card">
+    <article className="relative h-full overflow-hidden rounded-xl border border-border bg-card">
       <DestinationPhoto photo={destination.photo} placeholderLabel={destination.city} />
       <div className="p-4">
         <h3 className="text-lg">
