@@ -1,0 +1,32 @@
+name: Build & Push images
+on:
+  push:
+    branches: [main, dev, upload-docker-images]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v7
+        with:
+          context: back-end
+          push: true
+          tags: ghcr.io/TekMove/tekmove-backend:${{ github.ref_name }}
+
+      - uses: docker/build-push-action@v7
+        with:
+          context: frontend
+          push: true
+          tags: ghcr.io/TekMove/tekmove-frontend:${{ github.ref_name }}
