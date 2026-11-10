@@ -12,35 +12,37 @@ export const criterionDefinitionSchema = z.object({
   maxValue: z.number().nullable().optional(),
 })
 
-export const createCriterionDefinitionBody = z
-  .object({
-    enabled: z.boolean().default(true),
-    name: z.string().min(1).max(100),
-    description: z.string(),
-    dataType: criterionValueTypeSchema,
-    minValue: z.number().optional().nullable(),
-    maxValue: z.number().optional().nullable(),
-  })
-  .refine(
-    (data) => {
-      if (
-        data.dataType !== 'BOOLEAN' &&
-        data.minValue !== undefined &&
-        data.maxValue !== undefined
-      ) {
-        if (data.minValue !== null && data.maxValue !== null) {
-          return data.minValue <= data.maxValue
-        }
-      }
-      return true
-    },
-    {
-      message: 'minValue cannot be greater than maxValue',
-      path: ['minValue'],
-    }
-  )
+const baseCriterionDefinitionBody = z.object({
+  enabled: z.boolean().default(true),
+  name: z.string().min(1).max(100),
+  description: z.string(),
+  dataType: criterionValueTypeSchema,
+  minValue: z.number().optional().nullable(),
+  maxValue: z.number().optional().nullable(),
+})
 
-export const updateCriterionDefinitionBody = createCriterionDefinitionBody.partial()
+export const updateCriterionDefinitionBody = baseCriterionDefinitionBody.partial().refine((data) => {
+  if (data.minValue !== undefined && data.maxValue !== undefined && data.minValue !== null && data.maxValue !== null) {
+    return data.minValue <= data.maxValue
+  }
+  return true
+}, {
+  message: "minValue cannot be greater than maxValue",
+  path: ["minValue"],
+})
+
+export const createCriterionDefinitionBody = baseCriterionDefinitionBody.refine((data) => {
+  if (data.dataType !== 'BOOLEAN' && data.minValue !== undefined && data.maxValue !== undefined) {
+    if (data.minValue !== null && data.maxValue !== null) {
+      return data.minValue <= data.maxValue
+    }
+  }
+  return true
+}, {
+  message: "minValue cannot be greater than maxValue",
+  path: ["minValue"],
+})
+
 
 export const criterionValueSchema = z.object({
   id: z.uuid(),

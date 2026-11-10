@@ -3,7 +3,7 @@ import {
   CreateCriterionDefinitionBody,
   UpdateCriterionDefinitionBody,
   UpsertCriterionValueBody,
-} from '../schemas/criterion.schema.js'
+} from '../schemas/criteria.schema.js'
 
 export async function findAll(onlyEnabled = false) {
   return prisma.criterionDefinition.findMany({

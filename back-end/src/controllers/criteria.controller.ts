@@ -1,9 +1,9 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
-import * as criterionService from '../services/criterion.service.js'
+import * as criterionService from '../services/criteria.service.js'
 import {
   CreateCriterionDefinitionBody,
   UpdateCriterionDefinitionBody,
-} from '../schemas/criterion.schema.js'
+} from '../schemas/criteria.schema.js'
 
 export async function list(req: FastifyRequest, reply: FastifyReply) {
   const criteria = await criterionService.findAll()

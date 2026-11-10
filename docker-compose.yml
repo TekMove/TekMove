@@ -1,7 +1,6 @@
 name: tekmove
 
 services:
-
   db:
     image: postgres:18-alpine
     restart: unless-stopped
@@ -35,7 +34,6 @@ services:
     ports:
       - "${PORT:-3000}:3000"
     networks:
-      - frontend
       - backend
 
   frontend:
@@ -49,10 +47,10 @@ services:
       - backend
 
   proxy:
-    image: nginx:1.31.8-alpine3.24
+    image: nginx:alpine
     restart: unless-stopped
     volumes:
-      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template
+      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template:z
     ports:
       - "80:80"
     depends_on:
@@ -62,6 +60,7 @@ services:
       - API_URL=http://backend:3000
     networks:
       - frontend
+      - backend
 
 networks:
   frontend:
