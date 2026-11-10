@@ -91,8 +91,11 @@ export function DestinationsExplorer({ destinations }: { destinations: MapDestin
   )
 
   return (
-    <div className="lg:grid lg:h-[calc(100dvh-6.8125rem)] lg:min-h-[36rem] lg:grid-cols-[25rem_minmax(0,1fr)]">
-      <div className="space-y-6 border-border px-4 py-6 lg:overflow-y-auto lg:border-r lg:px-6">
+    // grid-rows-[minmax(0,1fr)] : la ligne prend la hauteur de la grille au lieu de s'étirer
+    // à la hauteur du contenu (sinon, en vue liste, le tableau déborde sous le pied de page).
+    // Chaque colonne défile alors à l'intérieur de l'écran (overflow-y-auto).
+    <div className="lg:grid lg:h-[calc(100dvh-6.8125rem)] lg:min-h-[36rem] lg:grid-cols-[25rem_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)]">
+      <div className="relative space-y-6 border-border px-4 py-6 lg:overflow-y-auto lg:border-r lg:px-6">
         <div>
           <h1 className="text-3xl lg:text-4xl">Destinations</h1>
           <p className="mt-2 text-muted-foreground">
@@ -149,7 +152,7 @@ export function DestinationsExplorer({ destinations }: { destinations: MapDestin
         </div>
 
         {view === "liste" && (
-          <div className="px-4 pb-8 lg:h-full lg:overflow-y-auto lg:p-6">
+          <div className="relative px-4 pb-8 lg:h-full lg:overflow-y-auto lg:p-6">
             <h2 className="sr-only">Liste des destinations</h2>
             <DestinationList destinations={filtered} onShowOnMap={showOnMap} />
           </div>

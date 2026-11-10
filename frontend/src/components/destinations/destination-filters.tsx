@@ -45,7 +45,7 @@ export function DestinationFiltersForm({ destinations, filters, onChange }: Dest
 
   return (
     <form role="search" aria-label="Filtrer les destinations" onSubmit={(event) => event.preventDefault()}>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
         <div className="sm:col-span-2 lg:col-span-1">
           <label htmlFor={`${id}-search`} className={LABEL}>
             Rechercher

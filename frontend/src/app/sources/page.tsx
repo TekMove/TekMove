@@ -117,7 +117,7 @@ async function SourcesByUniversity() {
               {CONTINENT_LABELS[continent]}{" "}
               <span className="font-normal text-muted-foreground">({group.length})</span>
             </h3>
-            <ul role="list" className="mt-4 grid gap-4 md:grid-cols-2">
+            <ul role="list" className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
               {group.map((university) => (
                 <UniversitySources key={university.id} university={university} />
               ))}

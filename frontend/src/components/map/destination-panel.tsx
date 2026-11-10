@@ -33,7 +33,7 @@ export function DestinationPanel({ destination, onClose }: DestinationPanelProps
   }
 
   return (
-    <article aria-labelledby="fiche-titre" className="overflow-hidden rounded-xl border border-border bg-card">
+    <article aria-labelledby="fiche-titre" className="@container overflow-hidden rounded-xl border border-border bg-card">
       <DestinationPhoto photo={destination.photo} placeholderLabel={destination.city} />
       <div className="p-5">
         {/* tabIndex -1 : reçoit le focus à l'ouverture de la fiche (voir destinations-explorer.tsx) */}
@@ -44,7 +44,8 @@ export function DestinationPanel({ destination, onClose }: DestinationPanelProps
           {destination.city}, {destination.country} · {destination.continent}
         </p>
 
-        <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+        {/* Côte à côte si la fiche fait au moins 20 rem (largeur relative à la taille du texte), sinon l'un sous l'autre */}
+        <dl className="mt-4 grid grid-cols-1 gap-x-4 gap-y-1 text-sm break-words @xs:grid-cols-[auto_minmax(0,1fr)] @xs:gap-y-2">
           <dt className="font-semibold">Langue des cours</dt>
           <dd>{destination.language}</dd>
           <dt className="font-semibold">Coût de la vie</dt>

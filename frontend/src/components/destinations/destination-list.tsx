@@ -19,7 +19,13 @@ export function DestinationList({ destinations, onShowOnMap }: DestinationListPr
   if (destinations.length === 0) return null
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-border" tabIndex={0} aria-labelledby="liste-legende">
+    // `relative` : les textes masqués (sr-only, en position absolue) restent dans ce cadre qui
+    // défile ; sinon ils en sortent et élargissent toute la page sur mobile.
+    <div
+      className="relative overflow-x-auto rounded-xl border border-border"
+      tabIndex={0}
+      aria-labelledby="liste-legende"
+    >
       <table className="w-full min-w-[56rem] border-collapse text-left text-sm">
         <caption id="liste-legende" className="sr-only">
           Destinations correspondant aux filtres, triées par nom
@@ -63,7 +69,7 @@ export function DestinationList({ destinations, onShowOnMap }: DestinationListPr
                 <button
                   type="button"
                   onClick={() => onShowOnMap(d.slug)}
-                  className={buttonVariants({ variant: "outline", size: "sm" })}
+                  className={`${buttonVariants({ variant: "outline", size: "sm" })} whitespace-nowrap`}
                 >
                   Voir sur la carte<span className="sr-only"> : {d.name}</span>
                 </button>

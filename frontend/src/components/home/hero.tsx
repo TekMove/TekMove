@@ -17,7 +17,7 @@ async function DestinationsMap() {
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="bg-surface">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
+      <div className="mx-auto grid grid-cols-1 max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
         <div>
           <p className="font-semibold text-primary-text">
             Campagne 2027–2028, élèves de 4e année

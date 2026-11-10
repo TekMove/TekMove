@@ -32,7 +32,7 @@ async function FeaturedList() {
   )
 
   return (
-    <ul role="list" className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <ul role="list" className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {destinations.map((destination) => (
         <li key={destination.slug}>
           <DestinationCard destination={destination} />

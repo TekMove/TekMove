@@ -133,6 +133,8 @@
     @apply bg-background text-foreground;
     font-size: 1rem; /* 16 px minimum, en rem pour respecter le zoom du texte */
     line-height: 1.5;
+    /* Un mot plus large que l'écran (titre avec le texte agrandi à 200 %) passe à la ligne au lieu de déborder (WCAG 1.4.10) */
+    overflow-wrap: break-word;
   }
 
   h1,
@@ -142,6 +144,7 @@
     @apply font-heading;
     color: var(--heading);
     text-wrap: balance;
+    min-width: 0; /* dans un conteneur flex ou grid, un titre peut rétrécir et son mot le plus long passer à la ligne */
   }
 
   h1 {
