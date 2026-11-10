@@ -4,6 +4,7 @@ import { healthRoutes } from './health.routes.js'
 import { userRoutes } from './user.routes.js'
 import { universitiesRoutes } from './universities.routes.js'
 import { criterionRoutes as criteriaRoutes } from './criteria.routes.js'
+import { ruleRoutes } from './rule.routes.js'
 
 export async function routes(app: FastifyInstance) {
   await app.register(healthRoutes, { prefix: '/health' })
@@ -11,4 +12,5 @@ export async function routes(app: FastifyInstance) {
   await app.register(userRoutes, { prefix: '/users' })
   await app.register(universitiesRoutes, { prefix: '/universities' })
   await app.register(criteriaRoutes, { prefix: '/criteria'})
+  await app.register(ruleRoutes, { prefix: '/rules'})
 }
