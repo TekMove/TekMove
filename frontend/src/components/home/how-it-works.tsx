@@ -25,7 +25,7 @@ export function HowItWorks() {
       className="mx-auto max-w-6xl px-4 py-14"
     >
       <h2 id="how-title">Comment ça marche</h2>
-      <ol role="list" className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ol role="list" className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {STEPS.map((step, index) => (
           <li key={step.title} className="rounded-xl border border-border bg-card p-5">
             <span aria-hidden="true" className="font-heading text-3xl font-bold text-primary-text">

@@ -17,6 +17,7 @@ export async function getUniversities(): Promise<ApiUniversity[] | null> {
       ...university,
       id,
       continent: university.continent as ApiContinent,
+      requiredEnglishLevelType: university.requiredEnglishLevelType as "TOEIC" | "IELTS",
       photos: university.photos.map((photo, index) => ({ ...photo, id: `${id}-photo-${index}` })),
       sources: university.sources.map((source, index) => ({
         ...source,

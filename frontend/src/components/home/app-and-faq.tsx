@@ -25,7 +25,7 @@ const FAQ = [
 
 export function AppAndFaq() {
   return (
-    <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-2">
+    <div className="mx-auto grid grid-cols-1 max-w-6xl gap-10 px-4 py-14 lg:grid-cols-2">
       <section aria-labelledby="app-title" className="self-start rounded-xl bg-surface p-6">
         <h2 id="app-title">L’application iOS</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5">
