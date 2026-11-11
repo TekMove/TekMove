@@ -8,9 +8,11 @@ import { cn } from "@/lib/utils"
  * - Le focus clavier est géré globalement (globals.css) : ne pas ajouter d'anneau ici.
  * - Cibles tactiles d'au moins 44 px (size default et lg), 36 px pour `sm`.
  * - Pour un lien qui ressemble à un bouton : <Link className={buttonVariants({ ... })} />
+ * - Hauteur minimale (et non fixe) et retour à la ligne autorisé : avec le texte agrandi à 200 %
+ *   (WCAG 1.4.4), un libellé long passe sur deux lignes au lieu de déborder de l'écran.
  */
 const variants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md border font-semibold whitespace-nowrap transition-colors select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex items-center justify-center gap-2 rounded-md border max-w-full text-center font-semibold transition-colors select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -27,15 +29,15 @@ const variants = cva(
         link: "link border-transparent font-medium",
       },
       size: {
-        default: "h-11 px-5 text-base",
-        sm: "h-9 px-3 text-sm",
-        lg: "h-12 px-6 text-base",
+        default: "min-h-11 px-5 py-2 text-base",
+        sm: "min-h-9 px-3 py-1.5 text-sm",
+        lg: "min-h-12 px-6 py-2 text-base",
         icon: "size-11 text-base",
         "icon-sm": "size-9 text-base",
       },
     },
     // Un lien-bouton garde la hauteur et les marges d'un lien : ces classes passent après `size`
-    compoundVariants: [{ variant: "link", class: "h-auto min-h-0 rounded-sm px-0" }],
+    compoundVariants: [{ variant: "link", class: "h-auto min-h-0 rounded-sm px-0 py-0" }],
     defaultVariants: {
       variant: "default",
       size: "default",

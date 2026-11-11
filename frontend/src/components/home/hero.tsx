@@ -1,14 +1,23 @@
 import Link from "next/link"
+import { Suspense } from "react"
 
 import { WorldDots } from "@/components/home/world-dots"
 import { buttonVariants } from "@/components/ui/button"
 import { InfoIcon } from "@/components/ui/icons"
-import { sampleDestinations } from "@/lib/fixtures/destinations"
+import { getUniversities } from "@/lib/api"
+import { slugify } from "@/lib/destinations"
+
+/* Un point par université du jeu de données ; carte vide si l'API ne répond pas (illustration décorative). */
+async function DestinationsMap() {
+  const universities = (await getUniversities()) ?? []
+  const points = universities.map((u) => ({ slug: slugify(u.name), lat: u.latitude, lon: u.longitude }))
+  return <WorldDots points={points} />
+}
 
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="bg-surface">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
+      <div className="mx-auto grid grid-cols-1 max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
         <div>
           <p className="font-semibold text-primary-text">
             Campagne 2027–2028, élèves de 4e année
@@ -35,7 +44,9 @@ export function Hero() {
         </div>
 
         <div className="rounded-xl border border-border bg-background p-4">
-          <WorldDots points={sampleDestinations} />
+          <Suspense fallback={<WorldDots points={[]} />}>
+            <DestinationsMap />
+          </Suspense>
         </div>
       </div>
     </section>

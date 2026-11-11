@@ -26,6 +26,11 @@ enum EnglishScoreType {
   IELTS
 }
 
+enum DevicePlatform {
+  IOS
+  ANDROID
+}
+
 model User {
   id           String          @id @default(uuid())
   email        String          @unique
@@ -34,6 +39,7 @@ model User {
   role         UserRole        @default(STUDENT)
   student      StudentProfile?
   sessions     Session[]
+  pushTokens   PushToken[]
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
 
@@ -87,6 +93,19 @@ model CriterionValue {
 
   @@unique([studentId, criterionId])
   @@map("criterion_values")
+}
+
+model PushToken {
+  id        String         @id @default(uuid())
+  userId    String
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String         @unique
+  platform  DevicePlatform
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@index([userId])
+  @@map("push_tokens")
 }
 
 model StudentProfile {
@@ -211,6 +230,7 @@ model AlgorithmRun {
   isStable              Boolean
   startedAt             DateTime           @default(now())
   completedAt           DateTime?
+  publishedAt           DateTime?
   assignmentResults     AssignmentResult[]
 
   @@index([configurationId])
