@@ -1,8 +1,63 @@
 import seedrandom from 'seedrandom'
+import { prisma } from '../lib/prisma.js'
 import * as University from '../services/university.service.js'
-import { Continent } from '../generated/prisma/client.js'
+import { Continent, CriterionValueType } from '../generated/prisma/client.js'
 import { CreateUserBody } from '../schemas/user.schema.js'
 import { create } from '../services/user.service.js'
+
+async function ensureDefaultCriteria() {
+  const defaultCriteria = [
+    {
+      name: 'GPA',
+      description: 'Grade Point Average',
+      dataType: CriterionValueType.FLOAT,
+      minValue: 0,
+      maxValue: 4,
+      enabled: true,
+    },
+    {
+      name: 'IELTS Score',
+      description: 'IELTS English Proficiency Test Score',
+      dataType: CriterionValueType.FLOAT,
+      minValue: 0,
+      maxValue: 9,
+      enabled: true,
+    },
+    {
+      name: 'TOEIC Score',
+      description: 'TOEIC English Proficiency Test Score',
+      dataType: CriterionValueType.INTEGER,
+      minValue: 10,
+      maxValue: 990,
+      enabled: true,
+    },
+    {
+      name: 'Associative Skill',
+      description: 'Extracurricular & Association Involvement Level',
+      dataType: CriterionValueType.INTEGER,
+      minValue: 0,
+      maxValue: 5,
+      enabled: true,
+    },
+  ]
+
+  const criteriaMap: Record<string, string> = {}
+
+  for (const crit of defaultCriteria) {
+    let definition = await prisma.criterionDefinition.findFirst({
+      where: { name: crit.name },
+    })
+
+    if (!definition) {
+      definition = await prisma.criterionDefinition.create({
+        data: crit,
+      })
+    }
+    criteriaMap[crit.name] = definition.id
+  }
+
+  return criteriaMap
+}
 
 function calculateStudentUniversityScores(
   universities: any[],
@@ -78,6 +133,7 @@ export async function generateStudents(
 ) {
   console.log(`Generating ${total} students with seed: ${seed}`)
 
+  const criteriaMap = await ensureDefaultCriteria()
   const rng = seedrandom(seed.toString())
   const clamp = (val: number, min: number, max: number) => Math.min(Math.max(val, min), max)
 
@@ -109,17 +165,37 @@ export async function generateStudents(
       rank: rankIndex + 1,
     }))
 
+    const criterionValues: any[] = [
+      {
+        criterionId: criteriaMap['GPA'],
+        value: gpa,
+      },
+      {
+        criterionId: criteriaMap['Associative Skill'],
+        value: associativeSkill,
+      },
+    ]
+
+    if (isIELTS) {
+      criterionValues.push({
+        criterionId: criteriaMap['IELTS Score'],
+        value: englishScoreValue,
+      })
+    } else {
+      criterionValues.push({
+        criterionId: criteriaMap['TOEIC Score'],
+        value: englishScoreValue,
+      })
+    }
+
     const user: CreateUserBody = {
       name: `Student ${index + 1}`,
       email: `student${index + 1}@eccsys.com`,
       role: 'STUDENT',
       password: `studentPassword${index + 1}`,
       studentProfile: {
-        associativeSkill,
-        gpa,
-        englishScoreType: isIELTS ? 'IELTS' : 'TOEIC',
-        englishScoreValue,
-        wishes: wishes,
+        criterionValues,
+        wishes,
       },
     }
 

@@ -64,10 +64,6 @@ CREATE TABLE "criterion_values" (
 CREATE TABLE "student_profiles" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
-    "gpa" DECIMAL(5,2) NOT NULL,
-    "englishScoreType" "EnglishScoreType" NOT NULL,
-    "englishScoreValue" DECIMAL(5,1) NOT NULL,
-    "associativeSkill" INTEGER NOT NULL,
 
     CONSTRAINT "student_profiles_pkey" PRIMARY KEY ("id")
 );

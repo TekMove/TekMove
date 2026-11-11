@@ -4,20 +4,34 @@ import { createWishBody } from './wish.schema.js'
 
 export const userRoleEnum = z.enum(['STUDENT', 'ADMIN'])
 
+export const studentCriterionValueSchema = z.object({
+  criterionId: z.uuid(),
+  value: z.any(),
+})
+
 export const studentProfileSchema = z.object({
   id: z.uuid(),
   userId: z.uuid(),
-  gpa: z.number().min(0).max(4),
-  englishScoreType: Common.englishScoreTypeEnum,
-  englishScoreValue: z.number().min(0).max(990),
-  associativeSkill: z.number().int().min(0).max(100),
+  criterionValues: z
+    .array(
+      z.object({
+        id: z.uuid(),
+        criterionId: z.uuid(),
+        value: z.any(),
+        criterion: z
+          .object({
+            id: z.uuid(),
+            name: z.string(),
+            dataType: z.string(),
+          })
+          .optional(),
+      })
+    )
+    .optional(),
 })
 
 export const createStudentProfileBody = z.object({
-  gpa: z.number().min(0).max(4),
-  englishScoreType: Common.englishScoreTypeEnum,
-  englishScoreValue: z.number().min(0).max(990),
-  associativeSkill: z.number().int().min(0).max(100),
+  criterionValues: z.array(studentCriterionValueSchema).optional(),
   wishes: z.array(createWishBody).optional(),
 })
 

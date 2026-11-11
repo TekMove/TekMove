@@ -4,6 +4,7 @@ import { z } from 'zod'
 import * as userController from '../controllers/user.controller.js'
 import { authenticate, requireRole } from '../middlewares/auth.middleware.js'
 import { createUserBody, updateUserBody, userIdParams, userSchema } from '../schemas/user.schema.js'
+import { upsertCriterionValueBody, criterionDefinitionSchema } from '../schemas/criteria.schema.js'
 
 export async function userRoutes(app: FastifyInstance) {
   app.addHook('onRequest', authenticate)
@@ -27,6 +28,70 @@ export async function userRoutes(app: FastifyInstance) {
     '/:id/student',
     { schema: { tags: ['users'], params: userIdParams } },
     userController.getStudentProfile
+  )
+
+  router.get(
+    '/:id/student/values',
+    {
+      schema: {
+        tags: ['users', 'criteria-values'],
+        params: userIdParams,
+        response: {
+          200: z.array(
+            z.object({
+              id: z.uuid(),
+              studentId: z.uuid(),
+              criterionId: z.uuid(),
+              value: z.any(),
+              criterion: criterionDefinitionSchema.optional(),
+            })
+          ),
+        },
+      },
+    },
+    userController.getStudentCriteriaValues
+  )
+
+  router.put(
+    '/:id/student/values',
+    {
+      schema: {
+        tags: ['users', 'criteria-values'],
+        params: userIdParams,
+        body: upsertCriterionValueBody,
+        response: {
+          200: z.object({
+            id: z.uuid(),
+            studentId: z.uuid(),
+            criterionId: z.uuid(),
+            value: z.any(),
+          }),
+        },
+      },
+    },
+    userController.upsertStudentCriterionValue
+  )
+
+  router.post(
+    '/:id/student/values/batch',
+    {
+      schema: {
+        tags: ['users', 'criteria-values'],
+        params: userIdParams,
+        body: z.array(upsertCriterionValueBody),
+        response: {
+          200: z.array(
+            z.object({
+              id: z.uuid(),
+              studentId: z.uuid(),
+              criterionId: z.uuid(),
+              value: z.any(),
+            })
+          ),
+        },
+      },
+    },
+    userController.batchUpsertStudentCriteriaValues
   )
 
   router.post(

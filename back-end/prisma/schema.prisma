@@ -93,10 +93,6 @@ model StudentProfile {
   id                String           @id @default(uuid())
   userId            String           @unique
   user              User             @relation(fields: [userId], references: [id], onDelete: Cascade)
-  gpa               Decimal          @db.Decimal(5, 2)
-  englishScoreType  EnglishScoreType
-  englishScoreValue Decimal          @db.Decimal(5, 1)
-  associativeSkill  Int
 
   wishes            Wish[]
   assignmentResults AssignmentResult[]

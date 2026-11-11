@@ -5,14 +5,7 @@ import { hashPassword } from '../utils/password.js'
 
 function formatStudent(student: any) {
   if (!student) return student
-  return {
-    ...student,
-    gpa: student.gpa !== null && student.gpa !== undefined ? Number(student.gpa) : student.gpa,
-    englishScoreValue:
-      student.englishScoreValue !== null && student.englishScoreValue !== undefined
-        ? Number(student.englishScoreValue)
-        : student.englishScoreValue,
-  }
+  return student
 }
 
 function formatUser(user: any) {
@@ -23,13 +16,28 @@ function formatUser(user: any) {
   }
 }
 
+const studentListIncludeConfig = {
+  include: {
+    wishes: true,
+  },
+}
+
+const studentDetailIncludeConfig = {
+  include: {
+    wishes: true,
+    criterionValues: {
+      include: {
+        criterion: true,
+      },
+    },
+  },
+}
+
 export async function findAll() {
   const users = await prisma.user.findMany({
     orderBy: { createdAt: 'desc' },
     include: {
-      student: {
-        include: { wishes: true },
-      },
+      student: studentListIncludeConfig,
     },
   })
   return users.map(formatUser)
@@ -39,9 +47,7 @@ export async function findById(id: string) {
   const user = await prisma.user.findUnique({
     where: { id },
     include: {
-      student: {
-        include: { wishes: true },
-      },
+      student: studentListIncludeConfig,
     },
   })
   if (!user) {
@@ -53,7 +59,7 @@ export async function findById(id: string) {
 export async function findStudentByUserId(userId: string) {
   const student = await prisma.studentProfile.findUnique({
     where: { userId },
-    include: { wishes: true },
+    ...studentDetailIncludeConfig,
   })
   if (!student) {
     throw new NotFoundError('Student profile not found for this user')
@@ -69,10 +75,14 @@ export async function create({ password, studentProfile, ...data }: CreateUserBo
       student: studentProfile
         ? {
             create: {
-              gpa: studentProfile.gpa,
-              englishScoreType: studentProfile.englishScoreType,
-              englishScoreValue: studentProfile.englishScoreValue,
-              associativeSkill: studentProfile.associativeSkill,
+              criterionValues: studentProfile.criterionValues
+                ? {
+                    create: studentProfile.criterionValues.map((cv) => ({
+                      criterionId: cv.criterionId,
+                      value: cv.value,
+                    })),
+                  }
+                : undefined,
               wishes: studentProfile.wishes
                 ? {
                     create: studentProfile.wishes.map((wish) => ({
@@ -86,9 +96,7 @@ export async function create({ password, studentProfile, ...data }: CreateUserBo
         : undefined,
     },
     include: {
-      student: {
-        include: { wishes: true },
-      },
+      student: studentDetailIncludeConfig,
     },
   })
 
@@ -106,10 +114,14 @@ export async function update(id: string, { password, studentProfile, ...data }: 
         ? {
             upsert: {
               create: {
-                gpa: studentProfile.gpa ?? 0,
-                englishScoreType: studentProfile.englishScoreType ?? 'IELTS',
-                englishScoreValue: studentProfile.englishScoreValue ?? 0,
-                associativeSkill: studentProfile.associativeSkill ?? 0,
+                criterionValues: studentProfile.criterionValues
+                  ? {
+                      create: studentProfile.criterionValues.map((cv) => ({
+                        criterionId: cv.criterionId,
+                        value: cv.value,
+                      })),
+                    }
+                  : undefined,
                 wishes: studentProfile.wishes
                   ? {
                       create: studentProfile.wishes.map((wish) => ({
@@ -120,16 +132,15 @@ export async function update(id: string, { password, studentProfile, ...data }: 
                   : undefined,
               },
               update: {
-                ...(studentProfile.gpa !== undefined && { gpa: studentProfile.gpa }),
-                ...(studentProfile.englishScoreType !== undefined && {
-                  englishScoreType: studentProfile.englishScoreType,
-                }),
-                ...(studentProfile.englishScoreValue !== undefined && {
-                  englishScoreValue: studentProfile.englishScoreValue,
-                }),
-                ...(studentProfile.associativeSkill !== undefined && {
-                  associativeSkill: studentProfile.associativeSkill,
-                }),
+                criterionValues: studentProfile.criterionValues
+                  ? {
+                      deleteMany: {},
+                      create: studentProfile.criterionValues.map((cv) => ({
+                        criterionId: cv.criterionId,
+                        value: cv.value,
+                      })),
+                    }
+                  : undefined,
                 wishes: studentProfile.wishes
                   ? {
                       deleteMany: {},
@@ -145,9 +156,7 @@ export async function update(id: string, { password, studentProfile, ...data }: 
         : undefined,
     },
     include: {
-      student: {
-        include: { wishes: true },
-      },
+      student: studentDetailIncludeConfig,
     },
   })
 
@@ -155,5 +164,5 @@ export async function update(id: string, { password, studentProfile, ...data }: 
 }
 
 export async function remove(id: string) {
-  await prisma.user.delete({ where: { id } })
+  await prisma.user.delete({ where: { id: id } })
 }
