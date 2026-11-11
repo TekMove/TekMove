@@ -3,27 +3,24 @@ import type { CreateUserBody, UpdateUserBody } from '../schemas/user.schema.js'
 import { NotFoundError } from '../utils/http-error.js'
 import { hashPassword } from '../utils/password.js'
 
-function formatStudent(student: any) {
-  if (!student) return student
-  return student
-}
-
 function formatUser(user: any) {
   if (!user) return user
-  return {
-    ...user,
-    student: formatStudent(user.student),
-  }
+  return user
 }
 
-const studentListIncludeConfig = {
+const userListIncludeConfig = {
   include: {
-    wishes: true,
+    student: {
+      select: {
+        id: true,
+      },
+    },
   },
 }
 
 const studentDetailIncludeConfig = {
   include: {
+    user: true,
     wishes: true,
     criterionValues: {
       include: {
@@ -36,9 +33,7 @@ const studentDetailIncludeConfig = {
 export async function findAll() {
   const users = await prisma.user.findMany({
     orderBy: { createdAt: 'desc' },
-    include: {
-      student: studentListIncludeConfig,
-    },
+    ...userListIncludeConfig,
   })
   return users.map(formatUser)
 }
@@ -46,14 +41,23 @@ export async function findAll() {
 export async function findById(id: string) {
   const user = await prisma.user.findUnique({
     where: { id },
-    include: {
-      student: studentListIncludeConfig,
-    },
+    ...userListIncludeConfig,
   })
   if (!user) {
     throw new NotFoundError('User not found')
   }
   return formatUser(user)
+}
+
+export async function findStudentById(studentId: string) {
+  const student = await prisma.studentProfile.findUnique({
+    where: { id: studentId },
+    ...studentDetailIncludeConfig,
+  })
+  if (!student) {
+    throw new NotFoundError('Student profile not found')
+  }
+  return student
 }
 
 export async function findStudentByUserId(userId: string) {
@@ -64,7 +68,7 @@ export async function findStudentByUserId(userId: string) {
   if (!student) {
     throw new NotFoundError('Student profile not found for this user')
   }
-  return formatStudent(student)
+  return student
 }
 
 export async function create({ password, studentProfile, ...data }: CreateUserBody) {
@@ -95,12 +99,10 @@ export async function create({ password, studentProfile, ...data }: CreateUserBo
           }
         : undefined,
     },
-    include: {
-      student: studentDetailIncludeConfig,
-    },
+    ...userListIncludeConfig,
   })
 
-  return formatUser(user)
+  return user
 }
 
 export async function update(id: string, { password, studentProfile, ...data }: UpdateUserBody) {
@@ -155,12 +157,10 @@ export async function update(id: string, { password, studentProfile, ...data }: 
           }
         : undefined,
     },
-    include: {
-      student: studentDetailIncludeConfig,
-    },
+    ...userListIncludeConfig,
   })
 
-  return formatUser(user)
+  return user
 }
 
 export async function remove(id: string) {
