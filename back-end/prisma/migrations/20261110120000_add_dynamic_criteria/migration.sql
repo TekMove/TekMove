@@ -11,6 +11,9 @@ CREATE TYPE "Continent" AS ENUM ('EUROPE', 'ASIA', 'AFRICA', 'NORTH_AMERICA', 'S
 CREATE TYPE "EnglishScoreType" AS ENUM ('TOEIC', 'IELTS');
 
 -- CreateEnum
+CREATE TYPE "DevicePlatform" AS ENUM ('IOS', 'ANDROID');
+
+-- CreateEnum
 CREATE TYPE "CriterionValueType" AS ENUM ('BOOLEAN', 'INTEGER', 'FLOAT');
 
 -- CreateTable
@@ -61,6 +64,18 @@ CREATE TABLE "criterion_values" (
 );
 
 -- CreateTable
+CREATE TABLE "push_tokens" (
+    "id" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "token" TEXT NOT NULL,
+    "platform" "DevicePlatform" NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "push_tokens_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
 CREATE TABLE "student_profiles" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
@@ -91,6 +106,7 @@ CREATE TABLE "universities" (
     "costFood" DECIMAL(8,2),
     "costTransport" DECIMAL(8,2),
     "totalMonthlyCost" DECIMAL(8,2),
+    "sources" JSONB,
 
     CONSTRAINT "universities_pkey" PRIMARY KEY ("id")
 );
@@ -100,6 +116,7 @@ CREATE TABLE "photos" (
     "id" TEXT NOT NULL,
     "universityId" TEXT NOT NULL,
     "url" TEXT NOT NULL,
+    "alt" TEXT NOT NULL,
     "caption" TEXT,
     "license" TEXT,
     "author" TEXT,
@@ -158,6 +175,7 @@ CREATE TABLE "algorithm_runs" (
     "isStable" BOOLEAN NOT NULL,
     "startedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "completedAt" TIMESTAMP(3),
+    "publishedAt" TIMESTAMP(3),
 
     CONSTRAINT "algorithm_runs_pkey" PRIMARY KEY ("id")
 );
@@ -185,6 +203,12 @@ CREATE INDEX "sessions_userId_idx" ON "sessions"("userId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "criterion_values_studentId_criterionId_key" ON "criterion_values"("studentId", "criterionId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "push_tokens_token_key" ON "push_tokens"("token");
+
+-- CreateIndex
+CREATE INDEX "push_tokens_userId_idx" ON "push_tokens"("userId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "student_profiles_userId_key" ON "student_profiles"("userId");
@@ -230,6 +254,9 @@ ALTER TABLE "criterion_values" ADD CONSTRAINT "criterion_values_criterionId_fkey
 
 -- AddForeignKey
 ALTER TABLE "criterion_values" ADD CONSTRAINT "criterion_values_studentId_fkey" FOREIGN KEY ("studentId") REFERENCES "student_profiles"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "push_tokens" ADD CONSTRAINT "push_tokens_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "student_profiles" ADD CONSTRAINT "student_profiles_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;

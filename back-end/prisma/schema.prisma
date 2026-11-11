@@ -144,7 +144,8 @@ model University {
   costTransport     Decimal? @db.Decimal(8, 2)
   totalMonthlyCost  Decimal? @db.Decimal(8, 2)
 
-  photos Photo[]
+  photos            Photo[]
+  sources           Json?    @db.JsonB
 
   wishes            Wish[]
   assignmentResults AssignmentResult[]
@@ -157,6 +158,7 @@ model Photo {
   universityId String
   university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
   url          String
+  alt          String
   caption      String?
   license      String?
   author       String?

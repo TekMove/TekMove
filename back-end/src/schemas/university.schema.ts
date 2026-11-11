@@ -5,6 +5,7 @@ export const photoSchema = z.object({
   id: z.uuid(),
   universityId: z.uuid(),
   url: z.url(),
+  alt: z.string().min(1),
   caption: z.string().nullable().optional(),
   license: z.string().nullable().optional(),
   author: z.string().nullable().optional(),
@@ -13,10 +14,18 @@ export const photoSchema = z.object({
 
 export const createPhotoBody = z.object({
   url: z.url(),
+  alt: z.string().min(1),
   caption: z.string().min(1).optional(),
   license: z.string().min(1).optional(),
   author: z.string().min(1).optional(),
   credit: z.string().min(1).optional(),
+})
+
+export const universitySourceSchema = z.object({
+  fields: z.array(z.enum(['IDENTITY', 'COORDINATES', 'DESCRIPTION', 'COST_OF_LIVING'])).min(1),
+  title: z.string().min(1),
+  url: z.url(),
+  accessedAt: z.string(),
 })
 
 export const universitySchema = z.object({
@@ -44,6 +53,7 @@ export const universitySchema = z.object({
   totalMonthlyCost: z.number().min(0).nullable().optional(),
 
   photos: z.array(photoSchema).optional(),
+  sources: z.array(universitySourceSchema).nullable().optional(),
 })
 
 export const universitySummarySchema = universitySchema.pick({
@@ -85,6 +95,7 @@ export const createUniversityBody = z.object({
   totalMonthlyCost: z.number().min(0).optional(),
 
   photos: z.array(createPhotoBody).optional(),
+  sources: z.array(universitySourceSchema).optional(),
 })
 
 export const updateUniversityBody = createUniversityBody.partial()
@@ -101,6 +112,7 @@ export const universityQuerySchema = z.object({
 
 export type Photo = z.infer<typeof photoSchema>
 export type CreatePhotoBody = z.infer<typeof createPhotoBody>
+export type UniversitySource = z.infer<typeof universitySourceSchema>
 
 export type University = z.infer<typeof universitySchema>
 export type UniversitySummary = z.infer<typeof universitySummarySchema>
