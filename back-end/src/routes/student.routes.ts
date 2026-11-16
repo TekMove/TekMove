@@ -22,6 +22,8 @@ export async function studentRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['students'],
+        summary: 'Get student by ID',
+        description: 'Retrieves detailed student profile information using the student identifier.',
         params: studentIdParams,
       },
     },
@@ -33,6 +35,8 @@ export async function studentRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['students', 'criteria-values'],
+        summary: 'List student criterion values',
+        description: 'Retrieves all evaluation criteria values for a specific student.',
         params: studentIdParams,
         response: {
           200: z.array(criterionValueSchema),
@@ -47,6 +51,8 @@ export async function studentRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['students', 'criteria-values'],
+        summary: 'Upsert student criterion value',
+        description: 'Creates or updates a criterion value for the specified student.',
         params: studentIdParams,
         body: upsertCriterionValueBody,
         response: {
@@ -62,6 +68,9 @@ export async function studentRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['students', 'criteria-values'],
+        summary: 'Batch upsert student criterion values',
+        description:
+          'Creates or updates multiple criterion values in bulk for the specified student.',
         params: studentIdParams,
         body: z.array(upsertCriterionValueBody),
         response: {
@@ -77,6 +86,8 @@ export async function studentRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['students', 'criteria-values'],
+        summary: 'Delete student criterion value',
+        description: 'Removes a specific criterion value entry for the student.',
         params: criterionValueParams,
       },
     },

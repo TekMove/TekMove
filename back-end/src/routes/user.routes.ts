@@ -14,19 +14,42 @@ export async function userRoutes(app: FastifyInstance) {
 
   router.get(
     '/',
-    { schema: { tags: ['users'], response: { 200: z.array(userSchema) } } },
+    {
+      schema: {
+        tags: ['users'],
+        summary: 'List all users',
+        description: 'Retrieves a list of all registered users in the system.',
+        response: { 200: z.array(userSchema) },
+      },
+    },
     userController.list
   )
 
   router.get(
     '/:id',
-    { schema: { tags: ['users'], params: userIdParams, response: { 200: userSchema } } },
+    {
+      schema: {
+        tags: ['users'],
+        summary: 'Get user by ID',
+        description:
+          'Retrieves detailed information for a specific user by their unique identifier.',
+        params: userIdParams,
+        response: { 200: userSchema },
+      },
+    },
     userController.getById
   )
 
   router.get(
     '/:id/student',
-    { schema: { tags: ['users'], params: userIdParams } },
+    {
+      schema: {
+        tags: ['users'],
+        summary: 'Get student profile by user ID',
+        description: 'Retrieves the student profile linked to the specified user ID if available.',
+        params: userIdParams,
+      },
+    },
     userController.getStudentProfile
   )
 
@@ -35,6 +58,9 @@ export async function userRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['users', 'criteria-values'],
+        summary: 'Get student criteria values by user ID',
+        description:
+          'Retrieves all criterion values associated with the student profile of the specified user.',
         params: userIdParams,
         response: {
           200: z.array(
@@ -57,6 +83,9 @@ export async function userRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['users', 'criteria-values'],
+        summary: 'Upsert student criterion value',
+        description:
+          'Creates or updates a single criterion value for the specified user student profile.',
         params: userIdParams,
         body: upsertCriterionValueBody,
         response: {
@@ -77,6 +106,9 @@ export async function userRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['users', 'criteria-values'],
+        summary: 'Batch upsert student criteria values',
+        description:
+          'Creates or updates multiple criterion values in bulk for the specified user student profile.',
         params: userIdParams,
         body: z.array(upsertCriterionValueBody),
         response: {
@@ -96,7 +128,15 @@ export async function userRoutes(app: FastifyInstance) {
 
   router.post(
     '/',
-    { schema: { tags: ['users'], body: createUserBody, response: { 201: userSchema } } },
+    {
+      schema: {
+        tags: ['users'],
+        summary: 'Create a new user',
+        description: 'Registers a new user account with optional student profile details.',
+        body: createUserBody,
+        response: { 201: userSchema },
+      },
+    },
     userController.create
   )
 
@@ -105,6 +145,8 @@ export async function userRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['users'],
+        summary: 'Update user',
+        description: 'Updates specific attributes of an existing user account.',
         params: userIdParams,
         body: updateUserBody,
         response: { 200: userSchema },
@@ -115,7 +157,14 @@ export async function userRoutes(app: FastifyInstance) {
 
   router.delete(
     '/:id',
-    { schema: { tags: ['users'], params: userIdParams } },
+    {
+      schema: {
+        tags: ['users'],
+        summary: 'Delete user',
+        description: 'Permanently deletes a user account and its associated resources.',
+        params: userIdParams,
+      },
+    },
     userController.remove
   )
 }

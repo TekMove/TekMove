@@ -21,6 +21,8 @@ export async function criterionRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['criteria'],
+        summary: 'List criterion definitions',
+        description: 'Retrieves all defined criteria available for student evaluation.',
         response: { 200: z.array(criterionDefinitionSchema) },
       },
     },
@@ -32,6 +34,8 @@ export async function criterionRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['criteria'],
+        summary: 'Get criterion definition by ID',
+        description: 'Retrieves details for a specific criterion definition.',
         params: criterionIdParams,
         response: { 200: criterionDefinitionSchema },
       },
@@ -44,6 +48,8 @@ export async function criterionRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['criteria'],
+        summary: 'Create criterion definition',
+        description: 'Creates a new criterion definition.',
         body: createCriterionDefinitionBody,
         response: { 201: criterionDefinitionSchema },
       },
@@ -56,6 +62,8 @@ export async function criterionRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['criteria'],
+        summary: 'Update criterion definition',
+        description: 'Updates an existing criterion definition.',
         params: criterionIdParams,
         body: updateCriterionDefinitionBody,
         response: { 200: criterionDefinitionSchema },
@@ -69,6 +77,8 @@ export async function criterionRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['criteria'],
+        summary: 'Delete criterion definition',
+        description: 'Permanently deletes a criterion definition.',
         params: criterionIdParams,
       },
     },

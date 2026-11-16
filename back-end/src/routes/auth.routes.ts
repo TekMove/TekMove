@@ -10,15 +10,41 @@ export async function authRoutes(app: FastifyInstance) {
 
   router.post(
     '/login',
-    { schema: { tags: ['auth'], body: loginBody, response: { 200: userSchema } } },
+    {
+      schema: {
+        tags: ['auth'],
+        summary: 'User login',
+        description: 'Authenticates a user with credentials and establishes a session.',
+        body: loginBody,
+        response: { 200: userSchema },
+      },
+    },
     authController.login
   )
 
-  router.post('/logout', { schema: { tags: ['auth'] } }, authController.logout)
+  router.post(
+    '/logout',
+    {
+      schema: {
+        tags: ['auth'],
+        summary: 'User logout',
+        description: 'Terminates the current authenticated user session.',
+      },
+    },
+    authController.logout
+  )
 
   router.get(
     '/me',
-    { onRequest: [authenticate], schema: { tags: ['auth'], response: { 200: userSchema } } },
+    {
+      onRequest: [authenticate],
+      schema: {
+        tags: ['auth'],
+        summary: 'Get authenticated user',
+        description: 'Retrieves profile information for the currently logged-in user.',
+        response: { 200: userSchema },
+      },
+    },
     authController.me
   )
 }

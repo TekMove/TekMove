@@ -18,6 +18,8 @@ export async function universitiesRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['universities'],
+        summary: 'List universities',
+        description: 'Retrieves a list of universities with optional filters via query parameters.',
         querystring: universityQuerySchema,
         response: { 200: z.array(universitySchema) },
       },
@@ -30,6 +32,8 @@ export async function universitiesRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['universities'],
+        summary: 'Get university by ID',
+        description: 'Retrieves detailed information for a specific university.',
         params: universityIdParams,
         response: { 200: universitySchema },
       },
@@ -43,6 +47,8 @@ export async function universitiesRoutes(app: FastifyInstance) {
       onRequest: [authenticate, requireRole('ADMIN')],
       schema: {
         tags: ['universities'],
+        summary: 'Create university',
+        description: 'Creates a new university record (Admin only).',
         body: createUniversityBody,
         response: { 201: universitySchema },
       },
@@ -56,6 +62,8 @@ export async function universitiesRoutes(app: FastifyInstance) {
       onRequest: [authenticate, requireRole('ADMIN')],
       schema: {
         tags: ['universities'],
+        summary: 'Update university',
+        description: 'Updates an existing university record (Admin only).',
         params: universityIdParams,
         body: createUniversityBody,
         response: { 200: universitySchema },
@@ -70,6 +78,8 @@ export async function universitiesRoutes(app: FastifyInstance) {
       onRequest: [authenticate, requireRole('ADMIN')],
       schema: {
         tags: ['universities'],
+        summary: 'Delete university',
+        description: 'Permanently deletes a university record (Admin only).',
         params: universityIdParams,
       },
     },

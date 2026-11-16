@@ -12,7 +12,14 @@ export async function statisticsRoutes(app: FastifyInstance) {
 
   router.get(
     '/wishes',
-    { schema: { tags: ['simulations'], response: { 200: wishDemandSchema } } },
+    {
+      schema: {
+        tags: ['simulations'],
+        summary: 'Get wish demand statistics',
+        description: 'Retrieves demand statistics for university wishes across students.',
+        response: { 200: wishDemandSchema },
+      },
+    },
     statisticsController.getWishDemand
   )
 }

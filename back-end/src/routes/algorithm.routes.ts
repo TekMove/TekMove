@@ -13,7 +13,14 @@ export async function algorithmRoutes(app: FastifyInstance) {
 
   router.get(
     '/',
-    { schema: { tags: ['simulations'], response: { 200: z.array(algorithmSchema) } } },
+    {
+      schema: {
+        tags: ['simulations'],
+        summary: 'List available algorithms',
+        description: 'Retrieves the list of assignment algorithms available for simulations.',
+        response: { 200: z.array(algorithmSchema) },
+      },
+    },
     algorithmController.list
   )
 }

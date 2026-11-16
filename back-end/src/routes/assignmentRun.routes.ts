@@ -23,7 +23,14 @@ export async function assignmentRunRoutes(app: FastifyInstance) {
 
   router.get(
     '/',
-    { schema: { tags: ['simulations'], response: { 200: z.array(assignmentRunSchema) } } },
+    {
+      schema: {
+        tags: ['simulations'],
+        summary: 'List assignment simulation runs',
+        description: 'Retrieves all assignment simulation execution runs.',
+        response: { 200: z.array(assignmentRunSchema) },
+      },
+    },
     assignmentRunController.list
   )
 
@@ -32,6 +39,8 @@ export async function assignmentRunRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['simulations'],
+        summary: 'Create assignment run',
+        description: 'Triggers a new assignment simulation run with specified parameters.',
         body: createAssignmentRunBody,
         response: { 201: assignmentRunSchema },
       },
@@ -44,6 +53,8 @@ export async function assignmentRunRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['simulations'],
+        summary: 'Compare assignment runs',
+        description: 'Compares results and metrics between multiple assignment runs.',
         querystring: comparisonQuery,
         response: { 200: comparisonSchema },
       },
@@ -56,6 +67,8 @@ export async function assignmentRunRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['simulations'],
+        summary: 'Get assignment run by ID',
+        description: 'Retrieves details for a specific assignment run.',
         params: assignmentRunIdParams,
         response: { 200: assignmentRunSchema },
       },
@@ -65,7 +78,14 @@ export async function assignmentRunRoutes(app: FastifyInstance) {
 
   router.delete(
     '/:id',
-    { schema: { tags: ['simulations'], params: assignmentRunIdParams } },
+    {
+      schema: {
+        tags: ['simulations'],
+        summary: 'Delete assignment run',
+        description: 'Deletes a specific assignment run.',
+        params: assignmentRunIdParams,
+      },
+    },
     assignmentRunController.remove
   )
 
@@ -74,6 +94,8 @@ export async function assignmentRunRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['simulations'],
+        summary: 'Get assignment run results',
+        description: 'Retrieves student assignment outcomes for a specific run.',
         params: assignmentRunIdParams,
         querystring: assignmentRunResultsQuery,
         response: { 200: assignmentRunResultsSchema },
@@ -87,6 +109,9 @@ export async function assignmentRunRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['simulations'],
+        summary: 'Get assignment run statistics',
+        description:
+          'Retrieves aggregate statistics and performance metrics for an assignment run.',
         params: assignmentRunIdParams,
         response: { 200: assignmentRunStatisticsSchema },
       },
@@ -99,6 +124,8 @@ export async function assignmentRunRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['simulations'],
+        summary: 'Replay assignment run',
+        description: 'Replays an assignment simulation run.',
         params: assignmentRunIdParams,
         response: { 200: replayResultSchema },
       },
@@ -111,6 +138,8 @@ export async function assignmentRunRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['simulations'],
+        summary: 'Publish assignment results',
+        description: 'Publishes the assignment results so students can view their outcomes.',
         params: assignmentRunIdParams,
         response: { 200: assignmentRunSchema },
       },
@@ -123,6 +152,8 @@ export async function assignmentRunRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['simulations'],
+        summary: 'Unpublish assignment results',
+        description: 'Unpublishes the assignment results.',
         params: assignmentRunIdParams,
         response: { 200: assignmentRunSchema },
       },

@@ -19,37 +19,82 @@ export async function meRoutes(app: FastifyInstance) {
 
   router.get(
     '/profile',
-    { schema: { tags: ['me'], response: { 200: studentProfileSchema } } },
+    {
+      schema: {
+        tags: ['me'],
+        summary: 'Get current student profile',
+        description: 'Retrieves the profile information for the currently authenticated student.',
+        response: { 200: studentProfileSchema },
+      },
+    },
     meController.getProfile
   )
 
   router.get(
     '/wishes',
-    { schema: { tags: ['me'], response: { 200: myWishesSchema } } },
+    {
+      schema: {
+        tags: ['me'],
+        summary: 'Get current student wishes',
+        description: 'Retrieves the university wishes submitted by the authenticated student.',
+        response: { 200: myWishesSchema },
+      },
+    },
     meController.getWishes
   )
 
   router.put(
     '/wishes',
-    { schema: { tags: ['me'], body: bulkCreateWishesBody, response: { 200: myWishesSchema } } },
+    {
+      schema: {
+        tags: ['me'],
+        summary: 'Replace current student wishes',
+        description: 'Bulk replaces or updates university wishes for the authenticated student.',
+        body: bulkCreateWishesBody,
+        response: { 200: myWishesSchema },
+      },
+    },
     meController.replaceWishes
   )
 
   router.get(
     '/assignment',
-    { schema: { tags: ['me'], response: { 200: myAssignmentSchema } } },
+    {
+      schema: {
+        tags: ['me'],
+        summary: 'Get current student assignment',
+        description:
+          'Retrieves the published university assignment result for the authenticated student.',
+        response: { 200: myAssignmentSchema },
+      },
+    },
     meController.getAssignment
   )
 
   router.post(
     '/push-tokens',
-    { schema: { tags: ['me'], body: registerPushTokenBody, response: { 201: pushTokenSchema } } },
+    {
+      schema: {
+        tags: ['me'],
+        summary: 'Register push notification token',
+        description: 'Registers a push notification token for the authenticated user.',
+        body: registerPushTokenBody,
+        response: { 201: pushTokenSchema },
+      },
+    },
     meController.registerPushToken
   )
 
   router.delete(
     '/push-tokens/:id',
-    { schema: { tags: ['me'], params: pushTokenIdParams } },
+    {
+      schema: {
+        tags: ['me'],
+        summary: 'Remove push notification token',
+        description: 'Removes a registered push notification token.',
+        params: pushTokenIdParams,
+      },
+    },
     meController.removePushToken
   )
 }

@@ -128,7 +128,7 @@ export async function generateStudents(
   total: number = 1000,
   englishLevelMultiplier: number = 1,
   gpaResultMultiplier: number = 1,
-  involvmentMultiplier: number = 1,
+  involvementMultiplier: number = 1,
   trendingContinent: Continent | undefined = undefined
 ) {
   console.log(`Generating ${total} students with seed: ${seed}`)
@@ -150,7 +150,7 @@ export async function generateStudents(
       : clamp(Math.floor(rng() * 79 + 120) * 5 * englishLevelMultiplier, 0, 990)
 
     const gpa = clamp(Number((rng() * 1.5 + 2.0 * gpaResultMultiplier).toFixed(2)), 0, 4)
-    const associativeSkill = clamp(Math.floor(rng() * 5 * involvmentMultiplier), 0, 5)
+    const associativeSkill = clamp(Math.floor(rng() * 5 * involvementMultiplier), 0, 5)
 
     const scoredUniversities = calculateStudentUniversityScores(
       universities,

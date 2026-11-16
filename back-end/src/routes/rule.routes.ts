@@ -21,6 +21,8 @@ export async function ruleRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['rules'],
+        summary: 'List rule configurations',
+        description: 'Retrieves all available rule configurations.',
         response: { 200: z.array(ruleConfigurationSchema) },
       },
     },
@@ -32,6 +34,8 @@ export async function ruleRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['rules'],
+        summary: 'Get rule configuration by ID',
+        description: 'Retrieves a specific rule configuration by its identifier.',
         params: ruleConfigurationIdParams,
         response: { 200: ruleConfigurationSchema },
       },
@@ -44,6 +48,8 @@ export async function ruleRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['rules'],
+        summary: 'Create rule configuration',
+        description: 'Creates a new rule configuration entry.',
         body: createRuleConfigurationBody,
         response: { 201: ruleConfigurationSchema },
       },
@@ -56,6 +62,8 @@ export async function ruleRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['rules'],
+        summary: 'Update rule configuration',
+        description: 'Updates an existing rule configuration by ID.',
         params: ruleConfigurationIdParams,
         body: updateRuleConfigurationBody,
         response: { 200: ruleConfigurationSchema },
@@ -69,6 +77,9 @@ export async function ruleRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['rules'],
+        summary: 'Delete rule configuration',
+        description:
+          'Deletes a rule configuration. Returns an error if restricted by business rules.',
         params: ruleConfigurationIdParams,
         response: {
           204: z.null().describe('No content'),
