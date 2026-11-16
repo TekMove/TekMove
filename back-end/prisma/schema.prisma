@@ -31,6 +31,11 @@ enum DevicePlatform {
   ANDROID
 }
 
+enum AssignmentAlgorithm {
+  GALE_SHAPLEY
+  BOSTON
+}
+
 model User {
   id           String          @id @default(uuid())
   email        String          @unique
@@ -220,22 +225,32 @@ model RuleConfiguration {
 }
 
 model AlgorithmRun {
-  id                    String             @id @default(uuid())
-  algorithm             String
+  id                    String              @id @default(uuid())
+  algorithm             AssignmentAlgorithm
   configurationId       String
-  configuration         RuleConfiguration  @relation(fields: [configurationId], references: [id], onDelete: Restrict)
+  configuration         RuleConfiguration   @relation(fields: [configurationId], references: [id], onDelete: Restrict)
+  sourceRunId           String?
+  sourceRun             AlgorithmRun?       @relation("WhatIfRuns", fields: [sourceRunId], references: [id], onDelete: SetNull)
+  derivedRuns           AlgorithmRun[]      @relation("WhatIfRuns")
+  seed                  Int
+  inputSnapshot         Json                @db.JsonB
+  inputChecksum         String
+  resultChecksum        String
+  durationMs            Float
   studentCount          Int
   successfulAssignments Int
-  firstChoicePercentage Decimal            @db.Decimal(6, 3)
-  nonAssignedPercentage Decimal            @db.Decimal(6, 3)
-  averageRank           Decimal            @db.Decimal(5, 2)
+  firstChoicePercentage Decimal             @db.Decimal(6, 3)
+  nonAssignedPercentage Decimal             @db.Decimal(6, 3)
+  averageRank           Decimal?            @db.Decimal(5, 2)
+  blockingPairCount     Int
   isStable              Boolean
-  startedAt             DateTime           @default(now())
+  startedAt             DateTime            @default(now())
   completedAt           DateTime?
   publishedAt           DateTime?
   assignmentResults     AssignmentResult[]
 
   @@index([configurationId])
+  @@index([sourceRunId])
   @@map("algorithm_runs")
 }
 
@@ -245,12 +260,14 @@ model AssignmentResult {
   algorithmRun     AlgorithmRun   @relation(fields: [algorithmRunId], references: [id], onDelete: Cascade)
   studentProfileId String
   studentProfile   StudentProfile @relation(fields: [studentProfileId], references: [id], onDelete: Cascade)
-  universityId     String
-  university       University     @relation(fields: [universityId], references: [id], onDelete: Cascade)
-  finalRank        Int
+  universityId     String?
+  university       University?    @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  finalRank        Int?
+  score            Float
+  explanation      Json           @db.JsonB
   createdAt        DateTime       @default(now())
 
-  @@index([algorithmRunId])
+  @@unique([algorithmRunId, studentProfileId])
   @@index([studentProfileId])
   @@index([universityId])
   @@map("assignment_results")

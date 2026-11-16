@@ -1,0 +1,132 @@
+import type { FastifyInstance } from 'fastify'
+import type { ZodTypeProvider } from 'fastify-type-provider-zod'
+import { z } from 'zod'
+import * as assignmentRunController from '../controllers/assignmentRun.controller.js'
+import { authenticate, requireRole } from '../middlewares/auth.middleware.js'
+import {
+  assignmentRunIdParams,
+  assignmentRunResultsQuery,
+  assignmentRunResultsSchema,
+  assignmentRunSchema,
+  assignmentRunStatisticsSchema,
+  comparisonQuery,
+  comparisonSchema,
+  createAssignmentRunBody,
+  replayResultSchema,
+} from '../schemas/assignmentRun.schema.js'
+
+export async function assignmentRunRoutes(app: FastifyInstance) {
+  app.addHook('onRequest', authenticate)
+  app.addHook('onRequest', requireRole('ADMIN'))
+
+  const router = app.withTypeProvider<ZodTypeProvider>()
+
+  router.get(
+    '/',
+    { schema: { tags: ['simulations'], response: { 200: z.array(assignmentRunSchema) } } },
+    assignmentRunController.list
+  )
+
+  router.post(
+    '/',
+    {
+      schema: {
+        tags: ['simulations'],
+        body: createAssignmentRunBody,
+        response: { 201: assignmentRunSchema },
+      },
+    },
+    assignmentRunController.create
+  )
+
+  router.get(
+    '/comparison',
+    {
+      schema: {
+        tags: ['simulations'],
+        querystring: comparisonQuery,
+        response: { 200: comparisonSchema },
+      },
+    },
+    assignmentRunController.compare
+  )
+
+  router.get(
+    '/:id',
+    {
+      schema: {
+        tags: ['simulations'],
+        params: assignmentRunIdParams,
+        response: { 200: assignmentRunSchema },
+      },
+    },
+    assignmentRunController.getById
+  )
+
+  router.delete(
+    '/:id',
+    { schema: { tags: ['simulations'], params: assignmentRunIdParams } },
+    assignmentRunController.remove
+  )
+
+  router.get(
+    '/:id/results',
+    {
+      schema: {
+        tags: ['simulations'],
+        params: assignmentRunIdParams,
+        querystring: assignmentRunResultsQuery,
+        response: { 200: assignmentRunResultsSchema },
+      },
+    },
+    assignmentRunController.getResults
+  )
+
+  router.get(
+    '/:id/statistics',
+    {
+      schema: {
+        tags: ['simulations'],
+        params: assignmentRunIdParams,
+        response: { 200: assignmentRunStatisticsSchema },
+      },
+    },
+    assignmentRunController.getStatistics
+  )
+
+  router.post(
+    '/:id/replay',
+    {
+      schema: {
+        tags: ['simulations'],
+        params: assignmentRunIdParams,
+        response: { 200: replayResultSchema },
+      },
+    },
+    assignmentRunController.replay
+  )
+
+  router.post(
+    '/:id/publication',
+    {
+      schema: {
+        tags: ['simulations'],
+        params: assignmentRunIdParams,
+        response: { 200: assignmentRunSchema },
+      },
+    },
+    assignmentRunController.publish
+  )
+
+  router.delete(
+    '/:id/publication',
+    {
+      schema: {
+        tags: ['simulations'],
+        params: assignmentRunIdParams,
+        response: { 200: assignmentRunSchema },
+      },
+    },
+    assignmentRunController.unpublish
+  )
+}

@@ -15,6 +15,7 @@ import { errorHandler } from './utils/error-handler.js'
 import dataset from '../universities.json' with { type: 'json' }
 import { Continent, EnglishScoreType } from './generated/prisma/enums.js'
 import { generateStudents } from './utils/students-generator.js'
+import { createAdminFromEnv, ensureDefaultRuleConfiguration } from './utils/demo-data.js'
 
 const app = Fastify({ logger: true }).withTypeProvider<ZodTypeProvider>()
 
@@ -59,6 +60,7 @@ async function seedDB() {
   const rngSeed = Number(process.env.SEED) || 42
   const studentCount = Number(process.env.STUDENT_COUNT) || 1000
 
+  await prisma.algorithmRun.deleteMany()
   await prisma.photo.deleteMany()
   await prisma.university.deleteMany()
   await prisma.user.deleteMany()
@@ -84,4 +86,6 @@ async function seedDB() {
   }
 
   await generateStudents(rngSeed, studentCount, 1, 1, 1, undefined)
+  await ensureDefaultRuleConfiguration()
+  await createAdminFromEnv()
 }
