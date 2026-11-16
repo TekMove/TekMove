@@ -2,101 +2,69 @@ import type { FastifyInstance } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import { z } from 'zod'
 import * as userController from '../controllers/user.controller.js'
-import { authenticate, requireRole } from '../middlewares/auth.middleware.js'
-import { createUserBody, updateUserBody, userIdParams, userSchema } from '../schemas/user.schema.js'
-import { upsertCriterionValueBody, criterionDefinitionSchema } from '../schemas/criteria.schema.js'
+import { protectRoutes } from '../middlewares/auth.middleware.js'
+import { errorResponses, noContentResponse } from '../schemas/common.schema.js'
+import {
+  createUserBody,
+  studentProfileSchema,
+  updateUserBody,
+  userIdParams,
+  userSchema,
+} from '../schemas/user.schema.js'
 
 export async function userRoutes(app: FastifyInstance) {
-  app.addHook('onRequest', authenticate)
-  app.addHook('onRequest', requireRole('ADMIN'))
+  protectRoutes(app, 'ADMIN')
 
   const router = app.withTypeProvider<ZodTypeProvider>()
 
   router.get(
     '/',
-    { schema: { tags: ['users'], response: { 200: z.array(userSchema) } } },
+    {
+      schema: {
+        tags: ['users'],
+        summary: 'Liste les comptes (étudiants et administrateurs)',
+        response: { 200: z.array(userSchema) },
+      },
+    },
     userController.list
   )
 
   router.get(
     '/:id',
-    { schema: { tags: ['users'], params: userIdParams, response: { 200: userSchema } } },
+    {
+      schema: {
+        tags: ['users'],
+        summary: 'Détail d’un compte',
+        params: userIdParams,
+        response: { 200: userSchema, ...errorResponses(400, 404) },
+      },
+    },
     userController.getById
   )
 
   router.get(
     '/:id/student',
-    { schema: { tags: ['users'], params: userIdParams } },
+    {
+      schema: {
+        tags: ['users'],
+        summary: 'Profil étudiant rattaché à un compte',
+        params: userIdParams,
+        response: { 200: studentProfileSchema, ...errorResponses(400, 404) },
+      },
+    },
     userController.getStudentProfile
-  )
-
-  router.get(
-    '/:id/student/values',
-    {
-      schema: {
-        tags: ['users', 'criteria-values'],
-        params: userIdParams,
-        response: {
-          200: z.array(
-            z.object({
-              id: z.uuid(),
-              studentId: z.uuid(),
-              criterionId: z.uuid(),
-              value: z.any(),
-              criterion: criterionDefinitionSchema.optional(),
-            })
-          ),
-        },
-      },
-    },
-    userController.getStudentCriteriaValues
-  )
-
-  router.put(
-    '/:id/student/values',
-    {
-      schema: {
-        tags: ['users', 'criteria-values'],
-        params: userIdParams,
-        body: upsertCriterionValueBody,
-        response: {
-          200: z.object({
-            id: z.uuid(),
-            studentId: z.uuid(),
-            criterionId: z.uuid(),
-            value: z.any(),
-          }),
-        },
-      },
-    },
-    userController.upsertStudentCriterionValue
-  )
-
-  router.post(
-    '/:id/student/values/batch',
-    {
-      schema: {
-        tags: ['users', 'criteria-values'],
-        params: userIdParams,
-        body: z.array(upsertCriterionValueBody),
-        response: {
-          200: z.array(
-            z.object({
-              id: z.uuid(),
-              studentId: z.uuid(),
-              criterionId: z.uuid(),
-              value: z.any(),
-            })
-          ),
-        },
-      },
-    },
-    userController.batchUpsertStudentCriteriaValues
   )
 
   router.post(
     '/',
-    { schema: { tags: ['users'], body: createUserBody, response: { 201: userSchema } } },
+    {
+      schema: {
+        tags: ['users'],
+        summary: 'Crée un compte ; un compte STUDENT reçoit toujours un profil étudiant',
+        body: createUserBody,
+        response: { 201: userSchema, ...errorResponses(400, 409) },
+      },
+    },
     userController.create
   )
 
@@ -105,9 +73,10 @@ export async function userRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['users'],
+        summary: 'Modifie un compte (changer le mot de passe ferme ses sessions)',
         params: userIdParams,
         body: updateUserBody,
-        response: { 200: userSchema },
+        response: { 200: userSchema, ...errorResponses(400, 404, 409) },
       },
     },
     userController.update
@@ -115,7 +84,14 @@ export async function userRoutes(app: FastifyInstance) {
 
   router.delete(
     '/:id',
-    { schema: { tags: ['users'], params: userIdParams } },
+    {
+      schema: {
+        tags: ['users'],
+        summary: 'Supprime un compte et ses données (409 pour le dernier administrateur)',
+        params: userIdParams,
+        response: { 204: noContentResponse, ...errorResponses(400, 404, 409) },
+      },
+    },
     userController.remove
   )
 }

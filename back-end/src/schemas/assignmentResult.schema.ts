@@ -1,16 +1,6 @@
 import { z } from 'zod'
 import { universitySummarySchema } from './university.schema.js'
 
-export const assignmentResultSchema = z.object({
-  id: z.uuid(),
-  algorithmRunId: z.uuid(),
-  studentProfileId: z.uuid(),
-  universityId: z.uuid().nullable(),
-  finalRank: z.number().int().min(1).max(5).nullable(),
-  score: z.number(),
-  createdAt: z.coerce.date(),
-})
-
 export const assignmentStatusEnum = z.enum(['NOT_PUBLISHED', 'ASSIGNED', 'UNASSIGNED'])
 
 export const wishOutcomeEnum = z.enum(['OBTAINED', 'NOT_OBTAINED', 'NOT_NEEDED'])
@@ -53,7 +43,6 @@ export const myAssignmentSchema = z.object({
   ),
 })
 
-export type AssignmentResult = z.infer<typeof assignmentResultSchema>
 export type MyAssignment = z.infer<typeof myAssignmentSchema>
 export type WishReason = z.infer<typeof wishReasonEnum>
 export type WishExplanation = z.infer<typeof wishExplanationSchema>

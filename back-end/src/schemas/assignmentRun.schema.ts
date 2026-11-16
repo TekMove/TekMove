@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { AssignmentAlgorithm } from '../generated/prisma/enums.js'
 import { englishScoreTypeEnum } from './common.schema.js'
+import { bonusOperatorEnum, tieBreakDirectionEnum } from './rule.schema.js'
 import { universitySummarySchema } from './university.schema.js'
 
 export const assignmentAlgorithmEnum = z.enum([
@@ -26,6 +27,26 @@ export const matchingInputSchema = z.object({
       isPenalty: z.boolean(),
     })
   ),
+  bonuses: z
+    .array(
+      z.object({
+        criterionId: z.string(),
+        name: z.string(),
+        operator: bonusOperatorEnum,
+        threshold: z.number(),
+        points: z.number(),
+      })
+    )
+    .default([]),
+  tieBreakers: z
+    .array(
+      z.object({
+        criterionId: z.string(),
+        name: z.string(),
+        direction: tieBreakDirectionEnum,
+      })
+    )
+    .default([]),
   students: z.array(
     z.object({
       id: z.string(),
@@ -57,7 +78,7 @@ export const assignmentRunSchema = z.object({
   configuration: z.object({
     id: z.uuid(),
     name: z.string(),
-    version: z.string(),
+    version: z.number().int(),
   }),
   sourceRunId: z.uuid().nullable(),
   seed: z.number().int(),
@@ -76,12 +97,20 @@ export const assignmentRunSchema = z.object({
   publishedAt: z.date().nullable(),
 })
 
-export const createAssignmentRunBody = z.object({
-  algorithm: assignmentAlgorithmEnum,
-  configurationId: z.uuid(),
-  seed: z.number().int().min(0).max(2147483647).default(42),
-  sourceRunId: z.uuid().optional(),
-})
+export const createAssignmentRunBody = z
+  .object({
+    algorithm: assignmentAlgorithmEnum,
+    configurationId: z.uuid(),
+    seed: z.number().int().min(0).max(2147483647).default(42),
+    sourceRunId: z.uuid().optional(),
+  })
+  .meta({
+    example: {
+      algorithm: 'GALE_SHAPLEY',
+      configurationId: '0b6f7d2a-8c1e-4f3b-9a5d-2e4c6a8b0d1f',
+      seed: 42,
+    },
+  })
 
 export const assignmentRunIdParams = z.object({
   id: z.uuid(),

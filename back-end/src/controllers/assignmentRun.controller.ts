@@ -6,6 +6,7 @@ import type {
   CreateAssignmentRunBody,
 } from '../schemas/assignmentRun.schema.js'
 import * as assignmentRunService from '../services/assignmentRun.service.js'
+import * as pushService from '../services/push.service.js'
 
 export async function list(_request: FastifyRequest, reply: FastifyReply) {
   const runs = await assignmentRunService.findAll()
@@ -67,7 +68,13 @@ export async function publish(
   request: FastifyRequest<{ Params: AssignmentRunIdParams }>,
   reply: FastifyReply
 ) {
-  const run = await assignmentRunService.publish(request.params.id)
+  const { run, newlyPublished } = await assignmentRunService.publish(request.params.id)
+  if (newlyPublished) {
+    pushService
+      .notifyResultsPublished()
+      .then((summary) => request.log.info({ push: summary }, 'results publication notified'))
+      .catch((error) => request.log.error(error, 'results publication could not be notified'))
+  }
   return reply.send(run)
 }
 

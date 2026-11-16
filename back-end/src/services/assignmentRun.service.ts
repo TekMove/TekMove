@@ -1,5 +1,6 @@
 import { runMatching } from '../algorithms/index.js'
 import type { Prisma } from '../generated/prisma/client.js'
+import { NativeCriterion } from '../generated/prisma/enums.js'
 import { prisma } from '../lib/prisma.js'
 import {
   matchingInputSchema,
@@ -14,7 +15,6 @@ import {
   type ReplayResult,
 } from '../schemas/assignmentRun.schema.js'
 import { BadRequestError, ConflictError, NotFoundError } from '../utils/http-error.js'
-import { NATIVE_CRITERIA } from '../utils/native-criteria.js'
 import { round } from '../utils/round.js'
 import { formatUniversitySummary, universitySummarySelect } from './university.service.js'
 
@@ -61,7 +61,12 @@ async function loadSnapshot(id: string) {
   return { run, input: matchingInputSchema.parse(run.inputSnapshot) }
 }
 
-async function rulesOf(configurationId: string): Promise<MatchingInput['rules']> {
+async function rulesOf(
+  configurationId: string
+): Promise<Pick<MatchingInput, 'rules' | 'bonuses' | 'tieBreakers'>> {
+  const criterion = {
+    select: { id: true, name: true, enabled: true, minValue: true, maxValue: true },
+  } as const
   const configuration = await prisma.ruleConfiguration.findUnique({
     where: { id: configurationId },
     select: {
@@ -72,36 +77,65 @@ async function rulesOf(configurationId: string): Promise<MatchingInput['rules']>
           minThreshold: true,
           maxThreshold: true,
           isPenalty: true,
-          criterion: {
-            select: { id: true, name: true, enabled: true, minValue: true, maxValue: true },
-          },
+          criterion,
         },
+      },
+      bonuses: {
+        orderBy: [{ criterionId: 'asc' }, { id: 'asc' }],
+        select: { operator: true, threshold: true, points: true, criterion },
+      },
+      tieBreakers: {
+        orderBy: { position: 'asc' },
+        select: { direction: true, criterion },
       },
     },
   })
   if (!configuration) {
     throw new NotFoundError('Rule configuration not found')
   }
-  return configuration.criterionWeights
-    .filter(({ criterion }) => criterion.enabled)
-    .map(({ weight, minThreshold, maxThreshold, isPenalty, criterion }) => ({
-      criterionId: criterion.id,
-      name: criterion.name,
-      weight: Number(weight),
-      minValue: criterion.minValue,
-      maxValue: criterion.maxValue,
-      minThreshold: minThreshold === null ? null : Number(minThreshold),
-      maxThreshold: maxThreshold === null ? null : Number(maxThreshold),
-      isPenalty,
-    }))
+
+  const rules = configuration.criterionWeights
+    .filter((weight) => weight.criterion.enabled)
+    .map(
+      ({ weight, minThreshold, maxThreshold, isPenalty, criterion: { id, name, ...bounds } }) => ({
+        criterionId: id,
+        name,
+        weight: Number(weight),
+        minValue: bounds.minValue,
+        maxValue: bounds.maxValue,
+        minThreshold: minThreshold === null ? null : Number(minThreshold),
+        maxThreshold: maxThreshold === null ? null : Number(maxThreshold),
+        isPenalty,
+      })
+    )
+  if (rules.length === 0) {
+    throw new BadRequestError('The rule configuration has no enabled criterion')
+  }
+
+  return {
+    rules,
+    bonuses: configuration.bonuses
+      .filter((bonus) => bonus.criterion.enabled)
+      .map(({ operator, threshold, points, criterion: { id, name } }) => ({
+        criterionId: id,
+        name,
+        operator,
+        threshold: Number(threshold),
+        points: Number(points),
+      })),
+    tieBreakers: configuration.tieBreakers
+      .filter((tieBreaker) => tieBreaker.criterion.enabled)
+      .map(({ direction, criterion: { id, name } }) => ({ criterionId: id, name, direction })),
+  }
 }
 
-async function populationFromDatabase(): Promise<Omit<MatchingInput, 'rules'>> {
+type Population = Pick<MatchingInput, 'nativeCriteria' | 'students' | 'universities'>
+
+async function populationFromDatabase(): Promise<Population> {
   const [natives, profiles, universities] = await Promise.all([
     prisma.criterionDefinition.findMany({
-      where: { name: { in: [NATIVE_CRITERIA.GPA, NATIVE_CRITERIA.IELTS, NATIVE_CRITERIA.TOEIC] } },
-      orderBy: { id: 'asc' },
-      select: { id: true, name: true },
+      where: { nativeKey: { not: null } },
+      select: { id: true, nativeKey: true },
     }),
     prisma.studentProfile.findMany({
       orderBy: { id: 'asc' },
@@ -126,14 +160,14 @@ async function populationFromDatabase(): Promise<Omit<MatchingInput, 'rules'>> {
     }),
   ])
 
-  const nativeId = (name: string) =>
-    natives.find((criterion) => criterion.name === name)?.id ?? null
+  const nativeId = (key: NativeCriterion) =>
+    natives.find((criterion) => criterion.nativeKey === key)?.id ?? null
 
   return {
     nativeCriteria: {
-      gpa: nativeId(NATIVE_CRITERIA.GPA),
-      ielts: nativeId(NATIVE_CRITERIA.IELTS),
-      toeic: nativeId(NATIVE_CRITERIA.TOEIC),
+      gpa: nativeId(NativeCriterion.GPA),
+      ielts: nativeId(NativeCriterion.IELTS),
+      toeic: nativeId(NativeCriterion.TOEIC),
     },
     students: profiles.map(({ id, criterionValues, wishes }) => ({
       id,
@@ -179,13 +213,13 @@ export async function create({
   seed,
   sourceRunId,
 }: CreateAssignmentRunBody) {
-  const rules = await rulesOf(configurationId)
-  const population = sourceRunId
+  const configuration = await rulesOf(configurationId)
+  const population: Population = sourceRunId
     ? (await loadSnapshot(sourceRunId)).input
     : await populationFromDatabase()
   const input: MatchingInput = {
     nativeCriteria: population.nativeCriteria,
-    rules,
+    ...configuration,
     students: population.students,
     universities: population.universities,
   }
@@ -503,22 +537,22 @@ export async function compare({ left, right, limit }: ComparisonQuery): Promise<
 }
 
 export async function publish(id: string) {
-  const run = await findById(id)
-  if (run.publishedAt) {
-    return run
-  }
-  const [, published] = await prisma.$transaction([
-    prisma.algorithmRun.updateMany({
-      where: { publishedAt: { not: null } },
-      data: { publishedAt: null },
-    }),
-    prisma.algorithmRun.update({
-      where: { id },
+  await findById(id)
+  const newlyPublished = await prisma.$transaction(async (tx) => {
+    const { count } = await tx.algorithmRun.updateMany({
+      where: { id, publishedAt: null },
       data: { publishedAt: new Date() },
-      select: runSelect,
-    }),
-  ])
-  return formatRun(published)
+    })
+    if (count === 0) {
+      return false
+    }
+    await tx.algorithmRun.updateMany({
+      where: { id: { not: id }, publishedAt: { not: null } },
+      data: { publishedAt: null },
+    })
+    return true
+  })
+  return { run: await findById(id), newlyPublished }
 }
 
 export async function unpublish(id: string) {

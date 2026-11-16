@@ -1,18 +1,23 @@
 import type { FastifyInstance } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import * as statisticsController from '../controllers/statistics.controller.js'
-import { authenticate, requireRole } from '../middlewares/auth.middleware.js'
+import { protectRoutes } from '../middlewares/auth.middleware.js'
 import { wishDemandSchema } from '../schemas/statistics.schema.js'
 
 export async function statisticsRoutes(app: FastifyInstance) {
-  app.addHook('onRequest', authenticate)
-  app.addHook('onRequest', requireRole('ADMIN'))
+  protectRoutes(app, 'ADMIN')
 
   const router = app.withTypeProvider<ZodTypeProvider>()
 
   router.get(
     '/wishes',
-    { schema: { tags: ['simulations'], response: { 200: wishDemandSchema } } },
+    {
+      schema: {
+        tags: ['simulations'],
+        summary: 'Demande actuelle par destination, comparée au nombre de places',
+        response: { 200: wishDemandSchema },
+      },
+    },
     statisticsController.getWishDemand
   )
 }

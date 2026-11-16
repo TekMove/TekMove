@@ -1,58 +1,72 @@
+import type { Prisma } from '../generated/prisma/client.js'
+import { UserRole } from '../generated/prisma/enums.js'
 import { prisma } from '../lib/prisma.js'
-import type { CreateUserBody, UpdateUserBody } from '../schemas/user.schema.js'
-import { NotFoundError } from '../utils/http-error.js'
+import type {
+  CreateStudentProfileBody,
+  CreateUserBody,
+  UpdateUserBody,
+} from '../schemas/user.schema.js'
+import { BadRequestError, ConflictError, NotFoundError } from '../utils/http-error.js'
 import { hashPassword } from '../utils/password.js'
+import { assertValidValues } from './criterionValue.service.js'
 
-function formatUser(user: any) {
-  if (!user) return user
-  return user
+const userInclude = {
+  student: { select: { id: true } },
+} satisfies Prisma.UserInclude
+
+const studentInclude = {
+  user: true,
+  wishes: true,
+  criterionValues: { include: { criterion: true } },
+} satisfies Prisma.StudentProfileInclude
+
+async function assertValidStudentProfile(role: UserRole, profile?: CreateStudentProfileBody) {
+  if (!profile) {
+    return
+  }
+  if (role === UserRole.ADMIN) {
+    throw new BadRequestError('body/studentProfile An administrator cannot have a student profile')
+  }
+  if (profile.criterionValues) {
+    await assertValidValues(
+      profile.criterionValues,
+      (index) => `body/studentProfile/criterionValues/${index}`
+    )
+  }
 }
 
-const userListIncludeConfig = {
-  include: {
-    student: {
-      select: {
-        id: true,
-      },
-    },
-  },
-}
-
-const studentDetailIncludeConfig = {
-  include: {
-    user: true,
-    wishes: true,
-    criterionValues: {
-      include: {
-        criterion: true,
-      },
-    },
-  },
-}
-
-export async function findAll() {
-  const users = await prisma.user.findMany({
-    orderBy: { createdAt: 'desc' },
-    ...userListIncludeConfig,
+async function assertNotLastAdmin(id: string) {
+  const otherAdmins = await prisma.user.count({
+    where: { role: UserRole.ADMIN, id: { not: id } },
   })
-  return users.map(formatUser)
+  if (otherAdmins === 0) {
+    throw new ConflictError('The last administrator account cannot be deleted or demoted')
+  }
+}
+
+function profileContent({ criterionValues, wishes }: CreateStudentProfileBody = {}) {
+  return {
+    criterionValues: criterionValues ? { create: criterionValues } : undefined,
+    wishes: wishes ? { create: wishes } : undefined,
+  }
+}
+
+export function findAll() {
+  return prisma.user.findMany({ orderBy: { createdAt: 'desc' }, include: userInclude })
 }
 
 export async function findById(id: string) {
-  const user = await prisma.user.findUnique({
-    where: { id },
-    ...userListIncludeConfig,
-  })
+  const user = await prisma.user.findUnique({ where: { id }, include: userInclude })
   if (!user) {
     throw new NotFoundError('User not found')
   }
-  return formatUser(user)
+  return user
 }
 
 export async function findStudentById(studentId: string) {
   const student = await prisma.studentProfile.findUnique({
     where: { id: studentId },
-    ...studentDetailIncludeConfig,
+    include: studentInclude,
   })
   if (!student) {
     throw new NotFoundError('Student profile not found')
@@ -63,7 +77,7 @@ export async function findStudentById(studentId: string) {
 export async function findStudentByUserId(userId: string) {
   const student = await prisma.studentProfile.findUnique({
     where: { userId },
-    ...studentDetailIncludeConfig,
+    include: studentInclude,
   })
   if (!student) {
     throw new NotFoundError('Student profile not found for this user')
@@ -72,97 +86,59 @@ export async function findStudentByUserId(userId: string) {
 }
 
 export async function create({ password, studentProfile, ...data }: CreateUserBody) {
-  const user = await prisma.user.create({
+  await assertValidStudentProfile(data.role, studentProfile)
+
+  return prisma.user.create({
     data: {
       ...data,
       passwordHash: await hashPassword(password),
-      student: studentProfile
-        ? {
-            create: {
-              criterionValues: studentProfile.criterionValues
-                ? {
-                    create: studentProfile.criterionValues.map((cv) => ({
-                      criterionId: cv.criterionId,
-                      value: cv.value,
-                    })),
-                  }
-                : undefined,
-              wishes: studentProfile.wishes
-                ? {
-                    create: studentProfile.wishes.map((wish) => ({
-                      universityId: wish.universityId,
-                      rank: wish.rank,
-                    })),
-                  }
-                : undefined,
-            },
-          }
-        : undefined,
+      student:
+        data.role === UserRole.STUDENT ? { create: profileContent(studentProfile) } : undefined,
     },
-    ...userListIncludeConfig,
+    include: userInclude,
   })
-
-  return user
 }
 
 export async function update(id: string, { password, studentProfile, ...data }: UpdateUserBody) {
-  const user = await prisma.user.update({
+  const current = await findById(id)
+  const role = data.role ?? current.role
+  if (current.role === UserRole.ADMIN && role !== UserRole.ADMIN) {
+    await assertNotLastAdmin(id)
+  }
+  await assertValidStudentProfile(role, studentProfile)
+
+  const { criterionValues, wishes } = profileContent(studentProfile)
+  const student =
+    role === UserRole.STUDENT
+      ? {
+          upsert: {
+            create: { criterionValues, wishes },
+            update: {
+              criterionValues: criterionValues && { deleteMany: {}, ...criterionValues },
+              wishes: wishes && { deleteMany: {}, ...wishes },
+            },
+          },
+        }
+      : current.student
+        ? { delete: true }
+        : undefined
+
+  return prisma.user.update({
     where: { id },
     data: {
       ...data,
       passwordHash: password ? await hashPassword(password) : undefined,
       sessions: password ? { deleteMany: {} } : undefined,
-      student: studentProfile
-        ? {
-            upsert: {
-              create: {
-                criterionValues: studentProfile.criterionValues
-                  ? {
-                      create: studentProfile.criterionValues.map((cv) => ({
-                        criterionId: cv.criterionId,
-                        value: cv.value,
-                      })),
-                    }
-                  : undefined,
-                wishes: studentProfile.wishes
-                  ? {
-                      create: studentProfile.wishes.map((wish) => ({
-                        universityId: wish.universityId,
-                        rank: wish.rank,
-                      })),
-                    }
-                  : undefined,
-              },
-              update: {
-                criterionValues: studentProfile.criterionValues
-                  ? {
-                      deleteMany: {},
-                      create: studentProfile.criterionValues.map((cv) => ({
-                        criterionId: cv.criterionId,
-                        value: cv.value,
-                      })),
-                    }
-                  : undefined,
-                wishes: studentProfile.wishes
-                  ? {
-                      deleteMany: {},
-                      create: studentProfile.wishes.map((wish) => ({
-                        universityId: wish.universityId,
-                        rank: wish.rank,
-                      })),
-                    }
-                  : undefined,
-              },
-            },
-          }
-        : undefined,
+      student,
     },
-    ...userListIncludeConfig,
+    include: userInclude,
   })
-
-  return user
 }
 
 export async function remove(id: string) {
-  await prisma.user.delete({ where: { id: id } })
+  const user = await findById(id)
+  if (user.role === UserRole.ADMIN) {
+    await assertNotLastAdmin(id)
+  }
+  await prisma.user.delete({ where: { id } })
 }

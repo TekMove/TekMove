@@ -237,4 +237,4 @@ Le chargement au démarrage lit déjà deux variables d'environnement, prévues 
 | `SEED` | `42` | Graine aléatoire : même graine, mêmes étudiants (génération reproductible) |
 | `STUDENT_COUNT` | `1000` | Nombre d'étudiants générés |
 
-La génération elle-même (distributions de GPA, scores TOEIC/IELTS, vie associative, 5 vœux ordonnés, scénarios de tension) reste à implémenter et à documenter ici.
+Les distributions (GPA, scores TOEIC/IELTS, vie associative, 5 vœux ordonnés), les scénarios de tension et les autres variables du générateur sont décrits dans [`back-end/README.md`](../back-end/README.md#données-de-démo).

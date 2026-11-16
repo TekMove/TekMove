@@ -6,6 +6,8 @@ export type { AssignmentAlgorithmName, MatchingInput, WishExplanation, WishReaso
 export type SnapshotStudent = MatchingInput['students'][number]
 export type SnapshotUniversity = MatchingInput['universities'][number]
 export type SnapshotRule = MatchingInput['rules'][number]
+export type SnapshotBonus = MatchingInput['bonuses'][number]
+export type SnapshotTieBreaker = MatchingInput['tieBreakers'][number]
 
 export type RankedStudent = {
   score: number
