@@ -81,6 +81,8 @@ function randomInput(seed: number, studentCount = 300, universityCount = 25): Ma
         isPenalty: false,
       },
     ],
+    bonuses: [],
+    tieBreakers: [],
     students,
     universities,
   }
@@ -144,6 +146,8 @@ describe('Boston', () => {
           isPenalty: false,
         },
       ],
+      bonuses: [],
+      tieBreakers: [],
       students: [
         { id: 'high', values: { gpa: 3.9 }, wishes: ['A', 'B'] },
         { id: 'mid', values: { gpa: 3.5 }, wishes: ['A', 'B'] },
@@ -191,6 +195,8 @@ describe('explanations', () => {
           isPenalty: false,
         },
       ],
+      bonuses: [],
+      tieBreakers: [],
       students: [
         { id: 's', values: { gpa: 3, toeic: 700 }, wishes: ['strict', 'english', 'open', 'other'] },
       ],
@@ -231,6 +237,8 @@ describe('explanations', () => {
           isPenalty: false,
         },
       ],
+      bonuses: [],
+      tieBreakers: [],
       students: [
         { id: 'a', values: { gpa: 3 }, wishes: ['A'] },
         { id: 'b', values: { gpa: 3 }, wishes: ['A'] },

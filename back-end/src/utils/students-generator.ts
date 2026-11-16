@@ -1,210 +1,173 @@
 import seedrandom from 'seedrandom'
-import { prisma } from '../lib/prisma.js'
-import * as University from '../services/university.service.js'
-import { Continent, CriterionValueType } from '../generated/prisma/client.js'
-import { CreateUserBody } from '../schemas/user.schema.js'
-import { create } from '../services/user.service.js'
+import { meetsEnglishRequirement } from '../algorithms/english.js'
+import { Continent, EnglishScoreType } from '../generated/prisma/enums.js'
+import { round } from './round.js'
 
-async function ensureDefaultCriteria() {
-  const defaultCriteria = [
-    {
-      name: 'GPA',
-      description: 'Grade Point Average',
-      dataType: CriterionValueType.FLOAT,
-      minValue: 0,
-      maxValue: 4,
-      enabled: true,
-    },
-    {
-      name: 'IELTS Score',
-      description: 'IELTS English Proficiency Test Score',
-      dataType: CriterionValueType.FLOAT,
-      minValue: 0,
-      maxValue: 9,
-      enabled: true,
-    },
-    {
-      name: 'TOEIC Score',
-      description: 'TOEIC English Proficiency Test Score',
-      dataType: CriterionValueType.INTEGER,
-      minValue: 10,
-      maxValue: 990,
-      enabled: true,
-    },
-    {
-      name: 'Associative Skill',
-      description: 'Extracurricular & Association Involvement Level',
-      dataType: CriterionValueType.INTEGER,
-      minValue: 0,
-      maxValue: 5,
-      enabled: true,
-    },
-  ]
+export const WISH_COUNT = 5
 
-  const criteriaMap: Record<string, string> = {}
+export const STUDENT_EMAIL_DOMAIN = 'eccsys.com'
 
-  for (const crit of defaultCriteria) {
-    let definition = await prisma.criterionDefinition.findFirst({
-      where: { name: crit.name },
-    })
-
-    if (!definition) {
-      definition = await prisma.criterionDefinition.create({
-        data: crit,
-      })
-    }
-    criteriaMap[crit.name] = definition.id
-  }
-
-  return criteriaMap
+export type GeneratorOptions = {
+  gpaResultMultiplier: number
+  englishLevelMultiplier: number
+  involvementMultiplier: number
+  trendingContinent: Continent | null
+  trendingBoost: number
 }
 
-function calculateStudentUniversityScores(
-  universities: any[],
-  studentGPA: number,
+const DEFAULT_OPTIONS: GeneratorOptions = {
+  gpaResultMultiplier: 1,
+  englishLevelMultiplier: 1,
+  involvementMultiplier: 1,
+  trendingContinent: null,
+  trendingBoost: 1,
+}
+
+export const SCENARIOS = {
+  BASELINE: DEFAULT_OPTIONS,
+  OVERSUBSCRIBED: {
+    ...DEFAULT_OPTIONS,
+    trendingContinent: Continent.NORTH_AMERICA,
+    trendingBoost: 6,
+  },
+  LOW_ENGLISH: { ...DEFAULT_OPTIONS, englishLevelMultiplier: 0.88 },
+  LOW_GPA: { ...DEFAULT_OPTIONS, gpaResultMultiplier: 0.9 },
+} satisfies Record<string, GeneratorOptions>
+
+export type ScenarioName = keyof typeof SCENARIOS
+
+export const SCENARIO_NAMES = Object.keys(SCENARIOS) as [ScenarioName, ...ScenarioName[]]
+
+export type GeneratorUniversity = {
+  id: string
+  name: string
+  continent: Continent
+  minGpa: number
+  requiredEnglishLevelType: EnglishScoreType
+  requiredEnglishLevelScore: number | null
+}
+
+export type GeneratedStudent = {
+  name: string
+  email: string
+  gpa: number
+  englishTest: EnglishScoreType
+  englishScore: number
+  associativeSkill: number
+  wishes: string[]
+}
+
+type GenerateStudentsInput = {
+  seed: number
+  count: number
+  universities: GeneratorUniversity[]
+  scenario?: ScenarioName
+}
+
+const GPA = { mean: 3.3, deviation: 0.35, min: 2, max: 4 }
+const TOEIC = { mean: 815, deviation: 100, min: 300, max: 990, step: 5 }
+const IELTS = { mean: 6.5, deviation: 0.8, min: 4, max: 9, step: 0.5 }
+const IELTS_SHARE = 0.25
+const ASSOCIATIVE_SKILL_SHARES = [0.15, 0.27, 0.25, 0.18, 0.1, 0.05]
+const POPULARITY_DEVIATION = 0.5
+const INELIGIBLE_ENGLISH_WEIGHT = 0.15
+
+const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max)
+
+function normal(rng: seedrandom.PRNG, mean: number, deviation: number) {
+  const radius = Math.sqrt(-2 * Math.log(1 - rng()))
+  return mean + deviation * radius * Math.cos(2 * Math.PI * rng())
+}
+
+function steppedScore(
   rng: seedrandom.PRNG,
-  trendingContinent?: Continent
+  { mean, deviation, min, max, step }: typeof TOEIC,
+  multiplier: number
 ) {
-  return universities.map((uni) => {
-    let baseScore = Math.floor(rng() * 41) + 10
+  const score = normal(rng, mean * multiplier, deviation)
+  return round(clamp(Math.round(score / step) * step, min, max), 1)
+}
 
-    if (trendingContinent && uni.continent === trendingContinent) {
-      baseScore *= 3
+function pickIndex(rng: seedrandom.PRNG, weights: number[]) {
+  const total = weights.reduce((sum, weight) => sum + weight, 0)
+  let target = rng() * total
+  let last = 0
+  for (let index = 0; index < weights.length; index += 1) {
+    if (weights[index] <= 0) {
+      continue
     }
-
-    if (uni.placesAvailable) {
-      baseScore += uni.placesAvailable * 2
+    last = index
+    target -= weights[index]
+    if (target < 0) {
+      return index
     }
+  }
+  return last
+}
 
-    let gpaMultiplier = 1.0
-    const minGpa = Number(uni.minGpa || 0)
+function gpaFit(gpa: number, minGpa: number) {
+  return gpa >= minGpa ? 1 : Math.max(0.03, 1 - (minGpa - gpa) * 6)
+}
 
-    if (studentGPA < minGpa) {
-      const gap = minGpa - studentGPA
-      gpaMultiplier = Math.max(0.05, 1 - gap * 4)
-    } else {
-      gpaMultiplier = 1.2
+export function generateStudents({
+  seed,
+  count,
+  universities,
+  scenario = 'BASELINE',
+}: GenerateStudentsInput): GeneratedStudent[] {
+  const options = SCENARIOS[scenario]
+  const rng = seedrandom(String(seed))
+  const destinations = [...universities].sort((a, b) => (a.name < b.name ? -1 : 1))
+  const wishCount = Math.min(WISH_COUNT, destinations.length)
+
+  const popularity = destinations.map((university) => {
+    const boost = university.continent === options.trendingContinent ? options.trendingBoost : 1
+    return Math.exp(normal(rng, 0, POPULARITY_DEVIATION)) * boost
+  })
+
+  return Array.from({ length: count }, (_, index) => {
+    const englishTest = rng() < IELTS_SHARE ? EnglishScoreType.IELTS : EnglishScoreType.TOEIC
+    const gpa = round(
+      clamp(normal(rng, GPA.mean * options.gpaResultMultiplier, GPA.deviation), GPA.min, GPA.max),
+      2
+    )
+    const englishScore = steppedScore(
+      rng,
+      englishTest === EnglishScoreType.IELTS ? IELTS : TOEIC,
+      options.englishLevelMultiplier
+    )
+    const associativeSkill = clamp(
+      Math.round(pickIndex(rng, ASSOCIATIVE_SKILL_SHARES) * options.involvementMultiplier),
+      0,
+      ASSOCIATIVE_SKILL_SHARES.length - 1
+    )
+
+    const english = [{ type: englishTest, score: englishScore }]
+    const weights = destinations.map((university, position) => {
+      const englishFit = meetsEnglishRequirement(english, {
+        type: university.requiredEnglishLevelType,
+        score: university.requiredEnglishLevelScore,
+      })
+        ? 1
+        : INELIGIBLE_ENGLISH_WEIGHT
+      return popularity[position] * (0.5 + rng()) * gpaFit(gpa, university.minGpa) * englishFit
+    })
+
+    const wishes: string[] = []
+    for (let rank = 0; rank < wishCount; rank += 1) {
+      const position = pickIndex(rng, weights)
+      wishes.push(destinations[position].id)
+      weights[position] = 0
     }
 
     return {
-      ...uni,
-      score: baseScore * gpaMultiplier,
+      name: `Student ${index + 1}`,
+      email: `student${index + 1}@${STUDENT_EMAIL_DOMAIN}`,
+      gpa,
+      englishTest,
+      englishScore,
+      associativeSkill,
+      wishes,
     }
   })
-}
-
-function weightedSampleWithoutReplacement<T extends { score: number }>(
-  items: T[],
-  count: number,
-  rng: seedrandom.PRNG
-): T[] {
-  const pool = items.map((item) => ({ ...item, currentWeight: item.score }))
-  const selected: T[] = []
-
-  for (let i = 0; i < count && pool.length > 0; i++) {
-    const totalWeight = pool.reduce((sum, item) => sum + item.currentWeight, 0)
-    if (totalWeight <= 0) break
-
-    let randomValue = rng() * totalWeight
-    let selectedIndex = 0
-
-    for (let j = 0; j < pool.length; j++) {
-      randomValue -= pool[j].currentWeight
-      if (randomValue <= 0) {
-        selectedIndex = j
-        break
-      }
-    }
-
-    selected.push(pool[selectedIndex])
-    pool.splice(selectedIndex, 1)
-  }
-
-  return selected
-}
-
-export async function generateStudents(
-  seed: number,
-  total: number = 1000,
-  englishLevelMultiplier: number = 1,
-  gpaResultMultiplier: number = 1,
-  involvmentMultiplier: number = 1,
-  trendingContinent: Continent | undefined = undefined
-) {
-  console.log(`Generating ${total} students with seed: ${seed}`)
-
-  const criteriaMap = await ensureDefaultCriteria()
-  const rng = seedrandom(seed.toString())
-  const clamp = (val: number, min: number, max: number) => Math.min(Math.max(val, min), max)
-
-  const universities = await University.findAll()
-  if (universities.length === 0) {
-    throw new Error('No universities found in database.')
-  }
-
-  for (let index = 0; index < total; index++) {
-    const isIELTS = rng() >= 0.75
-
-    const englishScoreValue = isIELTS
-      ? clamp(Math.floor(rng() * 8 + 11) * 0.5 * englishLevelMultiplier, 0, 9)
-      : clamp(Math.floor(rng() * 79 + 120) * 5 * englishLevelMultiplier, 0, 990)
-
-    const gpa = clamp(Number((rng() * 1.5 + 2.0 * gpaResultMultiplier).toFixed(2)), 0, 4)
-    const associativeSkill = clamp(Math.floor(rng() * 5 * involvmentMultiplier), 0, 5)
-
-    const scoredUniversities = calculateStudentUniversityScores(
-      universities,
-      gpa,
-      rng,
-      trendingContinent
-    )
-    const selectedWishes = weightedSampleWithoutReplacement(scoredUniversities, 5, rng)
-
-    const wishes = selectedWishes.map((uni, rankIndex) => ({
-      universityId: uni.id,
-      rank: rankIndex + 1,
-    }))
-
-    const criterionValues: any[] = [
-      {
-        criterionId: criteriaMap['GPA'],
-        value: gpa,
-      },
-      {
-        criterionId: criteriaMap['Associative Skill'],
-        value: associativeSkill,
-      },
-    ]
-
-    if (isIELTS) {
-      criterionValues.push({
-        criterionId: criteriaMap['IELTS Score'],
-        value: englishScoreValue,
-      })
-    } else {
-      criterionValues.push({
-        criterionId: criteriaMap['TOEIC Score'],
-        value: englishScoreValue,
-      })
-    }
-
-    const user: CreateUserBody = {
-      name: `Student ${index + 1}`,
-      email: `student${index + 1}@eccsys.com`,
-      role: 'STUDENT',
-      password: `studentPassword${index + 1}`,
-      studentProfile: {
-        criterionValues,
-        wishes,
-      },
-    }
-
-    const wishSummary = selectedWishes.map((uni, i) => `#${i + 1} ${uni.name}`).join(', ')
-    console.log(
-      `Creating student${index + 1}@eccsys.com | GPA: ${gpa} | ${isIELTS ? 'IELTS' : 'TOEIC'}: ${englishScoreValue} | Wishes: [${wishSummary}]`
-    )
-
-    await create(user)
-  }
-  console.log('Generation done.')
 }

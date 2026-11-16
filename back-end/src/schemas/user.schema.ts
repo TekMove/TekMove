@@ -1,25 +1,8 @@
 import { z } from 'zod'
-import * as Common from './common.schema.js'
+import { criterionValueSchema, upsertCriterionValueBody } from './criterion-value.schema.js'
 import { createWishBody } from './wish.schema.js'
 
 export const userRoleEnum = z.enum(['STUDENT', 'ADMIN'])
-
-export const criterionValuePrimitive = z.union([z.number(), z.boolean(), z.string()])
-
-export const studentCriterionValueSchema = z.object({
-  criterionId: z.uuid(),
-  value: criterionValuePrimitive,
-})
-
-export const criterionDefinitionRefSchema = z.object({
-  id: z.uuid(),
-  enabled: z.boolean(),
-  name: z.string(),
-  description: z.string(),
-  dataType: z.enum(['BOOLEAN', 'INTEGER', 'FLOAT']),
-  minValue: z.number().nullable().optional(),
-  maxValue: z.number().nullable().optional(),
-})
 
 export const studentProfileSchema = z.object({
   id: z.uuid(),
@@ -34,17 +17,7 @@ export const studentProfileSchema = z.object({
       updatedAt: z.date(),
     })
     .optional(),
-  criterionValues: z
-    .array(
-      z.object({
-        id: z.uuid(),
-        criterionId: z.uuid(),
-        studentId: z.uuid(),
-        value: criterionValuePrimitive,
-        criterion: criterionDefinitionRefSchema.optional(),
-      })
-    )
-    .optional(),
+  criterionValues: z.array(criterionValueSchema).optional(),
   wishes: z
     .array(
       z.object({
@@ -59,8 +32,8 @@ export const studentProfileSchema = z.object({
 })
 
 export const createStudentProfileBody = z.object({
-  criterionValues: z.array(studentCriterionValueSchema).optional(),
-  wishes: z.array(createWishBody).optional(),
+  criterionValues: z.array(upsertCriterionValueBody).max(100).optional(),
+  wishes: z.array(createWishBody).max(5).optional(),
 })
 
 export const updateStudentProfileBody = createStudentProfileBody.partial()
@@ -85,21 +58,35 @@ export const userIdParams = z.object({
 
 export const passwordSchema = z.string().min(8).max(128)
 
-export const createUserBody = z.object({
-  email: z.email().toLowerCase(),
-  password: passwordSchema,
-  name: z.string().min(1).max(100),
-  role: userRoleEnum.optional().default('STUDENT'),
-  studentProfile: createStudentProfileBody.optional(),
-})
+export const createUserBody = z
+  .object({
+    email: z.email().toLowerCase(),
+    password: passwordSchema,
+    name: z.string().min(1).max(100),
+    role: userRoleEnum.optional().default('STUDENT'),
+    studentProfile: createStudentProfileBody.optional(),
+  })
+  .meta({
+    example: {
+      email: 'camille.martin@eccsys.com',
+      password: 'un-mot-de-passe-long',
+      name: 'Camille Martin',
+      role: 'STUDENT',
+      studentProfile: {
+        criterionValues: [{ criterionId: '0b6f7d2a-8c1e-4f3b-9a5d-2e4c6a8b0d1f', value: 3.4 }],
+      },
+    },
+  })
 
-export const updateUserBody = z.object({
-  email: z.email().toLowerCase().optional(),
-  password: passwordSchema.optional(),
-  name: z.string().min(1).max(100).optional(),
-  role: userRoleEnum.optional(),
-  studentProfile: updateStudentProfileBody.optional(),
-})
+export const updateUserBody = z
+  .object({
+    email: z.email().toLowerCase().optional(),
+    password: passwordSchema.optional(),
+    name: z.string().min(1).max(100).optional(),
+    role: userRoleEnum.optional(),
+    studentProfile: updateStudentProfileBody.optional(),
+  })
+  .meta({ example: { name: 'Camille Martin', password: 'un-nouveau-mot-de-passe' } })
 
 export type User = z.infer<typeof userSchema>
 export type StudentProfile = z.infer<typeof studentProfileSchema>

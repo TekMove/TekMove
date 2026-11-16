@@ -14,6 +14,7 @@ export async function healthRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['health'],
+        summary: 'État de l’API et de la base de données',
         response: { 200: healthResponse, 503: healthResponse },
       },
     },

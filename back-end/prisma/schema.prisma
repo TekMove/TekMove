@@ -69,11 +69,18 @@ enum CriterionValueType {
   FLOAT
 }
 
+enum NativeCriterion {
+  GPA
+  IELTS
+  TOEIC
+}
+
 model CriterionDefinition {
   id                String             @id @default(uuid())
 
   enabled           Boolean
-  name              String
+  name              String             @unique
+  nativeKey         NativeCriterion?   @unique
   description       String
   dataType          CriterionValueType
   minValue          Float?
@@ -81,6 +88,8 @@ model CriterionDefinition {
 
   values            CriterionValue[]
   weights           RuleCriterionWeight[]
+  bonuses           RuleBonus[]
+  tieBreakers       RuleTieBreaker[]
 
   @@map("criterion_definitions")
 }
@@ -196,7 +205,7 @@ model RuleCriterionWeight {
   configuration   RuleConfiguration   @relation(fields: [configurationId], references: [id], onDelete: Cascade)
 
   criterionId     String
-  criterion       CriterionDefinition @relation(fields: [criterionId], references: [id], onDelete: Cascade)
+  criterion       CriterionDefinition @relation(fields: [criterionId], references: [id], onDelete: Restrict)
 
   weight          Decimal             @default(1.0) @db.Decimal(5, 2)
   minThreshold    Decimal?            @db.Decimal(10, 2)
@@ -208,19 +217,67 @@ model RuleCriterionWeight {
   @@map("rule_criterion_weights")
 }
 
+enum BonusOperator {
+  GTE
+  LTE
+}
+
+model RuleBonus {
+  id              String              @id @default(uuid())
+
+  configurationId String
+  configuration   RuleConfiguration   @relation(fields: [configurationId], references: [id], onDelete: Cascade)
+
+  criterionId     String
+  criterion       CriterionDefinition @relation(fields: [criterionId], references: [id], onDelete: Restrict)
+
+  operator        BonusOperator       @default(GTE)
+  threshold       Decimal             @db.Decimal(10, 2)
+  points          Decimal             @db.Decimal(6, 2)
+
+  @@index([configurationId])
+  @@map("rule_bonuses")
+}
+
+enum TieBreakDirection {
+  DESC
+  ASC
+}
+
+model RuleTieBreaker {
+  id              String              @id @default(uuid())
+
+  configurationId String
+  configuration   RuleConfiguration   @relation(fields: [configurationId], references: [id], onDelete: Cascade)
+
+  criterionId     String
+  criterion       CriterionDefinition @relation(fields: [criterionId], references: [id], onDelete: Restrict)
+
+  position        Int
+  direction       TieBreakDirection   @default(DESC)
+
+  @@unique([configurationId, position])
+  @@unique([configurationId, criterionId])
+  @@map("rule_tie_breakers")
+}
+
 model RuleConfiguration {
   id                String                @id @default(uuid())
+  lineageId         String
   name              String
   description       String?
-  version           String
+  version           Int                   @default(1)
 
   criterionWeights  RuleCriterionWeight[]
+  bonuses           RuleBonus[]
+  tieBreakers       RuleTieBreaker[]
 
   isHistorical      Boolean               @default(false)
   createdAt         DateTime              @default(now())
   updatedAt         DateTime              @updatedAt
   algorithmRuns     AlgorithmRun[]
 
+  @@unique([lineageId, version])
   @@map("rule_configurations")
 }
 

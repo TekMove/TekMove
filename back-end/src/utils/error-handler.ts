@@ -18,6 +18,9 @@ export function errorHandler(error: FastifyError, request: FastifyRequest, reply
     if (error.code === 'P2025') {
       return reply.code(404).send({ statusCode: 404, message: 'Resource not found' })
     }
+    if (error.code === 'P2003') {
+      return reply.code(409).send({ statusCode: 409, message: 'Invalid or still used reference' })
+    }
   }
 
   // Erreurs de validation Zod (400) et autres 4xx : gestion par défaut de Fastify

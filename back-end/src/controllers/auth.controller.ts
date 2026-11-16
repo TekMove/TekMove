@@ -6,7 +6,7 @@ import * as authService from '../services/auth.service.js'
 export async function login(request: FastifyRequest<{ Body: LoginBody }>, reply: FastifyReply) {
   const { user, token, expiresAt } = await authService.login(request.body)
   return reply
-    .setCookie(SESSION_COOKIE, token, { ...sessionCookieOptions, expires: expiresAt })
+    .setCookie(SESSION_COOKIE, token, { ...sessionCookieOptions(request), expires: expiresAt })
     .send(user)
 }
 
@@ -15,7 +15,7 @@ export async function logout(request: FastifyRequest, reply: FastifyReply) {
   if (token) {
     await authService.logout(token)
   }
-  return reply.clearCookie(SESSION_COOKIE, sessionCookieOptions).code(204).send()
+  return reply.clearCookie(SESSION_COOKIE, sessionCookieOptions(request)).code(204).send()
 }
 
 export async function me(request: FastifyRequest, reply: FastifyReply) {

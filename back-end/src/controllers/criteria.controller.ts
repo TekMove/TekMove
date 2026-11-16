@@ -1,48 +1,62 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
-import * as criterionService from '../services/criteria.service.js'
-import {
+import type {
   CreateCriterionDefinitionBody,
+  CriterionIdParams,
   UpdateCriterionDefinitionBody,
 } from '../schemas/criteria.schema.js'
+import type { ReplaceCriterionValuesBody } from '../schemas/criterion-value.schema.js'
+import * as criteriaService from '../services/criteria.service.js'
+import * as criterionValueService from '../services/criterionValue.service.js'
 
-export async function list(req: FastifyRequest, reply: FastifyReply) {
-  const criteria = await criterionService.findAll()
+export async function list(_request: FastifyRequest, reply: FastifyReply) {
+  const criteria = await criteriaService.findAll()
   return reply.send(criteria)
 }
 
 export async function getById(
-  req: FastifyRequest<{ Params: { id: string } }>,
+  request: FastifyRequest<{ Params: CriterionIdParams }>,
   reply: FastifyReply
 ) {
-  const { id } = req.params
-  const criterion = await criterionService.findById(id)
-
-  if (!criterion) {
-    return reply.status(404).send({ message: 'Criterion definition not found' })
-  }
-
+  const criterion = await criteriaService.findById(request.params.id)
   return reply.send(criterion)
 }
 
 export async function create(
-  req: FastifyRequest<{ Body: CreateCriterionDefinitionBody }>,
+  request: FastifyRequest<{ Body: CreateCriterionDefinitionBody }>,
   reply: FastifyReply
 ) {
-  const criterion = await criterionService.create(req.body)
-  return reply.status(201).send(criterion)
+  const criterion = await criteriaService.create(request.body)
+  return reply.code(201).send(criterion)
 }
 
 export async function update(
-  req: FastifyRequest<{ Params: { id: string }; Body: UpdateCriterionDefinitionBody }>,
+  request: FastifyRequest<{ Params: CriterionIdParams; Body: UpdateCriterionDefinitionBody }>,
   reply: FastifyReply
 ) {
-  const { id } = req.params
-  const criterion = await criterionService.update(id, req.body)
+  const criterion = await criteriaService.update(request.params.id, request.body)
   return reply.send(criterion)
 }
 
-export async function remove(req: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply) {
-  const { id } = req.params
-  await criterionService.remove(id)
-  return reply.status(204).send()
+export async function remove(
+  request: FastifyRequest<{ Params: CriterionIdParams }>,
+  reply: FastifyReply
+) {
+  await criteriaService.remove(request.params.id)
+  return reply.code(204).send()
+}
+
+export async function listValues(
+  request: FastifyRequest<{ Params: CriterionIdParams }>,
+  reply: FastifyReply
+) {
+  const values = await criterionValueService.findForCriterion(request.params.id)
+  return reply.send(values)
+}
+
+export async function upsertValues(
+  request: FastifyRequest<{ Params: CriterionIdParams; Body: ReplaceCriterionValuesBody }>,
+  reply: FastifyReply
+) {
+  const result = await criterionValueService.upsertForCriterion(request.params.id, request.body)
+  return reply.send(result)
 }

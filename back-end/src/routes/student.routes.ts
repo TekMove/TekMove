@@ -1,19 +1,21 @@
 import type { FastifyInstance } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import { z } from 'zod'
-import * as studentController from '../controllers/student.controller.js'
 import * as criterionValueController from '../controllers/criterion-value.controller.js'
-import { authenticate, requireRole } from '../middlewares/auth.middleware.js'
+import * as studentController from '../controllers/student.controller.js'
+import { protectRoutes } from '../middlewares/auth.middleware.js'
+import { errorResponses, noContentResponse } from '../schemas/common.schema.js'
 import {
-  studentIdParams,
+  batchUpsertCriterionValuesBody,
   criterionValueParams,
-  upsertCriterionValueBody,
   criterionValueSchema,
+  studentIdParams,
+  upsertCriterionValueBody,
 } from '../schemas/criterion-value.schema.js'
+import { studentProfileSchema } from '../schemas/user.schema.js'
 
 export async function studentRoutes(app: FastifyInstance) {
-  app.addHook('onRequest', authenticate)
-  app.addHook('onRequest', requireRole('ADMIN'))
+  protectRoutes(app, 'ADMIN')
 
   const router = app.withTypeProvider<ZodTypeProvider>()
 
@@ -22,7 +24,9 @@ export async function studentRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['students'],
+        summary: 'Profil d’un étudiant : compte, vœux et valeurs de critères',
         params: studentIdParams,
+        response: { 200: studentProfileSchema, ...errorResponses(400, 404) },
       },
     },
     studentController.getById
@@ -33,10 +37,9 @@ export async function studentRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['students', 'criteria-values'],
+        summary: 'Valeurs de critères d’un étudiant',
         params: studentIdParams,
-        response: {
-          200: z.array(criterionValueSchema),
-        },
+        response: { 200: z.array(criterionValueSchema), ...errorResponses(400, 404) },
       },
     },
     criterionValueController.listByStudent
@@ -47,11 +50,11 @@ export async function studentRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['students', 'criteria-values'],
+        summary:
+          'Définit la valeur d’un critère pour un étudiant (contrôlée selon le type et les bornes)',
         params: studentIdParams,
         body: upsertCriterionValueBody,
-        response: {
-          200: criterionValueSchema,
-        },
+        response: { 200: criterionValueSchema, ...errorResponses(400, 404) },
       },
     },
     criterionValueController.upsert
@@ -62,11 +65,10 @@ export async function studentRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['students', 'criteria-values'],
+        summary: 'Définit plusieurs valeurs de critères pour un étudiant',
         params: studentIdParams,
-        body: z.array(upsertCriterionValueBody),
-        response: {
-          200: z.array(criterionValueSchema),
-        },
+        body: batchUpsertCriterionValuesBody,
+        response: { 200: z.array(criterionValueSchema), ...errorResponses(400, 404) },
       },
     },
     criterionValueController.batchUpsert
@@ -77,7 +79,9 @@ export async function studentRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['students', 'criteria-values'],
+        summary: 'Supprime la valeur d’un critère pour un étudiant',
         params: criterionValueParams,
+        response: { 204: noContentResponse, ...errorResponses(400, 404) },
       },
     },
     criterionValueController.remove

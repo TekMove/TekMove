@@ -1,55 +1,56 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
+import type {
+  CreateRuleConfigurationBody,
+  RuleConfigurationIdParams,
+  RuleConfigurationListQuery,
+  UpdateRuleConfigurationBody,
+} from '../schemas/rule.schema.js'
 import * as ruleService from '../services/rule.service.js'
-import { CreateRuleConfigurationBody, UpdateRuleConfigurationBody } from '../schemas/rule.schema.js'
 
-export async function list(req: FastifyRequest, reply: FastifyReply) {
-  const configs = await ruleService.findAll()
-  return reply.send(configs)
+export async function list(
+  request: FastifyRequest<{ Querystring: RuleConfigurationListQuery }>,
+  reply: FastifyReply
+) {
+  const configurations = await ruleService.findAll(request.query.includeHistorical === 'true')
+  return reply.send(configurations)
 }
 
 export async function getById(
-  req: FastifyRequest<{ Params: { id: string } }>,
+  request: FastifyRequest<{ Params: RuleConfigurationIdParams }>,
   reply: FastifyReply
 ) {
-  const { id } = req.params
-  const config = await ruleService.findById(id)
+  const configuration = await ruleService.findById(request.params.id)
+  return reply.send(configuration)
+}
 
-  if (!config) {
-    return reply.status(404).send({ message: 'Rule configuration not found' })
-  }
-
-  return reply.send(config)
+export async function listVersions(
+  request: FastifyRequest<{ Params: RuleConfigurationIdParams }>,
+  reply: FastifyReply
+) {
+  const versions = await ruleService.findVersions(request.params.id)
+  return reply.send(versions)
 }
 
 export async function create(
-  req: FastifyRequest<{ Body: CreateRuleConfigurationBody }>,
+  request: FastifyRequest<{ Body: CreateRuleConfigurationBody }>,
   reply: FastifyReply
 ) {
-  const config = await ruleService.create(req.body)
-  return reply.status(201).send(config)
+  const configuration = await ruleService.create(request.body)
+  return reply.code(201).send(configuration)
 }
 
 export async function update(
-  req: FastifyRequest<{
-    Params: { id: string }
-    Body: UpdateRuleConfigurationBody
-  }>,
+  request: FastifyRequest<{ Params: RuleConfigurationIdParams; Body: UpdateRuleConfigurationBody }>,
   reply: FastifyReply
 ) {
-  const { id } = req.params
-  const config = await ruleService.update(id, req.body)
-  return reply.send(config)
+  const configuration = await ruleService.update(request.params.id, request.body)
+  return reply.send(configuration)
 }
 
-export async function remove(req: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply) {
-  const { id } = req.params
-  try {
-    await ruleService.remove(id)
-    return reply.status(204).send()
-  } catch (error: any) {
-    if (error.message && error.message.includes('Cannot delete a rule configuration')) {
-      return reply.status(400).send({ message: error.message })
-    }
-    throw error
-  }
+export async function remove(
+  request: FastifyRequest<{ Params: RuleConfigurationIdParams }>,
+  reply: FastifyReply
+) {
+  await ruleService.remove(request.params.id)
+  return reply.code(204).send()
 }
