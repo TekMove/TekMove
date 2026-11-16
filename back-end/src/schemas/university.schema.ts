@@ -104,9 +104,9 @@ export const universityQuerySchema = z.object({
   continent: Common.continentEnum.optional(),
   country: z.string().optional(),
   language: z.string().optional(),
-  maxRequiredGpa: z.number().min(0).max(4).optional(),
-  minRequiredGpa: z.number().min(0).max(4).optional(),
-  maxMonthlyCost: z.number().positive().optional(),
+  maxRequiredGpa: z.coerce.number().min(0).max(4).optional(),
+  minRequiredGpa: z.coerce.number().min(0).max(4).optional(),
+  maxMonthlyCost: z.coerce.number().positive().optional(),
   search: z.string().optional(),
 })
 

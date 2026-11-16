@@ -3,6 +3,7 @@ import * as universityService from '../services/university.service.js'
 import type {
   CreateUniversityBody,
   UniversityIdParams,
+  UniversityQuery,
   UpdateUniversityBody,
 } from '../schemas/university.schema.js'
 
@@ -21,33 +22,36 @@ function formatUniversity(uni: any) {
   }
 }
 
-export async function list(_request: FastifyRequest, reply: FastifyReply) {
-  const users = await universityService.findAll()
-  return reply.send(users.map(formatUniversity))
+export async function list(
+  request: FastifyRequest<{ Querystring: UniversityQuery }>,
+  reply: FastifyReply
+) {
+  const universities = await universityService.findAll(request.query)
+  return reply.send(universities.map(formatUniversity))
 }
 
 export async function getById(
   request: FastifyRequest<{ Params: UniversityIdParams }>,
   reply: FastifyReply
 ) {
-  const user = await universityService.findById(request.params.id)
-  return reply.send(formatUniversity(user))
+  const university = await universityService.findById(request.params.id)
+  return reply.send(formatUniversity(university))
 }
 
 export async function create(
   request: FastifyRequest<{ Body: CreateUniversityBody }>,
   reply: FastifyReply
 ) {
-  const user = await universityService.create(request.body)
-  return reply.code(201).send(formatUniversity(user))
+  const university = await universityService.create(request.body)
+  return reply.code(201).send(formatUniversity(university))
 }
 
 export async function update(
   request: FastifyRequest<{ Params: UniversityIdParams; Body: UpdateUniversityBody }>,
   reply: FastifyReply
 ) {
-  const user = await universityService.update(request.params.id, request.body)
-  return reply.send(formatUniversity(user))
+  const university = await universityService.update(request.params.id, request.body)
+  return reply.send(formatUniversity(university))
 }
 
 export async function remove(
