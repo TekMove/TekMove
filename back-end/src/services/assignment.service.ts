@@ -1,21 +1,13 @@
+import { z } from 'zod'
 import { prisma } from '../lib/prisma.js'
-import type { MyAssignment, WishReason } from '../schemas/assignmentResult.schema.js'
+import { wishExplanationSchema, type MyAssignment } from '../schemas/assignmentResult.schema.js'
 import { NotFoundError } from '../utils/http-error.js'
 import { formatUniversitySummary, universitySummarySelect } from './university.service.js'
 
 export async function findPublishedForUser(userId: string): Promise<MyAssignment> {
   const profile = await prisma.studentProfile.findUnique({
     where: { userId },
-    select: {
-      id: true,
-      gpa: true,
-      englishScoreType: true,
-      englishScoreValue: true,
-      wishes: {
-        orderBy: { rank: 'asc' },
-        select: { rank: true, university: { select: universitySummarySelect } },
-      },
-    },
+    select: { id: true },
   })
   if (!profile) {
     throw new NotFoundError('Student profile not found for this user')
@@ -27,50 +19,50 @@ export async function findPublishedForUser(userId: string): Promise<MyAssignment
     select: { id: true, publishedAt: true },
   })
   if (!run) {
-    return { status: 'NOT_PUBLISHED', publishedAt: null, assignment: null, wishes: [] }
+    return { status: 'NOT_PUBLISHED', publishedAt: null, score: null, assignment: null, wishes: [] }
   }
 
-  const result = await prisma.assignmentResult.findFirst({
-    where: { algorithmRunId: run.id, studentProfileId: profile.id },
-    select: { finalRank: true, university: { select: universitySummarySelect } },
+  const result = await prisma.assignmentResult.findUnique({
+    where: {
+      algorithmRunId_studentProfileId: { algorithmRunId: run.id, studentProfileId: profile.id },
+    },
+    select: {
+      finalRank: true,
+      score: true,
+      explanation: true,
+      university: { select: universitySummarySelect },
+    },
   })
+  if (!result) {
+    return {
+      status: 'UNASSIGNED',
+      publishedAt: run.publishedAt,
+      score: null,
+      assignment: null,
+      wishes: [],
+    }
+  }
 
-  const gpa = Number(profile.gpa)
-  const englishScore = Number(profile.englishScoreValue)
-
-  const wishes = profile.wishes.map(({ rank, university }) => {
-    const summary = formatUniversitySummary(university)
-
-    if (result && summary.id === result.university.id) {
-      return { rank, university: summary, outcome: 'OBTAINED' as const, reasons: [] }
-    }
-    if (result && rank > result.finalRank) {
-      return { rank, university: summary, outcome: 'NOT_NEEDED' as const, reasons: [] }
-    }
-
-    const reasons: WishReason[] = []
-    if (gpa < summary.minGpa) {
-      reasons.push('GPA_BELOW_MINIMUM')
-    }
-    if (
-      summary.requiredEnglishLevelScore !== null &&
-      summary.requiredEnglishLevelType === profile.englishScoreType &&
-      englishScore < summary.requiredEnglishLevelScore
-    ) {
-      reasons.push('ENGLISH_BELOW_MINIMUM')
-    }
-    if (reasons.length === 0) {
-      reasons.push('CAPACITY_REACHED')
-    }
-    return { rank, university: summary, outcome: 'NOT_OBTAINED' as const, reasons }
+  const explanation = z.array(wishExplanationSchema).parse(result.explanation)
+  const universities = await prisma.university.findMany({
+    where: { id: { in: explanation.map(({ universityId }) => universityId) } },
+    select: universitySummarySelect,
   })
+  const summaries = new Map(
+    universities.map((university) => [university.id, formatUniversitySummary(university)])
+  )
 
   return {
-    status: result ? 'ASSIGNED' : 'UNASSIGNED',
+    status: result.university ? 'ASSIGNED' : 'UNASSIGNED',
     publishedAt: run.publishedAt,
-    assignment: result
-      ? { rank: result.finalRank, university: formatUniversitySummary(result.university) }
-      : null,
-    wishes,
+    score: result.score,
+    assignment:
+      result.university && result.finalRank !== null
+        ? { rank: result.finalRank, university: formatUniversitySummary(result.university) }
+        : null,
+    wishes: explanation.flatMap(({ universityId, ...wish }) => {
+      const university = summaries.get(universityId)
+      return university ? [{ ...wish, university }] : []
+    }),
   }
 }

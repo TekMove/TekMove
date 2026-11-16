@@ -1,7 +1,6 @@
 name: tekmove
 
 services:
-
   db:
     image: postgres:18-alpine
     restart: unless-stopped
@@ -32,10 +31,11 @@ services:
       HOST: 0.0.0.0
       PORT: 3000
       DATABASE_URL: postgresql://${POSTGRES_USER:-tekmove}:${POSTGRES_PASSWORD:-tekmove}@db:5432/${POSTGRES_DB:-tekmove}?schema=public
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
     ports:
       - "${PORT:-3000}:3000"
     networks:
-      - frontend
       - backend
 
   frontend:
@@ -49,10 +49,10 @@ services:
       - backend
 
   proxy:
-    image: nginx:1.31.8-alpine3.24
+    image: nginx:alpine
     restart: unless-stopped
     volumes:
-      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template
+      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template:z
     ports:
       - "80:80"
     depends_on:
@@ -62,6 +62,7 @@ services:
       - API_URL=http://backend:3000
     networks:
       - frontend
+      - backend
 
 networks:
   frontend:

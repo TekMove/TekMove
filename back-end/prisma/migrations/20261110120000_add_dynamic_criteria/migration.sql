@@ -1,10 +1,6 @@
-/*
-  Warnings:
+-- CreateSchema
+CREATE SCHEMA IF NOT EXISTS "public";
 
-  - Added the required column `passwordHash` to the `users` table without a default value. This is not possible if the table is not empty.
-  - Made the column `name` on table `users` required. This step will fail if there are existing NULL values in that column.
-
-*/
 -- CreateEnum
 CREATE TYPE "UserRole" AS ENUM ('STUDENT', 'ADMIN');
 
@@ -14,10 +10,24 @@ CREATE TYPE "Continent" AS ENUM ('EUROPE', 'ASIA', 'AFRICA', 'NORTH_AMERICA', 'S
 -- CreateEnum
 CREATE TYPE "EnglishScoreType" AS ENUM ('TOEIC', 'IELTS');
 
--- AlterTable
-ALTER TABLE "users" ADD COLUMN     "passwordHash" TEXT NOT NULL,
-ADD COLUMN     "role" "UserRole" NOT NULL DEFAULT 'STUDENT',
-ALTER COLUMN "name" SET NOT NULL;
+-- CreateEnum
+CREATE TYPE "DevicePlatform" AS ENUM ('IOS', 'ANDROID');
+
+-- CreateEnum
+CREATE TYPE "CriterionValueType" AS ENUM ('BOOLEAN', 'INTEGER', 'FLOAT');
+
+-- CreateTable
+CREATE TABLE "users" (
+    "id" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "passwordHash" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "role" "UserRole" NOT NULL DEFAULT 'STUDENT',
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "users_pkey" PRIMARY KEY ("id")
+);
 
 -- CreateTable
 CREATE TABLE "sessions" (
@@ -31,13 +41,44 @@ CREATE TABLE "sessions" (
 );
 
 -- CreateTable
+CREATE TABLE "criterion_definitions" (
+    "id" TEXT NOT NULL,
+    "enabled" BOOLEAN NOT NULL,
+    "name" TEXT NOT NULL,
+    "description" TEXT NOT NULL,
+    "dataType" "CriterionValueType" NOT NULL,
+    "minValue" DOUBLE PRECISION,
+    "maxValue" DOUBLE PRECISION,
+
+    CONSTRAINT "criterion_definitions_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "criterion_values" (
+    "id" TEXT NOT NULL,
+    "criterionId" TEXT NOT NULL,
+    "studentId" TEXT NOT NULL,
+    "value" JSONB NOT NULL,
+
+    CONSTRAINT "criterion_values_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "push_tokens" (
+    "id" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "token" TEXT NOT NULL,
+    "platform" "DevicePlatform" NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "push_tokens_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
 CREATE TABLE "student_profiles" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
-    "gpa" DECIMAL(5,2) NOT NULL,
-    "englishScoreType" "EnglishScoreType" NOT NULL,
-    "englishScoreValue" DECIMAL(5,1) NOT NULL,
-    "associativeSkill" INTEGER NOT NULL,
 
     CONSTRAINT "student_profiles_pkey" PRIMARY KEY ("id")
 );
@@ -65,6 +106,7 @@ CREATE TABLE "universities" (
     "costFood" DECIMAL(8,2),
     "costTransport" DECIMAL(8,2),
     "totalMonthlyCost" DECIMAL(8,2),
+    "sources" JSONB,
 
     CONSTRAINT "universities_pkey" PRIMARY KEY ("id")
 );
@@ -74,6 +116,7 @@ CREATE TABLE "photos" (
     "id" TEXT NOT NULL,
     "universityId" TEXT NOT NULL,
     "url" TEXT NOT NULL,
+    "alt" TEXT NOT NULL,
     "caption" TEXT,
     "license" TEXT,
     "author" TEXT,
@@ -94,18 +137,24 @@ CREATE TABLE "wishes" (
 );
 
 -- CreateTable
+CREATE TABLE "rule_criterion_weights" (
+    "id" TEXT NOT NULL,
+    "configurationId" TEXT NOT NULL,
+    "criterionId" TEXT NOT NULL,
+    "weight" DECIMAL(5,2) NOT NULL DEFAULT 1.0,
+    "minThreshold" DECIMAL(10,2),
+    "maxThreshold" DECIMAL(10,2),
+    "isPenalty" BOOLEAN NOT NULL DEFAULT false,
+
+    CONSTRAINT "rule_criterion_weights_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
 CREATE TABLE "rule_configurations" (
     "id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "description" TEXT,
     "version" TEXT NOT NULL,
-    "gpaWeight" DECIMAL(5,2) NOT NULL DEFAULT 10.0,
-    "englishWeight" DECIMAL(5,2) NOT NULL DEFAULT 8.0,
-    "associativeWeight" DECIMAL(5,2) NOT NULL DEFAULT 7.0,
-    "minGpaThreshold" DECIMAL(5,2) NOT NULL DEFAULT 16.0,
-    "minEnglishLevel" DECIMAL(5,1) NOT NULL DEFAULT 450.0,
-    "hasBonusCriteria" BOOLEAN NOT NULL DEFAULT false,
-    "bonusWeight" DECIMAL(5,2) NOT NULL DEFAULT 0.0,
     "isHistorical" BOOLEAN NOT NULL DEFAULT false,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
@@ -126,6 +175,7 @@ CREATE TABLE "algorithm_runs" (
     "isStable" BOOLEAN NOT NULL,
     "startedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "completedAt" TIMESTAMP(3),
+    "publishedAt" TIMESTAMP(3),
 
     CONSTRAINT "algorithm_runs_pkey" PRIMARY KEY ("id")
 );
@@ -143,10 +193,22 @@ CREATE TABLE "assignment_results" (
 );
 
 -- CreateIndex
+CREATE UNIQUE INDEX "users_email_key" ON "users"("email");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "sessions_tokenHash_key" ON "sessions"("tokenHash");
 
 -- CreateIndex
 CREATE INDEX "sessions_userId_idx" ON "sessions"("userId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "criterion_values_studentId_criterionId_key" ON "criterion_values"("studentId", "criterionId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "push_tokens_token_key" ON "push_tokens"("token");
+
+-- CreateIndex
+CREATE INDEX "push_tokens_userId_idx" ON "push_tokens"("userId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "student_profiles_userId_key" ON "student_profiles"("userId");
@@ -170,6 +232,9 @@ CREATE UNIQUE INDEX "wishes_studentProfileId_universityId_key" ON "wishes"("stud
 CREATE UNIQUE INDEX "wishes_studentProfileId_rank_key" ON "wishes"("studentProfileId", "rank");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "rule_criterion_weights_configurationId_criterionId_key" ON "rule_criterion_weights"("configurationId", "criterionId");
+
+-- CreateIndex
 CREATE INDEX "algorithm_runs_configurationId_idx" ON "algorithm_runs"("configurationId");
 
 -- CreateIndex
@@ -185,6 +250,15 @@ CREATE INDEX "assignment_results_universityId_idx" ON "assignment_results"("univ
 ALTER TABLE "sessions" ADD CONSTRAINT "sessions_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE "criterion_values" ADD CONSTRAINT "criterion_values_criterionId_fkey" FOREIGN KEY ("criterionId") REFERENCES "criterion_definitions"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "criterion_values" ADD CONSTRAINT "criterion_values_studentId_fkey" FOREIGN KEY ("studentId") REFERENCES "student_profiles"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "push_tokens" ADD CONSTRAINT "push_tokens_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE "student_profiles" ADD CONSTRAINT "student_profiles_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -195,6 +269,12 @@ ALTER TABLE "wishes" ADD CONSTRAINT "wishes_studentProfileId_fkey" FOREIGN KEY (
 
 -- AddForeignKey
 ALTER TABLE "wishes" ADD CONSTRAINT "wishes_universityId_fkey" FOREIGN KEY ("universityId") REFERENCES "universities"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "rule_criterion_weights" ADD CONSTRAINT "rule_criterion_weights_configurationId_fkey" FOREIGN KEY ("configurationId") REFERENCES "rule_configurations"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "rule_criterion_weights" ADD CONSTRAINT "rule_criterion_weights_criterionId_fkey" FOREIGN KEY ("criterionId") REFERENCES "criterion_definitions"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "algorithm_runs" ADD CONSTRAINT "algorithm_runs_configurationId_fkey" FOREIGN KEY ("configurationId") REFERENCES "rule_configurations"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

@@ -3,34 +3,37 @@ import type { CreateUserBody, UpdateUserBody } from '../schemas/user.schema.js'
 import { NotFoundError } from '../utils/http-error.js'
 import { hashPassword } from '../utils/password.js'
 
-function formatStudent(student: any) {
-  if (!student) return student
-  return {
-    ...student,
-    gpa: student.gpa !== null && student.gpa !== undefined ? Number(student.gpa) : student.gpa,
-    englishScoreValue:
-      student.englishScoreValue !== null && student.englishScoreValue !== undefined
-        ? Number(student.englishScoreValue)
-        : student.englishScoreValue,
-  }
-}
-
 function formatUser(user: any) {
   if (!user) return user
-  return {
-    ...user,
-    student: formatStudent(user.student),
-  }
+  return user
+}
+
+const userListIncludeConfig = {
+  include: {
+    student: {
+      select: {
+        id: true,
+      },
+    },
+  },
+}
+
+const studentDetailIncludeConfig = {
+  include: {
+    user: true,
+    wishes: true,
+    criterionValues: {
+      include: {
+        criterion: true,
+      },
+    },
+  },
 }
 
 export async function findAll() {
   const users = await prisma.user.findMany({
     orderBy: { createdAt: 'desc' },
-    include: {
-      student: {
-        include: { wishes: true },
-      },
-    },
+    ...userListIncludeConfig,
   })
   return users.map(formatUser)
 }
@@ -38,11 +41,7 @@ export async function findAll() {
 export async function findById(id: string) {
   const user = await prisma.user.findUnique({
     where: { id },
-    include: {
-      student: {
-        include: { wishes: true },
-      },
-    },
+    ...userListIncludeConfig,
   })
   if (!user) {
     throw new NotFoundError('User not found')
@@ -50,15 +49,26 @@ export async function findById(id: string) {
   return formatUser(user)
 }
 
+export async function findStudentById(studentId: string) {
+  const student = await prisma.studentProfile.findUnique({
+    where: { id: studentId },
+    ...studentDetailIncludeConfig,
+  })
+  if (!student) {
+    throw new NotFoundError('Student profile not found')
+  }
+  return student
+}
+
 export async function findStudentByUserId(userId: string) {
   const student = await prisma.studentProfile.findUnique({
     where: { userId },
-    include: { wishes: true },
+    ...studentDetailIncludeConfig,
   })
   if (!student) {
     throw new NotFoundError('Student profile not found for this user')
   }
-  return formatStudent(student)
+  return student
 }
 
 export async function create({ password, studentProfile, ...data }: CreateUserBody) {
@@ -69,10 +79,14 @@ export async function create({ password, studentProfile, ...data }: CreateUserBo
       student: studentProfile
         ? {
             create: {
-              gpa: studentProfile.gpa,
-              englishScoreType: studentProfile.englishScoreType,
-              englishScoreValue: studentProfile.englishScoreValue,
-              associativeSkill: studentProfile.associativeSkill,
+              criterionValues: studentProfile.criterionValues
+                ? {
+                    create: studentProfile.criterionValues.map((cv) => ({
+                      criterionId: cv.criterionId,
+                      value: cv.value,
+                    })),
+                  }
+                : undefined,
               wishes: studentProfile.wishes
                 ? {
                     create: studentProfile.wishes.map((wish) => ({
@@ -85,14 +99,10 @@ export async function create({ password, studentProfile, ...data }: CreateUserBo
           }
         : undefined,
     },
-    include: {
-      student: {
-        include: { wishes: true },
-      },
-    },
+    ...userListIncludeConfig,
   })
 
-  return formatUser(user)
+  return user
 }
 
 export async function update(id: string, { password, studentProfile, ...data }: UpdateUserBody) {
@@ -106,10 +116,14 @@ export async function update(id: string, { password, studentProfile, ...data }: 
         ? {
             upsert: {
               create: {
-                gpa: studentProfile.gpa ?? 0,
-                englishScoreType: studentProfile.englishScoreType ?? 'IELTS',
-                englishScoreValue: studentProfile.englishScoreValue ?? 0,
-                associativeSkill: studentProfile.associativeSkill ?? 0,
+                criterionValues: studentProfile.criterionValues
+                  ? {
+                      create: studentProfile.criterionValues.map((cv) => ({
+                        criterionId: cv.criterionId,
+                        value: cv.value,
+                      })),
+                    }
+                  : undefined,
                 wishes: studentProfile.wishes
                   ? {
                       create: studentProfile.wishes.map((wish) => ({
@@ -120,16 +134,15 @@ export async function update(id: string, { password, studentProfile, ...data }: 
                   : undefined,
               },
               update: {
-                ...(studentProfile.gpa !== undefined && { gpa: studentProfile.gpa }),
-                ...(studentProfile.englishScoreType !== undefined && {
-                  englishScoreType: studentProfile.englishScoreType,
-                }),
-                ...(studentProfile.englishScoreValue !== undefined && {
-                  englishScoreValue: studentProfile.englishScoreValue,
-                }),
-                ...(studentProfile.associativeSkill !== undefined && {
-                  associativeSkill: studentProfile.associativeSkill,
-                }),
+                criterionValues: studentProfile.criterionValues
+                  ? {
+                      deleteMany: {},
+                      create: studentProfile.criterionValues.map((cv) => ({
+                        criterionId: cv.criterionId,
+                        value: cv.value,
+                      })),
+                    }
+                  : undefined,
                 wishes: studentProfile.wishes
                   ? {
                       deleteMany: {},
@@ -144,16 +157,12 @@ export async function update(id: string, { password, studentProfile, ...data }: 
           }
         : undefined,
     },
-    include: {
-      student: {
-        include: { wishes: true },
-      },
-    },
+    ...userListIncludeConfig,
   })
 
-  return formatUser(user)
+  return user
 }
 
 export async function remove(id: string) {
-  await prisma.user.delete({ where: { id } })
+  await prisma.user.delete({ where: { id: id } })
 }

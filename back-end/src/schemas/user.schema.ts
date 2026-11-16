@@ -4,31 +4,77 @@ import { createWishBody } from './wish.schema.js'
 
 export const userRoleEnum = z.enum(['STUDENT', 'ADMIN'])
 
+export const criterionValuePrimitive = z.union([z.number(), z.boolean(), z.string()])
+
+export const studentCriterionValueSchema = z.object({
+  criterionId: z.uuid(),
+  value: criterionValuePrimitive,
+})
+
+export const criterionDefinitionRefSchema = z.object({
+  id: z.uuid(),
+  enabled: z.boolean(),
+  name: z.string(),
+  description: z.string(),
+  dataType: z.enum(['BOOLEAN', 'INTEGER', 'FLOAT']),
+  minValue: z.number().nullable().optional(),
+  maxValue: z.number().nullable().optional(),
+})
+
 export const studentProfileSchema = z.object({
   id: z.uuid(),
   userId: z.uuid(),
-  gpa: z.number().min(0).max(4),
-  englishScoreType: Common.englishScoreTypeEnum,
-  englishScoreValue: z.number().min(0).max(990),
-  associativeSkill: z.number().int().min(0).max(100),
+  user: z
+    .object({
+      id: z.uuid(),
+      email: z.email(),
+      name: z.string(),
+      role: userRoleEnum,
+      createdAt: z.date(),
+      updatedAt: z.date(),
+    })
+    .optional(),
+  criterionValues: z
+    .array(
+      z.object({
+        id: z.uuid(),
+        criterionId: z.uuid(),
+        studentId: z.uuid(),
+        value: criterionValuePrimitive,
+        criterion: criterionDefinitionRefSchema.optional(),
+      })
+    )
+    .optional(),
+  wishes: z
+    .array(
+      z.object({
+        id: z.uuid(),
+        studentProfileId: z.uuid(),
+        universityId: z.uuid(),
+        rank: z.number().int().min(1),
+        createdAt: z.date(),
+      })
+    )
+    .optional(),
 })
 
 export const createStudentProfileBody = z.object({
-  gpa: z.number().min(0).max(4),
-  englishScoreType: Common.englishScoreTypeEnum,
-  englishScoreValue: z.number().min(0).max(990),
-  associativeSkill: z.number().int().min(0).max(100),
+  criterionValues: z.array(studentCriterionValueSchema).optional(),
   wishes: z.array(createWishBody).optional(),
 })
 
 export const updateStudentProfileBody = createStudentProfileBody.partial()
+
+export const leanStudentRefSchema = z.object({
+  id: z.uuid(),
+})
 
 export const userSchema = z.object({
   id: z.uuid(),
   email: z.email(),
   name: z.string(),
   role: userRoleEnum,
-  student: studentProfileSchema.nullable().optional(),
+  student: leanStudentRefSchema.nullable().optional(),
   createdAt: z.date(),
   updatedAt: z.date(),
 })

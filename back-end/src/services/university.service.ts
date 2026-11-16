@@ -1,6 +1,6 @@
 import { prisma } from '../lib/prisma.js'
 import { NotFoundError } from '../utils/http-error.js'
-import {
+import type {
   CreateUniversityBody,
   UniversityQuery,
   UpdateUniversityBody,
@@ -107,10 +107,11 @@ export async function findByContinent(continent: Continent) {
   })
 }
 
-export async function create({ photos, ...data }: CreateUniversityBody) {
+export async function create({ photos, sources, ...data }: CreateUniversityBody) {
   return prisma.university.create({
     data: {
       ...data,
+      sources: sources as any,
       photos: photos && photos.length > 0 ? { create: photos } : undefined,
     },
     include: {
@@ -119,11 +120,12 @@ export async function create({ photos, ...data }: CreateUniversityBody) {
   })
 }
 
-export async function update(id: string, { photos, ...data }: UpdateUniversityBody) {
+export async function update(id: string, { photos, sources, ...data }: UpdateUniversityBody) {
   return prisma.university.update({
     where: { id },
     data: {
       ...data,
+      sources: sources !== undefined ? (sources as any) : undefined,
       photos: photos ? { deleteMany: {}, create: photos } : undefined,
     },
     include: {

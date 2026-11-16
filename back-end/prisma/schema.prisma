@@ -31,6 +31,11 @@ enum DevicePlatform {
   ANDROID
 }
 
+enum AssignmentAlgorithm {
+  GALE_SHAPLEY
+  BOSTON
+}
+
 model User {
   id           String          @id @default(uuid())
   email        String          @unique
@@ -58,6 +63,43 @@ model Session {
   @@map("sessions")
 }
 
+enum CriterionValueType {
+  BOOLEAN
+  INTEGER
+  FLOAT
+}
+
+model CriterionDefinition {
+  id                String             @id @default(uuid())
+
+  enabled           Boolean
+  name              String
+  description       String
+  dataType          CriterionValueType
+  minValue          Float?
+  maxValue          Float?
+
+  values            CriterionValue[]
+  weights           RuleCriterionWeight[]
+
+  @@map("criterion_definitions")
+}
+
+model CriterionValue {
+  id                String              @id @default(uuid())
+
+  criterionId       String
+  criterion         CriterionDefinition @relation(fields: [criterionId], references: [id], onDelete: Cascade)
+
+  studentId         String
+  student           StudentProfile      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  value             Json                @db.JsonB
+
+  @@unique([studentId, criterionId])
+  @@map("criterion_values")
+}
+
 model PushToken {
   id        String         @id @default(uuid())
   userId    String
@@ -75,13 +117,10 @@ model StudentProfile {
   id                String           @id @default(uuid())
   userId            String           @unique
   user              User             @relation(fields: [userId], references: [id], onDelete: Cascade)
-  gpa               Decimal          @db.Decimal(5, 2)
-  englishScoreType  EnglishScoreType
-  englishScoreValue Decimal          @db.Decimal(5, 1)
-  associativeSkill  Int
 
   wishes            Wish[]
   assignmentResults AssignmentResult[]
+  criterionValues   CriterionValue[]
 
   @@map("student_profiles")
 }
@@ -110,7 +149,8 @@ model University {
   costTransport     Decimal? @db.Decimal(8, 2)
   totalMonthlyCost  Decimal? @db.Decimal(8, 2)
 
-  photos Photo[]
+  photos            Photo[]
+  sources           Json?    @db.JsonB
 
   wishes            Wish[]
   assignmentResults AssignmentResult[]
@@ -123,6 +163,7 @@ model Photo {
   universityId String
   university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
   url          String
+  alt          String
   caption      String?
   license      String?
   author       String?
@@ -148,43 +189,68 @@ model Wish {
   @@map("wishes")
 }
 
+model RuleCriterionWeight {
+  id              String              @id @default(uuid())
+
+  configurationId String
+  configuration   RuleConfiguration   @relation(fields: [configurationId], references: [id], onDelete: Cascade)
+
+  criterionId     String
+  criterion       CriterionDefinition @relation(fields: [criterionId], references: [id], onDelete: Cascade)
+
+  weight          Decimal             @default(1.0) @db.Decimal(5, 2)
+  minThreshold    Decimal?            @db.Decimal(10, 2)
+  maxThreshold    Decimal?            @db.Decimal(10, 2)
+
+  isPenalty       Boolean             @default(false)
+
+  @@unique([configurationId, criterionId])
+  @@map("rule_criterion_weights")
+}
+
 model RuleConfiguration {
-  id                String         @id @default(uuid())
+  id                String                @id @default(uuid())
   name              String
   description       String?
   version           String
-  gpaWeight         Decimal        @default(10.0) @db.Decimal(5, 2)
-  englishWeight     Decimal        @default(8.0) @db.Decimal(5, 2)
-  associativeWeight Decimal        @default(7.0) @db.Decimal(5, 2)
-  minGpaThreshold   Decimal        @default(16.0) @db.Decimal(5, 2)
-  minEnglishLevel   Decimal        @default(450.0) @db.Decimal(5, 1)
-  hasBonusCriteria  Boolean        @default(false)
-  bonusWeight       Decimal        @default(0.0) @db.Decimal(5, 2)
-  isHistorical      Boolean        @default(false)
-  createdAt         DateTime       @default(now())
-  updatedAt         DateTime       @updatedAt
+
+  criterionWeights  RuleCriterionWeight[]
+
+  isHistorical      Boolean               @default(false)
+  createdAt         DateTime              @default(now())
+  updatedAt         DateTime              @updatedAt
   algorithmRuns     AlgorithmRun[]
 
   @@map("rule_configurations")
 }
 
 model AlgorithmRun {
-  id                    String             @id @default(uuid())
-  algorithm             String
+  id                    String              @id @default(uuid())
+  algorithm             AssignmentAlgorithm
   configurationId       String
-  configuration         RuleConfiguration  @relation(fields: [configurationId], references: [id], onDelete: Restrict)
+  configuration         RuleConfiguration   @relation(fields: [configurationId], references: [id], onDelete: Restrict)
+  sourceRunId           String?
+  sourceRun             AlgorithmRun?       @relation("WhatIfRuns", fields: [sourceRunId], references: [id], onDelete: SetNull)
+  derivedRuns           AlgorithmRun[]      @relation("WhatIfRuns")
+  seed                  Int
+  inputSnapshot         Json                @db.JsonB
+  inputChecksum         String
+  resultChecksum        String
+  durationMs            Float
   studentCount          Int
   successfulAssignments Int
-  firstChoicePercentage Decimal            @db.Decimal(6, 3)
-  nonAssignedPercentage Decimal            @db.Decimal(6, 3)
-  averageRank           Decimal            @db.Decimal(5, 2)
+  firstChoicePercentage Decimal             @db.Decimal(6, 3)
+  nonAssignedPercentage Decimal             @db.Decimal(6, 3)
+  averageRank           Decimal?            @db.Decimal(5, 2)
+  blockingPairCount     Int
   isStable              Boolean
-  startedAt             DateTime           @default(now())
+  startedAt             DateTime            @default(now())
   completedAt           DateTime?
   publishedAt           DateTime?
   assignmentResults     AssignmentResult[]
 
   @@index([configurationId])
+  @@index([sourceRunId])
   @@map("algorithm_runs")
 }
 
@@ -194,12 +260,14 @@ model AssignmentResult {
   algorithmRun     AlgorithmRun   @relation(fields: [algorithmRunId], references: [id], onDelete: Cascade)
   studentProfileId String
   studentProfile   StudentProfile @relation(fields: [studentProfileId], references: [id], onDelete: Cascade)
-  universityId     String
-  university       University     @relation(fields: [universityId], references: [id], onDelete: Cascade)
-  finalRank        Int
+  universityId     String?
+  university       University?    @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  finalRank        Int?
+  score            Float
+  explanation      Json           @db.JsonB
   createdAt        DateTime       @default(now())
 
-  @@index([algorithmRunId])
+  @@unique([algorithmRunId, studentProfileId])
   @@index([studentProfileId])
   @@index([universityId])
   @@map("assignment_results")
