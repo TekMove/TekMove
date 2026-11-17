@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ECCSYS — Front-end
 
-## Getting Started
+Plateforme web de mobilité internationale d’ECCSYS (école fictive) : catalogue et carte des
+100 destinations, espace étudiant (vœux, résultat expliqué) et espace administration (règles,
+critères, simulations, statistiques).
 
-First, run the development server:
+Next.js 16 (App Router, React 19), TypeScript, Tailwind CSS 4, Leaflet pour la carte.
+
+## Lancer le front
+
+### Avec toute la plateforme (recommandé)
+
+Depuis la racine du dépôt : `docker compose up --build -d`, puis http://localhost. Voir le
+[README principal](../README.md).
+
+### En développement, contre une API locale
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env          # API_URL=http://localhost:3000
+npm install
+npm run dev -- -p 3001        # le back-end utilise déjà le port 3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ouvrez http://localhost:3001. Le back-end doit tourner (voir [back-end/README.md](../back-end/README.md)).
+En local, Next.js relaie `/api` vers `API_URL` (réécriture dans [next.config.ts](next.config.ts)) ;
+dans Docker, c’est nginx qui le fait.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Commande | Rôle |
+|---|---|
+| `npm run dev` | Serveur de développement |
+| `npm run build` / `npm start` | Build et serveur de production |
+| `npm test` | Tests unitaires (Vitest), fichiers `src/**/__tests__/*.test.ts` |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Vérification TypeScript |
+| `npm run check:contrast` | Contrastes WCAG 2.2 AA des couleurs de la charte |
 
-## Learn More
+Lancer un seul fichier de test : `npx vitest run src/lib/__tests__/filters.test.ts`.
 
-To learn more about Next.js, take a look at the following resources:
+## Où se trouve quoi
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+├── app/                     # Pages (une route = un dossier)
+│   ├── destinations/        # Carte + liste, et fiche /destinations/[slug]
+│   ├── login/               # Connexion
+│   ├── etudiant/            # Espace étudiant : profil, vœux, résultat
+│   ├── admin/               # Espace administration
+│   ├── sources/ aide/ accessibilite/
+├── components/              # Composants, rangés par domaine (admin, student, map, auth…)
+└── lib/
+    ├── api.ts               # Lecture des données publiques côté serveur
+    ├── api-client.ts        # Appels à l’API depuis le navigateur (cookie de session)
+    ├── use-api.ts           # Hook de chargement côté client
+    ├── types.ts admin-types.ts   # Types des réponses de l’API
+    └── filters.ts rules.ts destinations.ts student.ts admin.ts help.ts
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Données publiques** (universités) : lues par le serveur Next.js (`lib/api.ts`), à chaque requête.
+- **Données d’un utilisateur** (vœux, administration) : lues dans le navigateur (`lib/api-client.ts`).
+  Le cookie de session est httpOnly et limité à `/api` : le front ne le lit jamais. Les permissions
+  sont vérifiées par l’API ; `RoleGuard` n’est qu’un confort d’interface.
 
-## Deploy on Vercel
+## Accessibilité (WCAG 2.2 AA)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Règles suivies dans tout le code :
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- formulaires : libellé visible, erreur reliée au champ (`aria-describedby`), récapitulatif qui
+  reçoit le focus, suggestion de correction ;
+- focus toujours visible (règle globale dans `globals.css`), cibles d’au moins 24 px ;
+- information jamais portée par la seule couleur ; contrastes vérifiés par `npm run check:contrast` ;
+- tableaux larges dans un cadre qui défile (`relative overflow-x-auto`) ; grilles avec une colonne
+  explicite (`grid-cols-1`) pour tenir au zoom de 200 % ;
+- animations coupées si `prefers-reduced-motion`.
+
+La déclaration publique est la page `/accessibilite`.

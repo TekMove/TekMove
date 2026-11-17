@@ -217,12 +217,16 @@ export default function WorldMap({
     if (active && marker && clusters?.hasLayer(marker) && !marker.getElement()) {
       mapRef.current?.invalidateSize()
       clusters.zoomToShowLayer(marker)
+    } else if (active && marker?.getElement()) {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      mapRef.current?.panInside(marker.getLatLng(), { padding: [140, 70], animate: !reduceMotion })
     }
   }, [selectedSlug, active])
 
   return (
     <div
       ref={containerRef}
+      role="region"
       aria-label="Carte du monde des destinations"
       aria-describedby={describedBy}
       className="world-map h-full w-full"

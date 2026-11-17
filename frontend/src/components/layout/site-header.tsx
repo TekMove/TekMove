@@ -1,8 +1,8 @@
 import Link from "next/link"
 
+import { AccountLink } from "@/components/auth/account-link"
 import { Logo } from "@/components/brand/logo"
 import { PedagogicalBanner } from "@/components/layout/pedagogical-banner"
-import { buttonVariants } from "@/components/ui/button"
 
 const NAV_LINKS = [
   { href: "/destinations", label: "Destinations" },
@@ -36,9 +36,7 @@ export function SiteHeader() {
             </ul>
           </nav>
 
-          <Link href="/connexion" className={buttonVariants({ variant: "navy" })}>
-            Se connecter
-          </Link>
+          <AccountLink />
         </div>
       </div>
     </header>

@@ -1,7 +1,7 @@
 "use client"
 
 import dynamic from "next/dynamic"
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 import { DestinationFiltersForm } from "@/components/destinations/destination-filters"
 import { DestinationList } from "@/components/destinations/destination-list"
@@ -41,6 +41,13 @@ export function DestinationsExplorer({ destinations }: { destinations: MapDestin
   const [view, setView] = useState<View>("carte")
   const [filters, setFilters] = useState<DestinationFilters>(EMPTY_FILTERS)
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null)
+  const filtersRef = useRef<HTMLDetailsElement>(null)
+
+  // Sur petit écran, les filtres sont repliés au chargement : sinon la carte arrive tout en bas.
+  // (Dépliés par défaut dans le HTML, pour rester utilisables avant l'exécution du JavaScript.)
+  useEffect(() => {
+    if (filtersRef.current && window.matchMedia("(max-width: 1023px)").matches) filtersRef.current.open = false
+  }, [])
 
   const filtered = useMemo(
     () => filterDestinations(destinations, filters).sort((a, b) => collator.compare(a.name, b.name)),
@@ -108,7 +115,7 @@ export function DestinationsExplorer({ destinations }: { destinations: MapDestin
           {viewButton("liste", "Liste")}
         </div>
 
-        <details open className="group rounded-xl border border-border">
+        <details ref={filtersRef} open className="group rounded-xl border border-border">
           <summary className="cursor-pointer list-none rounded-xl px-4 py-3 font-semibold marker:hidden">
             <span aria-hidden="true" className="mr-2 inline-block transition-transform group-open:rotate-90">
               ›

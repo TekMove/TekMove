@@ -23,6 +23,7 @@ export function DestinationList({ destinations, onShowOnMap }: DestinationListPr
     // défile ; sinon ils en sortent et élargissent toute la page sur mobile.
     <div
       className="relative overflow-x-auto rounded-xl border border-border"
+      role="region"
       tabIndex={0}
       aria-labelledby="liste-legende"
     >
