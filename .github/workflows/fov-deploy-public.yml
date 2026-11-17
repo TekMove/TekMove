@@ -1,0 +1,50 @@
+name: Deploy Public - Tekmove
+
+# Deploy the release website (main branch) to the self hosted runner
+
+on:
+  push:
+    branches:
+      - "main"
+
+jobs:
+    Deploy-public:
+        runs-on: [ self-hosted, linux, x64, public ]
+        environment:
+          name: Deploy-Main-Proxmox
+
+        steps:
+        - name: "Checkout code"
+          uses: actions/checkout@v7
+
+        - name: "Create .env file"
+          run: |
+            cat <<EOF > .env
+            ADMIN_EMAIL=${{ secrets.ADMIN_EMAIL }}
+            ADMIN_PASSWORD=${{secrets.ADMIN_PASSWORD}}
+            POSTGRES_DB=${{secrets.POSTGRES_DB}}
+            POSTGRES_PASSWORD=${{secrets.POSTGRES_PASSWORD}}
+            POSTGRES_USER=${{secrets.POSTGRES_USER}}
+            STUDENT_PASSWORD_SECRET=${{secrets.STUDENT_PASSWORD_SECRET}}
+            LOGIN_RATE_LIMIT_MAX=${{ vars.LOGIN_RATE_LIMIT_MAX }}
+            SCENARIO=${{ vars.SCENARIO }}
+            SEED=${{ vars.SEED }}
+            STUDENT_COUNT=${{ vars.STUDENT_COUNT }}
+            EOF
+
+        - name: "Stop previous container"
+          run: cd /home/lucas/deploy && docker compose down
+          continue-on-error: true
+
+        - name: "Clean docker images"
+          run: cd /home/lucas/deploy && docker system prune -f
+
+        - name: "Remove folder content"
+          run: rm -rf /home/lucas/deploy
+          continue-on-error: true
+
+        - name: "Copy repository"
+          run: mkdir -p /home/lucas/deploy && cp -r . /home/lucas/deploy
+
+        - name: "Run the docker compose stack"
+          run: cd /home/lucas/deploy && docker compose -f docker-compose.yml up -d --build --force-recreate --wait
