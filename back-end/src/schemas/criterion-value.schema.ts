@@ -65,7 +65,7 @@ export const criterionValueParams = z.object({
 export const studentGeneratorParams = z.object({
   count: z.number().min(1).max(10000).default(1000),
   seed: z.number().min(0).default(42),
-  scenario: z.enum(SCENARIO_NAMES).default('BASELINE')
+  scenario: z.enum(SCENARIO_NAMES).default('BASELINE'),
 })
 
 export type CriterionValueInput = z.infer<typeof criterionValueInput>
