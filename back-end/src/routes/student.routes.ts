@@ -9,15 +9,46 @@ import {
   batchUpsertCriterionValuesBody,
   criterionValueParams,
   criterionValueSchema,
+  studentGeneratorParams,
   studentIdParams,
   upsertCriterionValueBody,
 } from '../schemas/criterion-value.schema.js'
 import { studentProfileSchema } from '../schemas/user.schema.js'
+import * as studentService from '../services/student.service.js'
 
 export async function studentRoutes(app: FastifyInstance) {
   protectRoutes(app, 'ADMIN')
 
   const router = app.withTypeProvider<ZodTypeProvider>()
+
+  router.post(
+    '/generate',
+    {
+      schema: {
+        tags: ['students'],
+        summary: 'Générateur d’étudiant: Régénérer tous les étudiants',
+        body: studentGeneratorParams,
+        response: {
+          200: z.object({
+            success: z.boolean(),
+            count: z.number(),
+          }),
+          ...errorResponses(400),
+        },
+      },
+    },
+    async (request, reply) => {
+      const { count, seed, scenario } = request.body
+
+      const result = await studentService.regenerateStudents({
+        seed,
+        count,
+        scenario,
+      })
+
+      return reply.send(result)
+    }
+  )
 
   router.get(
     '/:studentId',
