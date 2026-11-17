@@ -10,7 +10,7 @@ on:
 
 jobs:
     Deploy-public:
-        runs-on: [ self-hosted, linux, x64, public ]
+        runs-on: [ self-hosted, linux, x64, deploy ]
         environment:
           name: Deploy-Main-Proxmox
 
