@@ -56,7 +56,7 @@ function UniversitySources({ university }: { university: ApiUniversity }) {
       {sources.length > 0 ? (
         <ul role="list" className="mt-2 space-y-1">
           {sources.map((source) => (
-            <li key={source.id}>
+            <li key={source.url}>
               <a href={source.url} className="link">
                 {source.title}
               </a>{" "}

@@ -1,26 +1,13 @@
 import Link from "next/link"
 
 import { ChevronDownIcon } from "@/components/ui/icons"
+import { FAQ } from "@/lib/help"
 
 const APP_FEATURES = [
   "Catalogue consultable hors connexion",
   "Vœux synchronisés avec le site",
   "Notification à la publication des résultats",
   "Compatible VoiceOver et tailles de texte dynamiques",
-]
-
-/* TODO : aligner ces réponses sur la documentation des algorithmes (#9, #10, #11). */
-const FAQ = [
-  {
-    question: "Comment est calculé mon score ?",
-    answer:
-      "Votre score combine votre GPA, votre niveau d’anglais et votre vie associative, selon des pondérations publiées avant l’ouverture des vœux. Après la publication, chaque résultat est expliqué critère par critère.",
-  },
-  {
-    question: "Classer un vœu en 5e position réduit-il mes chances ?",
-    answer:
-      "Non. Vos vœux sont étudiés dans l’ordre où vous les avez classés : un vœu n’est examiné que si les précédents n’ont pas pu être satisfaits. Classez-les selon vos vraies préférences.",
-  },
 ]
 
 export function AppAndFaq() {
@@ -41,7 +28,7 @@ export function AppAndFaq() {
       <section id="faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Questions fréquentes</h2>
         <div className="mt-4 space-y-3">
-          {FAQ.map((item) => (
+          {FAQ.slice(0, 3).map((item) => (
             <details key={item.question} className="group rounded-lg border border-border">
               <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-lg px-4 py-3 font-medium [&::-webkit-details-marker]:hidden">
                 {item.question}

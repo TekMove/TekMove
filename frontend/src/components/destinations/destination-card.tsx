@@ -6,7 +6,8 @@ import type { DestinationSummary } from "@/lib/types"
 export function DestinationCard({ destination }: { destination: DestinationSummary }) {
   return (
     <article className="relative h-full overflow-hidden rounded-xl border border-border bg-card break-words">
-      <DestinationPhoto photo={destination.photo} placeholderLabel={destination.city} />
+      {/* Légende d'au moins 3 lignes (unité lh : suit la taille du texte) : les noms des cartes voisines restent alignés */}
+      <DestinationPhoto photo={destination.photo} placeholderLabel={destination.city} captionClassName="min-h-[calc(3lh+1rem)]" />
       <div className="p-4">
         <h3 className="text-lg">
           {/* Lien étendu à toute la carte : un seul lien par carte pour le clavier et les lecteurs d'écran */}

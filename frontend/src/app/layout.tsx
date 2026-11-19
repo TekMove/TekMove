@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { Inter, Montserrat } from "next/font/google"
 
 import "./globals.css"
+import { SessionProvider } from "@/components/auth/session-provider"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { SiteHeader } from "@/components/layout/site-header"
 import { SkipLink } from "@/components/layout/skip-link"
@@ -44,12 +45,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr" className={cn("h-full antialiased", inter.variable, montserrat.variable)}>
       <body className="flex min-h-dvh flex-col">
-        <SkipLink />
-        <SiteHeader />
-        <main id="contenu" tabIndex={-1} className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
+        <SessionProvider>
+          <SkipLink />
+          <SiteHeader />
+          <main id="contenu" tabIndex={-1} className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+        </SessionProvider>
       </body>
     </html>
   )

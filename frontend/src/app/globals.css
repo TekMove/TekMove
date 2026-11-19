@@ -129,6 +129,11 @@
     scroll-padding-top: 5rem; /* un en-tête collant ne doit jamais masquer le focus (WCAG 2.4.11) */
   }
 
+  /* Un fieldset s'élargit par défaut à la largeur de son contenu (min-inline-size: min-content) */
+  fieldset {
+    min-width: 0;
+  }
+
   body {
     @apply bg-background text-foreground;
     font-size: 1rem; /* 16 px minimum, en rem pour respecter le zoom du texte */

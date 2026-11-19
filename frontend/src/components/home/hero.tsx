@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Suspense } from "react"
 
+import { AccountLink } from "@/components/auth/account-link"
 import { WorldDots } from "@/components/home/world-dots"
 import { buttonVariants } from "@/components/ui/button"
 import { InfoIcon } from "@/components/ui/icons"
@@ -26,13 +27,11 @@ export function Hero() {
             Un semestre ailleurs. 100 universités, 6 continents.
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-            Explorez les destinations partenaires, retrouvez vos 5 vœux et consultez votre
-            affectation, expliquée : quel critère, quel poids, quel écart.
+            Explorez les destinations partenaires, classez vos 5 vœux et consultez votre
+            affectation, expliquée vœu par vœu : obtenu, ou pourquoi pas.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/connexion" className={buttonVariants({ size: "lg" })}>
-              Se connecter
-            </Link>
+            <AccountLink size="lg" />
             <Link href="/destinations" className={buttonVariants({ variant: "outline", size: "lg" })}>
               Explorer les destinations
             </Link>
