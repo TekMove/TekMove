@@ -54,8 +54,12 @@ services:
     restart: unless-stopped
     environment:
       - NODE_ENV=production
+      # Lecture des données publiques (universités) par le serveur Next.js. Le navigateur, lui,
+      # appelle /api sur la même origine : nginx (service proxy) le route vers le back-end.
+      - API_URL=http://backend:3000
     networks:
       - frontend
+      - backend
     depends_on:
       - backend
 

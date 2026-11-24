@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import { DestinationPhoto } from "@/components/destinations/destination-photo"
+import { FictionBadge } from "@/components/destinations/fiction-badge"
 import { buttonVariants } from "@/components/ui/button"
 import { formatEuros } from "@/lib/destinations"
 import type { MapDestination } from "@/lib/types"
@@ -8,15 +9,6 @@ import type { MapDestination } from "@/lib/types"
 type DestinationPanelProps = {
   destination: MapDestination | undefined
   onClose: () => void
-}
-
-/* Badge des données fictives : le sens est porté par le texte, pas par la couleur. */
-function FictionBadge() {
-  return (
-    <span className="ml-2 rounded-sm bg-badge-fiction-bg px-1.5 py-0.5 text-xs font-semibold text-badge-fiction-text">
-      Fictif
-    </span>
-  )
 }
 
 export function DestinationPanel({ destination, onClose }: DestinationPanelProps) {

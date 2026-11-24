@@ -1,8 +1,15 @@
 /*
- * Types PROVISOIRES, le temps d'avoir la spec OpenAPI.
- * `Api*` reflète la réponse de GET /api/universities (back-end/src/schemas/university.schema.ts) ;
- * les autres types sont ceux qu'utilisent les composants.
+ * Types des réponses de l'API (back-end/src/schemas/*.schema.ts, voir aussi /docs sur l'API)
+ * et types utilisés par les composants.
  */
+
+/** Utilisateur connecté (GET /api/auth/me) */
+export type SessionUser = {
+  id: string
+  email: string
+  name: string
+  role: "STUDENT" | "ADMIN"
+}
 
 export type Continent =
   | "Europe"
@@ -20,6 +27,8 @@ export type ApiContinent =
   | "SOUTH_AMERICA"
   | "OCEANIA"
 
+export type EnglishTest = "TOEIC" | "IELTS"
+
 export type ApiSourceField = "IDENTITY" | "COORDINATES" | "DESCRIPTION" | "COST_OF_LIVING"
 
 export type ApiPhoto = {
@@ -33,13 +42,13 @@ export type ApiPhoto = {
 }
 
 export type ApiSource = {
-  id: string
   fields: ApiSourceField[]
   title: string
   url: string
   accessedAt: string
 }
 
+/** GET /api/universities */
 export type ApiUniversity = {
   id: string
   name: string
@@ -52,11 +61,73 @@ export type ApiUniversity = {
   language: string
   placesAvailable: number
   minGpa: number
-  requiredEnglishLevelType: "TOEIC" | "IELTS"
+  requiredEnglishLevelType: EnglishTest
   requiredEnglishLevelScore: number | null
+  durationMonths: number
+  periodStart: string
+  periodEnd: string
+  fees: number | null
+  costAccommodation: number | null
+  costFood: number | null
+  costTransport: number | null
   totalMonthlyCost: number | null
   photos?: ApiPhoto[]
-  sources?: ApiSource[]
+  sources?: ApiSource[] | null
+}
+
+/** Résumé d'université inclus dans les vœux et le résultat */
+export type ApiUniversitySummary = Pick<
+  ApiUniversity,
+  "id" | "name" | "city" | "country" | "continent" | "minGpa" | "requiredEnglishLevelType" | "requiredEnglishLevelScore"
+>
+
+/** Critère du moteur de règles (GPA, anglais, vie associative, ou critère ajouté par l'admin) */
+export type ApiCriterion = {
+  id: string
+  enabled: boolean
+  name: string
+  nativeKey: string | null
+  description: string | null
+  dataType: "FLOAT" | "INTEGER" | "BOOLEAN"
+  minValue: number | null
+  maxValue: number | null
+}
+
+/** GET /api/me/profile */
+export type ApiStudentProfile = {
+  id: string
+  user: SessionUser
+  criterionValues: { id: string; criterionId: string; value: number; criterion: ApiCriterion }[]
+}
+
+/** GET /api/me/wishes */
+export type ApiMyWishes = {
+  /** true une fois les résultats publiés : les vœux ne peuvent plus changer */
+  locked: boolean
+  wishes: { id: string; universityId: string; rank: number; university: ApiUniversitySummary }[]
+}
+
+export type ApiWishReason =
+  | "GPA_BELOW_MINIMUM"
+  | "ENGLISH_BELOW_MINIMUM"
+  | "RULE_THRESHOLD_NOT_MET"
+  | "CAPACITY_REACHED"
+  | "TIE_BREAK_LOST"
+  | "FILLED_IN_EARLIER_ROUND"
+
+/** GET /api/me/assignment */
+export type ApiMyAssignment = {
+  status: "NOT_PUBLISHED" | "ASSIGNED" | "UNASSIGNED"
+  publishedAt: string | null
+  score: number | null
+  assignment: { rank: number; university: ApiUniversitySummary } | null
+  wishes: {
+    rank: number
+    university: ApiUniversitySummary
+    outcome: "OBTAINED" | "NOT_OBTAINED" | "NOT_NEEDED"
+    reasons: ApiWishReason[]
+    cutoffScore: number | null
+  }[]
 }
 
 /**
