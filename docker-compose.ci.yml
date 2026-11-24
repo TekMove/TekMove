@@ -1,0 +1,85 @@
+name: tekmove
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tekmove}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tekmove}
+      POSTGRES_DB: ${POSTGRES_DB:-tekmove}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - backend
+
+  backend:
+    image: ghcr.io/tekmove/tekmove-backend:dev
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-tekmove}:${POSTGRES_PASSWORD:-tekmove}@db:5432/${POSTGRES_DB:-tekmove}?schema=public
+      TRUST_PROXY: "true"
+      LOGIN_RATE_LIMIT_MAX: ${LOGIN_RATE_LIMIT_MAX:-10}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      SEED: ${SEED:-42}
+      STUDENT_COUNT: ${STUDENT_COUNT:-1000}
+      SCENARIO: ${SCENARIO:-BASELINE}
+      STUDENT_PASSWORD_SECRET: ${STUDENT_PASSWORD_SECRET:-}
+      APNS_KEY_ID: ${APNS_KEY_ID:-}
+      APNS_TEAM_ID: ${APNS_TEAM_ID:-}
+      APNS_BUNDLE_ID: ${APNS_BUNDLE_ID:-}
+      APNS_PRIVATE_KEY: ${APNS_PRIVATE_KEY:-}
+      APNS_ENVIRONMENT: ${APNS_ENVIRONMENT:-sandbox}
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    networks:
+      - backend
+
+  frontend:
+    image: ghcr.io/tekmove/tekmove-frontend:dev
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - API_URL=http://backend:3000
+    networks:
+      - frontend
+      - backend
+    depends_on:
+      - backend
+
+  proxy:
+    image: nginx:alpine
+    restart: unless-stopped
+    volumes:
+      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template:z
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - backend
+    environment:
+      - API_URL=http://backend:3000
+    networks:
+      - frontend
+      - backend
+
+networks:
+  frontend:
+  backend:
+
+volumes:
+  pgdata:
