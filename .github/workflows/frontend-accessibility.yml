@@ -43,6 +43,12 @@ jobs:
             - name: "Run the docker compose stack"
               run: docker compose -f docker-compose.ci.yml up -d --wait
 
+            - name: Inspect compose services and logs
+              run: |
+                docker compose -f docker-compose.ci.yml ps -a
+                docker compose -f docker-compose.ci.yml logs --no-color --tail=100
+                curl -i -sS --max-time 10 http://localhost/ || true
+
             - name: Run Github Accessibility Scanner
               uses: github/accessibility-scanner@v3
               with:
