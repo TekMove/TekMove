@@ -18,7 +18,7 @@ Le projet se déploie en une seule commande via **Docker Compose**. La stack s'a
 Clonez le dépôt sur votre machine hôte et placez-vous à la racine du projet :
 
 ```bash
-git clone <url-du-depot>
+git clone git@github.com:TekMove/TekMove.git
 cd TekMove
 ```
 

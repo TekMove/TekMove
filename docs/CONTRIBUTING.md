@@ -15,7 +15,6 @@ Ce dépôt regroupe le développement de la partie **Web** de TekMove. Pour l'ap
 
 ```bash
 docker compose up --build
-
 ```
 
 *(Consultez la [documentation de déploiement](./DEPLOYMENT.md) pour connaître les prérequis d'environnement).*
@@ -33,7 +32,6 @@ Les messages de commit doivent respecter le format suivant :
 ```text
 PREFIX: Message concis
 (Description détaillée optionnelle)
-
 ```
 
 **Préfixes autorisés :**
