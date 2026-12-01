@@ -11,4 +11,4 @@ command = "mdbook-mermaid"
 
 [output.html]
 git-repository-url = "https://github.com/TekMove/TekMove"
-additional-js = ["mermaid.min.js", "mermaid-init.js"]
+additional-js = ["mermaid.min.js", "mermaid-init.js", "mermaid-zoom.js"]

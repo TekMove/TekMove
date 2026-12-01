@@ -79,6 +79,11 @@ services:
       - frontend
       - backend
 
+  mdbook:
+    build: ./docs
+    networks:
+      - frontend
+
 networks:
   frontend:
   backend:

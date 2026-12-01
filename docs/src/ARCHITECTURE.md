@@ -13,8 +13,8 @@ flowchart LR
 
     Proxy -- "/ ou routes UI" --> Web["Frontend Next.js (:3000)"]
     Proxy -- "/api, /docs" --> API["Backend Fastify (:3000)"]
+    Proxy -- "/mdbook" --> MDBook["Documentation MDBook (:80)"]
 
-    Web -- "SSR / lecture (API_URL)" --> API
     API -- "Prisma ORM" --> DB[("PostgreSQL 18 (:5432)")]
     API -. "Notifications push" .-> APNS["APNs / Push"]
 
@@ -22,7 +22,7 @@ flowchart LR
 
 Les flux principaux suivent les étapes suivantes :
 
-* **Point d'entrée HTTP et reverse proxy** : le navigateur appelle le reverse proxy Nginx, qui redirige `/api` et `/docs` vers le conteneur backend interne et `/` vers le conteneur frontend, permettant au navigateur d'échanger avec l'API sur la même origine.
+* **Point d'entrée HTTP et reverse proxy** : le navigateur appelle le reverse proxy Nginx, qui redirige `/api` et `/docs` vers le conteneur backend interne `/mdbook` vers le conteneur de la documentation projet et `/` vers le conteneur frontend, permettant au navigateur d'échanger avec l'API sur la même origine.
 
 * **Rendu et accès aux données** : le frontend Next.js peut lire les données publiques côté serveur, tandis que le backend Fastify persiste et interroge PostgreSQL via Prisma.
 
