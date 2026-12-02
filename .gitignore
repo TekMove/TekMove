@@ -1,3 +1,7 @@
+# Editors
+.idea/
+.vscode/
+
 # Logs
 logs
 *.log
@@ -147,3 +151,6 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+docs/book
+

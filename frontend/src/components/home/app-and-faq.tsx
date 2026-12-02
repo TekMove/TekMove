@@ -1,0 +1,49 @@
+import Link from "next/link"
+
+import { ChevronDownIcon } from "@/components/ui/icons"
+import { FAQ } from "@/lib/help"
+
+const APP_FEATURES = [
+  "Catalogue consultable hors connexion",
+  "Vœux synchronisés avec le site",
+  "Notification à la publication des résultats",
+  "Compatible VoiceOver et tailles de texte dynamiques",
+]
+
+export function AppAndFaq() {
+  return (
+    <div className="mx-auto grid grid-cols-1 max-w-6xl gap-10 px-4 py-14 lg:grid-cols-2">
+      <section aria-labelledby="app-title" className="self-start rounded-xl bg-surface p-6">
+        <h2 id="app-title">L’application iOS</h2>
+        <ul className="mt-4 list-disc space-y-2 pl-5">
+          {APP_FEATURES.map((feature) => (
+            <li key={feature}>{feature}</li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm text-subtle">
+          Disponible en démonstration sur simulateur, non publiée sur l’App Store.
+        </p>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions fréquentes</h2>
+        <div className="mt-4 space-y-3">
+          {FAQ.slice(0, 3).map((item) => (
+            <details key={item.question} className="group rounded-lg border border-border">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-lg px-4 py-3 font-medium [&::-webkit-details-marker]:hidden">
+                {item.question}
+                <ChevronDownIcon className="size-5 shrink-0 transition-transform group-open:rotate-180" />
+              </summary>
+              <p className="px-4 pb-4 text-muted-foreground">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+        <p className="mt-4">
+          <Link href="/aide" className="link font-medium">
+            Toute l’aide et le glossaire
+          </Link>
+        </p>
+      </section>
+    </div>
+  )
+}

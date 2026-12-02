@@ -1,0 +1,65 @@
+name: Frontend Accessibility Check
+
+on:
+  push:
+    branches:
+      - main
+      - 70-ci-check-accessibilité-wcag
+
+jobs:
+  accessibility_scanner:
+    runs-on: ubuntu-latest
+    environment:
+      name: Deploy-Main-Proxmox
+    steps:
+      - name: Setup Docker
+        uses: docker/setup-docker-action@v5.5.0
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: "Create .env file"
+        run: |
+          cat <<EOF > .env
+          ADMIN_EMAIL=${{ secrets.ADMIN_EMAIL }}
+          ADMIN_PASSWORD=${{secrets.ADMIN_PASSWORD}}
+          POSTGRES_DB=${{secrets.POSTGRES_DB}}
+          POSTGRES_PASSWORD=${{secrets.POSTGRES_PASSWORD}}
+          POSTGRES_USER=${{secrets.POSTGRES_USER}}
+          STUDENT_PASSWORD_SECRET=${{secrets.STUDENT_PASSWORD_SECRET}}
+          LOGIN_RATE_LIMIT_MAX=${{ vars.LOGIN_RATE_LIMIT_MAX }}
+          SCENARIO=${{ vars.SCENARIO }}
+          SEED=${{ vars.SEED }}
+          STUDENT_COUNT=${{ vars.STUDENT_COUNT }}
+          EOF
+
+      - name: "Run the docker compose stack"
+        run: docker compose -f docker-compose.ci.yml up -d --wait
+
+      - name: Inspect compose services and logs
+        run: |
+          docker compose -f docker-compose.ci.yml ps -a
+          docker compose -f docker-compose.ci.yml logs --no-color --tail=100
+          curl -i -sS --max-time 10 http://localhost/ || true
+
+      - name: Run Github Accessibility Scanner
+        uses: github/accessibility-scanner@v3
+        with:
+          repository: TekMove/TekMove
+          token: ${{ secrets.GH_TOKEN }}
+          cache_key: cached_results-tekmove.json
+          skip_copilot_assignment: true
+          include_screenshots: true
+          file_best_practice_issues: false
+          file_experimental_issues: false
+          dry_run: false
+          open_grouped_issues: true
+          group_by: rule
+          url_configs: '[{"url":"http://localhost","waitForSelectors":["main"]},{"url":"http://localhost/destinations","waitForSelectors":["main"]},{"url":"http://localhost/sources","waitForSelectors":["main"]},{"url":"http://localhost/destinations/sorbonne-universite","waitForSelectors":["main"]},{"url":"http://localhost/aide","waitForSelectors":["main"]},{"url":"http://localhost/accessibilite","waitForSelectors":["main"]}]'
