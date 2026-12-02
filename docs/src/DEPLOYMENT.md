@@ -9,6 +9,7 @@ Le projet se déploie en une seule commande via **Docker Compose**. La stack s'a
 * **Base de données (`db`)** : PostgreSQL 18 (Alpine)
 * **Backend (`backend`)** : API développée avec Fastify, Zod et Prisma
 * **Frontend (`frontend`)** : Application web Next.js
+* **MdBook (`mdbook`)**: Contient la documentation projet au format markdown dans un serveur apache httpd.
 * **Reverse Proxy (`proxy`)** : Serveur Nginx préconfiguré pour centraliser les accès, sécuriser les échanges et faciliter la mise en production
 
 ## Procédure de déploiement
@@ -87,6 +88,7 @@ Une fois les conteneurs démarrés, l'application est accessible via le reverse 
 * **Application Web (Frontend)** : `http://localhost` (port `80`)
 * **API Backend** : `http://localhost/api` (redirigé par Nginx vers le conteneur `backend`)
 * **Documentation Swagger** : `http://localhost:3000/docs` (ou via `/docs`)
+* **Documentation Markdown**: via `/mdbook`
 
 ### Récapitulatif de l'infrastructure Docker
 
