@@ -1,6 +1,18 @@
 import { describe, expect, it } from "vitest"
 
-import { countryLabel, englishTier, formatEuros, licenseUrl, slugify } from "@/lib/destinations"
+import {
+  countryLabel,
+  englishLevelLabel,
+  englishTier,
+  formatEuros,
+  languageLabel,
+  licenseUrl,
+  slugify,
+  toDestinationSummary,
+  toMapDestination,
+  toPhoto,
+} from "@/lib/destinations"
+import { university } from "@/test/fixtures"
 
 describe("englishTier", () => {
   it("place chaque exigence dans le palier commun IELTS / TOEIC", () => {
@@ -39,5 +51,53 @@ describe("libellés", () => {
 
   it("formate les euros avec une espace insécable visible", () => {
     expect(formatEuros(1191)).toBe("1 191 €")
+  })
+})
+
+describe("conversions de l'API", () => {
+  it("traduit les langues, et garde un code inconnu", () => {
+    expect(languageLabel("PT")).toBe("Portugais")
+    expect(languageLabel("JA")).toBe("JA")
+  })
+
+  it("décrit le niveau d'anglais exigé", () => {
+    expect(englishLevelLabel("IELTS", 6.5)).toBe("IELTS 6,5")
+    expect(englishLevelLabel("TOEIC", null)).toBe("Non exigé")
+    expect(englishTier("TOEIC", 600)).toBe(0)
+  })
+
+  it("lie les licences particulières", () => {
+    expect(licenseUrl("CC0")).toContain("publicdomain/zero")
+    expect(licenseUrl("FAL")).toContain("artlibre")
+    expect(licenseUrl("KOGL Type 1")).toContain("kogl")
+  })
+
+  it("convertit une photo, avec des valeurs par défaut pour les crédits manquants", () => {
+    expect(toPhoto({ id: "p", url: "https://x/a.jpg", alt: "Campus" })).toEqual({
+      src: "https://x/a.jpg?width=960",
+      alt: "Campus",
+      author: "Auteur inconnu",
+      license: "Licence non précisée",
+      licenseUrl: undefined,
+      sourceUrl: "https://x/a.jpg",
+      sourceName: "Wikimedia Commons",
+    })
+  })
+
+  it("prépare une destination pour la carte et pour les cartes de l'accueil", () => {
+    const tokyo = university()
+    expect(toMapDestination(tokyo)).toMatchObject({
+      slug: "university-of-tokyo",
+      country: "Japon",
+      continent: "Asie",
+      language: "Anglais",
+      englishLevel: "IELTS 6,5",
+      englishTier: 3,
+      monthlyCost: 1050,
+      photo: { author: "Jane Doe", license: "CC BY-SA 4.0" },
+    })
+    expect(toMapDestination(university({ photos: undefined })).photo).toBeUndefined()
+    expect(toDestinationSummary(tokyo)).toMatchObject({ slug: "university-of-tokyo", continent: "Asie", photo: { alt: "Campus de Hongo" } })
+    expect(toDestinationSummary(university({ photos: [] })).photo).toBeUndefined()
   })
 })

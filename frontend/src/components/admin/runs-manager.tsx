@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { useId, useState } from "react"
 
 import { buttonVariants } from "@/components/ui/button"
+import { TrashIcon } from "@/components/ui/icons"
 import { CONTROL, ERROR, HINT, LABEL } from "@/components/ui/form"
 import { ErrorState, LoadingState } from "@/components/ui/status"
 import { ALGORITHM_DESCRIPTIONS, ALGORITHM_LABELS, formatDateTime, formatNumber, formatPercent } from "@/lib/admin"
@@ -159,8 +160,9 @@ export function RunsManager() {
                                     return "Simulation supprimée."
                                   })
                               }}
-                              className={buttonVariants({ variant: "ghost", size: "sm" })}
+                              className={buttonVariants({ variant: "destructive", size: "sm" })}
                             >
+                              <TrashIcon />
                               Supprimer<span className="sr-only"> : {runLabel(run)}</span>
                             </button>
                           )}

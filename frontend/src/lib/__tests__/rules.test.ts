@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import type { ApiRuleConfiguration } from "@/lib/admin-types"
-import { toBody, toForm } from "@/lib/rules"
+import { summarize, toBody, toForm } from "@/lib/rules"
 import type { ApiCriterion } from "@/lib/types"
 
 const criterion = (id: string, name: string, nativeKey: string | null = null): ApiCriterion => ({
@@ -74,5 +74,58 @@ describe("toForm", () => {
     expect(form.weights.find((w) => w.criterionId === "gpa")).toMatchObject({ used: true, weight: "5" })
     expect(form.weights.find((w) => w.criterionId === "abs")?.used).toBe(false)
     expect(form.ties).toHaveLength(1)
+  })
+})
+
+describe("toBody : seuils et bonus", () => {
+  const base = () => {
+    const form = toForm(criteria)
+    form.name = "Mérite"
+    form.weights[0] = { ...form.weights[0], used: true }
+    return form
+  }
+
+  it("refuse des seuils qui ne sont pas des nombres", () => {
+    const form = base()
+    form.weights[0] = { ...form.weights[0], max: "beaucoup" }
+    expect(toBody(form).errors["threshold-gpa"]).toMatch(/doivent être des nombres/)
+  })
+
+  it.each([
+    [{ criterionId: "", threshold: "4", points: "1" }, /Choisissez le critère/],
+    [{ criterionId: "gpa", threshold: "", points: "1" }, /Saisissez le seuil/],
+    [{ criterionId: "gpa", threshold: "x", points: "1" }, /Saisissez le seuil/],
+    [{ criterionId: "gpa", threshold: "4", points: "0" }, /nombre positif/],
+    [{ criterionId: "gpa", threshold: "4", points: "10000" }, /nombre positif/],
+    [{ criterionId: "gpa", threshold: "4", points: "" }, /nombre positif/],
+  ])("valide chaque bonus (%o)", (bonus, message) => {
+    const form = base()
+    form.bonuses = [{ key: "b", operator: "GTE", ...bonus }]
+    expect(toBody(form).errors["bonus-b"]).toMatch(message)
+  })
+
+  it("refuse un départage sans critère", () => {
+    const form = base()
+    form.ties = [{ key: "t", criterionId: "", direction: "DESC" }]
+    expect(toBody(form).errors["tie-t"]).toMatch(/Choisissez le critère de départage/)
+  })
+
+  it("omet une description vide", () => {
+    expect(toBody(base()).body?.description).toBeUndefined()
+  })
+})
+
+describe("summarize", () => {
+  it("écrit « point » au singulier et signale un critère supprimé", () => {
+    const config: ApiRuleConfiguration = {
+      id: "r", lineageId: "r", name: "R", description: null, version: 1, isHistorical: false,
+      criterionWeights: [{ criterionId: "inconnu", weight: 2, minThreshold: 1, maxThreshold: 3, isPenalty: false }],
+      bonuses: [{ criterionId: "gpa", operator: "GTE", threshold: 3, points: 1 }],
+      tieBreakers: [],
+      createdAt: "", updatedAt: "",
+    }
+    const summary = summarize(config, criteria)
+    expect(summary.weights).toEqual(["Critère supprimé : poids 2, seuil minimum 1 et maximum 3"])
+    expect(summary.bonuses).toEqual(["GPA (moyenne sur 4) supérieur ou égal à 3 : +1 point"])
   })
 })
