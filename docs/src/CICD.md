@@ -80,3 +80,4 @@
 *   **Préparation Environnement :** Création d'un fichier `.env` contenant les configurations requises pour l'analyse.
 *   **Déploiement de Test :** Lancement des services via `docker compose` pour accéder à l'application en cours de test.
 *   **Analyse WCAG :** Exécution de l'action `github/accessibility-scanner`. Cette action analyse les URL spécifiées (pages clés comme `/`, `/destinations`, etc.) et ouvre automatiquement des issues liées aux problèmes identifiés, assurant ainsi une boucle de rétroaction rapide pour le développement.
+*   **Suivi :** Les résultats du scanner sont repris, avec les tests manuels, dans l'[Audit d'accessibilité](./ACCESSIBILITY_AUDIT.md).

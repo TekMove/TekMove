@@ -10,18 +10,21 @@ export const metadata: Metadata = {
 
 /*
  * Déclaration d'accessibilité (sujet, bloc 03-A), sur le modèle de la déclaration RGAA.
- * À METTRE À JOUR après chaque audit : date, résultats, limites et actions.
+ * À METTRE À JOUR quand les contrôles changent : date, résultats et limites.
  */
-const LAST_UPDATE = "17 novembre 2026"
+const LAST_UPDATE = "7 décembre 2026"
 
-const AUTOMATED_PAGES = [
+/* Compte rendu détaillé de l'audit, dans la documentation mdbook (docs/src/ACCESSIBILITY_AUDIT.md) */
+const AUDIT_REPORT_URL = "/mdbook/ACCESSIBILITY_AUDIT.html"
+
+/* Pages analysées à chaque mise en production par le scanner de l'intégration continue */
+const CI_SCANNED_PAGES = [
   "Accueil",
-  "Destinations (carte et liste)",
+  "Destinations",
   "Fiche d’une université",
   "Sources des données",
-  "Connexion",
-  "Espace étudiant : profil, vœux, résultat",
-  "Espace administration : tableau de bord, règles, critères, simulations, comparaison, étudiants",
+  "Aide et glossaire",
+  "Déclaration d’accessibilité",
 ]
 
 export default function AccessibilityPage() {
@@ -42,7 +45,6 @@ export default function AccessibilityPage() {
           <li><a href="#resultats" className="link">Résultats des tests</a></li>
           <li><a href="#fonctionnalites" className="link">Fonctionnalités d’accessibilité</a></li>
           <li><a href="#limites" className="link">Limites connues</a></li>
-          <li><a href="#actions" className="link">Actions prévues</a></li>
           <li><a href="#contact" className="link">Signaler un problème</a></li>
         </ol>
       </nav>
@@ -56,31 +58,39 @@ export default function AccessibilityPage() {
           <a href="https://accessibilite.numerique.gouv.fr/" className="link">RGAA</a>.
         </p>
         <p className="mt-4 rounded-lg border-2 border-navy p-4">
-          La plateforme web est <strong>partiellement conforme</strong> : les tests automatiques ne relèvent
-          aucune non-conformité, mais l’audit manuel complet (parcours au clavier et au lecteur d’écran)
-          n’a pas encore été réalisé. L’application mobile n’a pas encore été évaluée.
+          La plateforme est <strong>partiellement conforme</strong> : sa conformité est vérifiée par des
+          contrôles automatiques, mais aucun audit manuel au clavier et au lecteur d’écran n’a été réalisé,
+          ni sur le site, ni sur l’application iOS.
         </p>
       </section>
 
       <section aria-labelledby="resultats" className="mt-10">
         <h2 id="resultats">Résultats des tests</h2>
-        <h3 className="mt-6">Tests automatiques</h3>
+        <p className="mt-4">
+          Le détail de ces contrôles est dans le{" "}
+          <a href={AUDIT_REPORT_URL} className="link">compte rendu d’audit d’accessibilité</a>.
+        </p>
+        <h3 className="mt-6">Analyse des pages</h3>
         <p className="mt-2">
-          Outil : <a href="https://github.com/dequelabs/axe-core" className="link">axe-core</a> (règles WCAG 2.0, 2.1 et 2.2, niveaux A et AA),
-          lancé dans un navigateur Chromium. Résultat : <strong>aucune violation</strong> sur les pages suivantes :
+          À chaque mise en production, le{" "}
+          <a href="https://github.com/github/accessibility-scanner" className="link" lang="en">GitHub Accessibility Scanner</a>{" "}
+          (moteur axe-core, règles WCAG) analyse les pages publiques suivantes et ouvre un ticket pour
+          chaque règle non respectée :
         </p>
         <ul className="mt-2 list-disc space-y-1 pl-5">
-          {AUTOMATED_PAGES.map((page) => <li key={page}>{page}</li>)}
+          {CI_SCANNED_PAGES.map((page) => <li key={page}>{page}</li>)}
         </ul>
-        <p className="mt-4">
-          Contrôles complémentaires sur ces pages : aucune perte de contenu ni défilement horizontal à
-          360 px de large, au zoom de 200 % et avec le texte seul agrandi à 200 % ; contrastes des couleurs
-          de la charte vérifiés (34 paires conformes, texte courant au moins 4,5:1).
-        </p>
-        <h3 className="mt-6">Tests manuels</h3>
+        <h3 className="mt-6">Contrastes</h3>
         <p className="mt-2">
-          À réaliser : parcours complet au clavier seul, puis au lecteur d’écran (NVDA avec Firefox sous
-          Windows, VoiceOver avec Safari sous macOS et iOS), sur le web et sur l’application mobile.
+          À chaque modification du code, un script vérifie les contrastes des couleurs de la charte :
+          34 paires conformes, texte courant au moins 4,5:1, composants d’interface au moins 3:1.
+        </p>
+        <h3 className="mt-6">Tests des composants</h3>
+        <p className="mt-2">
+          À chaque modification du code, les tests de l’interface trouvent les éléments par leur rôle et
+          leur nom accessible, comme un lecteur d’écran. Ils vérifient aussi le lien d’évitement, les
+          erreurs de formulaire reliées à leur champ, le placement du focus et l’utilisation de la carte
+          au clavier.
         </p>
       </section>
 
@@ -125,18 +135,11 @@ export default function AccessibilityPage() {
             <strong>Confirmations :</strong> certaines actions de l’administration (supprimer, publier)
             utilisent la boîte de confirmation native du navigateur.
           </li>
-          <li><strong>Application mobile :</strong> pas encore évaluée.</li>
+          <li>
+            <strong>Pages connectées :</strong> l’analyse des pages ne couvre pas la connexion ni les espaces
+            étudiant et administration ; leurs composants sont couverts par les tests de l’interface.
+          </li>
         </ul>
-      </section>
-
-      <section aria-labelledby="actions" className="mt-10">
-        <h2 id="actions">Actions prévues</h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5">
-          <li>Audit manuel au clavier et au lecteur d’écran (NVDA, VoiceOver) de toutes les pages du web.</li>
-          <li>Audit complémentaire avec Lighthouse et WAVE, et intégration des tests axe à l’intégration continue.</li>
-          <li>Audit de l’application mobile : VoiceOver, tailles de texte dynamiques, zones tactiles de 44 pt.</li>
-          <li>Mise à jour de cette déclaration avec les résultats et le taux de conformité.</li>
-        </ol>
       </section>
 
       <section aria-labelledby="contact" className="mt-10">
