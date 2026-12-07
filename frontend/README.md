@@ -31,12 +31,26 @@ dans Docker, c’est nginx qui le fait.
 |---|---|
 | `npm run dev` | Serveur de développement |
 | `npm run build` / `npm start` | Build et serveur de production |
-| `npm test` | Tests unitaires (Vitest), fichiers `src/**/__tests__/*.test.ts` |
+| `npm test` | Tests de la logique et des composants (Vitest, Testing Library, jsdom), fichiers `src/**/__tests__/*.test.{ts,tsx}` |
+| `npm run test:coverage` | Mêmes tests avec le rapport de couverture dans `coverage/` ; échoue sous 95 % (instructions, branches, fonctions ou lignes) |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Vérification TypeScript |
 | `npm run check:contrast` | Contrastes WCAG 2.2 AA des couleurs de la charte |
 
 Lancer un seul fichier de test : `npx vitest run src/lib/__tests__/filters.test.ts`.
+
+### Écrire un test
+
+Les outils partagés sont dans [src/test/](src/test/) :
+
+- [setup.ts](src/test/setup.ts) : matchers `jest-dom`, faux routeur `next/navigation` et nettoyage entre les tests ;
+- [api.ts](src/test/api.ts) : `mockApi({ "GET /rules": [...] })` simule le back-end (`httpError()`, `noContent()`, `networkError()`, `deferred()`, `sequence()`) et `api.calls("POST /rules")` donne les corps envoyés ;
+- [fixtures.ts](src/test/fixtures.ts) : données de test (universités, critères, règles, simulations…) ;
+- [render.tsx](src/test/render.tsx) : `renderWithSession()` pour un composant qui lit la session, `renderServer()` pour un composant serveur asynchrone ;
+- [navigation.ts](src/test/navigation.ts) : `setLocation("/etudiant/voeux", "ajout=1")` et le faux `router` ;
+- [leaflet.ts](src/test/leaflet.ts) : faux Leaflet pour la carte (jsdom ne fait aucune mise en page).
+
+Les tests interrogent la page comme un utilisateur ou un lecteur d'écran (rôles, noms et descriptions accessibles), ce qui vérifie aussi les libellés et les messages d'erreur reliés aux champs.
 
 ## Où se trouve quoi
 

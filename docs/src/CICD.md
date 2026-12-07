@@ -62,7 +62,7 @@
 *   **Validation Qualité :**
     *   Exécution du linting (`npm run lint`).
     *   Vérification des types (`npm run typecheck`).
-    *   Exécution des tests unitaires (`npm test`).
+    *   Exécution des tests de la logique et des composants avec mesure de couverture (`npm run test:coverage`) : le job échoue si la couverture passe sous 95 %. Le rapport HTML est publié en artefact du pipeline (`frontend-coverage`).
 *   **Vérification Stylistique :** Exécution de la vérification du contraste des couleurs selon les critères WCAG 2.2 AA (`npm run check:contrast`).
 *   **Build :** Compilation du projet frontend pour générer les assets de production.
 
