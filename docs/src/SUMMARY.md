@@ -1,6 +1,7 @@
 # Summary
 - [Guide Etudiant](./USER_GUIDE.md)
 - [Architecture](./ARCHITECTURE.md)
+- [Guide Administrateur](./ADMIN_GUIDE.md)
 - [Deployment](./DEPLOYMENT.md)
 - [Contributing](./CONTRIBUTING.md)
 - [Sources](./SOURCES.md)
