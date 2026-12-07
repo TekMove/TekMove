@@ -1,5 +1,5 @@
 # Summary
-
+- [Guide Etudiant](./USER_GUIDE.md)
 - [Architecture](./ARCHITECTURE.md)
 - [Deployment](./DEPLOYMENT.md)
 - [Contributing](./CONTRIBUTING.md)
