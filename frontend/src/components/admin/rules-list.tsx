@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useState } from "react"
 
 import { buttonVariants } from "@/components/ui/button"
+import { TrashIcon } from "@/components/ui/icons"
 import { ErrorState, LoadingState } from "@/components/ui/status"
 import { formatDateTime } from "@/lib/admin"
 import type { ApiRuleConfiguration } from "@/lib/admin-types"
@@ -119,7 +120,8 @@ function RuleCard({ config, criteria, onDelete }: { config: ApiRuleConfiguration
         <button type="button" aria-expanded={showVersions} onClick={() => setShowVersions((v) => !v)} className={buttonVariants({ variant: "outline", size: "sm" })}>
           {showVersions ? "Masquer l’historique" : "Historique des versions"}<span className="sr-only"> de {config.name}</span>
         </button>
-        <button type="button" onClick={onDelete} className={buttonVariants({ variant: "ghost", size: "sm" })}>
+        <button type="button" onClick={onDelete} className={buttonVariants({ variant: "destructive", size: "sm" })}>
+          <TrashIcon />
           Supprimer<span className="sr-only"> {config.name}</span>
         </button>
       </div>

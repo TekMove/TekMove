@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { EMPTY_FILTERS, filterDestinations } from "@/lib/filters"
+import { countActiveFilters, distinctValues, EMPTY_FILTERS, filterDestinations } from "@/lib/filters"
 import type { MapDestination } from "@/lib/types"
 
 const destination = (overrides: Partial<MapDestination>): MapDestination => ({
@@ -42,5 +42,20 @@ describe("filterDestinations", () => {
   it("écarte une destination sans coût connu quand un budget est fixé", () => {
     const unknown = destination({ slug: "u", monthlyCost: null })
     expect(filterDestinations([unknown], { ...EMPTY_FILTERS, maxMonthlyCost: 5000 })).toEqual([])
+  })
+})
+
+describe("outils des filtres", () => {
+  it("filtre par pays", () => {
+    expect(filterDestinations(all, { ...EMPTY_FILTERS, country: "Japon" })).toEqual([tokyo])
+  })
+
+  it("compte les filtres actifs", () => {
+    expect(countActiveFilters(EMPTY_FILTERS)).toBe(0)
+    expect(countActiveFilters({ ...EMPTY_FILTERS, search: "a", maxEnglishTier: 2 })).toBe(2)
+  })
+
+  it("dédoublonne et trie à la française", () => {
+    expect(distinctValues(["Océanie", "Afrique", "Europe", "Afrique"])).toEqual(["Afrique", "Europe", "Océanie"])
   })
 })

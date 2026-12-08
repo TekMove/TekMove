@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react"
 
 import { buttonVariants } from "@/components/ui/button"
+import { TrashIcon } from "@/components/ui/icons"
 import { CONTROL, ERROR, HINT, LABEL } from "@/components/ui/form"
 import { ErrorState, LoadingState } from "@/components/ui/status"
 import { DATA_TYPE_LABELS, formatNumber } from "@/lib/admin"
@@ -115,8 +116,9 @@ export function CriteriaManager() {
                               if (window.confirm(`Supprimer le critère « ${criterion.name} » et toutes ses valeurs ?`))
                                 void act(`${criterion.name} : supprimé.`, () => apiFetch(`/criteria/${criterion.id}`, { method: "DELETE" }))
                             }}
-                            className={buttonVariants({ variant: "ghost", size: "sm" })}
+                            className={buttonVariants({ variant: "destructive", size: "sm" })}
                           >
+                            <TrashIcon />
                             Supprimer<span className="sr-only"> {criterion.name}</span>
                           </button>
                         )}

@@ -18,6 +18,7 @@ const DATA_NATURE = [
   { rubric: "Photos", content: "Campus et ville, sous licence libre, avec auteur et licence", nature: "Réel, crédité" },
   { rubric: "Descriptif", content: "Présentation, domaines, langue d’enseignement, vie locale", nature: "Réel, rédigé par l’équipe à partir de sources" },
   { rubric: "Coût de la vie", content: "Logement, alimentation, transport, estimation mensuelle", nature: "Estimation réelle, sourcée" },
+  { rubric: "Modules proposés", content: "Intitulé, code, description et crédits ECTS des modules ouverts aux étudiants en échange", nature: "Fictif" },
   { rubric: "Conditions d’accès", content: "Nombre de places, GPA minimum, niveau d’anglais minimum", nature: "Fictif" },
   { rubric: "Infos pratiques", content: "Durée du séjour, période, frais éventuels", nature: "Fictif" },
 ]
@@ -141,7 +142,7 @@ export default function SourcesPage() {
 
       <section aria-labelledby="reel-fictif" className="mt-12">
         <h2 id="reel-fictif">Ce qui est réel, ce qui est fictif</h2>
-        <div className="mt-6 overflow-x-auto">
+        <div className="relative mt-6 overflow-x-auto" role="region" tabIndex={0} aria-labelledby="reel-fictif">
           <table className="w-full min-w-[36rem] border-collapse text-left">
             <caption className="sr-only">Nature des données de chaque rubrique d’une fiche université</caption>
             <thead>
@@ -166,6 +167,9 @@ export default function SourcesPage() {
           <li>
             Les données fictives restent cohérentes : une université très sélective a peu de places
             et des seuils élevés.
+          </li>
+          <li>
+            Les modules proposés sont inventés : ils ne reprennent pas le catalogue réel des universités.
           </li>
           <li>
             Les 1000 étudiants sont générés automatiquement : aucune donnée personnelle réelle n’est

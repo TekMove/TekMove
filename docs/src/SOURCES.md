@@ -1,6 +1,6 @@
-# Données
+# Sources des données
 
-Ce document décrit le jeu de données des 100 universités partenaires : d'où viennent les données, ce qui est réel ou fictif, comment elles sont structurées et comment les modifier.
+Ce document décrit le jeu de données des 100 universités partenaires : d'où viennent les données, ce qui est réel ou fictif, comment elles sont structurées et comment les modifier. Il reprend et détaille la page **Sources des données** du site (`/sources`, [`frontend/src/app/sources/page.tsx`](https://github.com/TekMove/TekMove/blob/main/frontend/src/app/sources/page.tsx)), qui affiche en plus les sources et crédits photo de chaque université.
 
 > **Projet pédagogique : partenariats fictifs.** Les universités sont réelles, les accords d'échange ne le sont pas. L'école ECCSYS est fictive.
 
@@ -8,10 +8,10 @@ Ce document décrit le jeu de données des 100 universités partenaires : d'où 
 
 | Fichier | Rôle |
 |---|---|
-| [`back-end/universities.json`](../back-end/universities.json) | Jeu de données : les 100 universités, leurs photos et leurs sources |
-| [`back-end/universities-schema.json`](../back-end/universities-schema.json) | Schéma JSON (draft-07) qui valide le fichier ci-dessus, aussi utilisé par l'éditeur via `$schema` |
+| [`back-end/universities.json`](https://github.com/TekMove/TekMove/blob/main/back-end/universities.json) | Jeu de données : les 100 universités, leurs photos et leurs sources |
+| [`back-end/universities-schema.json`](https://github.com/TekMove/TekMove/blob/main/back-end/universities-schema.json) | Schéma JSON (draft-07) qui valide le fichier ci-dessus, aussi utilisé par l'éditeur via `$schema` |
 
-Le back-end charge ce fichier en base au premier démarrage (base vide), et le site lit les universités par l'API (`GET /api/universities`, voir [`frontend/src/lib/api.ts`](../frontend/src/lib/api.ts)). Chaque université a sa fiche complète (`/destinations/<nom>`), et toutes les sources sont regroupées sur la page **Sources des données** (`/sources`).
+Le back-end charge ce fichier en base au premier démarrage (base vide), et le site lit les universités par l'API (`GET /api/universities`, voir [`frontend/src/lib/api.ts`](https://github.com/TekMove/TekMove/blob/main/frontend/src/lib/api.ts)). Chaque université a sa fiche complète (`/destinations/<nom>`), et toutes les sources sont regroupées sur la page **Sources des données** (`/sources`).
 
 ## Réel ou fictif
 
@@ -25,6 +25,7 @@ Le découpage suit la fiche université du sujet.
 | Coût de la vie | `costAccommodation`, `costFood`, `costTransport`, `totalMonthlyCost` | Estimation réelle, en euros | Livingcost |
 | Conditions d'accès | `placesAvailable`, `minGpa`, `requiredEnglishLevelType`, `requiredEnglishLevelScore` | **Fictif** cohérent | Aucune |
 | Infos pratiques | `durationMonths`, `periodStart`, `periodEnd`, `fees` | **Fictif** cohérent | Aucune |
+| Modules proposés | `modules[]` (`name`, `code`, `description`, `ECTS`) | **Fictif** | Aucune |
 
 Les étudiants sont tous générés : aucune donnée personnelle réelle n'est utilisée.
 
@@ -38,6 +39,7 @@ Les étudiants sont tous générés : aucune donnée personnelle réelle n'est u
 | [Banque centrale européenne](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.fr.html) | Taux de change USD → EUR | Taux de référence du 5 novembre 2026 : 1 € = 1,1224 $ | Données publiques |
 | [Wikimedia Commons](https://commons.wikimedia.org/) | Photos du campus et de la ville | Une page `File:` par photo | Licence propre à chaque photo (CC BY, CC BY-SA, CC0, domaine public, Licence Art Libre, KOGL) |
 | [Natural Earth](https://www.naturalearthdata.com/) | Carte du monde en points de l'accueil | Terres émergées | Domaine public |
+| [Leaflet](https://leafletjs.com/) | Bibliothèque d'affichage de la carte interactive | Paquets npm `leaflet` et `leaflet.markercluster` | BSD-2-Clause (Leaflet), MIT (leaflet.markercluster) |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Fond de la carte interactive de la page `/destinations` | Tuiles standard (`tile.openstreetmap.org`), affichées avec la bibliothèque Leaflet | Données ODbL, attribution « © contributeurs OpenStreetMap » affichée sur la carte ; [politique d'usage des tuiles](https://operations.osmfoundation.org/policies/tiles/) à respecter (usage modéré) |
 
 Toutes les sources ont été consultées le 5 novembre 2026. Chaque fiche université liste les siennes dans `sources`, et la page `/sources` du site les affiche.
@@ -112,9 +114,13 @@ Les données fictives suivent des règles fixes, pour qu'une université très s
 - **Durée :** `durationMonths` est le nombre de mois entre `periodStart` et `periodEnd`, arrondi.
 - **GPA minimum, type de test d'anglais, période et frais :** valeurs fixées par l'équipe.
 
+### Modules proposés
+
+Les modules sont **inventés** : ils ne reprennent pas le catalogue réel des universités. Chaque université propose 4 à 6 modules d'informatique (cybersécurité, développement full stack, développement mobile, intelligence artificielle…), de 3 à 6 crédits ECTS chacun, et deux universités n'ont jamais les mêmes modules. Sur le site, ils sont dans la rubrique « Modules proposés » de la fiche, marquée « Fictif ».
+
 ### Usage de l'IA
 
-Les descriptifs, les textes alternatifs et la collecte des sources ont été préparés avec un assistant IA, puis relus. Toute donnée réelle est rattachée à une source dans `sources` ou `photos[].credit`.
+Les descriptifs, les textes alternatifs, la collecte des sources et les modules ont été préparés avec un assistant IA, puis relus. Toute donnée réelle est rattachée à une source dans `sources` ou `photos[].credit`.
 
 ## Structure d'une université
 
@@ -141,6 +147,7 @@ Les descriptifs, les textes alternatifs et la collecte des sources ont été pr�
   "costTransport": 68.0,
   "totalMonthlyCost": 1191.0,
   "photos": [ /* campus, puis ville : voir « Photos » */ ],
+  "modules": [ /* fictifs : voir « Modules » */ ],
   "sources": [ /* voir « Sources » */ ]
 }
 ```
@@ -168,6 +175,26 @@ Les descriptifs, les textes alternatifs et la collecte des sources ont été pr�
 | `credit` | Non | Page `File:` de Commons, qui fait foi pour l'auteur et la licence |
 
 Le front transforme `license` en lien vers le texte de la licence (Creative Commons, Licence Art Libre, KOGL). Le domaine public et « Copyrighted free use » n'ont pas de lien.
+
+### Modules
+
+```json
+{
+  "name": "Cryptographie appliquée",
+  "code": "CYB480",
+  "description": "Chiffrement symétrique et asymétrique, fonctions de hachage, signatures et certificats. Mise en œuvre de TLS et gestion des clés dans une application.",
+  "ECTS": 5
+}
+```
+
+| Champ | Obligatoire | Description |
+|---|---|---|
+| `name` | Oui | Intitulé du module, en français |
+| `code` | Oui | Code du module, unique dans l'université |
+| `description` | Oui | Contenu du module, en français, en une ou deux phrases |
+| `ECTS` | Oui | Nombre de crédits ECTS, entier de 0 à 60 |
+
+Le champ `modules` est facultatif : une université sans modules n'affiche pas la rubrique « Modules proposés ».
 
 ### Sources
 
@@ -203,15 +230,15 @@ Chaque entrée de `sources` relie une ou plusieurs données réelles de la fiche
 | `url` | Page consultée |
 | `accessedAt` | Date de consultation, au format `AAAA-MM-JJ` |
 
-Les données fictives n'ont pas de source. Les crédits photo restent dans `photos[]`.
+Les données fictives (dont les modules) n'ont pas de source. Les crédits photo restent dans `photos[]`.
 
 ## Ajouter ou modifier une université
 
 1. Modifier `back-end/universities.json`. L'éditeur (VS Code, JetBrains) le valide au fil de la saisie grâce à la clé `$schema`.
 2. Ajouter deux photos (campus, puis ville) depuis Wikimedia Commons : vérifier la licence et l'auteur sur la page `File:`, renseigner `author`, `license`, `credit`, et écrire un `alt` en français.
 3. Pour chaque donnée réelle (identité, coordonnées, descriptif, coût de la vie), ajouter une entrée dans `sources` avec la date de consultation, en suivant la méthode ci-dessus.
-4. Calculer les données fictives avec les règles de la section « Données fictives ».
-5. Recharger la base : `npm run db:seed` dans `back-end/` (attention, cette commande efface toutes les données, puis recharge les universités et régénère les étudiants).
+4. Calculer les données fictives avec les règles de la section « Données fictives », et ajouter 4 à 6 modules d'informatique, différents de ceux des autres universités.
+5. Recharger la base : `npm run db:seed` dans `back-end/` (attention, cette commande efface toutes les données, puis recharge les universités, leurs photos et leurs modules, et régénère les étudiants).
 
 ## Changer le format des données
 
@@ -232,4 +259,4 @@ Les étudiants sont générés par le back-end au premier démarrage, à partir 
 | `SCENARIO` | `BASELINE` | Scénario de tension : `BASELINE`, `OVERSUBSCRIBED`, `LOW_ENGLISH` ou `LOW_GPA` |
 | `STUDENT_PASSWORD_SECRET` | vide | Secret dont dérive le mot de passe de chaque étudiant (`studentN@eccsys.com`). Vide : mots de passe aléatoires |
 
-Les distributions (GPA, scores TOEIC/IELTS, vie associative, 5 vœux ordonnés), les scénarios de tension et les autres variables du générateur sont décrits dans [`back-end/README.md`](../back-end/README.md#données-de-démo).
+Les distributions (GPA, scores TOEIC/IELTS, vie associative, 5 vœux ordonnés), les scénarios de tension et les autres variables du générateur sont décrits dans [`back-end/README.md`](https://github.com/TekMove/TekMove/blob/main/back-end/README.md#données-de-démo).

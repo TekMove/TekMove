@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - 70-ci-check-accessibilité-wcag
 
 jobs:
   accessibility_scanner:

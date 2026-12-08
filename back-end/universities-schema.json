@@ -132,9 +132,41 @@
               "additionalProperties": false
             }
           },
+          "modules": {
+            "type": "array",
+            "description": "Modules proposés par l'université (fictifs, voir docs/src/SOURCES.md)",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Intitulé du module"
+                },
+                "code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Code du module"
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Description du contenu du module"
+                },
+                "ECTS": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60,
+                  "description": "Nombre de crédits ECTS"
+                }
+              },
+              "required": ["name", "code", "description", "ECTS"],
+              "additionalProperties": false
+            }
+          },
           "sources": {
             "type": "array",
-            "description": "Sources des données réelles de la fiche. Les attributs fictifs (places, GPA, anglais, durée, période, frais) n'ont pas de source ; les crédits photo sont dans photos[].credit.",
+            "description": "Sources des données réelles de la fiche. Les attributs fictifs (places, GPA, anglais, durée, période, frais, modules) n'ont pas de source ; les crédits photo sont dans photos[].credit.",
             "items": {
               "type": "object",
               "properties": {

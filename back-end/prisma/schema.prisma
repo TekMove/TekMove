@@ -76,34 +76,34 @@ enum NativeCriterion {
 }
 
 model CriterionDefinition {
-  id                String             @id @default(uuid())
+  id String @id @default(uuid())
 
-  enabled           Boolean
-  name              String             @unique
-  nativeKey         NativeCriterion?   @unique
-  description       String
-  dataType          CriterionValueType
-  minValue          Float?
-  maxValue          Float?
+  enabled     Boolean
+  name        String             @unique
+  nativeKey   NativeCriterion?   @unique
+  description String
+  dataType    CriterionValueType
+  minValue    Float?
+  maxValue    Float?
 
-  values            CriterionValue[]
-  weights           RuleCriterionWeight[]
-  bonuses           RuleBonus[]
-  tieBreakers       RuleTieBreaker[]
+  values      CriterionValue[]
+  weights     RuleCriterionWeight[]
+  bonuses     RuleBonus[]
+  tieBreakers RuleTieBreaker[]
 
   @@map("criterion_definitions")
 }
 
 model CriterionValue {
-  id                String              @id @default(uuid())
+  id String @id @default(uuid())
 
-  criterionId       String
-  criterion         CriterionDefinition @relation(fields: [criterionId], references: [id], onDelete: Cascade)
+  criterionId String
+  criterion   CriterionDefinition @relation(fields: [criterionId], references: [id], onDelete: Cascade)
 
-  studentId         String
-  student           StudentProfile      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  studentId String
+  student   StudentProfile @relation(fields: [studentId], references: [id], onDelete: Cascade)
 
-  value             Json                @db.JsonB
+  value Json @db.JsonB
 
   @@unique([studentId, criterionId])
   @@map("criterion_values")
@@ -123,9 +123,9 @@ model PushToken {
 }
 
 model StudentProfile {
-  id                String           @id @default(uuid())
-  userId            String           @unique
-  user              User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id     String @id @default(uuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   wishes            Wish[]
   assignmentResults AssignmentResult[]
@@ -158,13 +158,28 @@ model University {
   costTransport     Decimal? @db.Decimal(8, 2)
   totalMonthlyCost  Decimal? @db.Decimal(8, 2)
 
-  photos            Photo[]
-  sources           Json?    @db.JsonB
+  photos  Photo[]
+  modules Module[]
+  sources Json?    @db.JsonB
 
   wishes            Wish[]
   assignmentResults AssignmentResult[]
 
   @@map("universities")
+}
+
+model Module {
+  id          String @id @default(uuid())
+  name        String
+  code        String
+  description String
+  ECTS        Int
+
+  universityId String
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@index([universityId])
+  @@map("modules")
 }
 
 model Photo {
@@ -199,19 +214,19 @@ model Wish {
 }
 
 model RuleCriterionWeight {
-  id              String              @id @default(uuid())
+  id String @id @default(uuid())
 
   configurationId String
-  configuration   RuleConfiguration   @relation(fields: [configurationId], references: [id], onDelete: Cascade)
+  configuration   RuleConfiguration @relation(fields: [configurationId], references: [id], onDelete: Cascade)
 
-  criterionId     String
-  criterion       CriterionDefinition @relation(fields: [criterionId], references: [id], onDelete: Restrict)
+  criterionId String
+  criterion   CriterionDefinition @relation(fields: [criterionId], references: [id], onDelete: Restrict)
 
-  weight          Decimal             @default(1.0) @db.Decimal(5, 2)
-  minThreshold    Decimal?            @db.Decimal(10, 2)
-  maxThreshold    Decimal?            @db.Decimal(10, 2)
+  weight       Decimal  @default(1.0) @db.Decimal(5, 2)
+  minThreshold Decimal? @db.Decimal(10, 2)
+  maxThreshold Decimal? @db.Decimal(10, 2)
 
-  isPenalty       Boolean             @default(false)
+  isPenalty Boolean @default(false)
 
   @@unique([configurationId, criterionId])
   @@map("rule_criterion_weights")
@@ -223,17 +238,17 @@ enum BonusOperator {
 }
 
 model RuleBonus {
-  id              String              @id @default(uuid())
+  id String @id @default(uuid())
 
   configurationId String
-  configuration   RuleConfiguration   @relation(fields: [configurationId], references: [id], onDelete: Cascade)
+  configuration   RuleConfiguration @relation(fields: [configurationId], references: [id], onDelete: Cascade)
 
-  criterionId     String
-  criterion       CriterionDefinition @relation(fields: [criterionId], references: [id], onDelete: Restrict)
+  criterionId String
+  criterion   CriterionDefinition @relation(fields: [criterionId], references: [id], onDelete: Restrict)
 
-  operator        BonusOperator       @default(GTE)
-  threshold       Decimal             @db.Decimal(10, 2)
-  points          Decimal             @db.Decimal(6, 2)
+  operator  BonusOperator @default(GTE)
+  threshold Decimal       @db.Decimal(10, 2)
+  points    Decimal       @db.Decimal(6, 2)
 
   @@index([configurationId])
   @@map("rule_bonuses")
@@ -245,16 +260,16 @@ enum TieBreakDirection {
 }
 
 model RuleTieBreaker {
-  id              String              @id @default(uuid())
+  id String @id @default(uuid())
 
   configurationId String
-  configuration   RuleConfiguration   @relation(fields: [configurationId], references: [id], onDelete: Cascade)
+  configuration   RuleConfiguration @relation(fields: [configurationId], references: [id], onDelete: Cascade)
 
-  criterionId     String
-  criterion       CriterionDefinition @relation(fields: [criterionId], references: [id], onDelete: Restrict)
+  criterionId String
+  criterion   CriterionDefinition @relation(fields: [criterionId], references: [id], onDelete: Restrict)
 
-  position        Int
-  direction       TieBreakDirection   @default(DESC)
+  position  Int
+  direction TieBreakDirection @default(DESC)
 
   @@unique([configurationId, position])
   @@unique([configurationId, criterionId])
@@ -262,20 +277,20 @@ model RuleTieBreaker {
 }
 
 model RuleConfiguration {
-  id                String                @id @default(uuid())
-  lineageId         String
-  name              String
-  description       String?
-  version           Int                   @default(1)
+  id          String  @id @default(uuid())
+  lineageId   String
+  name        String
+  description String?
+  version     Int     @default(1)
 
-  criterionWeights  RuleCriterionWeight[]
-  bonuses           RuleBonus[]
-  tieBreakers       RuleTieBreaker[]
+  criterionWeights RuleCriterionWeight[]
+  bonuses          RuleBonus[]
+  tieBreakers      RuleTieBreaker[]
 
-  isHistorical      Boolean               @default(false)
-  createdAt         DateTime              @default(now())
-  updatedAt         DateTime              @updatedAt
-  algorithmRuns     AlgorithmRun[]
+  isHistorical  Boolean        @default(false)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  algorithmRuns AlgorithmRun[]
 
   @@unique([lineageId, version])
   @@map("rule_configurations")

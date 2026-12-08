@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: PageProps<"/destinations/[slu
   return university
     ? {
         title: university.name,
-        description: `${university.name}, ${university.city} (${countryLabel(university.country)}) : présentation, coût de la vie, conditions d’accès et sources.`,
+        description: `${university.name}, ${university.city} (${countryLabel(university.country)}) : présentation, modules proposés, coût de la vie, conditions d’accès et sources.`,
       }
     : { title: "Destination introuvable" }
 }
@@ -65,6 +65,8 @@ export default async function UniversityPage({ params }: PageProps<"/destination
   if (!university) notFound()
 
   const photos = (university.photos ?? []).map(toPhoto)
+  const modules = [...(university.modules ?? [])].sort((a, b) => a.name.localeCompare(b.name, "fr"))
+  const totalCredits = modules.reduce((sum, module) => sum + module.ECTS, 0)
   const costs = [
     { label: "Logement (loyer et charges)", value: university.costAccommodation },
     { label: "Alimentation", value: university.costFood },
@@ -125,6 +127,32 @@ export default async function UniversityPage({ params }: PageProps<"/destination
               <strong>Langue des cours pour les étudiants en échange :</strong> {languageLabel(university.language)}
             </p>
           </section>
+
+          {modules.length > 0 && (
+            <section aria-labelledby="modules-titre">
+              <h2 id="modules-titre">
+                Modules proposés <FictionBadge />
+              </h2>
+              <p className="mt-2 text-muted-foreground">
+                Modules ouverts aux étudiants en échange, {totalCredits} crédits ECTS au total (voir le{" "}
+                <Link href="/aide#glossaire" className="link">
+                  glossaire
+                </Link>
+                ).
+              </p>
+              <ul role="list" className="mt-4 space-y-4">
+                {modules.map((module) => (
+                  <li key={module.id} className="rounded-xl border border-border p-4">
+                    <h3 className="text-base">{module.name}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Code {module.code}, {module.ECTS} crédits ECTS
+                    </p>
+                    <p className="mt-2">{module.description}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <section aria-labelledby="cout-titre">
             <h2 id="cout-titre">Coût de la vie</h2>

@@ -19,7 +19,10 @@ export const universitySummarySelect = {
   requiredEnglishLevelScore: true,
 } satisfies Prisma.UniversitySelect
 
-const universityInclude = { photos: true } satisfies Prisma.UniversityInclude
+const universityInclude = {
+  photos: true,
+  modules: true,
+} satisfies Prisma.UniversityInclude
 
 type UniversityRow = Prisma.UniversityGetPayload<{ include: typeof universityInclude }>
 
@@ -100,23 +103,25 @@ export async function findById(id: string) {
   return formatUniversity(university)
 }
 
-export async function create({ photos, ...data }: CreateUniversityBody) {
+export async function create({ photos, modules, ...data }: CreateUniversityBody) {
   const university = await prisma.university.create({
     data: {
       ...data,
       photos: photos && photos.length > 0 ? { create: photos } : undefined,
+      modules: modules && modules.length > 0 ? { create: modules } : undefined,
     },
     include: universityInclude,
   })
   return formatUniversity(university)
 }
 
-export async function update(id: string, { photos, ...data }: UpdateUniversityBody) {
+export async function update(id: string, { photos, modules, ...data }: UpdateUniversityBody) {
   const university = await prisma.university.update({
     where: { id },
     data: {
       ...data,
       photos: photos ? { deleteMany: {}, create: photos } : undefined,
+      modules: modules ? { deleteMany: {}, create: modules } : undefined,
     },
     include: universityInclude,
   })
