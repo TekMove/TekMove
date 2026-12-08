@@ -41,6 +41,15 @@ export type ApiPhoto = {
   credit?: string | null
 }
 
+/** Module d'enseignement proposé par une université (fictif) */
+export type ApiModule = {
+  id: string
+  name: string
+  code: string
+  description: string
+  ECTS: number
+}
+
 export type ApiSource = {
   fields: ApiSourceField[]
   title: string
@@ -72,6 +81,7 @@ export type ApiUniversity = {
   costTransport: number | null
   totalMonthlyCost: number | null
   photos?: ApiPhoto[]
+  modules?: ApiModule[]
   sources?: ApiSource[] | null
 }
 

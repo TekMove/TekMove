@@ -160,6 +160,9 @@ describe('API', { skip: skipWithoutDatabase }, () => {
       assert.equal(status, 200)
       assert.equal(body.length, 100)
       assert.equal(body[0].photos.length, 2)
+      for (const university of body) {
+        assert.ok(university.modules.length >= 4, `${university.name} has no modules`)
+      }
     })
 
     it('filters by continent, country, language and search', async () => {

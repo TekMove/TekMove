@@ -134,7 +134,7 @@
           },
           "modules": {
             "type": "array",
-            "description": "Modules académiques proposés par l'université",
+            "description": "Modules proposés par l'université (fictifs, voir docs/src/SOURCES.md)",
             "items": {
               "type": "object",
               "properties": {
@@ -166,7 +166,7 @@
           },
           "sources": {
             "type": "array",
-            "description": "Sources des données réelles de la fiche. Les attributs fictifs (places, GPA, anglais, durée, période, frais) n'ont pas de source ; les crédits photo sont dans photos[].credit.",
+            "description": "Sources des données réelles de la fiche. Les attributs fictifs (places, GPA, anglais, durée, période, frais, modules) n'ont pas de source ; les crédits photo sont dans photos[].credit.",
             "items": {
               "type": "object",
               "properties": {
