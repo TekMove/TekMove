@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - 92-fix-action-check-accessibility
 
 jobs:
   accessibility_scanner:
@@ -59,7 +58,7 @@ jobs:
           include_screenshots: true
           file_best_practice_issues: false
           file_experimental_issues: false
-          dry_run: true
+          dry_run: false
           open_grouped_issues: true
           group_by: rule
           url_configs: '[{"url":"http://localhost","waitForSelectors":["main"]},{"url":"http://localhost/destinations","waitForSelectors":["main"]},{"url":"http://localhost/sources","waitForSelectors":["main"]},{"url":"http://localhost/destinations/sorbonne-universite","waitForSelectors":["main"]},{"url":"http://localhost/aide","waitForSelectors":["main"]},{"url":"http://localhost/accessibilite","waitForSelectors":["main"]}]'
