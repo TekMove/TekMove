@@ -65,7 +65,7 @@ services:
     image: nginx:alpine
     restart: unless-stopped
     volumes:
-      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template:z
+      - ./nginx.conf.ci.template:/etc/nginx/templates/default.conf.template:z
     ports:
       - "80:80"
     depends_on:
