@@ -41,6 +41,7 @@ export const GLOSSARY = [
   { term: "Boston", definition: "Algorithme d’acceptation immédiate : au tour k, chaque université remplit définitivement ses places avec les étudiants qui l’ont classée en k-ième vœu. Il favorise les premiers vœux mais peut laisser des paires bloquantes." },
   { term: "Critère", definition: "Donnée d’un étudiant prise en compte dans le score : GPA, score d’anglais, vie associative, ou critère ajouté par l’administration (absences, projet personnel…)." },
   { term: "Départage", definition: "Règle appliquée quand deux candidats ont le même score : un critère est comparé (par exemple le GPA le plus élevé l’emporte)." },
+  { term: "ECTS", definition: "European Credit Transfer System : système européen de crédits, qui mesure la charge de travail d’un module. Un semestre à temps plein représente 30 crédits ECTS." },
   { term: "Gale-Shapley", definition: "Algorithme d’acceptation différée, ou « mariage stable » : les étudiants postulent dans l’ordre de leurs vœux et chaque université garde provisoirement ses meilleurs candidats. Le résultat est stable." },
   { term: "GPA", definition: "Grade Point Average : moyenne des notes, ici sur 4." },
   { term: "Graine (seed)", definition: "Nombre qui fixe le hasard d’une génération ou d’une simulation : avec la même graine et les mêmes données, on obtient exactement le même résultat." },

@@ -91,7 +91,7 @@ Toutes les routes de l'API sont préfixées par `/api` (nginx transmet `/api/*` 
 | POST | `/api/auth/logout` | Public | Révoque la session et efface le cookie |
 | GET | `/api/auth/me` | Connecté | Utilisateur courant |
 | GET | `/api/universities` | Public | Catalogue, filtrable : `continent`, `country`, `language`, `maxEnglishTier`, `maxMonthlyCost`, `minRequiredGpa`, `maxRequiredGpa`, `search` |
-| GET | `/api/universities/:id` | Public | Fiche d'une destination, avec photos et sources |
+| GET | `/api/universities/:id` | Public | Fiche d'une destination, avec photos, modules et sources |
 | POST | `/api/universities` | ADMIN | Ajoute une destination |
 | PATCH | `/api/universities/:id` | ADMIN | Modifie les champs envoyés |
 | DELETE | `/api/universities/:id` | ADMIN | Supprime une destination (409 si des simulations ou un résultat publié en dépendent) |

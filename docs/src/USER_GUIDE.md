@@ -35,6 +35,7 @@ Deux modes d'affichage sont disponibles :
 Cliquez sur un marqueur de la carte ou sur le nom d'une université pour ouvrir sa **fiche détaillée**. Vous y retrouverez notamment :
 
 * La description de l'établissement, la langue d'enseignement et le nombre de places disponibles
+* Les modules proposés aux étudiants en échange, avec leur code, leur contenu et leurs crédits ECTS (modules fictifs)
 * Les conditions d'admission (GPA minimum requis et niveau d'anglais exigé au TOEIC ou à l'IELTS)
 * La durée et la période du séjour ainsi que l'estimation du coût de la vie (frais, logement, alimentation, transport et budget mensuel total)
 * Une galerie de photos et les sources associées

@@ -40,6 +40,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January_(revised).jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Entrepôts de données et informatique décisionnelle",
+          "code": "DAT398",
+          "description": "Modélisation en étoile, chaînes ETL, requêtes analytiques et outils de tableaux de bord pour la décision.",
+          "ECTS": 4
+        },
+        {
+          "name": "Analyse de données avec Python",
+          "code": "DAT315",
+          "description": "Nettoyage, exploration et visualisation de données avec pandas et matplotlib. Formulation et vérification d'hypothèses statistiques.",
+          "ECTS": 5
+        },
+        {
+          "name": "Réalité virtuelle et augmentée",
+          "code": "JEU236",
+          "description": "Dispositifs immersifs, interaction en 3D, confort de l'utilisateur et développement d'une expérience en réalité virtuelle ou augmentée.",
+          "ECTS": 5
+        },
+        {
+          "name": "Systèmes temps réel",
+          "code": "EMB260",
+          "description": "Ordonnancement temps réel, systèmes d'exploitation embarqués et vérification des contraintes de temps.",
+          "ECTS": 5
+        },
+        {
+          "name": "Cryptographie appliquée",
+          "code": "CYB480",
+          "description": "Chiffrement symétrique et asymétrique, fonctions de hachage, signatures et certificats. Mise en œuvre de TLS et gestion des clés dans une application.",
+          "ECTS": 5
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -105,6 +137,38 @@
           "license": "CC BY-SA 4.0",
           "author": "瑞丽江的河水",
           "credit": "https://commons.wikimedia.org/wiki/File:Edinburgh_cityscapes_-_aerial_-_2025-04-19_20.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Programmation parallèle",
+          "code": "HPC280",
+          "description": "Parallélisme en mémoire partagée avec OpenMP et en mémoire distribuée avec MPI, mesure et analyse des performances.",
+          "ECTS": 5
+        },
+        {
+          "name": "Simulation numérique",
+          "code": "HPC248",
+          "description": "Méthodes numériques pour les équations différentielles, précision et stabilité, simulation de phénomènes physiques.",
+          "ECTS": 5
+        },
+        {
+          "name": "Interaction humain-machine",
+          "code": "IHM467",
+          "description": "Conception centrée sur l'utilisateur, prototypage et évaluation d'interfaces avec des utilisateurs.",
+          "ECTS": 5
+        },
+        {
+          "name": "Ergonomie et accessibilité mobiles",
+          "code": "MOB247",
+          "description": "Conception d'interfaces tactiles, tailles de texte dynamiques, lecteurs d'écran VoiceOver et TalkBack, tests avec des utilisateurs.",
+          "ECTS": 3
+        },
+        {
+          "name": "Bases de données pour le web",
+          "code": "WEB492",
+          "description": "Modélisation relationnelle, SQL avancé, index et transactions, puis comparaison avec les bases NoSQL. Accès aux données depuis une application avec un ORM.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -174,6 +238,32 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Melbourne_CBD_and_Ceremonial_Avenue_(in_2024)_as_seen_from_the_rooftop_of_Shrine_of_Remembrance.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Interaction humain-machine",
+          "code": "IHM354",
+          "description": "Conception centrée sur l'utilisateur, prototypage et évaluation d'interfaces avec des utilisateurs.",
+          "ECTS": 5
+        },
+        {
+          "name": "Accessibilité numérique",
+          "code": "IHM417",
+          "description": "Handicaps et technologies d'assistance, règles WCAG, conception et audit de sites et d'applications accessibles.",
+          "ECTS": 3
+        },
+        {
+          "name": "Théorie des graphes",
+          "code": "ALG232",
+          "description": "Parcours, plus courts chemins, arbres couvrants, couplages et coloration, avec des applications aux réseaux.",
+          "ECTS": 4
+        },
+        {
+          "name": "Game design",
+          "code": "JEU420",
+          "description": "Mécaniques de jeu, équilibrage, narration interactive et tests avec des joueurs.",
+          "ECTS": 3
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -239,6 +329,38 @@
           "license": "CC BY-SA 4.0",
           "author": "Jchmrt",
           "credit": "https://commons.wikimedia.org/wiki/File:Sunset_Toronto_Skyline_Panorama_Crop_from_Snake_Island.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Administration de systèmes Linux",
+          "code": "RES381",
+          "description": "Installation et administration de serveurs Linux : utilisateurs, services, stockage, scripts shell et sauvegardes.",
+          "ECTS": 4
+        },
+        {
+          "name": "Sécurité des réseaux",
+          "code": "RES214",
+          "description": "Pare-feu, VPN, détection d'intrusion et segmentation. Analyse de trafic et durcissement d'une architecture réseau.",
+          "ECTS": 5
+        },
+        {
+          "name": "Sécurité des applications web",
+          "code": "CYB366",
+          "description": "Vulnérabilités courantes des applications web (injections, XSS, CSRF, contrôle d'accès) et moyens de s'en protéger. Travaux pratiques d'audit d'une application volontairement vulnérable.",
+          "ECTS": 6
+        },
+        {
+          "name": "Accessibilité numérique",
+          "code": "IHM253",
+          "description": "Handicaps et technologies d'assistance, règles WCAG, conception et audit de sites et d'applications accessibles.",
+          "ECTS": 3
+        },
+        {
+          "name": "Programmation de systèmes embarqués",
+          "code": "EMB370",
+          "description": "Programmation en C de microcontrôleurs : entrées-sorties, interruptions, minuteries et communication série.",
+          "ECTS": 6
         }
       ],
       "sources": [
@@ -308,6 +430,32 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Ciudad_del_Cabo_desde_Cabeza_de_Le%C3%B3n,_Sud%C3%A1frica,_2018-07-22,_DD_34.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Automatique et commande des systèmes",
+          "code": "ROB338",
+          "description": "Modélisation des systèmes dynamiques, asservissement, correcteurs PID et commande numérique.",
+          "ECTS": 5
+        },
+        {
+          "name": "Systèmes autonomes",
+          "code": "ROB227",
+          "description": "Fusion de capteurs, prise de décision et sûreté de fonctionnement des véhicules et des drones autonomes.",
+          "ECTS": 5
+        },
+        {
+          "name": "Cloud computing",
+          "code": "DEV332",
+          "description": "Modèles IaaS, PaaS et SaaS, services de calcul, de stockage et de réseau d'un fournisseur de cloud public, et maîtrise des coûts.",
+          "ECTS": 5
+        },
+        {
+          "name": "Programmation fonctionnelle",
+          "code": "GLO452",
+          "description": "Fonctions pures, immutabilité, types algébriques et récursion avec un langage fonctionnel comme OCaml ou Haskell.",
+          "ECTS": 4
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -373,6 +521,38 @@
           "license": "CC BY-SA 3.0",
           "author": "HappyMidnight",
           "credit": "https://commons.wikimedia.org/wiki/File:Yongin_CityHall.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Réseaux informatiques",
+          "code": "RES484",
+          "description": "Modèle en couches, protocoles TCP/IP, routage et commutation. Configuration d'un réseau d'entreprise en laboratoire.",
+          "ECTS": 5
+        },
+        {
+          "name": "Réseaux mobiles et sans fil",
+          "code": "RES485",
+          "description": "Wi-Fi, réseaux cellulaires 4G et 5G, gestion de la mobilité et qualité de service.",
+          "ECTS": 4
+        },
+        {
+          "name": "Réponse aux incidents et investigation numérique",
+          "code": "CYB297",
+          "description": "Détection d'un incident, collecte et préservation des preuves, analyse de journaux et de disques. Exercice de gestion de crise en équipe.",
+          "ECTS": 4
+        },
+        {
+          "name": "Développement Android en Kotlin",
+          "code": "MOB497",
+          "description": "Applications Android avec Kotlin et Jetpack Compose : cycle de vie, architecture MVVM, stockage local et notifications.",
+          "ECTS": 6
+        },
+        {
+          "name": "Accessibilité numérique",
+          "code": "IHM468",
+          "description": "Handicaps et technologies d'assistance, règles WCAG, conception et audit de sites et d'applications accessibles.",
+          "ECTS": 3
         }
       ],
       "sources": [
@@ -442,6 +622,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques,_Paris_ao%C3%BBt_2014_(2).jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Cryptographie appliquée",
+          "code": "CYB267",
+          "description": "Chiffrement symétrique et asymétrique, fonctions de hachage, signatures et certificats. Mise en œuvre de TLS et gestion des clés dans une application.",
+          "ECTS": 5
+        },
+        {
+          "name": "Tests d'intrusion",
+          "code": "CYB340",
+          "description": "Méthode d'un test d'intrusion, de la reconnaissance au rapport final. Exploitation de failles système et réseau dans un laboratoire isolé, dans un cadre légal et éthique.",
+          "ECTS": 6
+        },
+        {
+          "name": "Réalité virtuelle et augmentée",
+          "code": "JEU288",
+          "description": "Dispositifs immersifs, interaction en 3D, confort de l'utilisateur et développement d'une expérience en réalité virtuelle ou augmentée.",
+          "ECTS": 5
+        },
+        {
+          "name": "Développement Android en Kotlin",
+          "code": "MOB330",
+          "description": "Applications Android avec Kotlin et Jetpack Compose : cycle de vie, architecture MVVM, stockage local et notifications.",
+          "ECTS": 6
+        },
+        {
+          "name": "Traitement automatique des langues",
+          "code": "IAR466",
+          "description": "Représentation des textes, plongements lexicaux, modèles de langue et applications : classification, extraction d'information, traduction.",
+          "ECTS": 5
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -507,6 +719,44 @@
           "license": "CC BY-SA 3.0 de",
           "author": "Thomas Wolf, www.foto-tw.de",
           "credit": "https://commons.wikimedia.org/wiki/File:Stadtbild_M%C3%BCnchen.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Calculabilité et complexité",
+          "code": "ALG490",
+          "description": "Automates, langages formels, machines de Turing, problèmes indécidables et classes P et NP.",
+          "ECTS": 5
+        },
+        {
+          "name": "Algorithmique avancée",
+          "code": "ALG378",
+          "description": "Structures de données, graphes, programmation dynamique, algorithmes gloutons et analyse de complexité.",
+          "ECTS": 6
+        },
+        {
+          "name": "Systèmes temps réel",
+          "code": "EMB419",
+          "description": "Ordonnancement temps réel, systèmes d'exploitation embarqués et vérification des contraintes de temps.",
+          "ECTS": 5
+        },
+        {
+          "name": "Visualisation interactive",
+          "code": "IHM390",
+          "description": "Conception de visualisations interactives pour explorer des données, avec D3.js.",
+          "ECTS": 4
+        },
+        {
+          "name": "Fiabilité des systèmes en production",
+          "code": "DEV348",
+          "description": "Supervision, journaux et métriques, objectifs de niveau de service, gestion des incidents et analyses après incident.",
+          "ECTS": 5
+        },
+        {
+          "name": "Tests d'intrusion",
+          "code": "CYB421",
+          "description": "Méthode d'un test d'intrusion, de la reconnaissance au rapport final. Exploitation de failles système et réseau dans un laboratoire isolé, dans un cadre légal et éthique.",
+          "ECTS": 6
         }
       ],
       "sources": [
@@ -576,6 +826,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_La_Sagrada_Familia,_Barcelona,_Spain_(51227006134).jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Architecture des ordinateurs",
+          "code": "EMB230",
+          "description": "Processeur, jeu d'instructions, hiérarchie mémoire et pipeline. Programmation en assembleur.",
+          "ECTS": 4
+        },
+        {
+          "name": "Programmation de systèmes embarqués",
+          "code": "EMB431",
+          "description": "Programmation en C de microcontrôleurs : entrées-sorties, interruptions, minuteries et communication série.",
+          "ECTS": 6
+        },
+        {
+          "name": "Programmation GPU",
+          "code": "HPC272",
+          "description": "Architecture des processeurs graphiques et programmation CUDA, optimisation des accès mémoire.",
+          "ECTS": 5
+        },
+        {
+          "name": "Services back-end pour le mobile",
+          "code": "MOB391",
+          "description": "Synchronisation hors ligne, notifications push, authentification et API adaptées aux contraintes des réseaux mobiles.",
+          "ECTS": 4
+        },
+        {
+          "name": "Vérification et test de logiciels",
+          "code": "GLO234",
+          "description": "Tests automatisés, développement piloté par les tests, analyse statique et introduction aux méthodes formelles.",
+          "ECTS": 4
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -641,6 +923,32 @@
           "license": "CC BY-SA 2.0",
           "author": "Bert Kaufmann from Roermond, Netherlands",
           "credit": "https://commons.wikimedia.org/wiki/File:Rome_Skyline_(8012016319).jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Algorithmes répartis",
+          "code": "ALG228",
+          "description": "Consensus, horloges logiques, tolérance aux pannes et réplication dans les systèmes répartis.",
+          "ECTS": 4
+        },
+        {
+          "name": "Théorie des graphes",
+          "code": "ALG473",
+          "description": "Parcours, plus courts chemins, arbres couvrants, couplages et coloration, avec des applications aux réseaux.",
+          "ECTS": 4
+        },
+        {
+          "name": "Programmation de systèmes embarqués",
+          "code": "EMB480",
+          "description": "Programmation en C de microcontrôleurs : entrées-sorties, interruptions, minuteries et communication série.",
+          "ECTS": 6
+        },
+        {
+          "name": "Compilation",
+          "code": "GLO289",
+          "description": "Analyse lexicale et syntaxique, typage, représentation intermédiaire et génération de code. Écriture d'un petit compilateur.",
+          "ECTS": 6
         }
       ],
       "sources": [
@@ -710,6 +1018,44 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Raffles_Place.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Développement iOS en Swift",
+          "code": "MOB426",
+          "description": "Création d'applications iPhone avec Swift et SwiftUI : navigation, persistance des données, appels réseau et publication sur l'App Store.",
+          "ECTS": 6
+        },
+        {
+          "name": "Services back-end pour le mobile",
+          "code": "MOB211",
+          "description": "Synchronisation hors ligne, notifications push, authentification et API adaptées aux contraintes des réseaux mobiles.",
+          "ECTS": 4
+        },
+        {
+          "name": "Réponse aux incidents et investigation numérique",
+          "code": "CYB435",
+          "description": "Détection d'un incident, collecte et préservation des preuves, analyse de journaux et de disques. Exercice de gestion de crise en équipe.",
+          "ECTS": 4
+        },
+        {
+          "name": "Statistiques pour la science des données",
+          "code": "DAT328",
+          "description": "Probabilités, inférence, régression et tests statistiques appliqués à des jeux de données réels.",
+          "ECTS": 5
+        },
+        {
+          "name": "Systèmes autonomes",
+          "code": "ROB497",
+          "description": "Fusion de capteurs, prise de décision et sûreté de fonctionnement des véhicules et des drones autonomes.",
+          "ECTS": 5
+        },
+        {
+          "name": "Tests et qualité des applications web",
+          "code": "WEB262",
+          "description": "Tests unitaires, d'intégration et de bout en bout d'une application web, intégration continue et mesure de la couverture.",
+          "ECTS": 3
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -775,6 +1121,44 @@
           "license": "Public domain",
           "author": "Shinkuken",
           "credit": "https://commons.wikimedia.org/wiki/File:Cambridge_Skyline.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Game design",
+          "code": "JEU237",
+          "description": "Mécaniques de jeu, équilibrage, narration interactive et tests avec des joueurs.",
+          "ECTS": 3
+        },
+        {
+          "name": "Réalité virtuelle et augmentée",
+          "code": "JEU293",
+          "description": "Dispositifs immersifs, interaction en 3D, confort de l'utilisateur et développement d'une expérience en réalité virtuelle ou augmentée.",
+          "ECTS": 5
+        },
+        {
+          "name": "Big data et traitement distribué",
+          "code": "DAT221",
+          "description": "Stockage et traitement de grands volumes de données avec Hadoop et Spark : MapReduce, traitements par lots et en flux.",
+          "ECTS": 6
+        },
+        {
+          "name": "Réponse aux incidents et investigation numérique",
+          "code": "CYB324",
+          "description": "Détection d'un incident, collecte et préservation des preuves, analyse de journaux et de disques. Exercice de gestion de crise en équipe.",
+          "ECTS": 4
+        },
+        {
+          "name": "Réseaux informatiques",
+          "code": "RES224",
+          "description": "Modèle en couches, protocoles TCP/IP, routage et commutation. Configuration d'un réseau d'entreprise en laboratoire.",
+          "ECTS": 5
+        },
+        {
+          "name": "Traitement automatique des langues",
+          "code": "IAR442",
+          "description": "Représentation des textes, plongements lexicaux, modèles de langue et applications : classification, extraction d'information, traduction.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -844,6 +1228,44 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Lausanne_img_0585.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Éthique et régulation de l'intelligence artificielle",
+          "code": "IAR338",
+          "description": "Biais des modèles, explicabilité, protection des données personnelles et cadre réglementaire de l'intelligence artificielle.",
+          "ECTS": 3
+        },
+        {
+          "name": "Apprentissage profond",
+          "code": "IAR386",
+          "description": "Réseaux de neurones, réseaux convolutifs et récurrents, transformeurs. Entraînement de modèles sur GPU avec PyTorch.",
+          "ECTS": 6
+        },
+        {
+          "name": "Réseaux programmables",
+          "code": "RES492",
+          "description": "Virtualisation des fonctions réseau, réseaux définis par logiciel (SDN) et automatisation de la configuration des équipements.",
+          "ECTS": 4
+        },
+        {
+          "name": "Design d'expérience utilisateur",
+          "code": "IHM210",
+          "description": "Recherche utilisateur, parcours, maquettes et prototypes interactifs, tests d'utilisabilité.",
+          "ECTS": 4
+        },
+        {
+          "name": "Tests et qualité des applications web",
+          "code": "WEB289",
+          "description": "Tests unitaires, d'intégration et de bout en bout d'une application web, intégration continue et mesure de la couverture.",
+          "ECTS": 3
+        },
+        {
+          "name": "Entrepreneuriat numérique",
+          "code": "MGT442",
+          "description": "De l'idée au produit : étude de marché, modèle économique, prototype et présentation à un jury d'investisseurs.",
+          "ECTS": 5
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -909,6 +1331,44 @@
           "license": "CC BY-SA 4.0",
           "author": "N509FZ",
           "credit": "https://commons.wikimedia.org/wiki/File:Skyline_of_Beijing_CBD_with_B-5906_approaching_(20211016171955).jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Génie logiciel",
+          "code": "GLO362",
+          "description": "Cycle de vie du logiciel, recueil des besoins, modélisation UML et méthodes agiles. Projet mené avec Scrum.",
+          "ECTS": 5
+        },
+        {
+          "name": "Compilation",
+          "code": "GLO426",
+          "description": "Analyse lexicale et syntaxique, typage, représentation intermédiaire et génération de code. Écriture d'un petit compilateur.",
+          "ECTS": 6
+        },
+        {
+          "name": "Cloud computing",
+          "code": "DEV490",
+          "description": "Modèles IaaS, PaaS et SaaS, services de calcul, de stockage et de réseau d'un fournisseur de cloud public, et maîtrise des coûts.",
+          "ECTS": 5
+        },
+        {
+          "name": "Architecture des ordinateurs",
+          "code": "EMB424",
+          "description": "Processeur, jeu d'instructions, hiérarchie mémoire et pipeline. Programmation en assembleur.",
+          "ECTS": 4
+        },
+        {
+          "name": "Algorithmes répartis",
+          "code": "ALG295",
+          "description": "Consensus, horloges logiques, tolérance aux pannes et réplication dans les systèmes répartis.",
+          "ECTS": 4
+        },
+        {
+          "name": "Gestion de projets informatiques",
+          "code": "MGT459",
+          "description": "Planification, estimation, suivi des risques et pilotage d'une équipe de développement, en méthode classique et agile.",
+          "ECTS": 4
         }
       ],
       "sources": [
@@ -978,6 +1438,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Sao_Paulo_Skyline_in_Brazil.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Traitement automatique des langues",
+          "code": "IAR213",
+          "description": "Représentation des textes, plongements lexicaux, modèles de langue et applications : classification, extraction d'information, traduction.",
+          "ECTS": 5
+        },
+        {
+          "name": "Vision par ordinateur",
+          "code": "IAR259",
+          "description": "Traitement d'images, détection et segmentation d'objets, suivi d'objets dans une vidéo. Projet sur un jeu de données réel.",
+          "ECTS": 5
+        },
+        {
+          "name": "Développement web full stack",
+          "code": "WEB393",
+          "description": "Conception d'une application web complète : interface en React, API REST en Node.js et base de données relationnelle. Projet en équipe, déployé en fin de semestre.",
+          "ECTS": 6
+        },
+        {
+          "name": "Informatique quantique",
+          "code": "HPC490",
+          "description": "Qubits, portes et circuits quantiques, algorithmes de Shor et de Grover, et programmation sur simulateur.",
+          "ECTS": 4
+        },
+        {
+          "name": "Systèmes autonomes",
+          "code": "ROB272",
+          "description": "Fusion de capteurs, prise de décision et sûreté de fonctionnement des véhicules et des drones autonomes.",
+          "ECTS": 5
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -1043,6 +1535,38 @@
           "license": "CC BY-SA 4.0",
           "author": "Basile Morin",
           "credit": "https://commons.wikimedia.org/wiki/File:Colorful_canal_houses_at_golden_hour_in_Damrak_avenue_Amsterdam_the_Netherlands.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Frameworks front-end",
+          "code": "WEB434",
+          "description": "Composants, gestion d'état et rendu côté serveur avec un framework JavaScript moderne. Accessibilité et performance des interfaces.",
+          "ECTS": 5
+        },
+        {
+          "name": "Développement web full stack",
+          "code": "WEB389",
+          "description": "Conception d'une application web complète : interface en React, API REST en Node.js et base de données relationnelle. Projet en équipe, déployé en fin de semestre.",
+          "ECTS": 6
+        },
+        {
+          "name": "Traitement automatique des langues",
+          "code": "IAR283",
+          "description": "Représentation des textes, plongements lexicaux, modèles de langue et applications : classification, extraction d'information, traduction.",
+          "ECTS": 5
+        },
+        {
+          "name": "Programmation parallèle",
+          "code": "HPC363",
+          "description": "Parallélisme en mémoire partagée avec OpenMP et en mémoire distribuée avec MPI, mesure et analyse des performances.",
+          "ECTS": 5
+        },
+        {
+          "name": "Réseaux informatiques",
+          "code": "RES263",
+          "description": "Modèle en couches, protocoles TCP/IP, routage et commutation. Configuration d'un réseau d'entreprise en laboratoire.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -1112,6 +1636,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Fochplein_buildings_Leuven.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Sécurité des réseaux",
+          "code": "RES421",
+          "description": "Pare-feu, VPN, détection d'intrusion et segmentation. Analyse de trafic et durcissement d'une architecture réseau.",
+          "ECTS": 5
+        },
+        {
+          "name": "Administration de systèmes Linux",
+          "code": "RES265",
+          "description": "Installation et administration de serveurs Linux : utilisateurs, services, stockage, scripts shell et sauvegardes.",
+          "ECTS": 4
+        },
+        {
+          "name": "Game design",
+          "code": "JEU215",
+          "description": "Mécaniques de jeu, équilibrage, narration interactive et tests avec des joueurs.",
+          "ECTS": 3
+        },
+        {
+          "name": "Numérique responsable",
+          "code": "MGT245",
+          "description": "Impact environnemental du numérique, écoconception des services, sobriété des infrastructures et mesure de l'empreinte carbone.",
+          "ECTS": 3
+        },
+        {
+          "name": "Simulation numérique",
+          "code": "HPC464",
+          "description": "Méthodes numériques pour les équations différentielles, précision et stabilité, simulation de phénomènes physiques.",
+          "ECTS": 5
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -1177,6 +1733,38 @@
           "license": "CC BY-SA 4.0",
           "author": "Andrzej Otrębski",
           "credit": "https://commons.wikimedia.org/wiki/File:Wien_katedra_sw_Szczepana_widok_z_wiezy_6.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Cryptographie appliquée",
+          "code": "CYB471",
+          "description": "Chiffrement symétrique et asymétrique, fonctions de hachage, signatures et certificats. Mise en œuvre de TLS et gestion des clés dans une application.",
+          "ECTS": 5
+        },
+        {
+          "name": "Sécurité des applications web",
+          "code": "CYB417",
+          "description": "Vulnérabilités courantes des applications web (injections, XSS, CSRF, contrôle d'accès) et moyens de s'en protéger. Travaux pratiques d'audit d'une application volontairement vulnérable.",
+          "ECTS": 6
+        },
+        {
+          "name": "Visualisation interactive",
+          "code": "IHM337",
+          "description": "Conception de visualisations interactives pour explorer des données, avec D3.js.",
+          "ECTS": 4
+        },
+        {
+          "name": "Synthèse d'images",
+          "code": "JEU392",
+          "description": "Pipeline graphique, OpenGL et shaders, éclairage, textures et rendu en temps réel.",
+          "ECTS": 5
+        },
+        {
+          "name": "Compilation",
+          "code": "GLO231",
+          "description": "Analyse lexicale et syntaxique, typage, représentation intermédiaire et génération de code. Écriture d'un petit compilateur.",
+          "ECTS": 6
         }
       ],
       "sources": [
@@ -1246,6 +1834,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Castle_Square_(22346p).jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Services back-end pour le mobile",
+          "code": "MOB276",
+          "description": "Synchronisation hors ligne, notifications push, authentification et API adaptées aux contraintes des réseaux mobiles.",
+          "ECTS": 4
+        },
+        {
+          "name": "Applications multiplateformes",
+          "code": "MOB373",
+          "description": "Développement d'une même application pour iOS et Android avec Flutter ou React Native, et limites de l'approche multiplateforme.",
+          "ECTS": 5
+        },
+        {
+          "name": "Éthique et régulation de l'intelligence artificielle",
+          "code": "IAR477",
+          "description": "Biais des modèles, explicabilité, protection des données personnelles et cadre réglementaire de l'intelligence artificielle.",
+          "ECTS": 3
+        },
+        {
+          "name": "Bases de données pour le web",
+          "code": "WEB410",
+          "description": "Modélisation relationnelle, SQL avancé, index et transactions, puis comparaison avec les bases NoSQL. Accès aux données depuis une application avec un ORM.",
+          "ECTS": 5
+        },
+        {
+          "name": "Intégration et déploiement continus",
+          "code": "DEV325",
+          "description": "Chaînes CI/CD, tests automatisés, déploiement progressif et retour arrière, mis en place sur un projet réel.",
+          "ECTS": 4
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -1311,6 +1931,32 @@
           "license": "CC BY-SA 4.0",
           "author": "Deror_avi",
           "credit": "https://commons.wikimedia.org/wiki/File:Pet%C5%99%C3%ADn_Tower_View_IMG_3020.JPG"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Apprentissage automatique",
+          "code": "IAR295",
+          "description": "Régression, classification, arbres de décision, méthodes d'ensemble et validation croisée. Mise en pratique en Python avec scikit-learn.",
+          "ECTS": 6
+        },
+        {
+          "name": "Vision par ordinateur",
+          "code": "IAR271",
+          "description": "Traitement d'images, détection et segmentation d'objets, suivi d'objets dans une vidéo. Projet sur un jeu de données réel.",
+          "ECTS": 5
+        },
+        {
+          "name": "Visualisation de données",
+          "code": "DAT430",
+          "description": "Choix des représentations graphiques, perception visuelle, tableaux de bord interactifs et visualisations accessibles.",
+          "ECTS": 4
+        },
+        {
+          "name": "Optimisation combinatoire",
+          "code": "ALG254",
+          "description": "Programmation linéaire et en nombres entiers, flots, heuristiques et métaheuristiques appliquées à des problèmes concrets.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -1380,6 +2026,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Santiago_de_Chile,_Desde_Cerro_San_Crist%C3%B3bal_(cropped).jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Robotique mobile",
+          "code": "ROB213",
+          "description": "Perception, localisation, cartographie et planification de trajectoire d'un robot mobile avec ROS.",
+          "ECTS": 6
+        },
+        {
+          "name": "Automatique et commande des systèmes",
+          "code": "ROB463",
+          "description": "Modélisation des systèmes dynamiques, asservissement, correcteurs PID et commande numérique.",
+          "ECTS": 5
+        },
+        {
+          "name": "Réseaux programmables",
+          "code": "RES299",
+          "description": "Virtualisation des fonctions réseau, réseaux définis par logiciel (SDN) et automatisation de la configuration des équipements.",
+          "ECTS": 4
+        },
+        {
+          "name": "Ergonomie et accessibilité mobiles",
+          "code": "MOB329",
+          "description": "Conception d'interfaces tactiles, tailles de texte dynamiques, lecteurs d'écran VoiceOver et TalkBack, tests avec des utilisateurs.",
+          "ECTS": 3
+        },
+        {
+          "name": "Gestion de projets informatiques",
+          "code": "MGT475",
+          "description": "Planification, estimation, suivi des risques et pilotage d'une équipe de développement, en méthode classique et agile.",
+          "ECTS": 4
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -1445,6 +2123,32 @@
           "license": "CC BY-SA 3.0",
           "author": "Diliff",
           "credit": "https://commons.wikimedia.org/wiki/File:Montreal_Twilight_Panorama_2006.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Conteneurs et orchestration",
+          "code": "DEV370",
+          "description": "Images et conteneurs Docker, puis déploiement, mise à l'échelle et supervision d'applications avec Kubernetes.",
+          "ECTS": 5
+        },
+        {
+          "name": "Intégration et déploiement continus",
+          "code": "DEV361",
+          "description": "Chaînes CI/CD, tests automatisés, déploiement progressif et retour arrière, mis en place sur un projet réel.",
+          "ECTS": 4
+        },
+        {
+          "name": "Simulation numérique",
+          "code": "HPC467",
+          "description": "Méthodes numériques pour les équations différentielles, précision et stabilité, simulation de phénomènes physiques.",
+          "ECTS": 5
+        },
+        {
+          "name": "Statistiques pour la science des données",
+          "code": "DAT216",
+          "description": "Probabilités, inférence, régression et tests statistiques appliqués à des jeux de données réels.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -1514,6 +2218,44 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Auckland_CBD.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Visualisation de données",
+          "code": "DAT415",
+          "description": "Choix des représentations graphiques, perception visuelle, tableaux de bord interactifs et visualisations accessibles.",
+          "ECTS": 4
+        },
+        {
+          "name": "Statistiques pour la science des données",
+          "code": "DAT483",
+          "description": "Probabilités, inférence, régression et tests statistiques appliqués à des jeux de données réels.",
+          "ECTS": 5
+        },
+        {
+          "name": "Réseaux programmables",
+          "code": "RES450",
+          "description": "Virtualisation des fonctions réseau, réseaux définis par logiciel (SDN) et automatisation de la configuration des équipements.",
+          "ECTS": 4
+        },
+        {
+          "name": "Accessibilité numérique",
+          "code": "IHM224",
+          "description": "Handicaps et technologies d'assistance, règles WCAG, conception et audit de sites et d'applications accessibles.",
+          "ECTS": 3
+        },
+        {
+          "name": "Vérification et test de logiciels",
+          "code": "GLO283",
+          "description": "Tests automatisés, développement piloté par les tests, analyse statique et introduction aux méthodes formelles.",
+          "ECTS": 4
+        },
+        {
+          "name": "Intégration et déploiement continus",
+          "code": "DEV273",
+          "description": "Chaînes CI/CD, tests automatisés, déploiement progressif et retour arrière, mis en place sur un projet réel.",
+          "ECTS": 4
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -1579,6 +2321,38 @@
           "license": "CC BY-SA 3.0",
           "author": "Ikiwaner",
           "credit": "https://commons.wikimedia.org/wiki/File:Zuerich_Fraumuenster_St_Peter.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Administration de systèmes Linux",
+          "code": "RES246",
+          "description": "Installation et administration de serveurs Linux : utilisateurs, services, stockage, scripts shell et sauvegardes.",
+          "ECTS": 4
+        },
+        {
+          "name": "Réseaux informatiques",
+          "code": "RES374",
+          "description": "Modèle en couches, protocoles TCP/IP, routage et commutation. Configuration d'un réseau d'entreprise en laboratoire.",
+          "ECTS": 5
+        },
+        {
+          "name": "Vision par ordinateur",
+          "code": "IAR251",
+          "description": "Traitement d'images, détection et segmentation d'objets, suivi d'objets dans une vidéo. Projet sur un jeu de données réel.",
+          "ECTS": 5
+        },
+        {
+          "name": "Big data et traitement distribué",
+          "code": "DAT490",
+          "description": "Stockage et traitement de grands volumes de données avec Hadoop et Spark : MapReduce, traitements par lots et en flux.",
+          "ECTS": 6
+        },
+        {
+          "name": "Internet des objets",
+          "code": "EMB350",
+          "description": "Capteurs, protocoles sans fil (BLE, LoRa, MQTT) et plateformes de collecte de données. Réalisation d'un objet connecté.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -1648,6 +2422,32 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Oxford_from_Boars_Hill.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Conception d'API",
+          "code": "WEB353",
+          "description": "Conception d'API REST et GraphQL : ressources, versionnage, pagination, authentification et documentation OpenAPI.",
+          "ECTS": 4
+        },
+        {
+          "name": "Développement web full stack",
+          "code": "WEB290",
+          "description": "Conception d'une application web complète : interface en React, API REST en Node.js et base de données relationnelle. Projet en équipe, déployé en fin de semestre.",
+          "ECTS": 6
+        },
+        {
+          "name": "Systèmes répartis à grande échelle",
+          "code": "HPC333",
+          "description": "Communication entre processus, cohérence des données, systèmes de fichiers distribués et tolérance aux pannes.",
+          "ECTS": 5
+        },
+        {
+          "name": "Accessibilité numérique",
+          "code": "IHM474",
+          "description": "Handicaps et technologies d'assistance, règles WCAG, conception et audit de sites et d'applications accessibles.",
+          "ECTS": 3
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -1713,6 +2513,44 @@
           "license": "Public domain",
           "author": "David Castor",
           "credit": "https://commons.wikimedia.org/wiki/File:Domkyrkan_i_Uppsalas_stadsbild.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Numérique responsable",
+          "code": "MGT230",
+          "description": "Impact environnemental du numérique, écoconception des services, sobriété des infrastructures et mesure de l'empreinte carbone.",
+          "ECTS": 3
+        },
+        {
+          "name": "Management des systèmes d'information",
+          "code": "MGT275",
+          "description": "Alignement du système d'information sur la stratégie de l'entreprise, gouvernance, urbanisation et choix des progiciels.",
+          "ECTS": 4
+        },
+        {
+          "name": "Synthèse d'images",
+          "code": "JEU495",
+          "description": "Pipeline graphique, OpenGL et shaders, éclairage, textures et rendu en temps réel.",
+          "ECTS": 5
+        },
+        {
+          "name": "Robotique mobile",
+          "code": "ROB461",
+          "description": "Perception, localisation, cartographie et planification de trajectoire d'un robot mobile avec ROS.",
+          "ECTS": 6
+        },
+        {
+          "name": "Interaction humain-machine",
+          "code": "IHM452",
+          "description": "Conception centrée sur l'utilisateur, prototypage et évaluation d'interfaces avec des utilisateurs.",
+          "ECTS": 5
+        },
+        {
+          "name": "Conception de circuits numériques",
+          "code": "EMB489",
+          "description": "Logique combinatoire et séquentielle, description matérielle en VHDL et implantation sur FPGA.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -1782,6 +2620,32 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Copenhagen_-_view_from_Christiansborg_castle.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Synthèse d'images",
+          "code": "JEU364",
+          "description": "Pipeline graphique, OpenGL et shaders, éclairage, textures et rendu en temps réel.",
+          "ECTS": 5
+        },
+        {
+          "name": "Réalité virtuelle et augmentée",
+          "code": "JEU214",
+          "description": "Dispositifs immersifs, interaction en 3D, confort de l'utilisateur et développement d'une expérience en réalité virtuelle ou augmentée.",
+          "ECTS": 5
+        },
+        {
+          "name": "Applications multiplateformes",
+          "code": "MOB419",
+          "description": "Développement d'une même application pour iOS et Android avec Flutter ou React Native, et limites de l'approche multiplateforme.",
+          "ECTS": 5
+        },
+        {
+          "name": "Réponse aux incidents et investigation numérique",
+          "code": "CYB251",
+          "description": "Détection d'un incident, collecte et préservation des preuves, analyse de journaux et de disques. Exercice de gestion de crise en équipe.",
+          "ECTS": 4
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -1847,6 +2711,38 @@
           "license": "CC BY-SA 4.0",
           "author": "Old Pionear",
           "credit": "https://commons.wikimedia.org/wiki/File:Helsinki_Lutheran_Cathedral_(panoraaman%C3%A4k%C3%B6ala)-2_(s%C3%A4%C3%A4t%C3%B6).jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Programmation GPU",
+          "code": "HPC498",
+          "description": "Architecture des processeurs graphiques et programmation CUDA, optimisation des accès mémoire.",
+          "ECTS": 5
+        },
+        {
+          "name": "Informatique quantique",
+          "code": "HPC221",
+          "description": "Qubits, portes et circuits quantiques, algorithmes de Shor et de Grover, et programmation sur simulateur.",
+          "ECTS": 4
+        },
+        {
+          "name": "Entrepreneuriat numérique",
+          "code": "MGT284",
+          "description": "De l'idée au produit : étude de marché, modèle économique, prototype et présentation à un jury d'investisseurs.",
+          "ECTS": 5
+        },
+        {
+          "name": "Développement iOS en Swift",
+          "code": "MOB311",
+          "description": "Création d'applications iPhone avec Swift et SwiftUI : navigation, persistance des données, appels réseau et publication sur l'App Store.",
+          "ECTS": 6
+        },
+        {
+          "name": "Bases de données pour le web",
+          "code": "WEB346",
+          "description": "Modélisation relationnelle, SQL avancé, index et transactions, puis comparaison avec les bases NoSQL. Accès aux données depuis une application avec un ORM.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -1916,6 +2812,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Dublin_-_aerial_-_2025-07-07_01.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Gestion de projets informatiques",
+          "code": "MGT471",
+          "description": "Planification, estimation, suivi des risques et pilotage d'une équipe de développement, en méthode classique et agile.",
+          "ECTS": 4
+        },
+        {
+          "name": "Management des systèmes d'information",
+          "code": "MGT351",
+          "description": "Alignement du système d'information sur la stratégie de l'entreprise, gouvernance, urbanisation et choix des progiciels.",
+          "ECTS": 4
+        },
+        {
+          "name": "Algorithmique avancée",
+          "code": "ALG414",
+          "description": "Structures de données, graphes, programmation dynamique, algorithmes gloutons et analyse de complexité.",
+          "ECTS": 6
+        },
+        {
+          "name": "Programmation GPU",
+          "code": "HPC288",
+          "description": "Architecture des processeurs graphiques et programmation CUDA, optimisation des accès mémoire.",
+          "ECTS": 5
+        },
+        {
+          "name": "Conception de circuits numériques",
+          "code": "EMB479",
+          "description": "Logique combinatoire et séquentielle, description matérielle en VHDL et implantation sur FPGA.",
+          "ECTS": 5
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -1981,6 +2909,38 @@
           "license": "CC BY-SA 3.0",
           "author": "Miholz",
           "credit": "https://commons.wikimedia.org/wiki/File:Heidelberg_corr.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Entrepôts de données et informatique décisionnelle",
+          "code": "DAT294",
+          "description": "Modélisation en étoile, chaînes ETL, requêtes analytiques et outils de tableaux de bord pour la décision.",
+          "ECTS": 4
+        },
+        {
+          "name": "Visualisation de données",
+          "code": "DAT321",
+          "description": "Choix des représentations graphiques, perception visuelle, tableaux de bord interactifs et visualisations accessibles.",
+          "ECTS": 4
+        },
+        {
+          "name": "Infrastructure as code",
+          "code": "DEV387",
+          "description": "Description et provisionnement d'une infrastructure avec Terraform et Ansible, versionnage et revue de l'infrastructure.",
+          "ECTS": 4
+        },
+        {
+          "name": "Architecture des ordinateurs",
+          "code": "EMB394",
+          "description": "Processeur, jeu d'instructions, hiérarchie mémoire et pipeline. Programmation en assembleur.",
+          "ECTS": 4
+        },
+        {
+          "name": "Éthique et régulation de l'intelligence artificielle",
+          "code": "IAR342",
+          "description": "Biais des modèles, explicabilité, protection des données personnelles et cadre réglementaire de l'intelligence artificielle.",
+          "ECTS": 3
         }
       ],
       "sources": [
@@ -2050,6 +3010,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Milano,_Duomo_with_Milan_Cathedral_and_Galleria_Vittorio_Emanuele_II,_2016.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Éthique et régulation de l'intelligence artificielle",
+          "code": "IAR369",
+          "description": "Biais des modèles, explicabilité, protection des données personnelles et cadre réglementaire de l'intelligence artificielle.",
+          "ECTS": 3
+        },
+        {
+          "name": "Apprentissage profond",
+          "code": "IAR419",
+          "description": "Réseaux de neurones, réseaux convolutifs et récurrents, transformeurs. Entraînement de modèles sur GPU avec PyTorch.",
+          "ECTS": 6
+        },
+        {
+          "name": "Droit du numérique et protection des données",
+          "code": "MGT266",
+          "description": "Propriété intellectuelle des logiciels, licences libres, contrats informatiques et protection des données personnelles.",
+          "ECTS": 3
+        },
+        {
+          "name": "Informatique quantique",
+          "code": "HPC375",
+          "description": "Qubits, portes et circuits quantiques, algorithmes de Shor et de Grover, et programmation sur simulateur.",
+          "ECTS": 4
+        },
+        {
+          "name": "Réseaux informatiques",
+          "code": "RES271",
+          "description": "Modèle en couches, protocoles TCP/IP, routage et commutation. Configuration d'un réseau d'entreprise en laboratoire.",
+          "ECTS": 5
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -2115,6 +3107,44 @@
           "license": "CC BY-SA 4.0",
           "author": "Lacobrigo",
           "credit": "https://commons.wikimedia.org/wiki/File:Lisboa837.png"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Cryptographie appliquée",
+          "code": "CYB366",
+          "description": "Chiffrement symétrique et asymétrique, fonctions de hachage, signatures et certificats. Mise en œuvre de TLS et gestion des clés dans une application.",
+          "ECTS": 5
+        },
+        {
+          "name": "Analyse de logiciels malveillants",
+          "code": "CYB231",
+          "description": "Analyse statique et dynamique de programmes malveillants : désassemblage, bac à sable, indicateurs de compromission. Rédaction d'un rapport d'analyse.",
+          "ECTS": 5
+        },
+        {
+          "name": "Systèmes temps réel",
+          "code": "EMB253",
+          "description": "Ordonnancement temps réel, systèmes d'exploitation embarqués et vérification des contraintes de temps.",
+          "ECTS": 5
+        },
+        {
+          "name": "Intégration et déploiement continus",
+          "code": "DEV356",
+          "description": "Chaînes CI/CD, tests automatisés, déploiement progressif et retour arrière, mis en place sur un projet réel.",
+          "ECTS": 4
+        },
+        {
+          "name": "Ergonomie et accessibilité mobiles",
+          "code": "MOB450",
+          "description": "Conception d'interfaces tactiles, tailles de texte dynamiques, lecteurs d'écran VoiceOver et TalkBack, tests avec des utilisateurs.",
+          "ECTS": 3
+        },
+        {
+          "name": "Entrepreneuriat numérique",
+          "code": "MGT288",
+          "description": "De l'idée au produit : étude de marché, modèle économique, prototype et présentation à un jury d'investisseurs.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -2184,6 +3214,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:00_0781_Canal_in_Delft_(NL).jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Accessibilité numérique",
+          "code": "IHM259",
+          "description": "Handicaps et technologies d'assistance, règles WCAG, conception et audit de sites et d'applications accessibles.",
+          "ECTS": 3
+        },
+        {
+          "name": "Interaction humain-machine",
+          "code": "IHM333",
+          "description": "Conception centrée sur l'utilisateur, prototypage et évaluation d'interfaces avec des utilisateurs.",
+          "ECTS": 5
+        },
+        {
+          "name": "Cryptographie appliquée",
+          "code": "CYB251",
+          "description": "Chiffrement symétrique et asymétrique, fonctions de hachage, signatures et certificats. Mise en œuvre de TLS et gestion des clés dans une application.",
+          "ECTS": 5
+        },
+        {
+          "name": "Traitement du signal",
+          "code": "ROB451",
+          "description": "Signaux discrets, transformée de Fourier, filtrage numérique, avec des applications à l'audio et aux capteurs.",
+          "ECTS": 4
+        },
+        {
+          "name": "Visualisation de données",
+          "code": "DAT410",
+          "description": "Choix des représentations graphiques, perception visuelle, tableaux de bord interactifs et visualisations accessibles.",
+          "ECTS": 4
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -2249,6 +3311,44 @@
           "license": "CC BY 2.0",
           "author": "Sean Hayford O'Leary",
           "credit": "https://commons.wikimedia.org/wiki/File:View_from_siloen.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Systèmes autonomes",
+          "code": "ROB214",
+          "description": "Fusion de capteurs, prise de décision et sûreté de fonctionnement des véhicules et des drones autonomes.",
+          "ECTS": 5
+        },
+        {
+          "name": "Robotique collaborative",
+          "code": "ROB250",
+          "description": "Interaction entre humains et robots, programmation de bras robotisés et sécurité en milieu industriel.",
+          "ECTS": 4
+        },
+        {
+          "name": "Programmation de systèmes embarqués",
+          "code": "EMB248",
+          "description": "Programmation en C de microcontrôleurs : entrées-sorties, interruptions, minuteries et communication série.",
+          "ECTS": 6
+        },
+        {
+          "name": "Entrepreneuriat numérique",
+          "code": "MGT210",
+          "description": "De l'idée au produit : étude de marché, modèle économique, prototype et présentation à un jury d'investisseurs.",
+          "ECTS": 5
+        },
+        {
+          "name": "Réseaux mobiles et sans fil",
+          "code": "RES260",
+          "description": "Wi-Fi, réseaux cellulaires 4G et 5G, gestion de la mobilité et qualité de service.",
+          "ECTS": 4
+        },
+        {
+          "name": "Intégration et déploiement continus",
+          "code": "DEV264",
+          "description": "Chaînes CI/CD, tests automatisés, déploiement progressif et retour arrière, mis en place sur un projet réel.",
+          "ECTS": 4
         }
       ],
       "sources": [
@@ -2318,6 +3418,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Akropolis_2015.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Synthèse d'images",
+          "code": "JEU359",
+          "description": "Pipeline graphique, OpenGL et shaders, éclairage, textures et rendu en temps réel.",
+          "ECTS": 5
+        },
+        {
+          "name": "Animation et simulation physique",
+          "code": "JEU238",
+          "description": "Animation de personnages, systèmes de particules, simulation de corps rigides et de fluides.",
+          "ECTS": 4
+        },
+        {
+          "name": "Interaction humain-machine",
+          "code": "IHM271",
+          "description": "Conception centrée sur l'utilisateur, prototypage et évaluation d'interfaces avec des utilisateurs.",
+          "ECTS": 5
+        },
+        {
+          "name": "Développement web full stack",
+          "code": "WEB346",
+          "description": "Conception d'une application web complète : interface en React, API REST en Node.js et base de données relationnelle. Projet en équipe, déployé en fin de semestre.",
+          "ECTS": 6
+        },
+        {
+          "name": "Informatique quantique",
+          "code": "HPC391",
+          "description": "Qubits, portes et circuits quantiques, algorithmes de Shor et de Grover, et programmation sur simulateur.",
+          "ECTS": 4
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -2383,6 +3515,38 @@
           "license": "CC BY 2.0",
           "author": "Thomas Depenbusch (Depi) from Cologne, Germany",
           "credit": "https://commons.wikimedia.org/wiki/File:Budapest,_Hungary_(explored)_(14995308504).jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Accessibilité numérique",
+          "code": "IHM290",
+          "description": "Handicaps et technologies d'assistance, règles WCAG, conception et audit de sites et d'applications accessibles.",
+          "ECTS": 3
+        },
+        {
+          "name": "Interaction humain-machine",
+          "code": "IHM243",
+          "description": "Conception centrée sur l'utilisateur, prototypage et évaluation d'interfaces avec des utilisateurs.",
+          "ECTS": 5
+        },
+        {
+          "name": "Simulation numérique",
+          "code": "HPC448",
+          "description": "Méthodes numériques pour les équations différentielles, précision et stabilité, simulation de phénomènes physiques.",
+          "ECTS": 5
+        },
+        {
+          "name": "Systèmes temps réel",
+          "code": "EMB488",
+          "description": "Ordonnancement temps réel, systèmes d'exploitation embarqués et vérification des contraintes de temps.",
+          "ECTS": 5
+        },
+        {
+          "name": "Conteneurs et orchestration",
+          "code": "DEV466",
+          "description": "Images et conteneurs Docker, puis déploiement, mise à l'échelle et supervision d'applications avec Kubernetes.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -2452,6 +3616,32 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Bologna_Panorama.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Programmation fonctionnelle",
+          "code": "GLO246",
+          "description": "Fonctions pures, immutabilité, types algébriques et récursion avec un langage fonctionnel comme OCaml ou Haskell.",
+          "ECTS": 4
+        },
+        {
+          "name": "Génie logiciel",
+          "code": "GLO319",
+          "description": "Cycle de vie du logiciel, recueil des besoins, modélisation UML et méthodes agiles. Projet mené avec Scrum.",
+          "ECTS": 5
+        },
+        {
+          "name": "Automatique et commande des systèmes",
+          "code": "ROB245",
+          "description": "Modélisation des systèmes dynamiques, asservissement, correcteurs PID et commande numérique.",
+          "ECTS": 5
+        },
+        {
+          "name": "Big data et traitement distribué",
+          "code": "DAT468",
+          "description": "Stockage et traitement de grands volumes de données avec Hadoop et Spark : MapReduce, traitements par lots et en flux.",
+          "ECTS": 6
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -2517,6 +3707,32 @@
           "license": "CC BY-SA 4.0",
           "author": "XEvansGambitx",
           "credit": "https://commons.wikimedia.org/wiki/File:Zamek_Kr%C3%B3lewski_na_Wawelu_(1).jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Apprentissage automatique",
+          "code": "IAR245",
+          "description": "Régression, classification, arbres de décision, méthodes d'ensemble et validation croisée. Mise en pratique en Python avec scikit-learn.",
+          "ECTS": 6
+        },
+        {
+          "name": "Vision par ordinateur",
+          "code": "IAR278",
+          "description": "Traitement d'images, détection et segmentation d'objets, suivi d'objets dans une vidéo. Projet sur un jeu de données réel.",
+          "ECTS": 5
+        },
+        {
+          "name": "Algorithmes répartis",
+          "code": "ALG282",
+          "description": "Consensus, horloges logiques, tolérance aux pannes et réplication dans les systèmes répartis.",
+          "ECTS": 4
+        },
+        {
+          "name": "Développement Android en Kotlin",
+          "code": "MOB311",
+          "description": "Applications Android avec Kotlin et Jetpack Compose : cycle de vie, architecture MVVM, stockage local et notifications.",
+          "ECTS": 6
         }
       ],
       "sources": [
@@ -2586,6 +3802,32 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Kristallen,_Lund,_2014.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Programmation de systèmes embarqués",
+          "code": "EMB236",
+          "description": "Programmation en C de microcontrôleurs : entrées-sorties, interruptions, minuteries et communication série.",
+          "ECTS": 6
+        },
+        {
+          "name": "Internet des objets",
+          "code": "EMB215",
+          "description": "Capteurs, protocoles sans fil (BLE, LoRa, MQTT) et plateformes de collecte de données. Réalisation d'un objet connecté.",
+          "ECTS": 5
+        },
+        {
+          "name": "Réseaux mobiles et sans fil",
+          "code": "RES251",
+          "description": "Wi-Fi, réseaux cellulaires 4G et 5G, gestion de la mobilité et qualité de service.",
+          "ECTS": 4
+        },
+        {
+          "name": "Éthique et régulation de l'intelligence artificielle",
+          "code": "IAR424",
+          "description": "Biais des modèles, explicabilité, protection des données personnelles et cadre réglementaire de l'intelligence artificielle.",
+          "ECTS": 3
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -2651,6 +3893,44 @@
           "license": "CC BY-SA 3.0",
           "author": "JZ",
           "credit": "https://commons.wikimedia.org/wiki/File:Stockholm_gamlastan_etc.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Réseaux mobiles et sans fil",
+          "code": "RES283",
+          "description": "Wi-Fi, réseaux cellulaires 4G et 5G, gestion de la mobilité et qualité de service.",
+          "ECTS": 4
+        },
+        {
+          "name": "Sécurité des réseaux",
+          "code": "RES277",
+          "description": "Pare-feu, VPN, détection d'intrusion et segmentation. Analyse de trafic et durcissement d'une architecture réseau.",
+          "ECTS": 5
+        },
+        {
+          "name": "Frameworks front-end",
+          "code": "WEB365",
+          "description": "Composants, gestion d'état et rendu côté serveur avec un framework JavaScript moderne. Accessibilité et performance des interfaces.",
+          "ECTS": 5
+        },
+        {
+          "name": "Conteneurs et orchestration",
+          "code": "DEV270",
+          "description": "Images et conteneurs Docker, puis déploiement, mise à l'échelle et supervision d'applications avec Kubernetes.",
+          "ECTS": 5
+        },
+        {
+          "name": "Entrepôts de données et informatique décisionnelle",
+          "code": "DAT468",
+          "description": "Modélisation en étoile, chaînes ETL, requêtes analytiques et outils de tableaux de bord pour la décision.",
+          "ECTS": 4
+        },
+        {
+          "name": "Systèmes autonomes",
+          "code": "ROB489",
+          "description": "Fusion de capteurs, prise de décision et sûreté de fonctionnement des véhicules et des drones autonomes.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -2720,6 +4000,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:1007_Graslei,_Clock_tower_of_the_Post_Office,_Church_of_Saint-Nicolas_in_Ghent_and_Belfry_of_Ghent_Photo_by_Giles_Laurent.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Tests d'intrusion",
+          "code": "CYB246",
+          "description": "Méthode d'un test d'intrusion, de la reconnaissance au rapport final. Exploitation de failles système et réseau dans un laboratoire isolé, dans un cadre légal et éthique.",
+          "ECTS": 6
+        },
+        {
+          "name": "Sécurité des applications web",
+          "code": "CYB459",
+          "description": "Vulnérabilités courantes des applications web (injections, XSS, CSRF, contrôle d'accès) et moyens de s'en protéger. Travaux pratiques d'audit d'une application volontairement vulnérable.",
+          "ECTS": 6
+        },
+        {
+          "name": "Traitement du signal",
+          "code": "ROB224",
+          "description": "Signaux discrets, transformée de Fourier, filtrage numérique, avec des applications à l'audio et aux capteurs.",
+          "ECTS": 4
+        },
+        {
+          "name": "Compilation",
+          "code": "GLO319",
+          "description": "Analyse lexicale et syntaxique, typage, représentation intermédiaire et génération de code. Écriture d'un petit compilateur.",
+          "ECTS": 6
+        },
+        {
+          "name": "Architecture des ordinateurs",
+          "code": "EMB338",
+          "description": "Processeur, jeu d'instructions, hiérarchie mémoire et pipeline. Programmation en assembleur.",
+          "ECTS": 4
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -2787,6 +4099,44 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Tartu_asv2022-04_img31_View_from_Emaj%C3%B5e_Tower.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Programmation GPU",
+          "code": "HPC389",
+          "description": "Architecture des processeurs graphiques et programmation CUDA, optimisation des accès mémoire.",
+          "ECTS": 5
+        },
+        {
+          "name": "Informatique quantique",
+          "code": "HPC331",
+          "description": "Qubits, portes et circuits quantiques, algorithmes de Shor et de Grover, et programmation sur simulateur.",
+          "ECTS": 4
+        },
+        {
+          "name": "Programmation de jeux vidéo",
+          "code": "JEU432",
+          "description": "Boucle de jeu, physique, comportement des personnages et gestion des ressources avec un moteur de jeu. Réalisation d'un jeu en équipe.",
+          "ECTS": 6
+        },
+        {
+          "name": "Analyse de données avec Python",
+          "code": "DAT458",
+          "description": "Nettoyage, exploration et visualisation de données avec pandas et matplotlib. Formulation et vérification d'hypothèses statistiques.",
+          "ECTS": 5
+        },
+        {
+          "name": "Conception de circuits numériques",
+          "code": "EMB349",
+          "description": "Logique combinatoire et séquentielle, description matérielle en VHDL et implantation sur FPGA.",
+          "ECTS": 5
+        },
+        {
+          "name": "Automatique et commande des systèmes",
+          "code": "ROB279",
+          "description": "Modélisation des systèmes dynamiques, asservissement, correcteurs PID et commande numérique.",
+          "ECTS": 5
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -2845,6 +4195,44 @@
           "license": "CC BY-SA 3.0",
           "author": "Thomas Wolf, www.foto-tw.de",
           "credit": "https://commons.wikimedia.org/wiki/File:Cityscape_Berlin.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Droit du numérique et protection des données",
+          "code": "MGT485",
+          "description": "Propriété intellectuelle des logiciels, licences libres, contrats informatiques et protection des données personnelles.",
+          "ECTS": 3
+        },
+        {
+          "name": "Numérique responsable",
+          "code": "MGT486",
+          "description": "Impact environnemental du numérique, écoconception des services, sobriété des infrastructures et mesure de l'empreinte carbone.",
+          "ECTS": 3
+        },
+        {
+          "name": "Design d'expérience utilisateur",
+          "code": "IHM311",
+          "description": "Recherche utilisateur, parcours, maquettes et prototypes interactifs, tests d'utilisabilité.",
+          "ECTS": 4
+        },
+        {
+          "name": "Théorie des graphes",
+          "code": "ALG340",
+          "description": "Parcours, plus courts chemins, arbres couvrants, couplages et coloration, avec des applications aux réseaux.",
+          "ECTS": 4
+        },
+        {
+          "name": "Programmation GPU",
+          "code": "HPC494",
+          "description": "Architecture des processeurs graphiques et programmation CUDA, optimisation des accès mémoire.",
+          "ECTS": 5
+        },
+        {
+          "name": "Architecture des ordinateurs",
+          "code": "EMB261",
+          "description": "Processeur, jeu d'instructions, hiérarchie mémoire et pipeline. Programmation en assembleur.",
+          "ECTS": 4
         }
       ],
       "sources": [
@@ -2914,6 +4302,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:%EB%8D%95%EC%88%98%EA%B6%81%EC%9D%98_%EA%B0%80%EC%9D%84.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Interfaces vocales et conversationnelles",
+          "code": "IHM221",
+          "description": "Conception d'assistants vocaux et d'agents conversationnels : dialogue, reconnaissance de la parole et tests avec des utilisateurs.",
+          "ECTS": 3
+        },
+        {
+          "name": "Visualisation interactive",
+          "code": "IHM340",
+          "description": "Conception de visualisations interactives pour explorer des données, avec D3.js.",
+          "ECTS": 4
+        },
+        {
+          "name": "Tests et qualité des applications web",
+          "code": "WEB219",
+          "description": "Tests unitaires, d'intégration et de bout en bout d'une application web, intégration continue et mesure de la couverture.",
+          "ECTS": 3
+        },
+        {
+          "name": "Game design",
+          "code": "JEU434",
+          "description": "Mécaniques de jeu, équilibrage, narration interactive et tests avec des joueurs.",
+          "ECTS": 3
+        },
+        {
+          "name": "Big data et traitement distribué",
+          "code": "DAT375",
+          "description": "Stockage et traitement de grands volumes de données avec Hadoop et Spark : MapReduce, traitements par lots et en flux.",
+          "ECTS": 6
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -2979,6 +4399,32 @@
           "license": "KOGL Type 1",
           "author": "대전광역시 동구",
           "credit": "https://commons.wikimedia.org/wiki/File:%EB%8C%80%EC%A0%84%EC%8B%9C_%EB%8F%99%EA%B5%AC8%EA%B2%BD_%EC%8B%9D%EC%9E%A5%EC%82%B0.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Analyse de logiciels malveillants",
+          "code": "CYB476",
+          "description": "Analyse statique et dynamique de programmes malveillants : désassemblage, bac à sable, indicateurs de compromission. Rédaction d'un rapport d'analyse.",
+          "ECTS": 5
+        },
+        {
+          "name": "Cryptographie appliquée",
+          "code": "CYB393",
+          "description": "Chiffrement symétrique et asymétrique, fonctions de hachage, signatures et certificats. Mise en œuvre de TLS et gestion des clés dans une application.",
+          "ECTS": 5
+        },
+        {
+          "name": "Calculabilité et complexité",
+          "code": "ALG325",
+          "description": "Automates, langages formels, machines de Turing, problèmes indécidables et classes P et NP.",
+          "ECTS": 5
+        },
+        {
+          "name": "Ergonomie et accessibilité mobiles",
+          "code": "MOB437",
+          "description": "Conception d'interfaces tactiles, tailles de texte dynamiques, lecteurs d'écran VoiceOver et TalkBack, tests avec des utilisateurs.",
+          "ECTS": 3
         }
       ],
       "sources": [
@@ -3048,6 +4494,32 @@
           "credit": "https://commons.wikimedia.org/wiki/File:%EB%8D%95%EC%88%98%EA%B6%81%EC%9D%98_%EA%B0%80%EC%9D%84.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Optimisation combinatoire",
+          "code": "ALG340",
+          "description": "Programmation linéaire et en nombres entiers, flots, heuristiques et métaheuristiques appliquées à des problèmes concrets.",
+          "ECTS": 5
+        },
+        {
+          "name": "Algorithmes répartis",
+          "code": "ALG321",
+          "description": "Consensus, horloges logiques, tolérance aux pannes et réplication dans les systèmes répartis.",
+          "ECTS": 4
+        },
+        {
+          "name": "Conception d'API",
+          "code": "WEB230",
+          "description": "Conception d'API REST et GraphQL : ressources, versionnage, pagination, authentification et documentation OpenAPI.",
+          "ECTS": 4
+        },
+        {
+          "name": "Conteneurs et orchestration",
+          "code": "DEV310",
+          "description": "Images et conteneurs Docker, puis déploiement, mise à l'échelle et supervision d'applications avec Kubernetes.",
+          "ECTS": 5
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -3113,6 +4585,32 @@
           "license": "CC BY-SA 3.0",
           "author": "라성민",
           "credit": "https://commons.wikimedia.org/wiki/File:%EB%8D%95%EC%88%98%EA%B6%81%EC%9D%98_%EA%B0%80%EC%9D%84.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Architecture des ordinateurs",
+          "code": "EMB351",
+          "description": "Processeur, jeu d'instructions, hiérarchie mémoire et pipeline. Programmation en assembleur.",
+          "ECTS": 4
+        },
+        {
+          "name": "Conception de circuits numériques",
+          "code": "EMB491",
+          "description": "Logique combinatoire et séquentielle, description matérielle en VHDL et implantation sur FPGA.",
+          "ECTS": 5
+        },
+        {
+          "name": "Vision par ordinateur",
+          "code": "IAR283",
+          "description": "Traitement d'images, détection et segmentation d'objets, suivi d'objets dans une vidéo. Projet sur un jeu de données réel.",
+          "ECTS": 5
+        },
+        {
+          "name": "Programmation GPU",
+          "code": "HPC486",
+          "description": "Architecture des processeurs graphiques et programmation CUDA, optimisation des accès mémoire.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -3182,6 +4680,32 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Pedestrian_road_with_pavements,_paper_umbrellas_and_people_in_yukata,_Higashiyama-ku,_Kyoto,_Japan.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Éthique et régulation de l'intelligence artificielle",
+          "code": "IAR398",
+          "description": "Biais des modèles, explicabilité, protection des données personnelles et cadre réglementaire de l'intelligence artificielle.",
+          "ECTS": 3
+        },
+        {
+          "name": "Apprentissage profond",
+          "code": "IAR248",
+          "description": "Réseaux de neurones, réseaux convolutifs et récurrents, transformeurs. Entraînement de modèles sur GPU avec PyTorch.",
+          "ECTS": 6
+        },
+        {
+          "name": "Synthèse d'images",
+          "code": "JEU444",
+          "description": "Pipeline graphique, OpenGL et shaders, éclairage, textures et rendu en temps réel.",
+          "ECTS": 5
+        },
+        {
+          "name": "Management des systèmes d'information",
+          "code": "MGT246",
+          "description": "Alignement du système d'information sur la stratégie de l'entreprise, gouvernance, urbanisation et choix des progiciels.",
+          "ECTS": 4
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -3247,6 +4771,38 @@
           "license": "CC BY-SA 4.0",
           "author": "Martin Falbisoner",
           "credit": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_Outer_Moat_and_Osaka_Business_Park,_November_2016.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Développement Android en Kotlin",
+          "code": "MOB440",
+          "description": "Applications Android avec Kotlin et Jetpack Compose : cycle de vie, architecture MVVM, stockage local et notifications.",
+          "ECTS": 6
+        },
+        {
+          "name": "Développement iOS en Swift",
+          "code": "MOB494",
+          "description": "Création d'applications iPhone avec Swift et SwiftUI : navigation, persistance des données, appels réseau et publication sur l'App Store.",
+          "ECTS": 6
+        },
+        {
+          "name": "Vision par ordinateur",
+          "code": "IAR276",
+          "description": "Traitement d'images, détection et segmentation d'objets, suivi d'objets dans une vidéo. Projet sur un jeu de données réel.",
+          "ECTS": 5
+        },
+        {
+          "name": "Entrepôts de données et informatique décisionnelle",
+          "code": "DAT448",
+          "description": "Modélisation en étoile, chaînes ETL, requêtes analytiques et outils de tableaux de bord pour la décision.",
+          "ECTS": 4
+        },
+        {
+          "name": "Compilation",
+          "code": "GLO210",
+          "description": "Analyse lexicale et syntaxique, typage, représentation intermédiaire et génération de code. Écriture d'un petit compilateur.",
+          "ECTS": 6
         }
       ],
       "sources": [
@@ -3316,6 +4872,32 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January_(revised).jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Cloud computing",
+          "code": "DEV485",
+          "description": "Modèles IaaS, PaaS et SaaS, services de calcul, de stockage et de réseau d'un fournisseur de cloud public, et maîtrise des coûts.",
+          "ECTS": 5
+        },
+        {
+          "name": "Infrastructure as code",
+          "code": "DEV360",
+          "description": "Description et provisionnement d'une infrastructure avec Terraform et Ansible, versionnage et revue de l'infrastructure.",
+          "ECTS": 4
+        },
+        {
+          "name": "Game design",
+          "code": "JEU455",
+          "description": "Mécaniques de jeu, équilibrage, narration interactive et tests avec des joueurs.",
+          "ECTS": 3
+        },
+        {
+          "name": "Tests et qualité des applications web",
+          "code": "WEB411",
+          "description": "Tests unitaires, d'intégration et de bout en bout d'une application web, intégration continue et mesure de la couverture.",
+          "ECTS": 3
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -3381,6 +4963,32 @@
           "license": "CC BY-SA 4.0",
           "author": "N509FZ",
           "credit": "https://commons.wikimedia.org/wiki/File:Skyline_of_Beijing_CBD_with_B-5906_approaching_(20211016171955).jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Réalité virtuelle et augmentée",
+          "code": "JEU317",
+          "description": "Dispositifs immersifs, interaction en 3D, confort de l'utilisateur et développement d'une expérience en réalité virtuelle ou augmentée.",
+          "ECTS": 5
+        },
+        {
+          "name": "Animation et simulation physique",
+          "code": "JEU244",
+          "description": "Animation de personnages, systèmes de particules, simulation de corps rigides et de fluides.",
+          "ECTS": 4
+        },
+        {
+          "name": "Bases de données pour le web",
+          "code": "WEB368",
+          "description": "Modélisation relationnelle, SQL avancé, index et transactions, puis comparaison avec les bases NoSQL. Accès aux données depuis une application avec un ORM.",
+          "ECTS": 5
+        },
+        {
+          "name": "Accessibilité numérique",
+          "code": "IHM298",
+          "description": "Handicaps et technologies d'assistance, règles WCAG, conception et audit de sites et d'applications accessibles.",
+          "ECTS": 3
         }
       ],
       "sources": [
@@ -3450,6 +5058,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Pudong_Shanghai_November_2017_panorama.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Systèmes autonomes",
+          "code": "ROB395",
+          "description": "Fusion de capteurs, prise de décision et sûreté de fonctionnement des véhicules et des drones autonomes.",
+          "ECTS": 5
+        },
+        {
+          "name": "Automatique et commande des systèmes",
+          "code": "ROB490",
+          "description": "Modélisation des systèmes dynamiques, asservissement, correcteurs PID et commande numérique.",
+          "ECTS": 5
+        },
+        {
+          "name": "Cloud computing",
+          "code": "DEV346",
+          "description": "Modèles IaaS, PaaS et SaaS, services de calcul, de stockage et de réseau d'un fournisseur de cloud public, et maîtrise des coûts.",
+          "ECTS": 5
+        },
+        {
+          "name": "Apprentissage profond",
+          "code": "IAR416",
+          "description": "Réseaux de neurones, réseaux convolutifs et récurrents, transformeurs. Entraînement de modèles sur GPU avec PyTorch.",
+          "ECTS": 6
+        },
+        {
+          "name": "Applications multiplateformes",
+          "code": "MOB371",
+          "description": "Développement d'une même application pour iOS et Android avec Flutter ou React Native, et limites de l'approche multiplateforme.",
+          "ECTS": 5
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -3515,6 +5155,38 @@
           "license": "CC BY-SA 4.0",
           "author": "King of Hearts",
           "credit": "https://commons.wikimedia.org/wiki/File:Pudong_Shanghai_November_2017_panorama.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Simulation numérique",
+          "code": "HPC435",
+          "description": "Méthodes numériques pour les équations différentielles, précision et stabilité, simulation de phénomènes physiques.",
+          "ECTS": 5
+        },
+        {
+          "name": "Informatique quantique",
+          "code": "HPC355",
+          "description": "Qubits, portes et circuits quantiques, algorithmes de Shor et de Grover, et programmation sur simulateur.",
+          "ECTS": 4
+        },
+        {
+          "name": "Accessibilité numérique",
+          "code": "IHM288",
+          "description": "Handicaps et technologies d'assistance, règles WCAG, conception et audit de sites et d'applications accessibles.",
+          "ECTS": 3
+        },
+        {
+          "name": "Analyse de logiciels malveillants",
+          "code": "CYB462",
+          "description": "Analyse statique et dynamique de programmes malveillants : désassemblage, bac à sable, indicateurs de compromission. Rédaction d'un rapport d'analyse.",
+          "ECTS": 5
+        },
+        {
+          "name": "Automatique et commande des systèmes",
+          "code": "ROB381",
+          "description": "Modélisation des systèmes dynamiques, asservissement, correcteurs PID et commande numérique.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -3584,6 +5256,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Hong_Kong_from_Victoria_Peak1.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Synthèse d'images",
+          "code": "JEU295",
+          "description": "Pipeline graphique, OpenGL et shaders, éclairage, textures et rendu en temps réel.",
+          "ECTS": 5
+        },
+        {
+          "name": "Programmation de jeux vidéo",
+          "code": "JEU245",
+          "description": "Boucle de jeu, physique, comportement des personnages et gestion des ressources avec un moteur de jeu. Réalisation d'un jeu en équipe.",
+          "ECTS": 6
+        },
+        {
+          "name": "Accessibilité numérique",
+          "code": "IHM250",
+          "description": "Handicaps et technologies d'assistance, règles WCAG, conception et audit de sites et d'applications accessibles.",
+          "ECTS": 3
+        },
+        {
+          "name": "Systèmes temps réel",
+          "code": "EMB232",
+          "description": "Ordonnancement temps réel, systèmes d'exploitation embarqués et vérification des contraintes de temps.",
+          "ECTS": 5
+        },
+        {
+          "name": "Tests d'intrusion",
+          "code": "CYB330",
+          "description": "Méthode d'un test d'intrusion, de la reconnaissance au rapport final. Exploitation de failles système et réseau dans un laboratoire isolé, dans un cadre légal et éthique.",
+          "ECTS": 6
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -3649,6 +5353,38 @@
           "license": "CC BY-SA 4.0",
           "author": "Heeheemalu",
           "credit": "https://commons.wikimedia.org/wiki/File:20260204_Taipei,_Taiwan_Skyline.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Statistiques pour la science des données",
+          "code": "DAT420",
+          "description": "Probabilités, inférence, régression et tests statistiques appliqués à des jeux de données réels.",
+          "ECTS": 5
+        },
+        {
+          "name": "Analyse de données avec Python",
+          "code": "DAT347",
+          "description": "Nettoyage, exploration et visualisation de données avec pandas et matplotlib. Formulation et vérification d'hypothèses statistiques.",
+          "ECTS": 5
+        },
+        {
+          "name": "Infrastructure as code",
+          "code": "DEV280",
+          "description": "Description et provisionnement d'une infrastructure avec Terraform et Ansible, versionnage et revue de l'infrastructure.",
+          "ECTS": 4
+        },
+        {
+          "name": "Programmation de systèmes embarqués",
+          "code": "EMB219",
+          "description": "Programmation en C de microcontrôleurs : entrées-sorties, interruptions, minuteries et communication série.",
+          "ECTS": 6
+        },
+        {
+          "name": "Animation et simulation physique",
+          "code": "JEU418",
+          "description": "Animation de personnages, systèmes de particules, simulation de corps rigides et de fluides.",
+          "ECTS": 4
         }
       ],
       "sources": [
@@ -3718,6 +5454,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Temple_of_the_Emerald_of_buddha_or_Wat_Phra_Kaew_(cropped).jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Compilation",
+          "code": "GLO375",
+          "description": "Analyse lexicale et syntaxique, typage, représentation intermédiaire et génération de code. Écriture d'un petit compilateur.",
+          "ECTS": 6
+        },
+        {
+          "name": "Architecture logicielle",
+          "code": "GLO420",
+          "description": "Styles d'architecture (couches, microservices, événements), patrons de conception et compromis entre qualités.",
+          "ECTS": 5
+        },
+        {
+          "name": "Tests d'intrusion",
+          "code": "CYB216",
+          "description": "Méthode d'un test d'intrusion, de la reconnaissance au rapport final. Exploitation de failles système et réseau dans un laboratoire isolé, dans un cadre légal et éthique.",
+          "ECTS": 6
+        },
+        {
+          "name": "Algorithmique avancée",
+          "code": "ALG375",
+          "description": "Structures de données, graphes, programmation dynamique, algorithmes gloutons et analyse de complexité.",
+          "ECTS": 6
+        },
+        {
+          "name": "Robotique mobile",
+          "code": "ROB291",
+          "description": "Perception, localisation, cartographie et planification de trajectoire d'un robot mobile avec ROS.",
+          "ECTS": 6
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -3783,6 +5551,44 @@
           "license": "CC BY 4.0",
           "author": "Supanut Arunoprayote",
           "credit": "https://commons.wikimedia.org/wiki/File:Phra_Pathom_Chedi_-_Day.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Algorithmique avancée",
+          "code": "ALG367",
+          "description": "Structures de données, graphes, programmation dynamique, algorithmes gloutons et analyse de complexité.",
+          "ECTS": 6
+        },
+        {
+          "name": "Calculabilité et complexité",
+          "code": "ALG379",
+          "description": "Automates, langages formels, machines de Turing, problèmes indécidables et classes P et NP.",
+          "ECTS": 5
+        },
+        {
+          "name": "Conception d'API",
+          "code": "WEB445",
+          "description": "Conception d'API REST et GraphQL : ressources, versionnage, pagination, authentification et documentation OpenAPI.",
+          "ECTS": 4
+        },
+        {
+          "name": "Programmation GPU",
+          "code": "HPC327",
+          "description": "Architecture des processeurs graphiques et programmation CUDA, optimisation des accès mémoire.",
+          "ECTS": 5
+        },
+        {
+          "name": "Gestion de projets informatiques",
+          "code": "MGT423",
+          "description": "Planification, estimation, suivi des risques et pilotage d'une équipe de développement, en méthode classique et agile.",
+          "ECTS": 4
+        },
+        {
+          "name": "Synthèse d'images",
+          "code": "JEU213",
+          "description": "Pipeline graphique, OpenGL et shaders, éclairage, textures et rendu en temps réel.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -3852,6 +5658,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_with_Petronas_Towers.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Tests et qualité des applications web",
+          "code": "WEB323",
+          "description": "Tests unitaires, d'intégration et de bout en bout d'une application web, intégration continue et mesure de la couverture.",
+          "ECTS": 3
+        },
+        {
+          "name": "Conception d'API",
+          "code": "WEB326",
+          "description": "Conception d'API REST et GraphQL : ressources, versionnage, pagination, authentification et documentation OpenAPI.",
+          "ECTS": 4
+        },
+        {
+          "name": "Visualisation interactive",
+          "code": "IHM461",
+          "description": "Conception de visualisations interactives pour explorer des données, avec D3.js.",
+          "ECTS": 4
+        },
+        {
+          "name": "Intégration et déploiement continus",
+          "code": "DEV362",
+          "description": "Chaînes CI/CD, tests automatisés, déploiement progressif et retour arrière, mis en place sur un projet réel.",
+          "ECTS": 4
+        },
+        {
+          "name": "Systèmes autonomes",
+          "code": "ROB383",
+          "description": "Fusion de capteurs, prise de décision et sûreté de fonctionnement des véhicules et des drones autonomes.",
+          "ECTS": 5
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -3917,6 +5755,32 @@
           "license": "CC BY-SA 4.0",
           "author": "Indrianto Eko Suwarso (ANTARA FOTO)",
           "credit": "https://commons.wikimedia.org/wiki/File:Depok_Skyline.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Conteneurs et orchestration",
+          "code": "DEV439",
+          "description": "Images et conteneurs Docker, puis déploiement, mise à l'échelle et supervision d'applications avec Kubernetes.",
+          "ECTS": 5
+        },
+        {
+          "name": "Infrastructure as code",
+          "code": "DEV319",
+          "description": "Description et provisionnement d'une infrastructure avec Terraform et Ansible, versionnage et revue de l'infrastructure.",
+          "ECTS": 4
+        },
+        {
+          "name": "Programmation fonctionnelle",
+          "code": "GLO474",
+          "description": "Fonctions pures, immutabilité, types algébriques et récursion avec un langage fonctionnel comme OCaml ou Haskell.",
+          "ECTS": 4
+        },
+        {
+          "name": "Bases de données pour le web",
+          "code": "WEB287",
+          "description": "Modélisation relationnelle, SQL avancé, index et transactions, puis comparaison avec les bases NoSQL. Accès aux données depuis une application avec un ORM.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -3986,6 +5850,44 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Taj_Palace_Hotel_and_Taj_Tower_with_the_iconic_Gateway_of_India_in_the_background_(cropped).jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Analyse de données avec Python",
+          "code": "DAT449",
+          "description": "Nettoyage, exploration et visualisation de données avec pandas et matplotlib. Formulation et vérification d'hypothèses statistiques.",
+          "ECTS": 5
+        },
+        {
+          "name": "Visualisation de données",
+          "code": "DAT282",
+          "description": "Choix des représentations graphiques, perception visuelle, tableaux de bord interactifs et visualisations accessibles.",
+          "ECTS": 4
+        },
+        {
+          "name": "Game design",
+          "code": "JEU230",
+          "description": "Mécaniques de jeu, équilibrage, narration interactive et tests avec des joueurs.",
+          "ECTS": 3
+        },
+        {
+          "name": "Applications multiplateformes",
+          "code": "MOB334",
+          "description": "Développement d'une même application pour iOS et Android avec Flutter ou React Native, et limites de l'approche multiplateforme.",
+          "ECTS": 5
+        },
+        {
+          "name": "Vérification et test de logiciels",
+          "code": "GLO255",
+          "description": "Tests automatisés, développement piloté par les tests, analyse statique et introduction aux méthodes formelles.",
+          "ECTS": 4
+        },
+        {
+          "name": "Frameworks front-end",
+          "code": "WEB293",
+          "description": "Composants, gestion d'état et rendu côté serveur avec un framework JavaScript moderne. Accessibilité et performance des interfaces.",
+          "ECTS": 5
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -4051,6 +5953,38 @@
           "license": "FAL",
           "author": "A.Savin",
           "credit": "https://commons.wikimedia.org/wiki/File:Red_Fort_in_Delhi_03-2016_img3.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Internet des objets",
+          "code": "EMB271",
+          "description": "Capteurs, protocoles sans fil (BLE, LoRa, MQTT) et plateformes de collecte de données. Réalisation d'un objet connecté.",
+          "ECTS": 5
+        },
+        {
+          "name": "Conception de circuits numériques",
+          "code": "EMB462",
+          "description": "Logique combinatoire et séquentielle, description matérielle en VHDL et implantation sur FPGA.",
+          "ECTS": 5
+        },
+        {
+          "name": "Robotique mobile",
+          "code": "ROB379",
+          "description": "Perception, localisation, cartographie et planification de trajectoire d'un robot mobile avec ROS.",
+          "ECTS": 6
+        },
+        {
+          "name": "Sécurité des réseaux",
+          "code": "RES412",
+          "description": "Pare-feu, VPN, détection d'intrusion et segmentation. Analyse de trafic et durcissement d'une architecture réseau.",
+          "ECTS": 5
+        },
+        {
+          "name": "Entrepôts de données et informatique décisionnelle",
+          "code": "DAT283",
+          "description": "Modélisation en étoile, chaînes ETL, requêtes analytiques et outils de tableaux de bord pour la décision.",
+          "ECTS": 4
         }
       ],
       "sources": [
@@ -4120,6 +6054,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Hanoi_Skyline_-_NKS.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Génie logiciel",
+          "code": "GLO278",
+          "description": "Cycle de vie du logiciel, recueil des besoins, modélisation UML et méthodes agiles. Projet mené avec Scrum.",
+          "ECTS": 5
+        },
+        {
+          "name": "Programmation fonctionnelle",
+          "code": "GLO254",
+          "description": "Fonctions pures, immutabilité, types algébriques et récursion avec un langage fonctionnel comme OCaml ou Haskell.",
+          "ECTS": 4
+        },
+        {
+          "name": "Sécurité des réseaux",
+          "code": "RES383",
+          "description": "Pare-feu, VPN, détection d'intrusion et segmentation. Analyse de trafic et durcissement d'une architecture réseau.",
+          "ECTS": 5
+        },
+        {
+          "name": "Développement Android en Kotlin",
+          "code": "MOB290",
+          "description": "Applications Android avec Kotlin et Jetpack Compose : cycle de vie, architecture MVVM, stockage local et notifications.",
+          "ECTS": 6
+        },
+        {
+          "name": "Bases de données pour le web",
+          "code": "WEB351",
+          "description": "Modélisation relationnelle, SQL avancé, index et transactions, puis comparaison avec les bases NoSQL. Accès aux données depuis une application avec un ORM.",
+          "ECTS": 5
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -4185,6 +6151,38 @@
           "license": "CC BY-SA 3.0",
           "author": "Michael Paul Gollmer",
           "credit": "https://commons.wikimedia.org/wiki/File:Haifa_Shrine_and_Port.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Développement web full stack",
+          "code": "WEB233",
+          "description": "Conception d'une application web complète : interface en React, API REST en Node.js et base de données relationnelle. Projet en équipe, déployé en fin de semestre.",
+          "ECTS": 6
+        },
+        {
+          "name": "Tests et qualité des applications web",
+          "code": "WEB313",
+          "description": "Tests unitaires, d'intégration et de bout en bout d'une application web, intégration continue et mesure de la couverture.",
+          "ECTS": 3
+        },
+        {
+          "name": "Services back-end pour le mobile",
+          "code": "MOB369",
+          "description": "Synchronisation hors ligne, notifications push, authentification et API adaptées aux contraintes des réseaux mobiles.",
+          "ECTS": 4
+        },
+        {
+          "name": "Programmation parallèle",
+          "code": "HPC374",
+          "description": "Parallélisme en mémoire partagée avec OpenMP et en mémoire distribuée avec MPI, mesure et analyse des performances.",
+          "ECTS": 5
+        },
+        {
+          "name": "Réponse aux incidents et investigation numérique",
+          "code": "CYB285",
+          "description": "Détection d'un incident, collecte et préservation des preuves, analyse de journaux et de disques. Exercice de gestion de crise en équipe.",
+          "ECTS": 4
         }
       ],
       "sources": [
@@ -4254,6 +6252,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Dome_of_the_Rock_seen_from_the_Mount_of_Olives_(12395649153)_(cropped).jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Cloud computing",
+          "code": "DEV476",
+          "description": "Modèles IaaS, PaaS et SaaS, services de calcul, de stockage et de réseau d'un fournisseur de cloud public, et maîtrise des coûts.",
+          "ECTS": 5
+        },
+        {
+          "name": "Conteneurs et orchestration",
+          "code": "DEV273",
+          "description": "Images et conteneurs Docker, puis déploiement, mise à l'échelle et supervision d'applications avec Kubernetes.",
+          "ECTS": 5
+        },
+        {
+          "name": "Tests d'intrusion",
+          "code": "CYB370",
+          "description": "Méthode d'un test d'intrusion, de la reconnaissance au rapport final. Exploitation de failles système et réseau dans un laboratoire isolé, dans un cadre légal et éthique.",
+          "ECTS": 6
+        },
+        {
+          "name": "Services back-end pour le mobile",
+          "code": "MOB334",
+          "description": "Synchronisation hors ligne, notifications push, authentification et API adaptées aux contraintes des réseaux mobiles.",
+          "ECTS": 4
+        },
+        {
+          "name": "Vision par ordinateur",
+          "code": "IAR384",
+          "description": "Traitement d'images, détection et segmentation d'objets, suivi d'objets dans une vidéo. Projet sur un jeu de données réel.",
+          "ECTS": 5
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -4319,6 +6349,44 @@
           "license": "CC BY-SA 3.0",
           "author": "Yoniw",
           "credit": "https://commons.wikimedia.org/wiki/File:Beirutcity.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Administration de systèmes Linux",
+          "code": "RES384",
+          "description": "Installation et administration de serveurs Linux : utilisateurs, services, stockage, scripts shell et sauvegardes.",
+          "ECTS": 4
+        },
+        {
+          "name": "Réseaux programmables",
+          "code": "RES281",
+          "description": "Virtualisation des fonctions réseau, réseaux définis par logiciel (SDN) et automatisation de la configuration des équipements.",
+          "ECTS": 4
+        },
+        {
+          "name": "Numérique responsable",
+          "code": "MGT268",
+          "description": "Impact environnemental du numérique, écoconception des services, sobriété des infrastructures et mesure de l'empreinte carbone.",
+          "ECTS": 3
+        },
+        {
+          "name": "Apprentissage automatique",
+          "code": "IAR256",
+          "description": "Régression, classification, arbres de décision, méthodes d'ensemble et validation croisée. Mise en pratique en Python avec scikit-learn.",
+          "ECTS": 6
+        },
+        {
+          "name": "Conteneurs et orchestration",
+          "code": "DEV477",
+          "description": "Images et conteneurs Docker, puis déploiement, mise à l'échelle et supervision d'applications avec Kubernetes.",
+          "ECTS": 5
+        },
+        {
+          "name": "Internet des objets",
+          "code": "EMB268",
+          "description": "Capteurs, protocoles sans fil (BLE, LoRa, MQTT) et plateformes de collecte de données. Réalisation d'un objet connecté.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -4388,6 +6456,32 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Skyline_of_Vancouver,_Canada.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Programmation de systèmes embarqués",
+          "code": "EMB288",
+          "description": "Programmation en C de microcontrôleurs : entrées-sorties, interruptions, minuteries et communication série.",
+          "ECTS": 6
+        },
+        {
+          "name": "Systèmes temps réel",
+          "code": "EMB257",
+          "description": "Ordonnancement temps réel, systèmes d'exploitation embarqués et vérification des contraintes de temps.",
+          "ECTS": 5
+        },
+        {
+          "name": "Ergonomie et accessibilité mobiles",
+          "code": "MOB233",
+          "description": "Conception d'interfaces tactiles, tailles de texte dynamiques, lecteurs d'écran VoiceOver et TalkBack, tests avec des utilisateurs.",
+          "ECTS": 3
+        },
+        {
+          "name": "Accessibilité numérique",
+          "code": "IHM387",
+          "description": "Handicaps et technologies d'assistance, règles WCAG, conception et audit de sites et d'applications accessibles.",
+          "ECTS": 3
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -4453,6 +6547,44 @@
           "license": "CC BY-SA 3.0",
           "author": "Diliff",
           "credit": "https://commons.wikimedia.org/wiki/File:Montreal_Twilight_Panorama_2006.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Compilation",
+          "code": "GLO210",
+          "description": "Analyse lexicale et syntaxique, typage, représentation intermédiaire et génération de code. Écriture d'un petit compilateur.",
+          "ECTS": 6
+        },
+        {
+          "name": "Architecture logicielle",
+          "code": "GLO215",
+          "description": "Styles d'architecture (couches, microservices, événements), patrons de conception et compromis entre qualités.",
+          "ECTS": 5
+        },
+        {
+          "name": "Calculabilité et complexité",
+          "code": "ALG237",
+          "description": "Automates, langages formels, machines de Turing, problèmes indécidables et classes P et NP.",
+          "ECTS": 5
+        },
+        {
+          "name": "Fiabilité des systèmes en production",
+          "code": "DEV447",
+          "description": "Supervision, journaux et métriques, objectifs de niveau de service, gestion des incidents et analyses après incident.",
+          "ECTS": 5
+        },
+        {
+          "name": "Apprentissage profond",
+          "code": "IAR391",
+          "description": "Réseaux de neurones, réseaux convolutifs et récurrents, transformeurs. Entraînement de modèles sur GPU avec PyTorch.",
+          "ECTS": 6
+        },
+        {
+          "name": "Entrepreneuriat numérique",
+          "code": "MGT322",
+          "description": "De l'idée au produit : étude de marché, modèle économique, prototype et présentation à un jury d'investisseurs.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -4522,6 +6654,44 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Downtownpacom.JPG"
         }
       ],
+      "modules": [
+        {
+          "name": "Apprentissage profond",
+          "code": "IAR237",
+          "description": "Réseaux de neurones, réseaux convolutifs et récurrents, transformeurs. Entraînement de modèles sur GPU avec PyTorch.",
+          "ECTS": 6
+        },
+        {
+          "name": "Apprentissage automatique",
+          "code": "IAR345",
+          "description": "Régression, classification, arbres de décision, méthodes d'ensemble et validation croisée. Mise en pratique en Python avec scikit-learn.",
+          "ECTS": 6
+        },
+        {
+          "name": "Optimisation combinatoire",
+          "code": "ALG425",
+          "description": "Programmation linéaire et en nombres entiers, flots, heuristiques et métaheuristiques appliquées à des problèmes concrets.",
+          "ECTS": 5
+        },
+        {
+          "name": "Programmation parallèle",
+          "code": "HPC494",
+          "description": "Parallélisme en mémoire partagée avec OpenMP et en mémoire distribuée avec MPI, mesure et analyse des performances.",
+          "ECTS": 5
+        },
+        {
+          "name": "Systèmes temps réel",
+          "code": "EMB484",
+          "description": "Ordonnancement temps réel, systèmes d'exploitation embarqués et vérification des contraintes de temps.",
+          "ECTS": 5
+        },
+        {
+          "name": "Management des systèmes d'information",
+          "code": "MGT345",
+          "description": "Alignement du système d'information sur la stratégie de l'entreprise, gouvernance, urbanisation et choix des progiciels.",
+          "ECTS": 4
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -4587,6 +6757,44 @@
           "license": "CC BY-SA 2.5",
           "author": "Introvert",
           "credit": "https://commons.wikimedia.org/wiki/File:Berkeley-downtown-Bay-bridge-SF-in-back-from-Lab.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Bases de données pour le web",
+          "code": "WEB288",
+          "description": "Modélisation relationnelle, SQL avancé, index et transactions, puis comparaison avec les bases NoSQL. Accès aux données depuis une application avec un ORM.",
+          "ECTS": 5
+        },
+        {
+          "name": "Frameworks front-end",
+          "code": "WEB379",
+          "description": "Composants, gestion d'état et rendu côté serveur avec un framework JavaScript moderne. Accessibilité et performance des interfaces.",
+          "ECTS": 5
+        },
+        {
+          "name": "Réseaux programmables",
+          "code": "RES246",
+          "description": "Virtualisation des fonctions réseau, réseaux définis par logiciel (SDN) et automatisation de la configuration des équipements.",
+          "ECTS": 4
+        },
+        {
+          "name": "Calculabilité et complexité",
+          "code": "ALG246",
+          "description": "Automates, langages formels, machines de Turing, problèmes indécidables et classes P et NP.",
+          "ECTS": 5
+        },
+        {
+          "name": "Analyse de logiciels malveillants",
+          "code": "CYB327",
+          "description": "Analyse statique et dynamique de programmes malveillants : désassemblage, bac à sable, indicateurs de compromission. Rédaction d'un rapport d'analyse.",
+          "ECTS": 5
+        },
+        {
+          "name": "Simulation numérique",
+          "code": "HPC211",
+          "description": "Méthodes numériques pour les équations différentielles, précision et stabilité, simulation de phénomènes physiques.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -4656,6 +6864,44 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Skyline_of_Austin,_Texas_(cropped).jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Animation et simulation physique",
+          "code": "JEU432",
+          "description": "Animation de personnages, systèmes de particules, simulation de corps rigides et de fluides.",
+          "ECTS": 4
+        },
+        {
+          "name": "Synthèse d'images",
+          "code": "JEU445",
+          "description": "Pipeline graphique, OpenGL et shaders, éclairage, textures et rendu en temps réel.",
+          "ECTS": 5
+        },
+        {
+          "name": "Sécurité des applications web",
+          "code": "CYB438",
+          "description": "Vulnérabilités courantes des applications web (injections, XSS, CSRF, contrôle d'accès) et moyens de s'en protéger. Travaux pratiques d'audit d'une application volontairement vulnérable.",
+          "ECTS": 6
+        },
+        {
+          "name": "Internet des objets",
+          "code": "EMB286",
+          "description": "Capteurs, protocoles sans fil (BLE, LoRa, MQTT) et plateformes de collecte de données. Réalisation d'un objet connecté.",
+          "ECTS": 5
+        },
+        {
+          "name": "Statistiques pour la science des données",
+          "code": "DAT317",
+          "description": "Probabilités, inférence, régression et tests statistiques appliqués à des jeux de données réels.",
+          "ECTS": 5
+        },
+        {
+          "name": "Vérification et test de logiciels",
+          "code": "GLO394",
+          "description": "Tests automatisés, développement piloté par les tests, analyse statique et introduction aux méthodes formelles.",
+          "ECTS": 4
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -4721,6 +6967,32 @@
           "license": "CC0",
           "author": "DimiTalen",
           "credit": "https://commons.wikimedia.org/wiki/File:Morning_view_of_the_downtown_skyline_from_near_Morgan_Point_along_Lakefront_Trail,_Chicago,_2025.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Gestion de projets informatiques",
+          "code": "MGT396",
+          "description": "Planification, estimation, suivi des risques et pilotage d'une équipe de développement, en méthode classique et agile.",
+          "ECTS": 4
+        },
+        {
+          "name": "Droit du numérique et protection des données",
+          "code": "MGT337",
+          "description": "Propriété intellectuelle des logiciels, licences libres, contrats informatiques et protection des données personnelles.",
+          "ECTS": 3
+        },
+        {
+          "name": "Apprentissage automatique",
+          "code": "IAR317",
+          "description": "Régression, classification, arbres de décision, méthodes d'ensemble et validation croisée. Mise en pratique en Python avec scikit-learn.",
+          "ECTS": 6
+        },
+        {
+          "name": "Intégration et déploiement continus",
+          "code": "DEV292",
+          "description": "Chaînes CI/CD, tests automatisés, déploiement progressif et retour arrière, mis en place sur un projet réel.",
+          "ECTS": 4
         }
       ],
       "sources": [
@@ -4790,6 +7062,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Cambridge_Skyline.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Visualisation interactive",
+          "code": "IHM350",
+          "description": "Conception de visualisations interactives pour explorer des données, avec D3.js.",
+          "ECTS": 4
+        },
+        {
+          "name": "Accessibilité numérique",
+          "code": "IHM212",
+          "description": "Handicaps et technologies d'assistance, règles WCAG, conception et audit de sites et d'applications accessibles.",
+          "ECTS": 3
+        },
+        {
+          "name": "Programmation GPU",
+          "code": "HPC311",
+          "description": "Architecture des processeurs graphiques et programmation CUDA, optimisation des accès mémoire.",
+          "ECTS": 5
+        },
+        {
+          "name": "Réseaux informatiques",
+          "code": "RES281",
+          "description": "Modèle en couches, protocoles TCP/IP, routage et commutation. Configuration d'un réseau d'entreprise en laboratoire.",
+          "ECTS": 5
+        },
+        {
+          "name": "Frameworks front-end",
+          "code": "WEB417",
+          "description": "Composants, gestion d'état et rendu côté serveur avec un framework JavaScript moderne. Accessibilité et performance des interfaces.",
+          "ECTS": 5
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -4855,6 +7159,38 @@
           "license": "CC0",
           "author": "Gobierno CDMX",
           "credit": "https://commons.wikimedia.org/wiki/File:Sobrevuelos_CDMX_HJ2A5091_(40386338731).jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Numérique responsable",
+          "code": "MGT481",
+          "description": "Impact environnemental du numérique, écoconception des services, sobriété des infrastructures et mesure de l'empreinte carbone.",
+          "ECTS": 3
+        },
+        {
+          "name": "Gestion de projets informatiques",
+          "code": "MGT277",
+          "description": "Planification, estimation, suivi des risques et pilotage d'une équipe de développement, en méthode classique et agile.",
+          "ECTS": 4
+        },
+        {
+          "name": "Tests d'intrusion",
+          "code": "CYB360",
+          "description": "Méthode d'un test d'intrusion, de la reconnaissance au rapport final. Exploitation de failles système et réseau dans un laboratoire isolé, dans un cadre légal et éthique.",
+          "ECTS": 6
+        },
+        {
+          "name": "Développement web full stack",
+          "code": "WEB343",
+          "description": "Conception d'une application web complète : interface en React, API REST en Node.js et base de données relationnelle. Projet en équipe, déployé en fin de semestre.",
+          "ECTS": 6
+        },
+        {
+          "name": "Vérification et test de logiciels",
+          "code": "GLO495",
+          "description": "Tests automatisés, développement piloté par les tests, analyse statique et introduction aux méthodes formelles.",
+          "ECTS": 4
         }
       ],
       "sources": [
@@ -4924,6 +7260,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Cerro_de_la_Silla.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Réseaux informatiques",
+          "code": "RES410",
+          "description": "Modèle en couches, protocoles TCP/IP, routage et commutation. Configuration d'un réseau d'entreprise en laboratoire.",
+          "ECTS": 5
+        },
+        {
+          "name": "Réseaux programmables",
+          "code": "RES356",
+          "description": "Virtualisation des fonctions réseau, réseaux définis par logiciel (SDN) et automatisation de la configuration des équipements.",
+          "ECTS": 4
+        },
+        {
+          "name": "Cloud computing",
+          "code": "DEV484",
+          "description": "Modèles IaaS, PaaS et SaaS, services de calcul, de stockage et de réseau d'un fournisseur de cloud public, et maîtrise des coûts.",
+          "ECTS": 5
+        },
+        {
+          "name": "Robotique mobile",
+          "code": "ROB380",
+          "description": "Perception, localisation, cartographie et planification de trajectoire d'un robot mobile avec ROS.",
+          "ECTS": 6
+        },
+        {
+          "name": "Développement Android en Kotlin",
+          "code": "MOB328",
+          "description": "Applications Android avec Kotlin et Jetpack Compose : cycle de vie, architecture MVVM, stockage local et notifications.",
+          "ECTS": 6
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -4989,6 +7357,44 @@
           "license": "CC BY-SA 4.0",
           "author": "ProtoplasmaKid",
           "credit": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_la_Plaza_del_Congreso_10.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Services back-end pour le mobile",
+          "code": "MOB318",
+          "description": "Synchronisation hors ligne, notifications push, authentification et API adaptées aux contraintes des réseaux mobiles.",
+          "ECTS": 4
+        },
+        {
+          "name": "Développement iOS en Swift",
+          "code": "MOB438",
+          "description": "Création d'applications iPhone avec Swift et SwiftUI : navigation, persistance des données, appels réseau et publication sur l'App Store.",
+          "ECTS": 6
+        },
+        {
+          "name": "Éthique et régulation de l'intelligence artificielle",
+          "code": "IAR436",
+          "description": "Biais des modèles, explicabilité, protection des données personnelles et cadre réglementaire de l'intelligence artificielle.",
+          "ECTS": 3
+        },
+        {
+          "name": "Analyse de logiciels malveillants",
+          "code": "CYB477",
+          "description": "Analyse statique et dynamique de programmes malveillants : désassemblage, bac à sable, indicateurs de compromission. Rédaction d'un rapport d'analyse.",
+          "ECTS": 5
+        },
+        {
+          "name": "Systèmes autonomes",
+          "code": "ROB366",
+          "description": "Fusion de capteurs, prise de décision et sûreté de fonctionnement des véhicules et des drones autonomes.",
+          "ECTS": 5
+        },
+        {
+          "name": "Tests et qualité des applications web",
+          "code": "WEB445",
+          "description": "Tests unitaires, d'intégration et de bout en bout d'une application web, intégration continue et mesure de la couverture.",
+          "ECTS": 3
         }
       ],
       "sources": [
@@ -5058,6 +7464,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Vista_do_Centro_de_Campinas_SP.JPG"
         }
       ],
+      "modules": [
+        {
+          "name": "Sécurité des applications web",
+          "code": "CYB414",
+          "description": "Vulnérabilités courantes des applications web (injections, XSS, CSRF, contrôle d'accès) et moyens de s'en protéger. Travaux pratiques d'audit d'une application volontairement vulnérable.",
+          "ECTS": 6
+        },
+        {
+          "name": "Analyse de logiciels malveillants",
+          "code": "CYB429",
+          "description": "Analyse statique et dynamique de programmes malveillants : désassemblage, bac à sable, indicateurs de compromission. Rédaction d'un rapport d'analyse.",
+          "ECTS": 5
+        },
+        {
+          "name": "Intégration et déploiement continus",
+          "code": "DEV369",
+          "description": "Chaînes CI/CD, tests automatisés, déploiement progressif et retour arrière, mis en place sur un projet réel.",
+          "ECTS": 4
+        },
+        {
+          "name": "Réseaux programmables",
+          "code": "RES485",
+          "description": "Virtualisation des fonctions réseau, réseaux définis par logiciel (SDN) et automatisation de la configuration des équipements.",
+          "ECTS": 4
+        },
+        {
+          "name": "Algorithmes répartis",
+          "code": "ALG437",
+          "description": "Consensus, horloges logiques, tolérance aux pannes et réplication dans les systèmes répartis.",
+          "ECTS": 4
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -5123,6 +7561,44 @@
           "license": "CC BY-SA 3.0",
           "author": "Rafael Rabello de Barros",
           "credit": "https://commons.wikimedia.org/wiki/File:Cidade_Maravilhosa.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Visualisation de données",
+          "code": "DAT336",
+          "description": "Choix des représentations graphiques, perception visuelle, tableaux de bord interactifs et visualisations accessibles.",
+          "ECTS": 4
+        },
+        {
+          "name": "Entrepôts de données et informatique décisionnelle",
+          "code": "DAT284",
+          "description": "Modélisation en étoile, chaînes ETL, requêtes analytiques et outils de tableaux de bord pour la décision.",
+          "ECTS": 4
+        },
+        {
+          "name": "Administration de systèmes Linux",
+          "code": "RES210",
+          "description": "Installation et administration de serveurs Linux : utilisateurs, services, stockage, scripts shell et sauvegardes.",
+          "ECTS": 4
+        },
+        {
+          "name": "Sécurité des applications web",
+          "code": "CYB295",
+          "description": "Vulnérabilités courantes des applications web (injections, XSS, CSRF, contrôle d'accès) et moyens de s'en protéger. Travaux pratiques d'audit d'une application volontairement vulnérable.",
+          "ECTS": 6
+        },
+        {
+          "name": "Frameworks front-end",
+          "code": "WEB251",
+          "description": "Composants, gestion d'état et rendu côté serveur avec un framework JavaScript moderne. Accessibilité et performance des interfaces.",
+          "ECTS": 5
+        },
+        {
+          "name": "Gestion de projets informatiques",
+          "code": "MGT366",
+          "description": "Planification, estimation, suivi des risques et pilotage d'une équipe de développement, en méthode classique et agile.",
+          "ECTS": 4
         }
       ],
       "sources": [
@@ -5192,6 +7668,44 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Santiago_de_Chile,_Desde_Cerro_San_Crist%C3%B3bal_(cropped).jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Interfaces vocales et conversationnelles",
+          "code": "IHM369",
+          "description": "Conception d'assistants vocaux et d'agents conversationnels : dialogue, reconnaissance de la parole et tests avec des utilisateurs.",
+          "ECTS": 3
+        },
+        {
+          "name": "Visualisation interactive",
+          "code": "IHM498",
+          "description": "Conception de visualisations interactives pour explorer des données, avec D3.js.",
+          "ECTS": 4
+        },
+        {
+          "name": "Conception d'API",
+          "code": "WEB430",
+          "description": "Conception d'API REST et GraphQL : ressources, versionnage, pagination, authentification et documentation OpenAPI.",
+          "ECTS": 4
+        },
+        {
+          "name": "Développement Android en Kotlin",
+          "code": "MOB260",
+          "description": "Applications Android avec Kotlin et Jetpack Compose : cycle de vie, architecture MVVM, stockage local et notifications.",
+          "ECTS": 6
+        },
+        {
+          "name": "Traitement du signal",
+          "code": "ROB369",
+          "description": "Signaux discrets, transformée de Fourier, filtrage numérique, avec des applications à l'audio et aux capteurs.",
+          "ECTS": 4
+        },
+        {
+          "name": "Droit du numérique et protection des données",
+          "code": "MGT238",
+          "description": "Propriété intellectuelle des logiciels, licences libres, contrats informatiques et protection des données personnelles.",
+          "ECTS": 3
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -5257,6 +7771,38 @@
           "license": "CC BY-SA 3.0",
           "author": "Felipe Restrepo Acosta",
           "credit": "https://commons.wikimedia.org/wiki/File:Centro_internacional.JPG"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Algorithmique avancée",
+          "code": "ALG243",
+          "description": "Structures de données, graphes, programmation dynamique, algorithmes gloutons et analyse de complexité.",
+          "ECTS": 6
+        },
+        {
+          "name": "Algorithmes répartis",
+          "code": "ALG315",
+          "description": "Consensus, horloges logiques, tolérance aux pannes et réplication dans les systèmes répartis.",
+          "ECTS": 4
+        },
+        {
+          "name": "Cryptographie appliquée",
+          "code": "CYB389",
+          "description": "Chiffrement symétrique et asymétrique, fonctions de hachage, signatures et certificats. Mise en œuvre de TLS et gestion des clés dans une application.",
+          "ECTS": 5
+        },
+        {
+          "name": "Automatique et commande des systèmes",
+          "code": "ROB444",
+          "description": "Modélisation des systèmes dynamiques, asservissement, correcteurs PID et commande numérique.",
+          "ECTS": 5
+        },
+        {
+          "name": "Accessibilité numérique",
+          "code": "IHM210",
+          "description": "Handicaps et technologies d'assistance, règles WCAG, conception et audit de sites et d'applications accessibles.",
+          "ECTS": 3
         }
       ],
       "sources": [
@@ -5326,6 +7872,44 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Centro_internacional.JPG"
         }
       ],
+      "modules": [
+        {
+          "name": "Animation et simulation physique",
+          "code": "JEU311",
+          "description": "Animation de personnages, systèmes de particules, simulation de corps rigides et de fluides.",
+          "ECTS": 4
+        },
+        {
+          "name": "Game design",
+          "code": "JEU321",
+          "description": "Mécaniques de jeu, équilibrage, narration interactive et tests avec des joueurs.",
+          "ECTS": 3
+        },
+        {
+          "name": "Sécurité des réseaux",
+          "code": "RES412",
+          "description": "Pare-feu, VPN, détection d'intrusion et segmentation. Analyse de trafic et durcissement d'une architecture réseau.",
+          "ECTS": 5
+        },
+        {
+          "name": "Visualisation de données",
+          "code": "DAT273",
+          "description": "Choix des représentations graphiques, perception visuelle, tableaux de bord interactifs et visualisations accessibles.",
+          "ECTS": 4
+        },
+        {
+          "name": "Optimisation combinatoire",
+          "code": "ALG345",
+          "description": "Programmation linéaire et en nombres entiers, flots, heuristiques et métaheuristiques appliquées à des problèmes concrets.",
+          "ECTS": 5
+        },
+        {
+          "name": "Simulation numérique",
+          "code": "HPC251",
+          "description": "Méthodes numériques pour les équations différentielles, précision et stabilité, simulation de phénomènes physiques.",
+          "ECTS": 5
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -5391,6 +7975,38 @@
           "license": "CC BY-SA 4.0",
           "author": "JulioKuLu",
           "credit": "https://commons.wikimedia.org/wiki/File:Plaza_Mayor_de_Lima-1.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Théorie des graphes",
+          "code": "ALG296",
+          "description": "Parcours, plus courts chemins, arbres couvrants, couplages et coloration, avec des applications aux réseaux.",
+          "ECTS": 4
+        },
+        {
+          "name": "Calculabilité et complexité",
+          "code": "ALG286",
+          "description": "Automates, langages formels, machines de Turing, problèmes indécidables et classes P et NP.",
+          "ECTS": 5
+        },
+        {
+          "name": "Statistiques pour la science des données",
+          "code": "DAT478",
+          "description": "Probabilités, inférence, régression et tests statistiques appliqués à des jeux de données réels.",
+          "ECTS": 5
+        },
+        {
+          "name": "Infrastructure as code",
+          "code": "DEV277",
+          "description": "Description et provisionnement d'une infrastructure avec Terraform et Ansible, versionnage et revue de l'infrastructure.",
+          "ECTS": 4
+        },
+        {
+          "name": "Programmation GPU",
+          "code": "HPC468",
+          "description": "Architecture des processeurs graphiques et programmation CUDA, optimisation des accès mémoire.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -5460,6 +8076,44 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Belo_Horizonte,_Brasil_horizon_view.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Robotique collaborative",
+          "code": "ROB248",
+          "description": "Interaction entre humains et robots, programmation de bras robotisés et sécurité en milieu industriel.",
+          "ECTS": 4
+        },
+        {
+          "name": "Systèmes autonomes",
+          "code": "ROB424",
+          "description": "Fusion de capteurs, prise de décision et sûreté de fonctionnement des véhicules et des drones autonomes.",
+          "ECTS": 5
+        },
+        {
+          "name": "Architecture des ordinateurs",
+          "code": "EMB413",
+          "description": "Processeur, jeu d'instructions, hiérarchie mémoire et pipeline. Programmation en assembleur.",
+          "ECTS": 4
+        },
+        {
+          "name": "Analyse de logiciels malveillants",
+          "code": "CYB370",
+          "description": "Analyse statique et dynamique de programmes malveillants : désassemblage, bac à sable, indicateurs de compromission. Rédaction d'un rapport d'analyse.",
+          "ECTS": 5
+        },
+        {
+          "name": "Analyse de données avec Python",
+          "code": "DAT210",
+          "description": "Nettoyage, exploration et visualisation de données avec pandas et matplotlib. Formulation et vérification d'hypothèses statistiques.",
+          "ECTS": 5
+        },
+        {
+          "name": "Entrepreneuriat numérique",
+          "code": "MGT379",
+          "description": "De l'idée au produit : étude de marché, modèle économique, prototype et présentation à un jury d'investisseurs.",
+          "ECTS": 5
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -5525,6 +8179,38 @@
           "license": "CC BY-SA 2.0",
           "author": "Brian Burger from Victoria, Canada",
           "credit": "https://commons.wikimedia.org/wiki/File:Stellenbosch_%26_Mountains_Brian_Burger.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Simulation numérique",
+          "code": "HPC468",
+          "description": "Méthodes numériques pour les équations différentielles, précision et stabilité, simulation de phénomènes physiques.",
+          "ECTS": 5
+        },
+        {
+          "name": "Informatique quantique",
+          "code": "HPC263",
+          "description": "Qubits, portes et circuits quantiques, algorithmes de Shor et de Grover, et programmation sur simulateur.",
+          "ECTS": 4
+        },
+        {
+          "name": "Vérification et test de logiciels",
+          "code": "GLO493",
+          "description": "Tests automatisés, développement piloté par les tests, analyse statique et introduction aux méthodes formelles.",
+          "ECTS": 4
+        },
+        {
+          "name": "Tests et qualité des applications web",
+          "code": "WEB489",
+          "description": "Tests unitaires, d'intégration et de bout en bout d'une application web, intégration continue et mesure de la couverture.",
+          "ECTS": 3
+        },
+        {
+          "name": "Traitement du signal",
+          "code": "ROB374",
+          "description": "Signaux discrets, transformée de Fourier, filtrage numérique, avec des applications à l'audio et aux capteurs.",
+          "ECTS": 4
         }
       ],
       "sources": [
@@ -5594,6 +8280,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Johannesburg_CBD.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Réponse aux incidents et investigation numérique",
+          "code": "CYB286",
+          "description": "Détection d'un incident, collecte et préservation des preuves, analyse de journaux et de disques. Exercice de gestion de crise en équipe.",
+          "ECTS": 4
+        },
+        {
+          "name": "Analyse de logiciels malveillants",
+          "code": "CYB288",
+          "description": "Analyse statique et dynamique de programmes malveillants : désassemblage, bac à sable, indicateurs de compromission. Rédaction d'un rapport d'analyse.",
+          "ECTS": 5
+        },
+        {
+          "name": "Entrepreneuriat numérique",
+          "code": "MGT370",
+          "description": "De l'idée au produit : étude de marché, modèle économique, prototype et présentation à un jury d'investisseurs.",
+          "ECTS": 5
+        },
+        {
+          "name": "Informatique quantique",
+          "code": "HPC378",
+          "description": "Qubits, portes et circuits quantiques, algorithmes de Shor et de Grover, et programmation sur simulateur.",
+          "ECTS": 4
+        },
+        {
+          "name": "Visualisation interactive",
+          "code": "IHM413",
+          "description": "Conception de visualisations interactives pour explorer des données, avec D3.js.",
+          "ECTS": 4
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -5659,6 +8377,38 @@
           "license": "Public domain",
           "author": "Petrus Potgieter",
           "credit": "https://commons.wikimedia.org/wiki/File:Pretoria_CBD1.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Internet des objets",
+          "code": "EMB347",
+          "description": "Capteurs, protocoles sans fil (BLE, LoRa, MQTT) et plateformes de collecte de données. Réalisation d'un objet connecté.",
+          "ECTS": 5
+        },
+        {
+          "name": "Conception de circuits numériques",
+          "code": "EMB452",
+          "description": "Logique combinatoire et séquentielle, description matérielle en VHDL et implantation sur FPGA.",
+          "ECTS": 5
+        },
+        {
+          "name": "Développement Android en Kotlin",
+          "code": "MOB449",
+          "description": "Applications Android avec Kotlin et Jetpack Compose : cycle de vie, architecture MVVM, stockage local et notifications.",
+          "ECTS": 6
+        },
+        {
+          "name": "Réseaux mobiles et sans fil",
+          "code": "RES294",
+          "description": "Wi-Fi, réseaux cellulaires 4G et 5G, gestion de la mobilité et qualité de service.",
+          "ECTS": 4
+        },
+        {
+          "name": "Architecture logicielle",
+          "code": "GLO335",
+          "description": "Styles d'architecture (couches, microservices, événements), patrons de conception et compromis entre qualités.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -5728,6 +8478,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Durban_-_panoramio_-_---%3DXEON%3D---.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Informatique quantique",
+          "code": "HPC315",
+          "description": "Qubits, portes et circuits quantiques, algorithmes de Shor et de Grover, et programmation sur simulateur.",
+          "ECTS": 4
+        },
+        {
+          "name": "Systèmes répartis à grande échelle",
+          "code": "HPC420",
+          "description": "Communication entre processus, cohérence des données, systèmes de fichiers distribués et tolérance aux pannes.",
+          "ECTS": 5
+        },
+        {
+          "name": "Vision par ordinateur",
+          "code": "IAR375",
+          "description": "Traitement d'images, détection et segmentation d'objets, suivi d'objets dans une vidéo. Projet sur un jeu de données réel.",
+          "ECTS": 5
+        },
+        {
+          "name": "Big data et traitement distribué",
+          "code": "DAT430",
+          "description": "Stockage et traitement de grands volumes de données avec Hadoop et Spark : MapReduce, traitements par lots et en flux.",
+          "ECTS": 6
+        },
+        {
+          "name": "Tests et qualité des applications web",
+          "code": "WEB497",
+          "description": "Tests unitaires, d'intégration et de bout en bout d'une application web, intégration continue et mesure de la couverture.",
+          "ECTS": 3
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -5793,6 +8575,38 @@
           "license": "CC BY 4.0",
           "author": "Faris El-Gwely",
           "credit": "https://commons.wikimedia.org/wiki/File:Cairo_Skyline_(2020).jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Infrastructure as code",
+          "code": "DEV474",
+          "description": "Description et provisionnement d'une infrastructure avec Terraform et Ansible, versionnage et revue de l'infrastructure.",
+          "ECTS": 4
+        },
+        {
+          "name": "Conteneurs et orchestration",
+          "code": "DEV251",
+          "description": "Images et conteneurs Docker, puis déploiement, mise à l'échelle et supervision d'applications avec Kubernetes.",
+          "ECTS": 5
+        },
+        {
+          "name": "Compilation",
+          "code": "GLO324",
+          "description": "Analyse lexicale et syntaxique, typage, représentation intermédiaire et génération de code. Écriture d'un petit compilateur.",
+          "ECTS": 6
+        },
+        {
+          "name": "Apprentissage profond",
+          "code": "IAR487",
+          "description": "Réseaux de neurones, réseaux convolutifs et récurrents, transformeurs. Entraînement de modèles sur GPU avec PyTorch.",
+          "ECTS": 6
+        },
+        {
+          "name": "Réseaux programmables",
+          "code": "RES323",
+          "description": "Virtualisation des fonctions réseau, réseaux définis par logiciel (SDN) et automatisation de la configuration des équipements.",
+          "ECTS": 4
         }
       ],
       "sources": [
@@ -5862,6 +8676,32 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Giza_Corniche.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Statistiques pour la science des données",
+          "code": "DAT390",
+          "description": "Probabilités, inférence, régression et tests statistiques appliqués à des jeux de données réels.",
+          "ECTS": 5
+        },
+        {
+          "name": "Analyse de données avec Python",
+          "code": "DAT495",
+          "description": "Nettoyage, exploration et visualisation de données avec pandas et matplotlib. Formulation et vérification d'hypothèses statistiques.",
+          "ECTS": 5
+        },
+        {
+          "name": "Infrastructure as code",
+          "code": "DEV214",
+          "description": "Description et provisionnement d'une infrastructure avec Terraform et Ansible, versionnage et revue de l'infrastructure.",
+          "ECTS": 4
+        },
+        {
+          "name": "Services back-end pour le mobile",
+          "code": "MOB245",
+          "description": "Synchronisation hors ligne, notifications push, authentification et API adaptées aux contraintes des réseaux mobiles.",
+          "ECTS": 4
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -5927,6 +8767,38 @@
           "license": "CC BY-SA 4.0",
           "author": "ASaber91",
           "credit": "https://commons.wikimedia.org/wiki/File:AlexandriaSkyline.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Conteneurs et orchestration",
+          "code": "DEV261",
+          "description": "Images et conteneurs Docker, puis déploiement, mise à l'échelle et supervision d'applications avec Kubernetes.",
+          "ECTS": 5
+        },
+        {
+          "name": "Cloud computing",
+          "code": "DEV213",
+          "description": "Modèles IaaS, PaaS et SaaS, services de calcul, de stockage et de réseau d'un fournisseur de cloud public, et maîtrise des coûts.",
+          "ECTS": 5
+        },
+        {
+          "name": "Architecture logicielle",
+          "code": "GLO221",
+          "description": "Styles d'architecture (couches, microservices, événements), patrons de conception et compromis entre qualités.",
+          "ECTS": 5
+        },
+        {
+          "name": "Interfaces vocales et conversationnelles",
+          "code": "IHM216",
+          "description": "Conception d'assistants vocaux et d'agents conversationnels : dialogue, reconnaissance de la parole et tests avec des utilisateurs.",
+          "ECTS": 3
+        },
+        {
+          "name": "Programmation GPU",
+          "code": "HPC439",
+          "description": "Architecture des processeurs graphiques et programmation CUDA, optimisation des accès mémoire.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -5996,6 +8868,44 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Kasbah_des_Oudaias_P1060356.JPG"
         }
       ],
+      "modules": [
+        {
+          "name": "Développement web full stack",
+          "code": "WEB467",
+          "description": "Conception d'une application web complète : interface en React, API REST en Node.js et base de données relationnelle. Projet en équipe, déployé en fin de semestre.",
+          "ECTS": 6
+        },
+        {
+          "name": "Bases de données pour le web",
+          "code": "WEB233",
+          "description": "Modélisation relationnelle, SQL avancé, index et transactions, puis comparaison avec les bases NoSQL. Accès aux données depuis une application avec un ORM.",
+          "ECTS": 5
+        },
+        {
+          "name": "Conception de circuits numériques",
+          "code": "EMB346",
+          "description": "Logique combinatoire et séquentielle, description matérielle en VHDL et implantation sur FPGA.",
+          "ECTS": 5
+        },
+        {
+          "name": "Visualisation interactive",
+          "code": "IHM415",
+          "description": "Conception de visualisations interactives pour explorer des données, avec D3.js.",
+          "ECTS": 4
+        },
+        {
+          "name": "Fiabilité des systèmes en production",
+          "code": "DEV419",
+          "description": "Supervision, journaux et métriques, objectifs de niveau de service, gestion des incidents et analyses après incident.",
+          "ECTS": 5
+        },
+        {
+          "name": "Éthique et régulation de l'intelligence artificielle",
+          "code": "IAR360",
+          "description": "Biais des modèles, explicabilité, protection des données personnelles et cadre réglementaire de l'intelligence artificielle.",
+          "ECTS": 3
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -6061,6 +8971,44 @@
           "license": "CC BY-SA 3.0",
           "author": "CS.D.",
           "credit": "https://commons.wikimedia.org/wiki/File:MoroccoMarrakech_townfromhill.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Bases de données pour le web",
+          "code": "WEB417",
+          "description": "Modélisation relationnelle, SQL avancé, index et transactions, puis comparaison avec les bases NoSQL. Accès aux données depuis une application avec un ORM.",
+          "ECTS": 5
+        },
+        {
+          "name": "Tests et qualité des applications web",
+          "code": "WEB241",
+          "description": "Tests unitaires, d'intégration et de bout en bout d'une application web, intégration continue et mesure de la couverture.",
+          "ECTS": 3
+        },
+        {
+          "name": "Game design",
+          "code": "JEU482",
+          "description": "Mécaniques de jeu, équilibrage, narration interactive et tests avec des joueurs.",
+          "ECTS": 3
+        },
+        {
+          "name": "Compilation",
+          "code": "GLO235",
+          "description": "Analyse lexicale et syntaxique, typage, représentation intermédiaire et génération de code. Écriture d'un petit compilateur.",
+          "ECTS": 6
+        },
+        {
+          "name": "Développement iOS en Swift",
+          "code": "MOB388",
+          "description": "Création d'applications iPhone avec Swift et SwiftUI : navigation, persistance des données, appels réseau et publication sur l'App Store.",
+          "ECTS": 6
+        },
+        {
+          "name": "Informatique quantique",
+          "code": "HPC295",
+          "description": "Qubits, portes et circuits quantiques, algorithmes de Shor et de Grover, et programmation sur simulateur.",
+          "ECTS": 4
         }
       ],
       "sources": [
@@ -6130,6 +9078,32 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Neige_ifrane.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Automatique et commande des systèmes",
+          "code": "ROB447",
+          "description": "Modélisation des systèmes dynamiques, asservissement, correcteurs PID et commande numérique.",
+          "ECTS": 5
+        },
+        {
+          "name": "Robotique mobile",
+          "code": "ROB245",
+          "description": "Perception, localisation, cartographie et planification de trajectoire d'un robot mobile avec ROS.",
+          "ECTS": 6
+        },
+        {
+          "name": "Réalité virtuelle et augmentée",
+          "code": "JEU476",
+          "description": "Dispositifs immersifs, interaction en 3D, confort de l'utilisateur et développement d'une expérience en réalité virtuelle ou augmentée.",
+          "ECTS": 5
+        },
+        {
+          "name": "Management des systèmes d'information",
+          "code": "MGT336",
+          "description": "Alignement du système d'information sur la stratégie de l'entreprise, gouvernance, urbanisation et choix des progiciels.",
+          "ECTS": 4
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -6195,6 +9169,38 @@
           "license": "CC BY 2.0",
           "author": "mostroneddo",
           "credit": "https://commons.wikimedia.org/wiki/File:Dakar-Ind%C3%A9pendance.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Conception de circuits numériques",
+          "code": "EMB325",
+          "description": "Logique combinatoire et séquentielle, description matérielle en VHDL et implantation sur FPGA.",
+          "ECTS": 5
+        },
+        {
+          "name": "Internet des objets",
+          "code": "EMB246",
+          "description": "Capteurs, protocoles sans fil (BLE, LoRa, MQTT) et plateformes de collecte de données. Réalisation d'un objet connecté.",
+          "ECTS": 5
+        },
+        {
+          "name": "Tests et qualité des applications web",
+          "code": "WEB485",
+          "description": "Tests unitaires, d'intégration et de bout en bout d'une application web, intégration continue et mesure de la couverture.",
+          "ECTS": 3
+        },
+        {
+          "name": "Synthèse d'images",
+          "code": "JEU261",
+          "description": "Pipeline graphique, OpenGL et shaders, éclairage, textures et rendu en temps réel.",
+          "ECTS": 5
+        },
+        {
+          "name": "Visualisation interactive",
+          "code": "IHM367",
+          "description": "Conception de visualisations interactives pour explorer des données, avec D3.js.",
+          "ECTS": 4
         }
       ],
       "sources": [
@@ -6264,6 +9270,44 @@
           "credit": "https://commons.wikimedia.org/wiki/File:00_3178_Sydney,_Australia.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Développement Android en Kotlin",
+          "code": "MOB371",
+          "description": "Applications Android avec Kotlin et Jetpack Compose : cycle de vie, architecture MVVM, stockage local et notifications.",
+          "ECTS": 6
+        },
+        {
+          "name": "Développement iOS en Swift",
+          "code": "MOB348",
+          "description": "Création d'applications iPhone avec Swift et SwiftUI : navigation, persistance des données, appels réseau et publication sur l'App Store.",
+          "ECTS": 6
+        },
+        {
+          "name": "Design d'expérience utilisateur",
+          "code": "IHM442",
+          "description": "Recherche utilisateur, parcours, maquettes et prototypes interactifs, tests d'utilisabilité.",
+          "ECTS": 4
+        },
+        {
+          "name": "Conteneurs et orchestration",
+          "code": "DEV383",
+          "description": "Images et conteneurs Docker, puis déploiement, mise à l'échelle et supervision d'applications avec Kubernetes.",
+          "ECTS": 5
+        },
+        {
+          "name": "Éthique et régulation de l'intelligence artificielle",
+          "code": "IAR364",
+          "description": "Biais des modèles, explicabilité, protection des données personnelles et cadre réglementaire de l'intelligence artificielle.",
+          "ECTS": 3
+        },
+        {
+          "name": "Informatique quantique",
+          "code": "HPC442",
+          "description": "Qubits, portes et circuits quantiques, algorithmes de Shor et de Grover, et programmation sur simulateur.",
+          "ECTS": 4
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -6329,6 +9373,38 @@
           "license": "CC BY-SA 2.0",
           "author": "Tim J Keegan from Lake Macquarie, Australia",
           "credit": "https://commons.wikimedia.org/wiki/File:Canberra_from_Mt_Ainslie_(5642431515).jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Architecture logicielle",
+          "code": "GLO338",
+          "description": "Styles d'architecture (couches, microservices, événements), patrons de conception et compromis entre qualités.",
+          "ECTS": 5
+        },
+        {
+          "name": "Vérification et test de logiciels",
+          "code": "GLO226",
+          "description": "Tests automatisés, développement piloté par les tests, analyse statique et introduction aux méthodes formelles.",
+          "ECTS": 4
+        },
+        {
+          "name": "Apprentissage automatique",
+          "code": "IAR357",
+          "description": "Régression, classification, arbres de décision, méthodes d'ensemble et validation croisée. Mise en pratique en Python avec scikit-learn.",
+          "ECTS": 6
+        },
+        {
+          "name": "Automatique et commande des systèmes",
+          "code": "ROB384",
+          "description": "Modélisation des systèmes dynamiques, asservissement, correcteurs PID et commande numérique.",
+          "ECTS": 5
+        },
+        {
+          "name": "Optimisation combinatoire",
+          "code": "ALG371",
+          "description": "Programmation linéaire et en nombres entiers, flots, heuristiques et métaheuristiques appliquées à des problèmes concrets.",
+          "ECTS": 5
         }
       ],
       "sources": [
@@ -6398,6 +9474,38 @@
           "credit": "https://commons.wikimedia.org/wiki/File:00_3178_Sydney,_Australia.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Développement Android en Kotlin",
+          "code": "MOB447",
+          "description": "Applications Android avec Kotlin et Jetpack Compose : cycle de vie, architecture MVVM, stockage local et notifications.",
+          "ECTS": 6
+        },
+        {
+          "name": "Ergonomie et accessibilité mobiles",
+          "code": "MOB241",
+          "description": "Conception d'interfaces tactiles, tailles de texte dynamiques, lecteurs d'écran VoiceOver et TalkBack, tests avec des utilisateurs.",
+          "ECTS": 3
+        },
+        {
+          "name": "Développement web full stack",
+          "code": "WEB220",
+          "description": "Conception d'une application web complète : interface en React, API REST en Node.js et base de données relationnelle. Projet en équipe, déployé en fin de semestre.",
+          "ECTS": 6
+        },
+        {
+          "name": "Algorithmes répartis",
+          "code": "ALG371",
+          "description": "Consensus, horloges logiques, tolérance aux pannes et réplication dans les systèmes répartis.",
+          "ECTS": 4
+        },
+        {
+          "name": "Analyse de logiciels malveillants",
+          "code": "CYB237",
+          "description": "Analyse statique et dynamique de programmes malveillants : désassemblage, bac à sable, indicateurs de compromission. Rédaction d'un rapport d'analyse.",
+          "ECTS": 5
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -6463,6 +9571,38 @@
           "license": "CC BY-SA 4.0",
           "author": "Chris Olszewski",
           "credit": "https://commons.wikimedia.org/wiki/File:Skyline_of_Brisbane_from_Kangaroo_Point_Cliffs_Park,_Nov_2020,_05.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Applications multiplateformes",
+          "code": "MOB498",
+          "description": "Développement d'une même application pour iOS et Android avec Flutter ou React Native, et limites de l'approche multiplateforme.",
+          "ECTS": 5
+        },
+        {
+          "name": "Ergonomie et accessibilité mobiles",
+          "code": "MOB218",
+          "description": "Conception d'interfaces tactiles, tailles de texte dynamiques, lecteurs d'écran VoiceOver et TalkBack, tests avec des utilisateurs.",
+          "ECTS": 3
+        },
+        {
+          "name": "Programmation GPU",
+          "code": "HPC456",
+          "description": "Architecture des processeurs graphiques et programmation CUDA, optimisation des accès mémoire.",
+          "ECTS": 5
+        },
+        {
+          "name": "Apprentissage automatique",
+          "code": "IAR211",
+          "description": "Régression, classification, arbres de décision, méthodes d'ensemble et validation croisée. Mise en pratique en Python avec scikit-learn.",
+          "ECTS": 6
+        },
+        {
+          "name": "Animation et simulation physique",
+          "code": "JEU461",
+          "description": "Animation de personnages, systèmes de particules, simulation de corps rigides et de fluides.",
+          "ECTS": 4
         }
       ],
       "sources": [
@@ -6532,6 +9672,32 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Melbourne_CBD_and_Ceremonial_Avenue_(in_2024)_as_seen_from_the_rooftop_of_Shrine_of_Remembrance.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Gestion de projets informatiques",
+          "code": "MGT230",
+          "description": "Planification, estimation, suivi des risques et pilotage d'une équipe de développement, en méthode classique et agile.",
+          "ECTS": 4
+        },
+        {
+          "name": "Entrepreneuriat numérique",
+          "code": "MGT472",
+          "description": "De l'idée au produit : étude de marché, modèle économique, prototype et présentation à un jury d'investisseurs.",
+          "ECTS": 5
+        },
+        {
+          "name": "Apprentissage automatique",
+          "code": "IAR468",
+          "description": "Régression, classification, arbres de décision, méthodes d'ensemble et validation croisée. Mise en pratique en Python avec scikit-learn.",
+          "ECTS": 6
+        },
+        {
+          "name": "Applications multiplateformes",
+          "code": "MOB483",
+          "description": "Développement d'une même application pour iOS et Android avec Flutter ou React Native, et limites de l'approche multiplateforme.",
+          "ECTS": 5
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -6599,6 +9765,44 @@
           "credit": "https://commons.wikimedia.org/wiki/File:Wellington_City_Night.jpg"
         }
       ],
+      "modules": [
+        {
+          "name": "Conteneurs et orchestration",
+          "code": "DEV411",
+          "description": "Images et conteneurs Docker, puis déploiement, mise à l'échelle et supervision d'applications avec Kubernetes.",
+          "ECTS": 5
+        },
+        {
+          "name": "Fiabilité des systèmes en production",
+          "code": "DEV434",
+          "description": "Supervision, journaux et métriques, objectifs de niveau de service, gestion des incidents et analyses après incident.",
+          "ECTS": 5
+        },
+        {
+          "name": "Traitement automatique des langues",
+          "code": "IAR363",
+          "description": "Représentation des textes, plongements lexicaux, modèles de langue et applications : classification, extraction d'information, traduction.",
+          "ECTS": 5
+        },
+        {
+          "name": "Théorie des graphes",
+          "code": "ALG370",
+          "description": "Parcours, plus courts chemins, arbres couvrants, couplages et coloration, avec des applications aux réseaux.",
+          "ECTS": 4
+        },
+        {
+          "name": "Développement Android en Kotlin",
+          "code": "MOB479",
+          "description": "Applications Android avec Kotlin et Jetpack Compose : cycle de vie, architecture MVVM, stockage local et notifications.",
+          "ECTS": 6
+        },
+        {
+          "name": "Conception d'API",
+          "code": "WEB444",
+          "description": "Conception d'API REST et GraphQL : ressources, versionnage, pagination, authentification et documentation OpenAPI.",
+          "ECTS": 4
+        }
+      ],
       "sources": [
         {
           "fields": [
@@ -6664,6 +9868,38 @@
           "license": "CC BY-SA 2.0",
           "author": "Roy Hughes",
           "credit": "https://commons.wikimedia.org/wiki/File:Punting_on_the_River_Cam,_Cambridge_-_geograph.org.uk_-_7179881.jpg"
+        }
+      ],
+      "modules": [
+        {
+          "name": "Compilation",
+          "code": "GLO483",
+          "description": "Analyse lexicale et syntaxique, typage, représentation intermédiaire et génération de code. Écriture d'un petit compilateur.",
+          "ECTS": 6
+        },
+        {
+          "name": "Programmation fonctionnelle",
+          "code": "GLO322",
+          "description": "Fonctions pures, immutabilité, types algébriques et récursion avec un langage fonctionnel comme OCaml ou Haskell.",
+          "ECTS": 4
+        },
+        {
+          "name": "Traitement automatique des langues",
+          "code": "IAR482",
+          "description": "Représentation des textes, plongements lexicaux, modèles de langue et applications : classification, extraction d'information, traduction.",
+          "ECTS": 5
+        },
+        {
+          "name": "Tests d'intrusion",
+          "code": "CYB469",
+          "description": "Méthode d'un test d'intrusion, de la reconnaissance au rapport final. Exploitation de failles système et réseau dans un laboratoire isolé, dans un cadre légal et éthique.",
+          "ECTS": 6
+        },
+        {
+          "name": "Théorie des graphes",
+          "code": "ALG433",
+          "description": "Parcours, plus courts chemins, arbres couvrants, couplages et coloration, avec des applications aux réseaux.",
+          "ECTS": 4
         }
       ],
       "sources": [

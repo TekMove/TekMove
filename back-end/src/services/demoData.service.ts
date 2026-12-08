@@ -30,8 +30,17 @@ type SeedOptions = {
 
 function universityRows() {
   return dataset.universities.map(
-    ({ photos, periodStart, periodEnd, continent, requiredEnglishLevelType, ...university }) => ({
+    ({
       photos,
+      modules,
+      periodStart,
+      periodEnd,
+      continent,
+      requiredEnglishLevelType,
+      ...university
+    }) => ({
+      photos,
+      modules,
       row: {
         ...university,
         id: randomUUID(),
@@ -118,6 +127,11 @@ export async function seedDemoData(
       await tx.photo.createMany({
         data: universities.flatMap(({ row, photos }) =>
           photos.map((photo) => ({ ...photo, universityId: row.id }))
+        ),
+      })
+      await tx.module.createMany({
+        data: universities.flatMap(({ row, modules }) =>
+          modules.map((module) => ({ ...module, universityId: row.id }))
         ),
       })
       await tx.criterionDefinition.createMany({ data: [gpa, ielts, toeic, associativeSkill] })

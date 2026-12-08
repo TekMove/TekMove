@@ -64,6 +64,10 @@ describe("fiche université", () => {
           { id: "p1", url: "https://x/campus.jpg", alt: "Campus", license: "CC BY 4.0", author: "A", credit: null },
           { id: "p2", url: "https://x/ville.jpg", alt: "Ville", license: null, author: null, credit: null },
         ],
+        modules: [
+          { id: "m1", name: "Réseaux informatiques", code: "RES312", description: "Protocoles TCP/IP.", ECTS: 5 },
+          { id: "m2", name: "Cryptographie appliquée", code: "CYB401", description: "Chiffrement et signatures.", ECTS: 6 },
+        ],
       }),
     ])
     await renderServer(await UniversityPage(params("university-of-tokyo")))
@@ -78,6 +82,16 @@ describe("fiche université", () => {
     const costs = screen.getByRole("table", { name: /Coût de la vie mensuel estimé à Tokyo/ })
     expect(within(costs).getAllByRole("row")[1]).toHaveTextContent("Non renseigné")
     expect(within(costs).getAllByRole("row")[3]).toHaveTextContent(/Total par mois1\s050\s€/)
+
+    const modules = screen.getByRole("region", { name: "Modules proposés Fictif" })
+    expect(modules).toHaveTextContent("Modules ouverts aux étudiants en échange, 11 crédits ECTS au total")
+    expect(within(modules).getByRole("link", { name: "glossaire" })).toHaveAttribute("href", "/aide#glossaire")
+    expect(within(modules).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
+      "Cryptographie appliquée",
+      "Réseaux informatiques",
+    ])
+    expect(within(modules).getByText("Code CYB401, 6 crédits ECTS")).toBeInTheDocument()
+    expect(within(modules).getByText("Chiffrement et signatures.")).toBeInTheDocument()
 
     expect(screen.getByRole("link", { name: "Site officiel" })).toHaveAttribute("href", "https://www.u-tokyo.ac.jp/")
     expect(screen.getByText(/\(identité, coordonnées, consulté le 20 octobre 2026\)/)).toBeInTheDocument()
@@ -96,6 +110,7 @@ describe("fiche université", () => {
     await renderServer(await UniversityPage(params("university-of-tokyo")))
     expect(screen.queryByRole("heading", { name: "Photos" })).not.toBeInTheDocument()
     expect(screen.queryByRole("heading", { name: "Sources" })).not.toBeInTheDocument()
+    expect(screen.queryByRole("heading", { name: /Modules proposés/ })).not.toBeInTheDocument()
     expect(screen.getByText("Aucun")).toBeInTheDocument()
     expect(within(screen.getByRole("table")).getAllByRole("row")[3]).toHaveTextContent("Non renseigné")
   })
@@ -142,7 +157,8 @@ describe("page Sources", () => {
     ])
     await renderServer(<SourcesPage />)
     expect(screen.getByRole("heading", { level: 1, name: "Sources des données" })).toBeInTheDocument()
-    expect(screen.getAllByRole("rowheader")).toHaveLength(6)
+    expect(screen.getAllByRole("rowheader")).toHaveLength(7)
+    expect(screen.getByRole("rowheader", { name: "Modules proposés" }).closest("tr")).toHaveTextContent("Fictif")
 
     const europe = screen.getByRole("region", { name: "Europe (1)" })
     expect(within(europe).getByText("Sources en cours de saisie.")).toBeInTheDocument()
