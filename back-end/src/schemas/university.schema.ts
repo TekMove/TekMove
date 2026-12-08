@@ -13,6 +13,15 @@ export const photoSchema = z.object({
   credit: z.string().nullable().optional(),
 })
 
+export const moduleSchema = z.object({
+  id: z.uuid(),
+  name: z.string().min(1),
+  code: z.string().min(1),
+  description: z.string().min(1),
+  ECTS: z.int().min(0).max(60),
+  universityId: z.uuid(),
+})
+
 export const createPhotoBody = z.object({
   url: z.url(),
   alt: z.string().min(1),
@@ -20,6 +29,13 @@ export const createPhotoBody = z.object({
   license: z.string().min(1).optional(),
   author: z.string().min(1).optional(),
   credit: z.string().min(1).optional(),
+})
+
+export const createModuleBody = z.object({
+  name: z.string().min(1),
+  code: z.string().min(1),
+  description: z.string().min(1),
+  ECTS: z.int().min(0).max(60),
 })
 
 const MAX_FEES = 99_999_999
@@ -57,6 +73,7 @@ export const universitySchema = z.object({
   totalMonthlyCost: z.number().min(0).nullable().optional(),
 
   photos: z.array(photoSchema).optional(),
+  modules: z.array(moduleSchema).optional(),
   sources: z.array(universitySourceSchema).nullable().optional(),
 })
 
@@ -101,6 +118,7 @@ const universityFields = {
   totalMonthlyCost: z.number().min(0).max(MAX_MONTHLY_COST).optional(),
 
   photos: z.array(createPhotoBody).optional(),
+  modules: z.array(createModuleBody).optional(),
   sources: z.array(universitySourceSchema).optional(),
 }
 
@@ -131,13 +149,63 @@ export const createUniversityBody = z
       costFood: 260,
       costTransport: 30,
       totalMonthlyCost: 670,
+      photos: [
+        {
+          url: 'https://upload.wikimedia.org/wikipedia/commons/3/38/Tallinn_University_of_Technology.png',
+          alt: 'Bâtiment principal de Tallinn University of Technology',
+          caption: 'Campus principal de TalTech à Tallinn',
+          license: 'CC BY-SA 3.0',
+          author: 'Murileer',
+          credit: 'https://commons.wikimedia.org/wiki/File:Tallinn_University_of_Technology.png',
+        },
+      ],
+      modules: [
+        {
+          name: 'Real-Time Software Engineering',
+          code: 'ITI8520',
+          description:
+            "Introduire les détails de l'élaboration du système critique pour la sécurité et les exigences du processus de développement. Fournir un aperçu des normes de l'industrie et de leur application sur l'exemple des industries de l'aviation, de l'aérospatiale et de l'automobile. Pour démontrer l'utilisation de modèles dans le processus de développement, les possibilités de vérifier le logiciel à différents stades de développement et l'automatisation du travail manuel de routine à l'aide des outils de développement logiciel respectifs.",
+          ECTS: 6,
+        },
+        {
+          name: 'Machine Learning',
+          code: 'ITI8565',
+          description:
+            "Présenter les principales méthodes d'apprentissage automatique modernes (supervisé, non supervisé, par renforcement), leurs bases mathématiques et leur mise en œuvre pratique. Couvre la régression, la classification, les réseaux de neurones, les méthodes bayésiennes, le clustering, les SVM et noyaux, l'analyse en composantes principales, les modèles de Markov, l'estimation par maximum de vraisemblance (EM) et l'optimisation du premier et second ordre (2h de cours et 2h de travaux pratiques par semaine au semestre de printemps ; prérequis : calcul, algèbre linéaire, probabilités/statistiques et programmation).",
+          ECTS: 6,
+        },
+      ],
+      sources: [
+        {
+          fields: ['IDENTITY', 'COORDINATES', 'DESCRIPTION', 'COST_OF_LIVING'],
+          title: 'Tallinn University of Technology - Exchange Catalogue',
+          url: 'https://taltech.ee/en/exchange-studies',
+          accessedAt: '2026-12-08',
+        },
+      ],
     },
   })
 
 export const updateUniversityBody = z
   .object(universityFields)
   .partial()
-  .meta({ example: { placesAvailable: 12, minGpa: 3.2, requiredEnglishLevelScore: 800 } })
+  .meta({
+    example: {
+      placesAvailable: 12,
+      minGpa: 3.2,
+      requiredEnglishLevelType: 'TOEIC',
+      requiredEnglishLevelScore: 800,
+      modules: [
+        {
+          name: 'Automated Testing',
+          code: 'ICS0024',
+          description:
+            "Montrer comment les tests automatisés améliorent la qualité logicielle, réduisent le stress des développeurs et renforcent l'efficacité, tout en développant la pratique concrète de l'écriture de tests. Couvre l'intérêt des tests automatisés, le Test Driven Development (TDD), le clean code, le refactoring, la gestion/mocking des dépendances et les motifs de tests automatisés (1h de cours et 1h de pratique par semaine au semestre d'automne, IT College ; prérequis : Fundamentals of Programming ICS0004).",
+          ECTS: 3,
+        },
+      ],
+    },
+  })
 
 export const universityQuerySchema = z.object({
   continent: Common.continentEnum.optional(),
@@ -151,7 +219,9 @@ export const universityQuerySchema = z.object({
 })
 
 export type Photo = z.infer<typeof photoSchema>
+export type Module = z.infer<typeof moduleSchema>
 export type CreatePhotoBody = z.infer<typeof createPhotoBody>
+export type CreateModuleBody = z.infer<typeof createModuleBody>
 export type UniversitySource = z.infer<typeof universitySourceSchema>
 
 export type University = z.infer<typeof universitySchema>
