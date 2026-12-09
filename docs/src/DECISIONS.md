@@ -1,13 +1,204 @@
 # Décisions d'architecture (ADR)
 
-### Orchestration multi-conteneurs derrière Nginx
+Ce journal rassemble les décisions d'architecture de TekMove. Chaque décision suit le même plan : le **contexte** qui l'a rendue nécessaire, les **options envisagées**, le **choix retenu** et ses **conséquences** pour le projet.
+
+Le détail technique de chaque brique est dans [Architecture](./ARCHITECTURE.md), [CI/CD](./CICD.md), [Déploiement](./DEPLOYMENT.md) et [Sources des données](./SOURCES.md).
+
+| N° | Décision | Domaine |
+|---|---|---|
+| [ADR-01](#adr-01--une-api-commune-au-site-web-et-à-lapplication-mobile) | Une API commune au site web et à l'application mobile | Architecture |
+| [ADR-02](#adr-02--nodejs-et-fastify-pour-lapi) | Node.js et Fastify pour l'API | Back-end |
+| [ADR-03](#adr-03--prisma-et-zod-pour-laccès-aux-données-et-la-validation) | Prisma et Zod pour l'accès aux données et la validation | Back-end |
+| [ADR-04](#adr-04--postgresql-comme-base-de-données) | PostgreSQL comme base de données | Données |
+| [ADR-05](#adr-05--nextjs-pour-le-site-web) | Next.js pour le site web | Front-end |
+| [ADR-06](#adr-06--leaflet-et-openstreetmap-pour-la-carte) | Leaflet et OpenStreetMap pour la carte | Front-end |
+| [ADR-07](#adr-07--application-mobile-native-en-swift) | Application mobile native en Swift | Mobile |
+| [ADR-08](#adr-08--notifications-push-par-apns-sans-service-tiers) | Notifications push par APNs, sans service tiers | Mobile |
+| [ADR-09](#adr-09--sessions-côté-serveur-dans-un-cookie-httponly) | Sessions côté serveur dans un cookie httpOnly | Sécurité |
+| [ADR-10](#adr-10--deux-algorithmes-daffectation-comparables-et-reproductibles) | Deux algorithmes d'affectation, comparables et reproductibles | Métier |
+| [ADR-11](#adr-11--configurations-de-règles-versionnées) | Configurations de règles versionnées | Métier |
+| [ADR-12](#adr-12--un-jeu-de-données-json-réel-et-fictif-séparés) | Un jeu de données JSON, réel et fictif séparés | Données |
+| [ADR-13](#adr-13--orchestration-multi-conteneurs-derrière-nginx) | Orchestration multi-conteneurs derrière Nginx | Infrastructure |
+| [ADR-14](#adr-14--github-actions-pour-lintégration-et-le-déploiement-continus) | GitHub Actions pour l'intégration et le déploiement continus | Infrastructure |
+| [ADR-15](#adr-15--accessibilité-wcag-22-aa-vérifiée-automatiquement) | Accessibilité WCAG 2.2 AA, vérifiée automatiquement | Qualité |
+| [ADR-16](#adr-16--documentation-en-mdbook-servie-avec-la-plateforme) | Documentation en mdBook, servie avec la plateforme | Documentation |
+
+---
+
+## ADR-01 : Une API commune au site web et à l'application mobile
+
+* **Contexte** : TekMove a deux interfaces, un site web (étudiants et administration) et une application mobile pour les étudiants. Les deux affichent les mêmes destinations, les mêmes vœux et le même résultat d'affectation, et doivent appliquer les mêmes règles (verrouillage des vœux après publication, droits par rôle).
+* **Options envisagées** :
+  * mettre la logique métier dans le site, avec les routes d'API intégrées à Next.js ;
+  * une API REST indépendante, consommée par le site et par l'application.
+* **Choix retenu** : une API REST indépendante (dossier `back-end/`), exposée sous `/api`, que le site web et l'application mobile appellent de la même façon.
+* **Conséquences** :
+  * une seule source de vérité : les règles métier et les contrôles d'accès sont écrits une fois, dans l'API ;
+  * le contrat de l'API est documenté automatiquement (Swagger sur `/docs`), ce qui permet de développer le site et l'application en parallèle ;
+  * deux services Node.js à construire et à déployer au lieu d'un.
+
+## ADR-02 : Node.js et Fastify pour l'API
+
+* **Contexte** : l'API doit exposer des routes REST typées, valider chaque entrée, documenter ses routes et exécuter les algorithmes d'affectation sur 1000 étudiants et 100 universités.
+* **Options envisagées** : Express, NestJS ou Fastify, sur Node.js ; un autre langage (Python, Java) pour le back-end.
+* **Choix retenu** : Node.js avec **Fastify**, en TypeScript. Le code suit des couches **Routes → Schémas Zod → Contrôleurs → Services → Prisma**.
+* **Conséquences** :
+  * un seul langage, TypeScript, sur le site et l'API : l'équipe passe de l'un à l'autre sans changer d'outils ;
+  * Fastify génère la documentation Swagger à partir des schémas déclarés sur les routes, sans la maintenir à la main ;
+  * plus léger que NestJS, mais l'organisation en couches est une convention de l'équipe, pas imposée par le framework.
+
+## ADR-03 : Prisma et Zod pour l'accès aux données et la validation
+
+* **Contexte** : le modèle de données compte 14 modèles (utilisateurs, universités, vœux, règles, simulations…). Les entrées de l'API doivent être validées (types, bornes, cohérence entre champs) avant d'atteindre la base.
+* **Options envisagées** : SQL écrit à la main, un autre ORM (TypeORM, Drizzle) ; Joi ou Yup pour la validation.
+* **Choix retenu** : **Prisma** comme ORM (schéma dans `schema.prisma`, migrations versionnées dans `prisma/migrations/`) et **Zod** pour valider les entrées et décrire les réponses. Un membre de l'équipe connaissait déjà ces deux outils.
+* **Conséquences** :
+  * les types TypeScript des requêtes sont générés depuis le schéma Prisma, et ceux des corps de requête depuis les schémas Zod ;
+  * chaque évolution du modèle passe par une migration, appliquée au démarrage du conteneur de l'API (`prisma migrate deploy`) ;
+  * le client Prisma doit être généré (`prisma generate`) avant de compiler ou de tester l'API.
+
+## ADR-04 : PostgreSQL comme base de données
+
+* **Contexte** : les données sont très liées (un étudiant a 5 vœux ordonnés, une simulation produit un résultat par étudiant, une configuration de règles référence des critères). Certaines données sont semi-structurées : valeurs de critères de types variés, sources d'une université, instantané des données d'une simulation.
+* **Options envisagées** : PostgreSQL, MySQL, MongoDB.
+* **Choix retenu** : **PostgreSQL 18**, avec des colonnes `JsonB` pour les données semi-structurées.
+* **Conséquences** :
+  * contraintes d'intégrité en base (clés étrangères, unicité d'un rang de vœu par étudiant, suppression en cascade) ;
+  * transactions pour les opérations sensibles : enregistrement des vœux, création d'une simulation et de ses résultats, chargement des données de démonstration ;
+  * la base tourne dans un conteneur avec un volume persistant (`pgdata`).
+
+## ADR-05 : Next.js pour le site web
+
+* **Contexte** : le site sert des pages publiques (accueil, carte, fiches des 100 universités, sources) et deux espaces connectés (étudiant et administration). Il doit être accessible (WCAG 2.2 AA) et afficher vite les pages publiques.
+* **Options envisagées** : une application React classique rendue dans le navigateur (Vite), Next.js, Nuxt (Vue).
+* **Choix retenu** : **Next.js** (App Router) avec React, TypeScript, Tailwind CSS et des composants shadcn/ui (Base UI). Les données publiques sont lues par le serveur Next.js ; les données d'un utilisateur connecté sont lues dans le navigateur, avec le cookie de session.
+* **Conséquences** :
+  * les pages publiques arrivent déjà remplies : elles s'affichent sans attendre le JavaScript, et sont lisibles par les lecteurs d'écran et les moteurs de recherche ;
+  * React et TypeScript, comme l'API : mêmes outils pour toute l'équipe ;
+  * Next.js évolue vite et change ses conventions d'une version majeure à l'autre : chaque mise à jour doit être vérifiée.
+
+## ADR-06 : Leaflet et OpenStreetMap pour la carte
+
+* **Contexte** : la page Destinations affiche les 100 universités sur une carte du monde, avec des filtres.
+* **Options envisagées** : Google Maps ou Mapbox (clé d'API, conditions commerciales) ; Leaflet avec les tuiles OpenStreetMap.
+* **Choix retenu** : **Leaflet** (et `leaflet.markercluster` pour regrouper les épingles proches) avec les tuiles **OpenStreetMap**.
+* **Conséquences** :
+  * bibliothèques libres, ni clé d'API ni compte à créer ;
+  * attribution « © contributeurs OpenStreetMap » affichée, et usage modéré des tuiles, selon la politique d'OpenStreetMap ;
+  * les tuiles sont des images, illisibles par un lecteur d'écran : chaque épingle est un bouton nommé, et une **vue Liste** donne les mêmes informations avec les mêmes filtres.
+
+## ADR-07 : Application mobile native en Swift
+
+* **Contexte** : les étudiants doivent pouvoir suivre leur mobilité depuis leur téléphone, et être prévenus quand le résultat de l'affectation est publié.
+* **Options envisagées** :
+  * le site web seul, dont la mise en page s'adapte aux petits écrans ;
+  * une application multiplateforme (React Native, Flutter) ;
+  * une application native iOS en **Swift**.
+* **Choix retenu** : une application native iOS en Swift, qui appelle la même API que le site (voir [ADR-01](#adr-01--une-api-commune-au-site-web-et-à-lapplication-mobile)). Elle n'est pas dans ce dépôt.
+* **Conséquences** :
+  * accès direct aux fonctions d'iOS : notifications push, VoiceOver, tailles de texte dynamiques ;
+  * pas d'application Android : sur Android, on utilise le site web, qui s'adapte aux petits écrans. Le modèle `PushToken` prévoit déjà les deux plateformes (`IOS`, `ANDROID`) ;
+  * deux bases de code d'interface (Next.js et Swift) pour les fonctions étudiantes.
+
+## ADR-08 : Notifications push par APNs, sans service tiers
+
+* **Contexte** : à la publication d'une simulation, les étudiants doivent recevoir une notification « Résultats disponibles » sur leur iPhone.
+* **Options envisagées** : un service tiers (Firebase Cloud Messaging), une bibliothèque Node.js pour APNs, ou un appel direct au service de notifications d'Apple (APNs).
+* **Choix retenu** : un client APNs écrit dans l'API (`src/lib/apns.ts`) avec les modules de Node.js (`node:http2` et `node:crypto`). L'application enregistre le jeton de l'appareil (`POST /api/me/push-tokens`), et la publication d'une simulation envoie la notification à tous les iPhone d'étudiants enregistrés.
+* **Conséquences** :
+  * aucune dépendance ni service tiers : les jetons des appareils ne quittent pas la plateforme, sauf vers Apple ;
+  * un jeton refusé par Apple (appareil désinscrit, code 410) est supprimé ;
+  * la clé APNs se configure par des variables d'environnement (`APNS_KEY_ID`, `APNS_TEAM_ID`, `APNS_BUNDLE_ID`, `APNS_PRIVATE_KEY`, `APNS_ENVIRONMENT`) ; sans elles, aucune notification n'est envoyée.
+
+## ADR-09 : Sessions côté serveur dans un cookie httpOnly
+
+* **Contexte** : étudiants et administrateurs se connectent par e-mail et mot de passe. Les droits dépendent du rôle (`STUDENT` ou `ADMIN`), et une session doit pouvoir être fermée, par exemple quand le mot de passe change.
+* **Options envisagées** : des jetons JWT sans état, gardés par le client ; des sessions enregistrées en base, désignées par un jeton aléatoire.
+* **Choix retenu** : des **sessions en base**. Le jeton est envoyé dans un cookie `httpOnly`, `SameSite=Lax`, limité au chemin `/api` et valable 24 heures ; la base ne garde que son empreinte SHA-256. Les mots de passe sont hachés avec **argon2id**.
+* **Conséquences** :
+  * le JavaScript du site ne peut pas lire le cookie, ce qui limite l'effet d'une faille XSS ;
+  * une session se ferme côté serveur : changer un mot de passe ferme les sessions du compte ;
+  * le site et l'API doivent partager la même origine pour que le cookie soit envoyé : c'est le rôle de Nginx (voir [ADR-13](#adr-13--orchestration-multi-conteneurs-derrière-nginx)) ;
+  * les tentatives de connexion sont limitées par adresse IP (10 par minute par défaut), et une adresse inconnue prend le même temps de vérification qu'une adresse connue, pour ne pas révéler quels comptes existent.
+
+## ADR-10 : Deux algorithmes d'affectation, comparables et reproductibles
+
+* **Contexte** : l'affectation répartit les étudiants dans les places des universités selon leurs vœux et leur classement. L'administration doit pouvoir comprendre, comparer et justifier un résultat avant de le publier.
+* **Options envisagées** :
+  * un seul algorithme ;
+  * **Gale-Shapley** (acceptation différée) : affectation stable, sans paire bloquante ;
+  * **Boston** (acceptation immédiate) : favorise les premiers vœux, mais peut laisser des paires bloquantes.
+* **Choix retenu** : les **deux algorithmes**, au choix de l'administration pour chaque simulation. Chaque simulation est reproductible : une graine (`seed`) fixe les tirages au sort, et des empreintes des données d'entrée et du résultat (`inputChecksum`, `resultChecksum`) permettent de rejouer une simulation et de vérifier le résultat.
+* **Conséquences** :
+  * l'administration compare deux simulations (taux de premiers vœux, rang moyen, paires bloquantes) avant d'en publier une seule ;
+  * chaque étudiant reçoit une explication par vœu (obtenu, non obtenu et pourquoi) ;
+  * les propriétés sont vérifiées par des tests : aucune paire bloquante avec Gale-Shapley sur 50 instances aléatoires, et au moins autant de premiers vœux avec Boston qu'avec Gale-Shapley sur 20 instances.
+
+## ADR-11 : Configurations de règles versionnées
+
+* **Contexte** : l'administration règle le classement des étudiants (poids des critères, seuils éliminatoires, bonus, départage). Une simulation doit rester explicable même si les règles changent ensuite.
+* **Options envisagées** : modifier la configuration en place ; créer une nouvelle version à chaque modification.
+* **Choix retenu** : chaque modification crée une **nouvelle version** de la configuration (même `lineageId`, `version` incrémentée) et archive la précédente (`isHistorical`). Une simulation garde la version exacte qu'elle a utilisée.
+* **Conséquences** :
+  * le résultat d'une ancienne simulation reste lié aux règles qui l'ont produit ;
+  * un critère utilisé par une configuration ne peut pas être supprimé : il se désactive (`enabled: false`) ;
+  * la base garde l'historique de toutes les versions.
+
+## ADR-12 : Un jeu de données JSON, réel et fictif séparés
+
+* **Contexte** : il faut 100 universités partenaires crédibles et 1000 étudiants pour tester l'affectation, sans données personnelles réelles et sans laisser croire à de vrais partenariats.
+* **Options envisagées** : saisir les universités dans l'interface d'administration ; un fichier versionné, chargé au démarrage.
+* **Choix retenu** :
+  * un fichier **`universities.json`**, validé par un schéma JSON (`universities-schema.json`) et chargé en base au premier démarrage, quand la base est vide ;
+  * des données **réelles et sourcées** (identité, coordonnées, descriptif, coût de la vie, photos sous licence libre) et des données **fictives et cohérentes** (places, GPA minimum, niveau d'anglais, période, frais, modules), signalées « Fictif » sur le site ;
+  * des étudiants **générés** par l'API, de façon reproductible : même graine (`SEED`), mêmes étudiants, avec des scénarios de tension (`BASELINE`, `OVERSUBSCRIBED`, `LOW_ENGLISH`, `LOW_GPA`).
+* **Conséquences** :
+  * le jeu de données se relit et se corrige dans une pull request, et l'éditeur le valide pendant la saisie ;
+  * chaque donnée réelle a sa source, affichée sur la page `/sources` du site ;
+  * aucune donnée personnelle réelle ; un ajout de champ doit être reporté dans le schéma JSON, le modèle Prisma, les schémas Zod et les types du site.
+
+## ADR-13 : Orchestration multi-conteneurs derrière Nginx
 
 * **Contexte** : faire cohabiter un frontend Next.js, un backend Fastify et une base PostgreSQL avec une origine unique côté navigateur et un démarrage ordonné.
 * **Options envisagées** : exécution directe sur la machine hôte sans conteneurs, ou conteneurisation via Docker Compose avec reverse proxy Nginx.
-* **Choix retenu** : Docker Compose avec services `db`, `backend`, `frontend` et `proxy` et routage `/api` et `/docs` vers le backend et `/` vers le frontend.
+* **Choix retenu** : Docker Compose avec services `db`, `backend`, `frontend`, `mdbook` et `proxy`, et routage `/api` et `/docs` vers le backend, `/mdbook` vers la documentation et `/` vers le frontend.
 * **Conséquences** : environnement reproductible et isolation réseau/stockage ; nécessite de configurer les variables d'environnement et de respecter la dépendance `service_healthy` sur `db`.
 
+## ADR-14 : GitHub Actions pour l'intégration et le déploiement continus
 
+* **Contexte** : plusieurs personnes travaillent en parallèle sur l'API, le site et la documentation. Chaque modification doit être vérifiée, et la production doit suivre la branche `main` sans manipulation manuelle.
+* **Options envisagées** : vérifications et déploiement à la main ; une plateforme de CI/CD externe ; GitHub Actions, intégré au dépôt.
+* **Choix retenu** : **GitHub Actions**, avec un workflow par rôle :
+  * lint, typage et tests de l'API et du site sur chaque pull request ;
+  * images Docker publiées sur le registre de GitHub (GHCR) ;
+  * déploiement par un runner auto-hébergé à chaque fusion sur `main` ;
+  * analyse d'accessibilité des pages publiques.
 
-> [!important]
->... TODO le reste
+  Les branches suivent le flux `branche d'issue → dev → main` (voir [Contributing](./CONTRIBUTING.md)).
+* **Conséquences** :
+  * une pull request dont le lint, le typage ou les tests échouent est visible avant la revue ; les tests du site échouent sous 95 % de couverture ;
+  * `main` contient toujours la version déployée ;
+  * les secrets de production sont stockés dans l'environnement GitHub, pas dans le dépôt.
+
+## ADR-15 : Accessibilité WCAG 2.2 AA, vérifiée automatiquement
+
+* **Contexte** : la plateforme doit être utilisable par toutes et tous, y compris au clavier et au lecteur d'écran. Le référentiel visé est le niveau AA des WCAG 2.2 (le RGAA en France).
+* **Options envisagées** : vérifier l'accessibilité à la main avant chaque livraison ; l'intégrer aux outils et à la CI.
+* **Choix retenu** : l'accessibilité est vérifiée par la CI à plusieurs niveaux :
+  * les contrastes des couleurs de la charte (`npm run check:contrast`) ;
+  * les tests du site, qui trouvent les éléments par leur rôle et leur nom accessible ;
+  * le GitHub Accessibility Scanner (axe-core) sur les pages publiques.
+* **Conséquences** :
+  * une couleur non conforme ou un champ sans libellé fait échouer la CI ;
+  * des choix d'interface en découlent : vue Liste à côté de la carte, boutons « Monter » et « Descendre » au lieu du glisser-déposer, erreurs de formulaire reliées à leur champ ;
+  * le détail est dans l'[Audit d'accessibilité](./ACCESSIBILITY_AUDIT.md), et la déclaration publique sur la page `/accessibilite`.
+
+## ADR-16 : Documentation en mdBook, servie avec la plateforme
+
+* **Contexte** : la documentation (guides utilisateur, architecture, déploiement, données, décisions) doit rester à jour avec le code et être consultable sans accès au dépôt.
+* **Options envisagées** : un wiki externe ; des fichiers Markdown seuls dans le dépôt ; un site de documentation généré depuis ces fichiers.
+* **Choix retenu** : des fichiers Markdown dans `docs/src/`, transformés en site par **mdBook** (avec les diagrammes Mermaid) et servis sur `/mdbook` par un conteneur de la plateforme. La référence des routes de l'API reste générée par Swagger, sur `/docs`.
+* **Conséquences** :
+  * la documentation se modifie dans la même pull request que le code qu'elle décrit ;
+  * elle est déployée en même temps que la plateforme ;
+  * les liens entre pages doivent être relatifs au dossier `docs/src/`.
