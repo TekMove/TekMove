@@ -104,13 +104,13 @@ Les données fictives suivent des règles fixes, pour qu'une université très s
 
 | GPA minimum | Universités | Places | IELTS minimum | TOEIC minimum |
 |---|---|---|---|---|
-| 3,7 à 3,8 | 12 | 2 à 3 | 7,5 | 900 |
-| 3,5 à 3,6 | 14 | 5 à 6 | 7,0 | 850 |
-| 3,2 à 3,4 | 45 | 8 à 10 | 6,5 | 800 |
-| 3,0 à 3,1 | 15 | 12 à 13 | 6,0 | 750 |
-| 2,8 à 2,9 | 14 | 15 à 16 | 5,5 | 700 |
+| 3,7 à 3,8 | 12 | 3 à 5 | 7,5 | 900 |
+| 3,5 à 3,6 | 14 | 6 à 8 | 7,0 | 850 |
+| 3,2 à 3,4 | 45 | 9 à 12 | 6,5 | 800 |
+| 3,0 à 3,1 | 15 | 14 à 15 | 6,0 | 750 |
+| 2,8 à 2,9 | 14 | 17 à 18 | 5,5 | 700 |
 
-- **Places :** `round(2 + (3,8 − GPA) × 14)`, bornées entre 2 et 16.
+- **Places :** `3 + (3,8 − GPA) × 15`, arrondi à l'entier le plus proche (la moitié vers le haut). Les 100 universités offrent ainsi **1100 places** pour les 1000 étudiants générés : avec plus de places que d'étudiants, chaque étudiant peut être affecté au fil des tours d'affectation (voir [Architecture](./ARCHITECTURE.md#tours-successifs)).
 - **Durée :** `durationMonths` est le nombre de mois entre `periodStart` et `periodEnd`, arrondi.
 - **GPA minimum, type de test d'anglais, période et frais :** valeurs fixées par l'équipe.
 
@@ -134,7 +134,7 @@ Les descriptifs, les textes alternatifs, la collecte des sources et les modules 
   "continent": "ASIA",             // EUROPE | ASIA | AFRICA | NORTH_AMERICA | SOUTH_AMERICA | OCEANIA
   "description": "Université nationale fondée en 1877, …",
   "language": "EN",                // langue des cours accessibles aux étudiants en échange
-  "placesAvailable": 8,            // fictif
+  "placesAvailable": 9,            // fictif
   "minGpa": 3.4,                   // fictif, sur 4
   "requiredEnglishLevelType": "TOEIC",
   "requiredEnglishLevelScore": 800,

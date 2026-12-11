@@ -130,8 +130,16 @@ export type ApiMyAssignment = {
   status: "NOT_PUBLISHED" | "ASSIGNED" | "UNASSIGNED"
   publishedAt: string | null
   score: number | null
-  assignment: { rank: number; university: ApiUniversitySummary } | null
+  assignment: {
+    /** Rang du vœu obtenu dans son tour ; null pour un tour de placement */
+    rank: number | null
+    round: number
+    kind: "INITIAL_WISHES" | "NEW_WISHES" | "REMAINING_SEATS" | "ELIMINATED_STUDENTS"
+    university: ApiUniversitySummary
+  } | null
   wishes: {
+    /** Tour du vœu : 1 pour les vœux de l'étudiant, puis les nouveaux vœux */
+    round: number
     rank: number
     university: ApiUniversitySummary
     outcome: "OBTAINED" | "NOT_OBTAINED" | "NOT_NEEDED"

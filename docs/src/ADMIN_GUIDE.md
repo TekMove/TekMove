@@ -107,26 +107,89 @@ Paramétrez une nouvelle exécution en sélectionnant :
 * Une **population** (données actuelles de la base ou instantané repris d'une simulation existante)
 * Un **algorithme d'affectation** :
   * **Gale-Shapley** (acceptation différée) : garantit une affectation **stable** (aucune paire bloquante : aucun étudiant n'est refusé dans une université éligible qui aurait accueilli un candidat moins bien classé que lui)
-  * **Boston** (acceptation immédiate par tour) : attribue les places tour par tour selon le rang des voeux ; maximise généralement le taux d'obtention du premier voeu mais peut engendrer des paires bloquantes.
+  * **Boston** (acceptation immédiate) : attribue les places étape par étape selon le rang des voeux ; maximise le taux d'obtention du premier voeu mais peut engendrer des paires bloquantes.
+
+  Avec les deux algorithmes, chaque étudiant reçoit une place dès qu'il y a au moins autant de places que d'étudiants (voir [Comportement des algorithmes](#comportement-des-algorithmes)).
 
 ![Simulation](AdminDoc-Image-3.png)
 
-L'historique des simulations réalisées s'affiche ensuite dans le tableau récapitulatif :
+Un seul clic sur **Lancer la simulation** affecte tous les étudiants : le lancement enchaîne automatiquement plusieurs **tours d'affectation** (voir [Comprendre les tours d'affectation](#comprendre-les-tours-daffectation)).
+
+L'historique des simulations réalisées s'affiche ensuite dans le tableau récapitulatif. La colonne **Affectés par tour** donne la part des étudiants affectés à chaque tour ; les premiers voeux et le rang moyen portent sur le tour 1.
 
 ![Simulations](AdminDoc-Image-2.png)
+
+### Comprendre les tours d'affectation
+
+Comme dans une vraie campagne de mobilité, un étudiant qui n'obtient aucun de ses voeux en formule de nouveaux, puis est réparti sur les places restantes. Une simulation enchaîne donc :
+
+| Tour | Déroulement | Ce qui se passe |
+|---|---|---|
+| Tour 1 | **Voeux des étudiants** | L'algorithme choisi affecte les étudiants selon les voeux qu'ils ont classés (jusqu'à 5). |
+| Tours 2 et suivants | **Nouveaux voeux** | Chaque étudiant encore sans place formule jusqu'à 5 nouveaux voeux parmi les universités qui ont encore des places, dont il remplit les conditions d'accès (GPA et anglais) et qu'il n'a pas déjà demandées. Les universités les plus demandées au tour 1 ont plus de chances d'être choisies. L'algorithme choisi les affecte sur les places restantes. Ces tours continuent tant qu'au moins un étudiant a une université possible. |
+| Après les tours de voeux | **Répartition sur les places restantes** | Les étudiants qui n'ont plus aucun voeu possible reçoivent, du meilleur score au plus faible, la place libre dont les conditions d'accès sont les plus proches de leur profil : le moins de conditions non remplies, puis le plus petit écart de GPA, puis le plus petit écart de niveau d'anglais. |
+| Tout à la fin | **Placement des étudiants écartés par un seuil** | Les étudiants écartés par un seuil éliminatoire d'une règle ne peuvent obtenir aucun voeu. Ils sont placés après tous les autres, du meilleur score au plus faible, sur les places encore libres, dans l'université dont ils remplissent le plus de conditions d'accès (même ordre que le tour précédent). |
+
+Les deux derniers types de tour, appelés **tours de placement**, n'ont lieu que s'il reste des étudiants concernés et des places libres.
+
+Les nouveaux voeux sont générés par la plateforme, de façon reproductible : la même graine et les mêmes données donnent les mêmes voeux et le même résultat.
+
+> [!IMPORTANT] Qui peut rester sans affectation ?
+> * Les universités de démonstration offrent **1100 places** pour 1000 étudiants : **chaque étudiant est affecté**, y compris ceux écartés par un seuil éliminatoire.
+>
+> * Un étudiant ne reste sans affectation que s'il ne reste plus aucune place libre, c'est-à-dire s'il y a moins de places que d'étudiants (par exemple après une baisse du nombre de places des universités). Les étudiants écartés par un seuil, placés en dernier, sont alors les premiers concernés.
+>
+> * Dans les tours de placement, un étudiant peut recevoir une université dont il ne remplit pas toutes les conditions d'accès, faute de place ailleurs. Le détail du tour indique combien d'étudiants sont dans ce cas, et l'étudiant voit les conditions concernées sur sa page de résultat.
+
+### Comportement des algorithmes
+
+Les deux algorithmes ont en commun :
+
+* **Chaque étudiant est placé** dès qu'il y a au moins autant de places que d'étudiants. Les deux algorithmes affectent donc le même nombre d'étudiants ; ils diffèrent par la façon d'attribuer les voeux.
+* **Les capacités sont respectées** : une université ne reçoit jamais plus d'étudiants que son nombre de places.
+* **Les conditions d'accès sont respectées pour les voeux** : un étudiant n'obtient un voeu que s'il remplit les conditions de l'université (GPA et anglais) et n'est pas écarté par un seuil. Seuls les tours de placement peuvent placer un étudiant hors conditions.
+* **Une place obtenue est définitive** : chaque tour ne porte que sur les places restées libres.
+* **Les tours de placement sont identiques** pour les deux algorithmes : ils ne diffèrent que par les étudiants et les places que les tours de voeux ont laissés.
+* **Le résultat est reproductible** : même graine et mêmes données, même résultat.
+
+Ce qui les distingue :
+
+| | Gale-Shapley | Boston |
+|---|---|---|
+| Place attribuée | Provisoire : un étudiant mieux classé peut la reprendre jusqu'à la fin du tour. | Définitive dès que l'étudiant l'obtient. |
+| Stabilité | Stable : aucun étudiant n'est refusé dans une université qu'il a demandée et qui a accueilli un candidat moins bien classé que lui. | Peut créer des paires bloquantes : un étudiant bien classé peut perdre une université déjà remplie par des étudiants moins bien classés qui l'avaient demandée plus tôt dans leurs voeux. |
+| Premiers voeux | Jamais plus de premiers voeux obtenus que Boston. | Le plus de premiers voeux possible : chaque université donne d'abord ses places aux étudiants qui l'ont demandée en premier. |
+
+Mesures sur la base de démonstration (1000 étudiants, 1100 places, configuration par défaut, graine 42) :
+
+| Indicateur | Gale-Shapley | Boston |
+|---|---|---|
+| Affectés au tour 1 (voeux) | 68,9 % | 67,3 % |
+| Affectés au tour 2 (nouveaux voeux) | 3,2 % | 3,6 % |
+| Répartis sur les places restantes (tour 3) | 27,9 % | 29,1 % |
+| Étudiants affectés | 100 % | 100 % |
+| Premier voeu obtenu | 44,6 % | 52,8 % |
+| Rang moyen du voeu obtenu (tour 1) | 1,65 | 1,41 |
+| Paires bloquantes | 0 | 249 |
+
+Avec une règle sur le GPA et un seuil éliminatoire de 3,0, les 188 étudiants écartés sont placés au dernier tour (18,8 % des étudiants) et tous les étudiants restent affectés, avec les deux algorithmes. Le détail de ces mesures figure dans le [document d'architecture](ARCHITECTURE.md#mesures).
 
 ### Comparer deux simulations
 
 Sélectionnez deux exécutions (par exemple une simulation **Boston** et une simulation **Gale-Shapley** sur les mêmes données) pour afficher leur tableau comparatif :
 
 * **Nombre d'étudiants affectés**
-* **Proportion de premiers voeux obtenus**
-* **Taux et nombre de non-affectés**
-* **Rang moyen obtenu**
+* **Taux de non-affectés**
+* **Nombre de tours**
+* **Part des étudiants affectés au tour 1**
+* **Nombre d'étudiants répartis sur les places restantes**
+* **Nombre d'étudiants écartés par un seuil, placés en dernier**
+* **Proportion de premiers voeux obtenus** (tour 1)
+* **Rang moyen obtenu** (tour 1)
 * **Nombre de paires bloquantes** (indicateur de stabilité)
 * **Temps de calcul** (en millisecondes)
 * **Écarts d'affectation par université**
-* **Écarts d'affectation par étudiant** (changements d'université ou de rang obtenu).
+* **Écarts d'affectation par étudiant** (changements d'université, avec le tour et le rang du voeu obtenu, ou « places restantes »).
 
 ![Comparaison entre Boston et Gale-Shapley](AdminDoc-Image-1.png)
 
@@ -134,12 +197,15 @@ Sélectionnez deux exécutions (par exemple une simulation **Boston** et une sim
 
 Ouvrez la fiche détaillée d'une simulation pour analyser finement ses résultats :
 
-* **Indicateurs globaux** : nombre d'étudiants affectés, part de premiers voeux, part de non-affectés, rang moyen et statut de stabilité
-* **Répartition par rang de voeu** : nombre d'étudiants ayant obtenu leur 1er, 2e, 3e, 4e ou 5e voeu
-* **Taux de remplissage par université** : capacité, places attribuées, taux de remplissage et ratio de demande
-* **Résultats individuels par étudiant** : score calculé, université attribuée et rang du voeu obtenu.
+* **Indicateurs globaux** : nombre d'étudiants affectés, part de non-affectés, part de premiers voeux et rang moyen (tour 1), statut de stabilité
+* **Affectation tour par tour** : pour chaque tour, son déroulement, le nombre de participants, le nombre d'affectés, la part des étudiants affectés à ce tour et la part cumulée ; la dernière ligne donne les non-affectés à la fin
+* **Détail de chaque tour** (panneau à déplier, au clavier avec Entrée ou Espace) : étudiants sans affectation au début du tour, participants, affectés, places libres au début et à la fin du tour, répartition selon le rang du voeu obtenu, et pour les tours de placement, le nombre d'étudiants affectés sans remplir toutes les conditions d'accès
+* **Taux de remplissage par université** : capacité, places attribuées, taux de remplissage et premiers voeux reçus
+* **Résultats individuels par étudiant** : score calculé, université attribuée, tour et rang du voeu obtenu (ou « places restantes ») ; la liste se filtre par nom, par situation et par tour d'affectation.
 
 ![Détail d'une simulation](AdminDoc-Image-10.png)
+
+![Affectation tour par tour et détail du tour de placement des étudiants écartés par un seuil](AdminDoc-Tours.png)
 
 > [!IMPORTANT] Publication auprès des étudiants
 > * Une seule simulation peut être **publiée** à la fois : publier une nouvelle simulation dépublie automatiquement la précédente.

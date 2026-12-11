@@ -2,9 +2,8 @@ import type { AlgorithmDescription } from '../schemas/assignmentRun.schema.js'
 import { round } from '../utils/round.js'
 import { boston } from './boston.js'
 import { checksum } from './checksum.js'
-import { buildEligibility } from './eligibility.js'
-import { evaluateMatching } from './evaluation.js'
 import { galeShapley } from './gale-shapley.js'
+import { assignInRounds } from './rounds.js'
 import { rankStudents } from './scoring.js'
 import type {
   AlgorithmInput,
@@ -47,14 +46,13 @@ export function runMatching(
 ): MatchingResult {
   const startedAt = performance.now()
   const ranking = rankStudents(input, seed)
-  const eligibility = buildEligibility(input, ranking)
-  const matching = IMPLEMENTATIONS[algorithm]({
-    students: input.students,
-    capacities: new Map(input.universities.map(({ id, capacity }) => [id, capacity])),
-    priorityOf: (studentId) => ranking.get(studentId)?.priority ?? Number.MAX_SAFE_INTEGER,
-    isEligible: eligibility.isEligible,
-  })
-  const { outcomes, metrics } = evaluateMatching(input, ranking, eligibility, matching, algorithm)
+  const { outcomes, metrics, rounds } = assignInRounds(
+    input,
+    ranking,
+    algorithm,
+    IMPLEMENTATIONS[algorithm],
+    seed
+  )
   const durationMs = round(performance.now() - startedAt, 3)
 
   const pairs = outcomes
@@ -64,6 +62,7 @@ export function runMatching(
   return {
     outcomes,
     metrics,
+    rounds,
     inputChecksum: inputChecksum(input),
     resultChecksum: checksum(pairs),
     durationMs,

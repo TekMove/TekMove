@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { meetsEnglishRequirement, toCefrLevel } from './english.js'
+import { englishLevelGap, meetsEnglishRequirement, toCefrLevel } from './english.js'
 
 describe('toCefrLevel', () => {
   it('maps TOEIC scores with the ETS grid', () => {
@@ -48,5 +48,18 @@ describe('meetsEnglishRequirement', () => {
   it('accepts anyone when no score is required and nobody without a score otherwise', () => {
     assert.equal(meetsEnglishRequirement([], { type: 'IELTS', score: null }), true)
     assert.equal(meetsEnglishRequirement([], { type: 'IELTS', score: 5.5 }), false)
+  })
+})
+
+describe('englishLevelGap', () => {
+  it('is 0 when the requirement is met or when no score is required', () => {
+    assert.equal(englishLevelGap([{ type: 'TOEIC', score: 800 }], { type: 'TOEIC', score: 800 }), 0)
+    assert.equal(englishLevelGap([], { type: 'IELTS', score: null }), 0)
+  })
+
+  it('counts the missing CEFR levels, at least 1 when the requirement is not met', () => {
+    assert.equal(englishLevelGap([{ type: 'TOEIC', score: 700 }], { type: 'IELTS', score: 7 }), 2)
+    assert.equal(englishLevelGap([{ type: 'TOEIC', score: 790 }], { type: 'TOEIC', score: 800 }), 1)
+    assert.equal(englishLevelGap([], { type: 'IELTS', score: 6.5 }), 4)
   })
 })

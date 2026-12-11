@@ -32,6 +32,17 @@ describe("RunsManager : liste", () => {
     expect(row("run-1")).toHaveTextContent("3 paires bloquantes")
     expect(row("run-1")).toHaveTextContent("40,9 %")
     expect(row("run-1")).toHaveTextContent("120 ms")
+    expect(screen.getByText(/Un seul lancement affecte tous les étudiants, en plusieurs tours/)).toBeInTheDocument()
+  })
+
+  it("donne la part d'étudiants affectés à chaque tour", async () => {
+    await renderManager()
+    const rounds = within(within(row("run-1")).getByRole("list")).getAllByRole("listitem").map((li) => li.textContent)
+    expect(rounds).toEqual([
+      "Tour 1 : 70 %, Vœux des étudiants",
+      "Tour 2 : 3 %, Nouveaux vœux",
+      "Tour 3 : 22 %, Répartition sur les places restantes",
+    ])
   })
 
   it("affiche « Stable » pour une affectation sans paire bloquante", async () => {
@@ -117,6 +128,9 @@ describe("RunsManager : lancement", () => {
   it("lance une simulation avec l'algorithme, la configuration, la graine et la population choisis", async () => {
     const pending = deferred()
     const api = await renderManager({ "POST /assignment-runs": pending.reply })
+    expect(within(launch()).getByRole("group", { name: "Algorithme" })).toHaveAccessibleDescription(
+      /chaque étudiant reçoit une place dès qu’il y a au moins autant de places que d’étudiants/,
+    )
     await userEvent.click(within(launch()).getByRole("radio", { name: /Boston/ }))
     await userEvent.selectOptions(within(launch()).getByLabelText("Configuration de règles"), "r2")
     await userEvent.clear(within(launch()).getByLabelText("Graine (seed)"))
@@ -127,15 +141,16 @@ describe("RunsManager : lancement", () => {
     expect(within(launch()).getByText("Calcul de l’affectation en cours…")).toBeInTheDocument()
     pending.resolve(run({ id: "run-new", durationMs: 250 }))
 
-    expect(await screen.findByText("Simulation terminée en 250 ms : 40,9 % de premiers vœux, 5 % de non-affectés.")).toBeInTheDocument()
+    expect(await screen.findByText("Simulation terminée en 250 ms et 3 tours : 40,9 % de premiers vœux, 5 % de non-affectés.")).toBeInTheDocument()
     expect(api.calls("POST /assignment-runs")).toEqual([{ algorithm: "BOSTON", configurationId: "r2", seed: 7, sourceRunId: "run-1" }])
   })
 
   it("n'envoie pas de population quand on garde les étudiants actuels", async () => {
-    const api = await renderManager({ "POST /assignment-runs": run() })
+    const api = await renderManager({ "POST /assignment-runs": run({ rounds: run().rounds.slice(0, 1) }) })
     expect(within(launch()).getByLabelText("Population")).toHaveAccessibleDescription(/Reprendre la population/)
     await userEvent.click(within(launch()).getByRole("button", { name: "Lancer la simulation" }))
     await waitFor(() => expect(api.calls("POST /assignment-runs")).toEqual([{ algorithm: "GALE_SHAPLEY", configurationId: "r1", seed: 42 }]))
+    expect(await screen.findByText(/^Simulation terminée en 120 ms et 1 tour :/)).toBeInTheDocument()
   })
 
   it("refuse une graine invalide", async () => {
