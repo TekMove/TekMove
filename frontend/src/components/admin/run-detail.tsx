@@ -3,11 +3,12 @@
 import Link from "next/link"
 import { useId, useState } from "react"
 
+import { RunRounds } from "@/components/admin/run-rounds"
 import { buttonVariants } from "@/components/ui/button"
 import { CONTROL, LABEL } from "@/components/ui/form"
 import { ErrorState, LoadingState } from "@/components/ui/status"
-import { ALGORITHM_LABELS, formatDateTime, formatNumber, formatPercent } from "@/lib/admin"
-import type { ApiAssignmentRun, ApiRunResults, ApiRunStatistics } from "@/lib/admin-types"
+import { ALGORITHM_LABELS, ROUND_KIND_LABELS, formatDateTime, formatNumber, formatPercent, obtainedLabel } from "@/lib/admin"
+import type { ApiAssignmentRun, ApiRoundSummary, ApiRunResults, ApiRunStatistics } from "@/lib/admin-types"
 import { countryLabel } from "@/lib/destinations"
 import { useApi } from "@/lib/use-api"
 
@@ -36,9 +37,9 @@ export function RunDetail({ id }: { id: string }) {
             {[
               ["Étudiants", formatNumber(run.data.studentCount)],
               ["Affectés", formatNumber(run.data.successfulAssignments)],
-              ["1ers vœux", formatPercent(run.data.firstChoicePercentage)],
               ["Non affectés", formatPercent(run.data.nonAssignedPercentage)],
-              ["Rang moyen", run.data.averageRank === null ? "—" : formatNumber(run.data.averageRank)],
+              ["1ers vœux (tour 1)", formatPercent(run.data.firstChoicePercentage)],
+              ["Rang moyen (tour 1)", run.data.averageRank === null ? "—" : formatNumber(run.data.averageRank)],
               ["Stabilité", run.data.isStable ? "Stable" : `${run.data.blockingPairCount} paires bloquantes`],
             ].map(([label, value]) => (
               <div key={label} className="rounded-xl border border-border p-4">
@@ -51,41 +52,17 @@ export function RunDetail({ id }: { id: string }) {
             Calcul en {formatNumber(run.data.durationMs)} ms · empreinte des données {run.data.inputChecksum.slice(0, 12)}… · empreinte du
             résultat {run.data.resultChecksum.slice(0, 12)}…
           </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Les premiers vœux et le rang moyen portent sur les vœux des étudiants, c’est-à-dire le tour 1.
+          </p>
+          <RunRounds run={run.data} />
         </>
       )}
 
       {stats.loading && <LoadingState label="Chargement des statistiques…" />}
       {stats.error && <ErrorState error={stats.error} onRetry={stats.reload} />}
       {stats.data && (
-        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <section aria-labelledby="rangs-titre">
-            <h2 id="rangs-titre" className="text-xl">Vœu obtenu</h2>
-            <table className="mt-4 w-full border-collapse text-left text-sm">
-              <caption className="sr-only">Nombre d’étudiants selon le rang du vœu obtenu</caption>
-              <thead>
-                <tr className="border-b border-border">
-                  <th scope="col" className="py-2">Rang</th>
-                  <th scope="col" className="py-2 text-right">Étudiants</th>
-                  <th scope="col" className="py-2 text-right">Part</th>
-                </tr>
-              </thead>
-              <tbody>
-                {stats.data.rankDistribution.map((r) => (
-                  <tr key={r.rank} className="border-b border-border">
-                    <th scope="row" className="py-2 font-normal">Vœu n° {r.rank}</th>
-                    <td className="py-2 text-right">{r.count}</td>
-                    <td className="py-2 text-right">{formatPercent((r.count / Math.max(stats.data!.studentCount, 1)) * 100)}</td>
-                  </tr>
-                ))}
-                <tr>
-                  <th scope="row" className="py-2 font-normal">Non affectés</th>
-                  <td className="py-2 text-right">{stats.data.unassigned}</td>
-                  <td className="py-2 text-right">{formatPercent((stats.data.unassigned / Math.max(stats.data.studentCount, 1)) * 100)}</td>
-                </tr>
-              </tbody>
-            </table>
-          </section>
-
+        <div className="mt-10">
           <section aria-labelledby="remplissage-titre">
             <h2 id="remplissage-titre" className="text-xl">Remplissage des universités</h2>
             <div className="relative mt-4 max-h-[28rem] overflow-auto rounded-xl border border-border" role="region" tabIndex={0} aria-labelledby="remplissage-titre">
@@ -121,26 +98,28 @@ export function RunDetail({ id }: { id: string }) {
         </div>
       )}
 
-      <Results id={id} />
+      <Results id={id} rounds={run.data?.rounds ?? []} />
     </div>
   )
 }
 
-function Results({ id }: { id: string }) {
+function Results({ id, rounds }: { id: string; rounds: ApiRoundSummary[] }) {
   const uid = useId()
   const [search, setSearch] = useState("")
   const [status, setStatus] = useState("")
+  const [round, setRound] = useState("")
   const [page, setPage] = useState(1)
   const query = new URLSearchParams({ page: String(page), pageSize: String(PAGE_SIZE) })
   if (search.trim()) query.set("search", search.trim())
   if (status) query.set("status", status)
+  if (round) query.set("round", round)
   const results = useApi<ApiRunResults>(`/assignment-runs/${id}/results?${query}`)
   const pages = results.data ? Math.max(1, Math.ceil(results.data.total / PAGE_SIZE)) : 1
 
   return (
     <section aria-labelledby="resultats-titre" className="mt-12">
       <h2 id="resultats-titre">Résultats par étudiant</h2>
-      <form role="search" aria-label="Filtrer les résultats" onSubmit={(event) => event.preventDefault()} className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <form role="search" aria-label="Filtrer les résultats" onSubmit={(event) => event.preventDefault()} className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div>
           <label htmlFor={`${uid}-search`} className={LABEL}>Rechercher un étudiant</label>
           <input
@@ -158,6 +137,15 @@ function Results({ id }: { id: string }) {
             <option value="">Tous</option>
             <option value="ASSIGNED">Affectés</option>
             <option value="UNASSIGNED">Non affectés</option>
+          </select>
+        </div>
+        <div>
+          <label htmlFor={`${uid}-round`} className={LABEL}>Tour d’affectation</label>
+          <select id={`${uid}-round`} value={round} onChange={(event) => { setRound(event.target.value); setPage(1) }} className={CONTROL}>
+            <option value="">Tous les tours</option>
+            {rounds.map((r) => (
+              <option key={r.round} value={r.round}>Tour {r.round} : {ROUND_KIND_LABELS[r.kind]}</option>
+            ))}
           </select>
         </div>
       </form>
@@ -185,7 +173,9 @@ function Results({ id }: { id: string }) {
                   </th>
                   <td className="px-3 py-2 text-right">{formatNumber(item.score)}</td>
                   <td className="px-3 py-2">
-                    {item.university ? `${item.university.name} (vœu n° ${item.finalRank})` : "Non affecté"}
+                    {item.university && item.round !== null
+                      ? `${item.university.name} (${obtainedLabel(item.round, item.finalRank)})`
+                      : "Non affecté"}
                   </td>
                 </tr>
               ))}

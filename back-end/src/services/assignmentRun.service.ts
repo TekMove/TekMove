@@ -2,8 +2,10 @@ import { runMatching } from '../algorithms/index.js'
 import type { Prisma } from '../generated/prisma/client.js'
 import { NativeCriterion } from '../generated/prisma/enums.js'
 import { prisma } from '../lib/prisma.js'
+import { z } from 'zod'
 import {
   matchingInputSchema,
+  roundSummarySchema,
   type AssignmentRun,
   type AssignmentRunResults,
   type AssignmentRunResultsQuery,
@@ -31,6 +33,7 @@ const runSelect = {
   averageRank: true,
   blockingPairCount: true,
   isStable: true,
+  rounds: true,
   durationMs: true,
   inputChecksum: true,
   resultChecksum: true,
@@ -47,6 +50,7 @@ function formatRun(
     firstChoicePercentage: Number(run.firstChoicePercentage),
     nonAssignedPercentage: Number(run.nonAssignedPercentage),
     averageRank: run.averageRank === null ? null : Number(run.averageRank),
+    rounds: z.array(roundSummarySchema).parse(run.rounds),
   }
 }
 
@@ -257,6 +261,7 @@ export async function create({
           resultChecksum: result.resultChecksum,
           durationMs: result.durationMs,
           ...result.metrics,
+          rounds: result.rounds,
           startedAt,
           completedAt,
         },
@@ -265,17 +270,20 @@ export async function create({
       await tx.assignmentResult.createMany({
         data: result.outcomes
           .filter(({ studentId }) => studentIds.has(studentId))
-          .map(({ studentId, universityId, finalRank, score, explanation }) => {
-            const known = universityId !== null && universityIds.has(universityId)
-            return {
-              algorithmRunId: created.id,
-              studentProfileId: studentId,
-              universityId: known ? universityId : null,
-              finalRank: known ? finalRank : null,
-              score,
-              explanation,
+          .map(
+            ({ studentId, universityId, finalRank, round: assignedRound, score, explanation }) => {
+              const known = universityId !== null && universityIds.has(universityId)
+              return {
+                algorithmRunId: created.id,
+                studentProfileId: studentId,
+                universityId: known ? universityId : null,
+                finalRank: known ? finalRank : null,
+                round: known ? assignedRound : null,
+                score,
+                explanation,
+              }
             }
-          }),
+          ),
       })
       return created
     },
@@ -287,7 +295,7 @@ export async function create({
 
 export async function findResults(
   id: string,
-  { page, pageSize, status, universityId, search }: AssignmentRunResultsQuery
+  { page, pageSize, status, round: assignedRound, universityId, search }: AssignmentRunResultsQuery
 ): Promise<AssignmentRunResults> {
   await findById(id)
   const where: Prisma.AssignmentResultWhereInput = {
@@ -295,6 +303,7 @@ export async function findResults(
     AND: [
       status === 'ASSIGNED' ? { universityId: { not: null } } : {},
       status === 'UNASSIGNED' ? { universityId: null } : {},
+      assignedRound ? { round: assignedRound } : {},
       universityId ? { universityId } : {},
       search
         ? {
@@ -322,6 +331,7 @@ export async function findResults(
         studentProfileId: true,
         score: true,
         finalRank: true,
+        round: true,
         university: { select: universitySummarySelect },
         studentProfile: { select: { user: { select: { name: true, email: true } } } },
       },
@@ -332,14 +342,17 @@ export async function findResults(
     total,
     page,
     pageSize,
-    items: rows.map(({ studentProfileId, score, finalRank, university, studentProfile }) => ({
-      studentProfileId,
-      name: studentProfile.user.name,
-      email: studentProfile.user.email,
-      score,
-      finalRank,
-      university: university ? formatUniversitySummary(university) : null,
-    })),
+    items: rows.map(
+      ({ studentProfileId, score, finalRank, round, university, studentProfile }) => ({
+        studentProfileId,
+        name: studentProfile.user.name,
+        email: studentProfile.user.email,
+        score,
+        finalRank,
+        round,
+        university: university ? formatUniversitySummary(university) : null,
+      })
+    ),
   }
 }
 
@@ -348,7 +361,7 @@ export async function statistics(id: string): Promise<AssignmentRunStatistics> {
   const [results, universities] = await Promise.all([
     prisma.assignmentResult.findMany({
       where: { algorithmRunId: id },
-      select: { universityId: true, finalRank: true },
+      select: { universityId: true },
     }),
     prisma.university.findMany({
       where: { id: { in: input.universities.map(({ id: universityId }) => universityId) } },
@@ -374,17 +387,12 @@ export async function statistics(id: string): Promise<AssignmentRunStatistics> {
   }
 
   const names = new Map(universities.map((university) => [university.id, university]))
-  const maxRank = input.students.reduce((max, { wishes }) => Math.max(max, wishes.length), 0)
   const assigned = results.filter(({ universityId }) => universityId !== null).length
 
   return {
     studentCount: results.length,
     assigned,
     unassigned: results.length - assigned,
-    rankDistribution: Array.from({ length: maxRank }, (_, index) => ({
-      rank: index + 1,
-      count: results.filter(({ finalRank }) => finalRank === index + 1).length,
-    })),
     universities: input.universities
       .flatMap(({ id: universityId, capacity }) => {
         const university = names.get(universityId)
@@ -429,7 +437,7 @@ export async function replay(id: string): Promise<ReplayResult> {
 function placementsOf(algorithmRunId: string) {
   return prisma.assignmentResult.findMany({
     where: { algorithmRunId },
-    select: { studentProfileId: true, universityId: true, finalRank: true },
+    select: { studentProfileId: true, universityId: true, finalRank: true, round: true },
   })
 }
 
@@ -478,9 +486,10 @@ export async function compare({ left, right, limit }: ComparisonQuery): Promise<
   const users = new Map(students.map(({ id, user }) => [id, user]))
 
   const placement = (result: (typeof leftResults)[number] | undefined) =>
-    result && result.universityId !== null && result.finalRank !== null
+    result && result.universityId !== null
       ? {
           rank: result.finalRank,
+          round: result.round ?? 1,
           universityId: result.universityId,
           universityName: universityNames.get(result.universityId) ?? null,
         }

@@ -126,12 +126,12 @@ Toutes les routes de l'API sont préfixées par `/api` (nginx transmet `/api/*` 
 | PATCH | `/api/rules/:id` | ADMIN | Crée la version suivante (nouvel `id`), l'ancienne est conservée |
 | DELETE | `/api/rules/:id` | ADMIN | Supprime une version (409 si des simulations l'utilisent) |
 | GET | `/api/algorithms` | ADMIN | Algorithmes d'affectation disponibles (Gale-Shapley, Boston) |
-| POST | `/api/assignment-runs` | ADMIN | Lance une simulation (`algorithm`, `configurationId`, `seed`, `sourceRunId` pour le mode « et si ») |
+| POST | `/api/assignment-runs` | ADMIN | Lance une simulation (`algorithm`, `configurationId`, `seed`, `sourceRunId` pour le mode « et si ») : tous les tours, jusqu'à ce que chaque étudiant soit affecté ou que les places soient épuisées |
 | GET | `/api/assignment-runs` | ADMIN | Historique des simulations et leurs métriques |
 | GET | `/api/assignment-runs/comparison?left=&right=` | ADMIN | Compare deux simulations côte à côte |
-| GET | `/api/assignment-runs/:id` | ADMIN | Détail et métriques d'une simulation |
-| GET | `/api/assignment-runs/:id/results` | ADMIN | Résultat de chaque étudiant (paginé, filtres `status`, `universityId`, `search`) |
-| GET | `/api/assignment-runs/:id/statistics` | ADMIN | Répartition des rangs, remplissage et demande par université |
+| GET | `/api/assignment-runs/:id` | ADMIN | Détail et métriques d'une simulation, avec le résumé de chaque tour (`rounds`) |
+| GET | `/api/assignment-runs/:id/results` | ADMIN | Résultat de chaque étudiant, avec son tour d'affectation (paginé, filtres `status`, `round`, `universityId`, `search`) |
+| GET | `/api/assignment-runs/:id/statistics` | ADMIN | Remplissage et demande par université |
 | POST | `/api/assignment-runs/:id/replay` | ADMIN | Rejoue la simulation depuis ses entrées figées et vérifie que le résultat est identique |
 | POST | `/api/assignment-runs/:id/publication` | ADMIN | Publie le résultat officiel (remplace la publication précédente, verrouille les vœux, notifie les étudiants) |
 | DELETE | `/api/assignment-runs/:id/publication` | ADMIN | Annule la publication |
@@ -174,9 +174,10 @@ Le code est dans `src/algorithms/` : il est pur (sans Prisma) et testé par `npm
 - **Conditions d'accès d'une université** : GPA ≥ `minGpa` et niveau d'anglais suffisant. Si le test est le même, les scores sont comparés directement, sinon on compare les niveaux CECRL (grilles officielles ETS pour le TOEIC et IELTS).
 - **Algorithmes** :
   - Gale-Shapley : acceptation différée, les étudiants proposent. Le résultat est stable.
-  - Boston : acceptation immédiate tour par tour. Il donne plus de premiers vœux, mais peut laisser des paires bloquantes.
+  - Boston : acceptation immédiate, un rang de vœu après l'autre. Il donne plus de premiers vœux, mais peut laisser des paires bloquantes.
+- **Tours successifs** (`rounds.ts`) : un lancement enchaîne les tours jusqu'à ce que chaque étudiant soit affecté. Tour 1 : les vœux des étudiants. Tours suivants : jusqu'à 5 nouveaux vœux par étudiant sans place, tirés avec la `seed` parmi les universités qui ont encore des places et dont il remplit les conditions, puis le même algorithme. Puis les étudiants restants (`REMAINING_SEATS`), et tout à la fin ceux éliminés par un seuil de règle (`ELIMINATED_STUDENTS`), reçoivent du meilleur score au plus faible la place libre aux conditions les plus proches de leur profil. Avec au moins autant de places que d'étudiants, chaque étudiant est affecté, quel que soit l'algorithme. Le détail est dans la documentation (Architecture, « Tours successifs » et « Comportement des algorithmes »).
 - **Rejeu** : chaque simulation enregistre ses entrées figées (étudiants, vœux, universités, règles), sa `seed` et des checksums. `POST /replay` recalcule à partir de ces entrées et compare les checksums. `inputChecksum` identifie le jeu de données : deux simulations qui ont le même `inputChecksum` ont tourné sur les mêmes étudiants.
-- **Explication** : pour chaque étudiant et chaque vœu, on enregistre l'issue (`OBTAINED`, `NOT_OBTAINED`, `NOT_NEEDED`), les raisons et le score du dernier admis. L'étudiant les lit via `GET /api/me/assignment`.
+- **Explication** : pour chaque étudiant et chaque vœu, on enregistre le tour, l'issue (`OBTAINED`, `NOT_OBTAINED`, `NOT_NEEDED`), les raisons et le score du dernier admis. L'étudiant les lit via `GET /api/me/assignment`, qui donne aussi le tour (`round`) et le type (`kind`) de son affectation.
 
 ## Notifications push (iOS)
 

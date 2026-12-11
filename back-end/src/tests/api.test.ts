@@ -494,12 +494,39 @@ describe('API', { skip: skipWithoutDatabase }, () => {
       assert.equal(body.isStable, true)
       assert.equal(body.blockingPairCount, 0)
       assert.equal(body.configuration.version, 1)
-      assert.ok(body.successfulAssignments > 0)
       assert.ok(body.durationMs >= 0)
 
       const replay = await admin.post(`/api/assignment-runs/${body.id}/replay`)
       assert.equal(replay.body.identical, true)
       assert.equal(replay.body.inputIntact, true)
+    })
+
+    it('assigns every student over successive rounds and details each round', async () => {
+      const { body } = await admin.get(`/api/assignment-runs/${firstRunId}`)
+      const rounds: { round: number; kind: string; assigned: number }[] = body.rounds
+
+      assert.equal(body.successfulAssignments, body.studentCount)
+      assert.equal(body.nonAssignedPercentage, 0)
+      assert.equal(rounds[0].kind, 'INITIAL_WISHES')
+      assert.equal(
+        rounds.reduce((sum, { assigned }) => sum + assigned, 0),
+        body.studentCount
+      )
+
+      for (const { round, assigned } of rounds) {
+        const results = await admin.get(
+          `/api/assignment-runs/${firstRunId}/results?round=${round}&pageSize=100`
+        )
+        assert.equal(results.body.total, assigned)
+        assert.ok(
+          results.body.items.every(
+            (item: { round: number; university: unknown }) =>
+              item.round === round && item.university !== null
+          )
+        )
+      }
+      const statistics = await admin.get(`/api/assignment-runs/${firstRunId}/statistics`)
+      assert.equal(statistics.body.unassigned, 0)
     })
 
     it('still checks the minimum GPA after the GPA criterion is renamed', async () => {
@@ -526,6 +553,10 @@ describe('API', { skip: skipWithoutDatabase }, () => {
       assert.equal(whatIf.status, 201)
       assert.equal(whatIf.body.configuration.version, 2)
       assert.equal(whatIf.body.sourceRunId, firstRunId)
+      // The students under the GPA threshold are placed last, on the seats still free
+      assert.equal(whatIf.body.successfulAssignments, whatIf.body.studentCount)
+      assert.equal(whatIf.body.rounds.at(-1).kind, 'ELIMINATED_STUDENTS')
+      assert.ok(whatIf.body.rounds.at(-1).assigned > 0)
 
       const comparison = await admin.get(
         `/api/assignment-runs/comparison?left=${firstRunId}&right=${whatIf.body.id}`
@@ -546,11 +577,24 @@ describe('API', { skip: skipWithoutDatabase }, () => {
       assert.ok(published.body.publishedAt)
 
       const { body: assignment } = await student.get('/api/me/assignment')
-      assert.ok(['ASSIGNED', 'UNASSIGNED'].includes(assignment.status))
-      assert.equal(assignment.wishes.length, 5)
+      assert.equal(assignment.status, 'ASSIGNED')
       assert.ok(
-        assignment.wishes.every(({ outcome }: { outcome: string }) =>
-          ['OBTAINED', 'NOT_OBTAINED', 'NOT_NEEDED'].includes(outcome)
+        ['INITIAL_WISHES', 'NEW_WISHES', 'REMAINING_SEATS'].includes(assignment.assignment.kind)
+      )
+      assert.equal(
+        assignment.wishes.filter(({ round }: { round: number }) => round === 1).length,
+        5
+      )
+      assert.equal(
+        assignment.wishes.filter(({ outcome }: { outcome: string }) => outcome === 'OBTAINED')
+          .length,
+        1
+      )
+      assert.ok(
+        assignment.wishes.every(
+          ({ outcome, round }: { outcome: string; round: number }) =>
+            ['OBTAINED', 'NOT_OBTAINED', 'NOT_NEEDED'].includes(outcome) &&
+            round <= assignment.assignment.round
         )
       )
 

@@ -40,7 +40,7 @@ export async function assignmentRunRoutes(app: FastifyInstance) {
         tags: ['simulations'],
         summary: 'Lance une simulation d’affectation',
         description:
-          'Avec `sourceRunId`, la simulation reprend les étudiants, les vœux et les destinations figés d’une simulation existante : c’est le mode « et si », qui compare deux configurations sur la même population.',
+          'Un seul lancement enchaîne les tours jusqu’à ce que chaque étudiant soit affecté : tour 1 sur les vœux des étudiants, puis tours de nouveaux vœux parmi les universités qui ont encore des places, puis répartition des étudiants restants sur les places libres, et tout à la fin, placement des étudiants écartés par un seuil de règle sur les places encore libres. Tous les étudiants sont affectés tant qu’il y a au moins autant de places que d’étudiants. Le détail de chaque tour est dans `rounds`.\n\nAvec `sourceRunId`, la simulation reprend les étudiants, les vœux et les destinations figés d’une simulation existante : c’est le mode « et si », qui compare deux configurations sur la même population.',
         body: createAssignmentRunBody,
         response: { 201: assignmentRunSchema, ...errorResponses(400, 404) },
       },
@@ -92,7 +92,7 @@ export async function assignmentRunRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['simulations'],
-        summary: 'Résultat de chaque étudiant, paginé et filtrable',
+        summary: 'Résultat de chaque étudiant, paginé et filtrable (dont par tour)',
         params: assignmentRunIdParams,
         querystring: assignmentRunResultsQuery,
         response: { 200: assignmentRunResultsSchema, ...errorResponses(400, 404) },
@@ -106,7 +106,7 @@ export async function assignmentRunRoutes(app: FastifyInstance) {
     {
       schema: {
         tags: ['simulations'],
-        summary: 'Répartition des rangs obtenus, remplissage et demande par destination',
+        summary: 'Remplissage et demande par destination',
         params: assignmentRunIdParams,
         response: { 200: assignmentRunStatisticsSchema, ...errorResponses(400, 404) },
       },

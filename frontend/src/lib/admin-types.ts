@@ -57,6 +57,28 @@ export type RuleConfigurationBody = {
 
 export type AlgorithmName = "GALE_SHAPLEY" | "BOSTON"
 
+/**
+ * Tours d'un lancement : vœux des étudiants, nouveaux vœux, répartition sur les places restantes,
+ * puis placement des étudiants écartés par un seuil éliminatoire
+ */
+export type RoundKind = "INITIAL_WISHES" | "NEW_WISHES" | "REMAINING_SEATS" | "ELIMINATED_STUDENTS"
+
+export type ApiRoundSummary = {
+  round: number
+  kind: RoundKind
+  /** Étudiants sans affectation au début du tour */
+  unassignedBefore: number
+  /** Étudiants qui participent au tour (au moins un vœu possible, ou une place à recevoir) */
+  participants: number
+  assigned: number
+  /** Places libres au début du tour */
+  seatsBefore: number
+  /** Affectés selon le rang du vœu obtenu dans le tour (vide pour les tours de placement) */
+  rankDistribution: { rank: number; count: number }[]
+  /** Affectés sans remplir toutes les conditions d'accès (tours de placement) */
+  outsideConditions: number
+}
+
 /** GET /api/assignment-runs */
 export type ApiAssignmentRun = {
   id: string
@@ -71,6 +93,7 @@ export type ApiAssignmentRun = {
   averageRank: number | null
   blockingPairCount: number
   isStable: boolean
+  rounds: ApiRoundSummary[]
   durationMs: number
   inputChecksum: string
   resultChecksum: string
@@ -84,7 +107,6 @@ export type ApiRunStatistics = {
   studentCount: number
   assigned: number
   unassigned: number
-  rankDistribution: { rank: number; count: number }[]
   universities: {
     universityId: string
     name: string
@@ -108,7 +130,9 @@ export type ApiRunResults = {
     name: string
     email: string
     score: number
+    /** Rang du vœu obtenu dans son tour ; null pour un tour de placement */
     finalRank: number | null
+    round: number | null
     university: ApiUniversitySummary | null
   }[]
 }
@@ -123,7 +147,7 @@ export type ApiReplay = {
   durationMs: number
 }
 
-type Placement = { rank: number; universityId: string; universityName: string | null }
+type Placement = { rank: number | null; round: number; universityId: string; universityName: string | null }
 
 /** GET /api/assignment-runs/comparison?left=&right= */
 export type ApiComparison = {

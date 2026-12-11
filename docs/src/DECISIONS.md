@@ -22,6 +22,7 @@ Le détail technique de chaque brique est dans [Architecture](./ARCHITECTURE.md)
 | [ADR-14](#adr-14--github-actions-pour-lintégration-et-le-déploiement-continus) | GitHub Actions pour l'intégration et le déploiement continus | Infrastructure |
 | [ADR-15](#adr-15--accessibilité-wcag-22-aa-vérifiée-automatiquement) | Accessibilité WCAG 2.2 AA, vérifiée automatiquement | Qualité |
 | [ADR-16](#adr-16--documentation-en-mdbook-servie-avec-la-plateforme) | Documentation en mdBook, servie avec la plateforme | Documentation |
+| [ADR-17](#adr-17--des-tours-successifs-pour-affecter-chaque-étudiant) | Des tours successifs pour affecter chaque étudiant | Métier |
 
 ---
 
@@ -202,3 +203,22 @@ Le détail technique de chaque brique est dans [Architecture](./ARCHITECTURE.md)
   * la documentation se modifie dans la même pull request que le code qu'elle décrit ;
   * elle est déployée en même temps que la plateforme ;
   * les liens entre pages doivent être relatifs au dossier `docs/src/`.
+
+## ADR-17 : Des tours successifs pour affecter chaque étudiant
+
+* **Contexte** : une simulation ne traitait que les vœux des étudiants. Avec 924 places pour 1000 étudiants et des conditions d'accès (GPA, anglais) que beaucoup ne remplissent pas, environ un tiers des étudiants restait sans affectation. Or chaque étudiant doit partir. Dans une campagne réelle, un étudiant refusé partout formule de nouveaux vœux, puis il est réparti sur les places restantes.
+* **Options envisagées** :
+  * relancer des simulations à la main, une par tour, jusqu'à ce que tout le monde soit affecté ;
+  * un seul lancement qui enchaîne les tours automatiquement ;
+  * pour les tours suivants : réutiliser les vœux du tour 1, ou générer de nouveaux vœux parmi les universités qui ont encore des places ;
+  * garder 924 places, ou en offrir plus que d'étudiants ;
+  * pour les étudiants éliminés par un seuil de règle : les laisser sans affectation, les traiter comme les autres, ou les placer après tous les autres.
+* **Choix retenu** : **un seul lancement** enchaîne les tours. Le tour 1 traite les vœux des étudiants. Les tours suivants génèrent jusqu'à 5 **nouveaux vœux** par étudiant sans place, parmi les universités qui ont encore des places et dont il remplit les conditions, et exécutent le même algorithme. Un tour suivant **répartit les étudiants restants** sur les places libres aux conditions les plus proches de leur profil. Les étudiants **éliminés par un seuil de règle** ne peuvent obtenir aucun vœu ; ils sont **placés tout à la fin**, après tous les autres, sur les places encore libres, de la même façon. Le seuil garde ainsi son effet, passer après les autres, sans laisser d'étudiant sans place. Les places de démonstration passent à **1100** (`3 + (3,8 − GPA) × 15` par université) : chaque étudiant est affecté, quel que soit l'algorithme.
+* **Conséquences** :
+  * chaque simulation enregistre le résumé de chaque tour (`AlgorithmRun.rounds`) et le tour de chaque affectation (`AssignmentResult.round`) ; l'administration voit la part des étudiants affectés à chaque tour, et l'étudiant une explication tour par tour ;
+  * le taux de premiers vœux et le rang moyen portent sur le tour 1 ; le taux de non-affectés porte sur tous les tours ;
+  * dans ces deux tours de placement, des étudiants reçoivent une université dont ils ne remplissent pas toutes les conditions : leur nombre est affiché dans le détail du tour, et l'étudiant voit les conditions concernées ;
+  * un étudiant ne reste sans affectation que s'il n'y a plus de place libre, c'est-à-dire avec moins de places que d'étudiants ;
+  * une migration Prisma ajoute les deux colonnes, reprend les anciennes simulations comme un seul tour et met à jour les places ; rejouées, les simulations enregistrées avant elle ne donnent plus un résultat identique, puisque l'algorithme a changé ;
+  * la réponse de `GET /api/me/assignment` change pour l'application mobile : `assignment.rank` peut valoir `null` (tours de placement), `assignment.round` et `assignment.kind` (`INITIAL_WISHES`, `NEW_WISHES`, `REMAINING_SEATS` ou `ELIMINATED_STUDENTS`) sont ajoutés, et chaque vœu porte son tour (`round`) ;
+  * le résultat reste reproductible : les nouveaux vœux sont tirés avec la graine de la simulation.

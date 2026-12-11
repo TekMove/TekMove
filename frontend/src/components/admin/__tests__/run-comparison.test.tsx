@@ -26,11 +26,28 @@ describe("RunComparison", () => {
     expect(within(table).getAllByRole("columnheader")[1]).toHaveTextContent("A : Gale-Shapley · Mérite académique v2")
     expect(within(table).getAllByRole("columnheader")[2]).toHaveTextContent("B : Boston · Mérite académique v2")
     const rows = within(table).getAllByRole("row").slice(1)
+    const labels = rows.map((row) => within(row).getByRole("rowheader").textContent)
+    expect(labels).toEqual([
+      "Étudiants affectés",
+      "Non affectés",
+      "Nombre de tours",
+      "Affectés au tour 1",
+      "Répartis sur les places restantes",
+      "Écartés par un seuil, placés en dernier",
+      "Premiers vœux obtenus (tour 1)",
+      "Rang moyen obtenu (tour 1)",
+      "Paires bloquantes (instabilité)",
+      "Temps de calcul",
+    ])
     expect(rows[0]).toHaveTextContent("+10")
-    expect(rows[1]).toHaveTextContent("+5,5 pt")
-    expect(rows[2]).toHaveTextContent("−1 pt")
-    expect(rows[3]).toHaveTextContent("Rang moyen obtenu1,8——")
-    expect(rows[5]).toHaveTextContent("0 ms")
+    expect(rows[1]).toHaveTextContent("−1 pt")
+    expect(rows[2]).toHaveTextContent("Nombre de tours330")
+    expect(rows[3]).toHaveTextContent("Affectés au tour 170 %70 %0 pt")
+    expect(rows[4]).toHaveTextContent("Répartis sur les places restantes2202200")
+    expect(rows[5]).toHaveTextContent("Écartés par un seuil, placés en dernier000")
+    expect(rows[6]).toHaveTextContent("+5,5 pt")
+    expect(rows[7]).toHaveTextContent("Rang moyen obtenu (tour 1)1,8——")
+    expect(rows[9]).toHaveTextContent("0 ms")
     expect(screen.getByText(/A est stable, B est instable/)).toBeInTheDocument()
     expect(screen.getByText(/portent sur la même population/)).toBeInTheDocument()
   })
@@ -46,10 +63,10 @@ describe("RunComparison", () => {
 
     expect(screen.getByText("3 étudiants (les 2 premiers sont affichés).")).toBeInTheDocument()
     const students = within(screen.getByRole("table", { name: /Affectation de chaque étudiant/ })).getAllByRole("row").slice(1)
-    expect(students[0]).toHaveTextContent("University of Tokyo (vœu n° 1)")
+    expect(students[0]).toHaveTextContent("University of Tokyo (tour 1, vœu n° 1)")
     expect(students[0]).toHaveTextContent("Non affecté")
     expect(students[1]).toHaveTextContent("Étudiant supprimé")
-    expect(students[1]).toHaveTextContent("Gone (vœu n° 2)")
+    expect(students[1]).toHaveTextContent("Gone (tour 3, places restantes)")
   })
 
   it("prévient quand les populations diffèrent, et quand rien ne change", async () => {
@@ -58,7 +75,10 @@ describe("RunComparison", () => {
       [PATH]: comparison({
         sameInput: false,
         left: run({ isStable: false }),
-        right: run({ id: "run-2" }),
+        right: run({
+          id: "run-2",
+          rounds: [...run().rounds, { ...run().rounds[2], round: 4, kind: "ELIMINATED_STUDENTS", assigned: 12 }],
+        }),
         delta: { successfulAssignments: 0, firstChoicePercentage: 0, nonAssignedPercentage: 0, averageRank: -0.2, blockingPairCount: 0, durationMs: 3 },
         universities: [],
         changedStudents: { total: 0, items: [] },
@@ -70,6 +90,9 @@ describe("RunComparison", () => {
     expect(screen.getByText("Aucune : chaque université a le même nombre d’affectés.")).toBeInTheDocument()
     expect(screen.getByText("0 étudiant.")).toBeInTheDocument()
     expect(screen.getByText("−0,2")).toBeInTheDocument()
+    const rows = within(screen.getByRole("table", { name: /Indicateurs des simulations A et B/ })).getAllByRole("row")
+    expect(rows[3]).toHaveTextContent("Nombre de tours34+1")
+    expect(rows[6]).toHaveTextContent("Écartés par un seuil, placés en dernier012+12")
     expect(screen.queryByRole("table", { name: /Affectation de chaque étudiant/ })).not.toBeInTheDocument()
   })
 
