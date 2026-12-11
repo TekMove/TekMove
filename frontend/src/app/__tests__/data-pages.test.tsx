@@ -20,6 +20,9 @@ vi.mock("@/components/map/destinations-explorer", () => ({
 const mocked = vi.mocked(getUniversities)
 
 const params = (slug: string) => ({ params: Promise.resolve({ slug }) }) as Parameters<typeof UniversityPage>[0]
+/* La fiche contient le raccourci « Modifier la fiche » des administrateurs, qui lit la session */
+const renderUniversity = async (slug: string) =>
+  renderServer(<SessionProvider>{await UniversityPage(params(slug))}</SessionProvider>)
 
 beforeEach(() => {
   mocked.mockReset()
@@ -70,7 +73,7 @@ describe("fiche université", () => {
         ],
       }),
     ])
-    await renderServer(await UniversityPage(params("university-of-tokyo")))
+    await renderUniversity("university-of-tokyo")
 
     expect(screen.getByRole("heading", { level: 1, name: "University of Tokyo" })).toBeInTheDocument()
     expect(screen.getByText("Tokyo, Japon · Asie")).toBeInTheDocument()
@@ -103,11 +106,18 @@ describe("fiche université", () => {
     expect(pratique).toHaveTextContent("5 mois")
     expect(pratique).toHaveTextContent("Du 1 septembre 2027 au 31 janvier 2028")
     expect(pratique).toHaveTextContent(/1\s200\s€/)
+    expect(screen.queryByRole("link", { name: /Modifier la fiche/ })).not.toBeInTheDocument()
+  })
+
+  it("signale des frais de scolarité non renseignés", async () => {
+    mocked.mockResolvedValue([university({ fees: null })])
+    await renderUniversity("university-of-tokyo")
+    expect(screen.getByRole("region", { name: "Infos pratiques Fictif" })).toHaveTextContent("Frais de scolaritéNon renseigné")
   })
 
   it("sans photo, sans source, sans frais et sans total connu", async () => {
-    mocked.mockResolvedValue([university({ photos: undefined, sources: null, totalMonthlyCost: null })])
-    await renderServer(await UniversityPage(params("university-of-tokyo")))
+    mocked.mockResolvedValue([university({ photos: undefined, sources: null, fees: 0, totalMonthlyCost: null })])
+    await renderUniversity("university-of-tokyo")
     expect(screen.queryByRole("heading", { name: "Photos" })).not.toBeInTheDocument()
     expect(screen.queryByRole("heading", { name: "Sources" })).not.toBeInTheDocument()
     expect(screen.queryByRole("heading", { name: /Modules proposés/ })).not.toBeInTheDocument()
@@ -122,7 +132,7 @@ describe("fiche université", () => {
 
   it("prévient quand l'API ne répond pas", async () => {
     mocked.mockResolvedValue(null)
-    await renderServer(await UniversityPage(params("university-of-tokyo")))
+    await renderUniversity("university-of-tokyo")
     expect(screen.getByText(/momentanément indisponibles/)).toBeInTheDocument()
   })
 
