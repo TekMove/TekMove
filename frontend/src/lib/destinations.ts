@@ -122,6 +122,67 @@ export function countryLabel(country: string) {
   return COUNTRY_LABELS[country] ?? country
 }
 
+/* Continent des pays du jeu de données : prérempli dans le formulaire d'une université */
+export const COUNTRY_CONTINENTS: Record<string, ApiContinent> = {
+  Argentina: "SOUTH_AMERICA",
+  Australia: "OCEANIA",
+  Austria: "EUROPE",
+  Belgium: "EUROPE",
+  Brazil: "SOUTH_AMERICA",
+  Canada: "NORTH_AMERICA",
+  Chile: "SOUTH_AMERICA",
+  China: "ASIA",
+  Colombia: "SOUTH_AMERICA",
+  "Czech Republic": "EUROPE",
+  Denmark: "EUROPE",
+  Egypt: "AFRICA",
+  Estonia: "EUROPE",
+  Finland: "EUROPE",
+  France: "EUROPE",
+  Germany: "EUROPE",
+  Greece: "EUROPE",
+  "Hong Kong": "ASIA",
+  Hungary: "EUROPE",
+  India: "ASIA",
+  Indonesia: "ASIA",
+  Ireland: "EUROPE",
+  Israel: "ASIA",
+  Italy: "EUROPE",
+  Japan: "ASIA",
+  Lebanon: "ASIA",
+  Malaysia: "ASIA",
+  Mexico: "NORTH_AMERICA",
+  Morocco: "AFRICA",
+  Netherlands: "EUROPE",
+  "New Zealand": "OCEANIA",
+  Norway: "EUROPE",
+  Peru: "SOUTH_AMERICA",
+  Poland: "EUROPE",
+  Portugal: "EUROPE",
+  Senegal: "AFRICA",
+  Singapore: "ASIA",
+  "South Africa": "AFRICA",
+  "South Korea": "ASIA",
+  Spain: "EUROPE",
+  Sweden: "EUROPE",
+  Switzerland: "EUROPE",
+  Taiwan: "ASIA",
+  Thailand: "ASIA",
+  "United Kingdom": "EUROPE",
+  "United States": "NORTH_AMERICA",
+  Vietnam: "ASIA",
+}
+
+/** Pays proposés dans le formulaire (nom anglais enregistré, libellé français affiché), triés en français */
+export const COUNTRY_OPTIONS = Object.entries(COUNTRY_LABELS)
+  .map(([value, label]) => ({ value, label }))
+  .sort((a, b) => a.label.localeCompare(b.label, "fr"))
+
+/** Langues des cours proposées dans le formulaire, triées en français */
+export const LANGUAGE_OPTIONS = Object.entries(LANGUAGE_LABELS)
+  .map(([code, label]) => ({ code, label }))
+  .sort((a, b) => a.label.localeCompare(b.label, "fr"))
+
 export function slugify(name: string) {
   return name
     .normalize("NFD")

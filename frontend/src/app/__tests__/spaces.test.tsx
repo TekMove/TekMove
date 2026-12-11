@@ -11,6 +11,9 @@ import AdminRulesPage from "@/app/admin/regles/page"
 import RunPage from "@/app/admin/simulations/[id]/page"
 import ComparisonPage from "@/app/admin/simulations/comparaison/page"
 import AdminRunsPage from "@/app/admin/simulations/page"
+import EditUniversityPage from "@/app/admin/universites/[id]/page"
+import NewUniversityPage from "@/app/admin/universites/nouvelle/page"
+import AdminUniversitiesPage from "@/app/admin/universites/page"
 import StudentLayout from "@/app/etudiant/layout"
 import StudentPage from "@/app/etudiant/page"
 import ResultPage from "@/app/etudiant/resultat/page"
@@ -39,6 +42,8 @@ describe("pages de l'administration", () => {
     ["simulations", AdminRunsPage, "Simulations"],
     ["nouvelle configuration", NewRulePage, "Nouvelle configuration"],
     ["comparaison", ComparisonPage, "Comparaison « et si »"],
+    ["universités", AdminUniversitiesPage, "Universités"],
+    ["ajout d'une université", NewUniversityPage, "Ajouter une université"],
   ])("%s", async (_, Page, title) => {
     await renderServer(<Page />)
     expect(screen.getByRole("heading", { level: 1, name: title })).toBeInTheDocument()
@@ -47,6 +52,12 @@ describe("pages de l'administration", () => {
   it("modification d'une configuration : lit l'identifiant de l'URL", async () => {
     await renderServer(<EditRulePage params={Promise.resolve({ id: "r1" })} searchParams={Promise.resolve({})} />)
     expect(screen.getByRole("heading", { level: 1, name: "Modifier la configuration" })).toBeInTheDocument()
+  })
+
+  it("modification d'une université : lit l'identifiant de l'URL", async () => {
+    await renderServer(<EditUniversityPage params={Promise.resolve({ id: "uni-tokyo" })} searchParams={Promise.resolve({})} />)
+    expect(screen.getByRole("heading", { level: 1, name: "Modifier une université" })).toBeInTheDocument()
+    expect(screen.getByText("Chargement de l’université…")).toBeInTheDocument()
   })
 
   it("détail d'une simulation : lit l'identifiant de l'URL", async () => {
@@ -74,7 +85,14 @@ describe("gabarits des espaces", () => {
     renderWithSession(<AdminLayout params={Promise.resolve({})}><p>contenu admin</p></AdminLayout>)
     expect(await screen.findByText("contenu admin")).toBeInTheDocument()
     const nav = screen.getByRole("navigation", { name: "Espace administration" })
-    expect(within(nav).getAllByRole("link")).toHaveLength(5)
+    expect(within(nav).getAllByRole("link").map((link) => link.textContent)).toEqual([
+      "Tableau de bord",
+      "Universités",
+      "Règles",
+      "Critères",
+      "Simulations",
+      "Étudiants",
+    ])
   })
 
   it("l'espace étudiant est gardé et a sa sous-navigation", async () => {
