@@ -1,8 +1,8 @@
 # ECCSYS — Front-end
 
 Plateforme web de mobilité internationale d’ECCSYS (école fictive) : catalogue et carte des
-100 destinations, espace étudiant (vœux, résultat expliqué) et espace administration (règles,
-critères, simulations, statistiques).
+destinations, espace étudiant (vœux, résultat expliqué) et espace administration (universités,
+règles, critères, simulations, statistiques).
 
 Next.js 16 (App Router, React 19), TypeScript, Tailwind CSS 4, Leaflet pour la carte.
 
@@ -68,7 +68,8 @@ src/
     ├── api-client.ts        # Appels à l’API depuis le navigateur (cookie de session)
     ├── use-api.ts           # Hook de chargement côté client
     ├── types.ts admin-types.ts   # Types des réponses de l’API
-    └── filters.ts rules.ts destinations.ts student.ts admin.ts help.ts
+    ├── filters.ts rules.ts destinations.ts student.ts admin.ts help.ts
+    └── university-form.ts university-deletion.ts commons.ts   # Fiches universités (administration)
 ```
 
 - **Données publiques** (universités) : lues par le serveur Next.js (`lib/api.ts`), à chaque requête.

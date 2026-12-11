@@ -23,6 +23,8 @@ Depuis la page d'accueil, cliquez sur **Explorer les destinations** pour consult
 
 ![Page d'accueil de TekMove](image-2.png)
 
+*Photos visibles dans la capture, réduites et recadrées, via Wikimedia Commons : University of Melbourne par Fabian Mardi, [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.fr) ([page du fichier](https://commons.wikimedia.org/wiki/File:University_of_Melbourne_autumn_%28Unsplash%29.jpg)) ; Jameson Hall, University of Cape Town, par Julien Carnot, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/deed.fr) ([page du fichier](https://commons.wikimedia.org/wiki/File:Jameson_Hall_-_University_of_Cape_Town.jpg)) ; Casa Central de l'Universidad de Chile par Rjcastillo, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) ([page du fichier](https://commons.wikimedia.org/wiki/File:Casa_Central_de_la_Universidad_de_Chile_I.jpg)) ; Dankook University par HanKooKin (Wikipédia en coréen), domaine public ([page du fichier](https://commons.wikimedia.org/wiki/File:2_dankook_q.jpg)).*
+
 Deux modes d'affichage sont disponibles :
 
 * **Vue carte (par défaut) :** permet de situer géographiquement les universités partenaires dans le monde et de sélectionner un établissement directement sur la carte.
@@ -41,6 +43,8 @@ Cliquez sur un marqueur de la carte ou sur le nom d'une université pour ouvrir 
 * Une galerie de photos et les sources associées
 
 ![Fiche de American University of Beirut](image-4.png)
+
+*Photos visibles dans la capture, réduites et recadrées, via Wikimedia Commons : campus de l'American University of Beirut par A.K.Khalifeh, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr) ([page du fichier](https://commons.wikimedia.org/wiki/File:AUB_1.jpg)) ; Beyrouth par Yoniw, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr) ([page du fichier](https://commons.wikimedia.org/wiki/File:Beirutcity.jpg)).*
 
 Pour retenir une destination, cliquez sur **Ajouter à mes voeux** depuis sa fiche.
 

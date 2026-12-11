@@ -1,6 +1,6 @@
 # Guide Administrateur TekMove
 
-Ce guide présente les fonctionnalités d'administration de la plateforme **TekMove** : pilotage du tableau de bord, génération de jeux de données étudiants, paramétrage des critères et règles de sélection, ainsi que lancement, comparaison et publication des simulations d'affectation.
+Ce guide présente les fonctionnalités d'administration de la plateforme **TekMove** : pilotage du tableau de bord, gestion des universités partenaires, génération de jeux de données étudiants, paramétrage des critères et règles de sélection, ainsi que lancement, comparaison et publication des simulations d'affectation.
 
 ## 1. Accès au tableau de bord
 
@@ -17,7 +17,93 @@ Le **tableau de bord** affiche une synthèse de l'état de la campagne en cours 
 ![Tableau de bord admin](AdminDoc-Image.png)
 
 
-## 2. Régénération des étudiants (données de test)
+## 2. Gestion des universités
+
+Rendez-vous dans l'onglet **Universités** pour ajouter, modifier ou supprimer les universités partenaires, directement depuis le site, sans toucher au code.
+
+* Les changements sont visibles **tout de suite** sur le site et dans l'application mobile.
+* Les simulations déjà lancées gardent les données du moment de leur calcul : une modification ne change pas leurs résultats.
+
+### Rechercher une université
+
+La liste affiche, pour chaque université, son nombre de places, son GPA minimum et son exigence d'anglais, avec trois actions : **Modifier**, **Voir la fiche** (la page publique) et **Supprimer**.
+
+Le champ **Rechercher une université** filtre la liste par nom, ville ou pays, en français ou en anglais, sans tenir compte des accents. Le nombre d'universités affichées est indiqué sous le champ.
+
+![Liste des universités, filtrée sur « tokyo »](AdminDoc-Universites.png)
+
+### Ajouter une université
+
+Cliquez sur **Ajouter une université**. Le formulaire est découpé en rubriques. Les champs marqués d'un astérisque (\*) sont obligatoires ; les autres peuvent rester vides et être complétés plus tard.
+
+| Rubrique | Champs obligatoires | Champs facultatifs |
+|---|---|---|
+| Identité et emplacement | Nom, ville, pays, continent, latitude et longitude du campus | — |
+| Présentation | Présentation de l'université, langue des cours pour les étudiants en échange | — |
+| Conditions d'accès | Nombre de places (au moins 1), GPA minimum (sur 4), test d'anglais exigé (IELTS, TOEIC ou « Non exigé ») et, pour IELTS ou TOEIC, le score minimum | — |
+| Séjour | Durée en mois, dates de début et de fin du séjour | — |
+| Frais et coût de la vie | — | Frais de scolarité pour le séjour ; logement, alimentation et transport, par mois |
+| Photos | — | Photo du campus, photo de la ville (voir [Photos](#photos)) |
+| Modules proposés | — | Nom, code, crédits ECTS et description de chaque module |
+| Sources | — | Titre, adresse, date de consultation et informations justifiées par chaque source |
+
+Quelques aides pour la saisie :
+
+* **Nombres** : la virgule et le point sont acceptés (`45,76` ou `45.76`).
+* **Pays et continent** : choisir le pays remplit le continent. Pour un pays absent de la liste, choisissez **Autre pays…**, saisissez son nom tel qu'il doit s'afficher, puis choisissez le continent.
+* **Coordonnées** : en degrés décimaux, négatives au sud et à l'ouest. Le lien **Vérifier l'emplacement sur OpenStreetMap** ouvre la carte au point saisi : c'est là que l'université apparaîtra sur la carte des destinations.
+* **Score d'anglais** : de 0 à 9 par pas de 0,5 pour l'IELTS, de 10 à 990 par pas de 5 pour le TOEIC. Avec « Non exigé », aucune condition d'anglais n'est appliquée aux étudiants.
+* **Coût de la vie** : le **total par mois** est calculé automatiquement quand les trois coûts sont renseignés. Sur la fiche publique, un montant vide s'affiche « Non renseigné », et des frais de scolarité à 0 s'affichent « Aucun ».
+* **Nom** : deux universités ne peuvent pas porter le même nom, ni un nom qui ne diffère que par les majuscules, les accents ou la ponctuation. L'adresse de la fiche publique est tirée du nom (`/destinations/nom-de-l-universite`).
+
+Si un champ est manquant ou incorrect, l'université n'est pas enregistrée : un récapitulatif des erreurs s'affiche en haut du formulaire et reçoit le focus. Chaque erreur est un lien qui mène au champ concerné, et le message est aussi affiché sous le champ.
+
+![Formulaire d'ajout d'une université, rubrique Identité et emplacement](AdminDoc-Universite-Formulaire.png)
+
+Après l'ajout, la fiche s'ouvre en modification avec le message « Université ajoutée : elle est visible sur le site » et un lien vers sa fiche publique. L'université est aussitôt proposée aux étudiants dans leurs vœux et prise en compte par les prochaines simulations.
+
+### Photos
+
+Chaque université peut avoir deux photos, affichées en haut de sa fiche : **la photo du campus**, puis **la photo de la ville**. La photo de la ville ne peut pas être ajoutée sans celle du campus.
+
+Seules les photos de **Wikimedia Commons** sont acceptées : elles sont sous licence libre, et leur page indique l'auteur et la licence à créditer. Pour ajouter une photo :
+
+1. Trouvez une photo avec le lien **Chercher des photos sur Wikimedia Commons**, puis ouvrez la page du fichier.
+2. Copiez l'adresse de la page (par exemple `https://commons.wikimedia.org/wiki/File:Nom.jpg`) et collez-la dans **Lien du fichier sur Wikimedia Commons**. Les liens d'une image de Wikipédia (`…/wiki/Fichier:Nom.jpg`) ou de `upload.wikimedia.org` sont aussi acceptés.
+3. Cliquez sur **Remplir depuis Wikimedia Commons** : l'**auteur** et la **licence** sont remplis depuis la page du fichier, et un aperçu de la photo s'affiche. Vérifiez-les ; vous pouvez les corriger.
+4. Rédigez le **texte alternatif**, en français : ce que montre la photo, en une phrase, pour les personnes qui ne la voient pas (par exemple « Le bâtiment Charles-Darwin, sur le campus de la Doua à Villeurbanne »).
+
+Pour chaque photo ajoutée, le lien, le texte alternatif, l'auteur et la licence sont obligatoires. Toutes les photos de Commons peuvent être utilisées par TekMove, à condition d'être créditées : le site s'en charge (voir [Licence des photos et licence du projet](SOURCES.md#licence-des-photos-et-licence-du-projet)). Évitez une photo dont la page Commons signale une autre restriction, comme le droit à l'image d'une personne reconnaissable. Sur la fiche publique, la photo est créditée ainsi : « Photo : auteur, licence, via Wikimedia Commons », avec un lien vers la page du fichier. Le bouton **Retirer la photo** vide les champs de la photo.
+
+![Photos d'une université : lien Commons, auteur et licence remplis, aperçu et texte alternatif](AdminDoc-Universite-Photos.png)
+
+*Photo visible dans la capture : le bâtiment Charles-Darwin, campus de la Doua, par Cayambe, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:UCB-Lyon-1,_Campus_La_Doua,_b%C3%A2timent_Charles-Darwin_01.jpg), réduite et recadrée.*
+
+### Modifier une université
+
+Cliquez sur **Modifier** dans la liste. Depuis le site public, une fois connecté en administrateur, le bouton **Modifier la fiche** apparaît aussi en haut de la fiche de chaque université ; il n'est pas affiché aux autres visiteurs.
+
+Le formulaire est le même que pour l'ajout, prérempli avec les données actuelles. Cliquez sur **Enregistrer les modifications** : le message « Modifications enregistrées : elles sont visibles sur le site » confirme l'enregistrement.
+
+![Fiche publique d'une université vue par un administrateur, avec le bouton « Modifier la fiche »](AdminDoc-Universite-Fiche.png)
+
+*Photo visible dans la capture : le bâtiment Charles-Darwin, campus de la Doua, par Cayambe, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:UCB-Lyon-1,_Campus_La_Doua,_b%C3%A2timent_Charles-Darwin_01.jpg), réduite et recadrée.*
+
+### Supprimer une université
+
+Cliquez sur **Supprimer** dans la liste, ou sur **Supprimer l'université** en bas du formulaire de modification. Une fenêtre de confirmation indique ce que la suppression entraîne :
+
+* les **simulations non publiées** qui utilisent cette université sont **supprimées** avec elle, car leurs résultats y font référence ;
+* les **étudiants** qui l'avaient dans leurs vœux perdent ce vœu, et leurs vœux suivants remontent d'un rang (un 3e vœu devient le 2e, par exemple).
+
+> [!WARNING] Suppression définitive
+> * La suppression ne peut pas être annulée.
+>
+> * Elle est refusée tant que la **simulation publiée** utilise l'université : les étudiants consultent ses résultats. Retirez d'abord la publication (onglet **Simulations**), puis supprimez l'université.
+>
+> * Pour retrouver les 100 universités d'origine, il faut réinitialiser toute la base (`npm run db:seed` dans `back-end/`), ce qui efface aussi les étudiants, les vœux et les simulations.
+
+## 3. Régénération des étudiants (données de test)
 
 À des fins de test et de simulation, vous pouvez régénérer l'ensemble de la population étudiante depuis le générateur dédié en configurant les paramètres suivants :
 
@@ -36,7 +122,7 @@ Le **tableau de bord** affiche une synthèse de l'état de la campagne en cours 
 >
 > N'utilisez cette fonctionnalité que dans un cadre de test ou d'initialisation de campagne.
 
-## 3. Configuration des critères et des règles
+## 4. Configuration des critères et des règles
 
 Le moteur d'affectation évalue et classe les étudiants à partir de **critères** (données individuelles associées à chaque étudiant) et de **règles** (pondérations, seuils, bonus et critères de départage).
 
@@ -94,7 +180,7 @@ Cliquez sur **Nouvelle règle** (ou modifiez une configuration existante) pour d
 > [!NOTE] Historique des versions
 > Toute modification apportée à une configuration active crée automatiquement une **nouvelle version** et archive la précédente. Les simulations déjà exécutées conservent ainsi la trace exacte des règles appliquées au moment de leur lancement.
 
-## 4. Simulations et publication des résultats
+## 5. Simulations et publication des résultats
 
 Rendez-vous dans l'onglet **Simulations** pour exécuter et analyser des campagnes d'affectation.
 

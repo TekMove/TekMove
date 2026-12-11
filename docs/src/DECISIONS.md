@@ -23,6 +23,8 @@ Le détail technique de chaque brique est dans [Architecture](./ARCHITECTURE.md)
 | [ADR-15](#adr-15--accessibilité-wcag-22-aa-vérifiée-automatiquement) | Accessibilité WCAG 2.2 AA, vérifiée automatiquement | Qualité |
 | [ADR-16](#adr-16--documentation-en-mdbook-servie-avec-la-plateforme) | Documentation en mdBook, servie avec la plateforme | Documentation |
 | [ADR-17](#adr-17--des-tours-successifs-pour-affecter-chaque-étudiant) | Des tours successifs pour affecter chaque étudiant | Métier |
+| [ADR-18](#adr-18--photos-des-universités--wikimedia-commons-uniquement-avec-pré-remplissage) | Photos des universités : Wikimedia Commons uniquement, avec pré-remplissage | Données |
+| [ADR-19](#adr-19--supprimer-une-université-supprime-les-simulations-non-publiées-qui-lutilisent) | Supprimer une université supprime les simulations non publiées qui l'utilisent | Métier |
 
 ---
 
@@ -222,3 +224,35 @@ Le détail technique de chaque brique est dans [Architecture](./ARCHITECTURE.md)
   * une migration Prisma ajoute les deux colonnes, reprend les anciennes simulations comme un seul tour et met à jour les places ; rejouées, les simulations enregistrées avant elle ne donnent plus un résultat identique, puisque l'algorithme a changé ;
   * la réponse de `GET /api/me/assignment` change pour l'application mobile : `assignment.rank` peut valoir `null` (tours de placement), `assignment.round` et `assignment.kind` (`INITIAL_WISHES`, `NEW_WISHES`, `REMAINING_SEATS` ou `ELIMINATED_STUDENTS`) sont ajoutés, et chaque vœu porte son tour (`round`) ;
   * le résultat reste reproductible : les nouveaux vœux sont tirés avec la graine de la simulation.
+
+## ADR-18 : Photos des universités : Wikimedia Commons uniquement, avec pré-remplissage
+
+* **Contexte** : l'administration peut ajouter et modifier les universités depuis le site, photos comprises. Les 200 photos du jeu de données viennent de Wikimedia Commons, avec un auteur et une licence vérifiés sur la page de chaque fichier (voir [Sources des données](./SOURCES.md#photos)). Une photo ajoutée sans droit de réutilisation ou sans crédit exposerait le projet ; une photo sans texte alternatif rendrait la fiche moins accessible.
+* **Options envisagées** :
+  * un lien vers n'importe quelle image, avec un crédit facultatif ;
+  * un lien vers n'importe quelle image, avec l'auteur, la licence et la source obligatoires, saisis à la main ;
+  * le téléversement des photos sur le serveur ;
+  * Wikimedia Commons uniquement, avec l'auteur et la licence remplis depuis Commons.
+* **Choix retenu** : **Wikimedia Commons uniquement**. L'administrateur colle le lien du fichier ; le site accepte la page du fichier, un lien de Wikipédia ou de `upload.wikimedia.org`, et le convertit en lien `Special:FilePath` et en page `File:`. Le bouton « Remplir depuis Wikimedia Commons » lit l'auteur et la licence dans l'API publique de Commons (`extmetadata` : `Artist`, `LicenseShortName`), à vérifier par l'administrateur. Le lien, le texte alternatif, l'auteur et la licence sont obligatoires. L'API refuse tout autre site et vérifie que les deux liens désignent le même fichier.
+* **Conséquences** :
+  * chaque photo a une licence libre et un crédit vérifiable, affichés comme ceux du jeu de données ;
+  * c'est compatible avec la licence du projet (PolyForm Strict) : les photos ne sont pas dans le dépôt et gardent leur propre licence, Commons n'accepte que des licences qui autorisent la réutilisation, y compris commerciale, et le site remplit la seule obligation, le crédit (voir [Licence des photos et licence du projet](./SOURCES.md#licence-des-photos-et-licence-du-projet)) ;
+  * aucun fichier n'est stocké ni téléversé sur le serveur : les images restent servies par Wikimedia, en miniature ;
+  * le pré-remplissage dépend de l'API de Commons, appelée depuis le navigateur de l'administrateur ; si elle ne répond pas, l'auteur et la licence se saisissent à la main ;
+  * une photo absente de Commons doit d'abord y être versée sous licence libre par son auteur ;
+  * la légende (`caption`) n'est pas saisie dans le formulaire, car le site ne l'affiche pas ; celle des photos du jeu de données est conservée.
+
+## ADR-19 : Supprimer une université supprime les simulations non publiées qui l'utilisent
+
+* **Contexte** : une université est référencée par les vœux des étudiants (un rang unique par étudiant), par les résultats d'affectation (supprimés en cascade par la base) et par l'instantané de chaque simulation (`inputSnapshot`), qui permet de la rejouer. Jusqu'ici, la suppression était refusée dès qu'un étudiant y était affecté dans une simulation, même non publiée, et laissait un trou dans le rang des vœux. Une simulation privée d'une partie de ses résultats serait incohérente : étudiants manquants, rejeu impossible.
+* **Options envisagées** :
+  * refuser la suppression dès qu'une simulation ou un vœu utilise l'université ;
+  * masquer l'université sans la supprimer (suppression logique) ;
+  * supprimer aussi les simulations non publiées qui l'utilisent, retirer les vœux qui la citent, et refuser tant que la simulation publiée l'utilise.
+* **Choix retenu** : la **troisième option**. Avant de confirmer, l'administrateur voit ce que la suppression entraîne (`GET /api/universities/:id/deletion-impact`) : le nombre de simulations non publiées supprimées et le nombre d'étudiants qui perdent ce vœu. Une transaction supprime ces simulations, les vœux et l'université, puis fait remonter d'un rang les vœux suivants de chaque étudiant concerné. La suppression est refusée (`409`) tant que la simulation publiée utilise l'université.
+* **Conséquences** :
+  * l'administrateur peut retirer une université à tout moment de la campagne, sauf pendant la publication de résultats qui l'utilisent ;
+  * les résultats publiés ne changent jamais sous les yeux des étudiants : il faut d'abord retirer la publication ;
+  * les simulations supprimées ne peuvent pas être retrouvées : il faut les relancer ;
+  * un étudiant qui perd un vœu garde les autres dans le même ordre, et peut en ajouter un tant que les résultats ne sont pas publiés ;
+  * pas de suppression logique : aucune université « archivée » à filtrer dans chaque requête.

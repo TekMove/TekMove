@@ -98,6 +98,20 @@ Pour chaque photo, la licence et l'auteur du JSON correspondent à ceux de la pa
 
 Pour quelques universités, la photo du campus montre un autre site que le point des coordonnées : par exemple le Palácio Universitário pour l'UFRJ, ou le campus de Hòa Lạc pour l'Université nationale du Vietnam.
 
+#### Licence des photos et licence du projet
+
+TekMove est sous licence **PolyForm Strict 1.0.0** ([`License.md`](https://github.com/TekMove/TekMove/blob/main/License.md)). Cette licence couvre le code et la documentation de TekMove, **pas les photos** : chaque photo reste sous sa propre licence, choisie par son auteur, et le projet ne peut pas la changer.
+
+Les deux sont compatibles :
+
+* **Les photos ne sont pas dans le dépôt.** Le site les charge depuis Wikimedia Commons, en miniature ; le dépôt ne contient que leurs liens, leurs crédits et les textes alternatifs.
+* **Wikimedia Commons n'accepte que des contenus libres** : chaque fichier peut être réutilisé, y compris à des fins commerciales et sous une forme modifiée. Les licences « pas d'utilisation commerciale » (NC) ou « pas de modification » (ND) y sont refusées. Une photo de Commons peut donc être affichée par TekMove quelle que soit la licence du projet.
+* **La seule obligation est de créditer la photo** : nommer l'auteur, indiquer la licence et renvoyer vers la source. Le site le fait partout où une photo s'affiche (fiche, cartes de l'accueil, panneau de la carte, page Sources) : « Photo : auteur, licence, via Wikimedia Commons ». La licence est un lien vers son texte quand le site le connaît, et « Wikimedia Commons » renvoie toujours à la page du fichier, qui donne l'auteur, la licence et le lien vers son texte.
+* **Le partage à l'identique (licences CC BY-SA)** s'applique à une version modifiée de la photo elle-même (retouche, montage), pas au site qui l'affiche. Le site affiche les photos sans les modifier.
+* **Captures d'écran de la documentation** : certaines reproduisent des photos, réduites et recadrées. Leurs crédits sont indiqués sous chaque capture ; ces photos restent sous leur licence et ne sont pas couvertes par la licence du projet.
+
+Ces règles valent aussi pour les photos ajoutées par l'administration depuis le site. Certaines pages Commons signalent d'autres restrictions que le droit d'auteur, par exemple le droit à l'image d'une personne reconnaissable ou une marque : en cas de doute, mieux vaut choisir une autre photo.
+
 ### Données fictives
 
 Les données fictives suivent des règles fixes, pour qu'une université très sélective ait peu de places et des seuils élevés :
@@ -167,14 +181,16 @@ Les descriptifs, les textes alternatifs, la collecte des sources et les modules 
 
 | Champ | Obligatoire | Description |
 |---|---|---|
-| `url` | Oui | Lien `Special:FilePath` vers le fichier. Le front ajoute `?width=960` pour charger une miniature |
+| `url` | Oui | Lien `Special:FilePath` vers le fichier sur Commons (`https://commons.wikimedia.org/wiki/Special:FilePath/<fichier>`). Le front ajoute `?width=960` pour charger une miniature |
 | `alt` | Oui | Texte alternatif **en français** (langue du site) : ce que montre la photo, en une phrase, sans « photo de » |
 | `caption` | Non | Légende courte (anglais) |
-| `license` | Non | Licence telle qu'indiquée sur Commons (`CC BY-SA 4.0`, `CC0`, `Public domain`…) |
-| `author` | Non | Auteur à créditer |
-| `credit` | Non | Page `File:` de Commons, qui fait foi pour l'auteur et la licence |
+| `license` | Oui | Licence telle qu'indiquée sur Commons (`CC BY-SA 4.0`, `CC0`, `Public domain`…) |
+| `author` | Oui | Auteur à créditer |
+| `credit` | Oui | Page `File:` de Commons du **même fichier** que `url`, qui fait foi pour l'auteur et la licence |
 
 Le front transforme `license` en lien vers le texte de la licence (Creative Commons, Licence Art Libre, KOGL). Le domaine public et « Copyrighted free use » n'ont pas de lien.
+
+Une université a au plus deux photos, le campus puis la ville. Ces règles valent aussi pour les photos ajoutées par l'administration depuis le site : l'API refuse une photo qui ne vient pas de Wikimedia Commons, dont `url` et `credit` désignent deux fichiers différents, ou à laquelle il manque le texte alternatif, l'auteur ou la licence (voir [ADR-18](./DECISIONS.md#adr-18--photos-des-universités--wikimedia-commons-uniquement-avec-pré-remplissage)).
 
 ### Modules
 
@@ -234,11 +250,15 @@ Les données fictives (dont les modules) n'ont pas de source. Les crédits photo
 
 ## Ajouter ou modifier une université
 
+Sur une plateforme en service, l'administration ajoute, modifie et supprime les universités depuis le site, onglet **Universités** (voir le [guide administrateur](./ADMIN_GUIDE.md#2-gestion-des-universités)). Les règles de cette page s'y appliquent : photos de Wikimedia Commons créditées, texte alternatif en français, données réelles rattachées à une source. Ces modifications sont enregistrées en base, pas dans `universities.json`.
+
+Pour modifier le jeu de données lui-même, c'est-à-dire les universités chargées au premier démarrage :
+
 1. Modifier `back-end/universities.json`. L'éditeur (VS Code, JetBrains) le valide au fil de la saisie grâce à la clé `$schema`.
-2. Ajouter deux photos (campus, puis ville) depuis Wikimedia Commons : vérifier la licence et l'auteur sur la page `File:`, renseigner `author`, `license`, `credit`, et écrire un `alt` en français.
+2. Ajouter deux photos (campus, puis ville) depuis Wikimedia Commons : vérifier la licence et l'auteur sur la page `File:`, renseigner `author`, `license`, `credit` (obligatoires), et écrire un `alt` en français.
 3. Pour chaque donnée réelle (identité, coordonnées, descriptif, coût de la vie), ajouter une entrée dans `sources` avec la date de consultation, en suivant la méthode ci-dessus.
 4. Calculer les données fictives avec les règles de la section « Données fictives », et ajouter 4 à 6 modules d'informatique, différents de ceux des autres universités.
-5. Recharger la base : `npm run db:seed` dans `back-end/` (attention, cette commande efface toutes les données, puis recharge les universités, leurs photos et leurs modules, et régénère les étudiants).
+5. Recharger la base : `npm run db:seed` dans `back-end/` (attention, cette commande efface toutes les données, y compris les universités ajoutées ou modifiées depuis le site, puis recharge les universités, leurs photos et leurs modules, et régénère les étudiants).
 
 ## Changer le format des données
 
