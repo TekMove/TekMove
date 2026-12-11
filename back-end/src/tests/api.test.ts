@@ -52,6 +52,7 @@ const ADMIN_ROUTES = [
   'POST /universities',
   `PATCH /universities/${UNKNOWN_ID}`,
   `DELETE /universities/${UNKNOWN_ID}`,
+  `GET /universities/${UNKNOWN_ID}/deletion-impact`,
 ]
 
 describe('API', { skip: skipWithoutDatabase }, () => {
@@ -636,6 +637,150 @@ describe('API', { skip: skipWithoutDatabase }, () => {
       assert.equal(outcomes.filter(({ newlyPublished }) => newlyPublished).length, 1)
       assert.ok(outcomes.every(({ run }) => run.publishedAt !== null))
       await unpublish(firstRunId)
+    })
+  })
+
+  describe('university management', () => {
+    const essentials = {
+      name: 'Université de test',
+      country: 'France',
+      city: 'Lyon',
+      latitude: 45.76,
+      longitude: 4.83,
+      continent: 'EUROPE',
+      description: 'Destination créée par les tests.',
+      language: 'FR',
+      placesAvailable: 4,
+      minGpa: 2.8,
+      requiredEnglishLevelType: 'IELTS',
+      requiredEnglishLevelScore: 6.5,
+      durationMonths: 5,
+      periodStart: '2027-09-01T00:00:00.000Z',
+      periodEnd: '2028-01-31T00:00:00.000Z',
+    }
+    const photo = {
+      url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lyon_Fourvi%C3%A8re.jpg',
+      credit: 'https://commons.wikimedia.org/wiki/File:Lyon_Fourvi%C3%A8re.jpg',
+      alt: 'La colline de Fourvière à Lyon',
+      author: 'Auteur de test',
+      license: 'CC BY-SA 4.0',
+    }
+    let createdId: string
+    const edit = (body: object) => admin.patch(`/api/universities/${createdId}`, body)
+
+    it('creates a destination with only its essential fields', async () => {
+      const { status, body } = await admin.post('/api/universities', essentials)
+      createdId = body.id
+
+      assert.equal(status, 201)
+      assert.equal(body.fees, null)
+      assert.equal(body.totalMonthlyCost, null)
+      assert.deepEqual(body.photos, [])
+      const { country: _country, ...withoutCountry } = essentials
+      assert.equal(
+        (await admin.post('/api/universities', { ...withoutCountry, name: 'Sans pays' })).status,
+        400
+      )
+    })
+
+    it('computes the monthly total and empties an optional field with null', async () => {
+      const costs = await edit({
+        costAccommodation: 500,
+        costFood: 250.5,
+        costTransport: 40,
+        fees: 1200,
+        totalMonthlyCost: 1,
+      })
+      assert.equal(costs.status, 200)
+      assert.equal(costs.body.totalMonthlyCost, 790.5)
+
+      const emptied = await edit({ costFood: null, fees: null, requiredEnglishLevelScore: null })
+      assert.equal(emptied.status, 200)
+      assert.equal(emptied.body.totalMonthlyCost, null)
+      assert.equal(emptied.body.fees, null)
+      assert.equal(emptied.body.requiredEnglishLevelScore, null)
+      assert.equal(emptied.body.costAccommodation, 500)
+    })
+
+    it('only accepts Wikimedia Commons photos with their author and licence', async () => {
+      const saved = await edit({ photos: [photo] })
+      assert.equal(saved.status, 200)
+      assert.equal(saved.body.photos[0].credit, photo.credit)
+
+      const refused = [
+        [{ ...photo, url: 'https://example.com/lyon.jpg' }],
+        [{ ...photo, credit: 'https://commons.wikimedia.org/wiki/File:Other.jpg' }],
+        [{ ...photo, license: '' }],
+        [photo, photo, photo],
+      ]
+      for (const photos of refused) {
+        assert.equal((await edit({ photos })).status, 400)
+      }
+    })
+
+    it('checks the period, the scale of the English test and the name', async () => {
+      assert.equal((await edit({ periodEnd: '2027-08-01T00:00:00.000Z' })).status, 400)
+      assert.equal((await edit({ requiredEnglishLevelScore: 6.3 })).status, 400)
+      assert.equal(
+        (await edit({ requiredEnglishLevelType: 'TOEIC', requiredEnglishLevelScore: 6.5 })).status,
+        400
+      )
+      assert.equal(
+        (await edit({ requiredEnglishLevelType: 'TOEIC', requiredEnglishLevelScore: 787 })).status,
+        400
+      )
+      const toeic = await edit({
+        requiredEnglishLevelType: 'TOEIC',
+        requiredEnglishLevelScore: 785,
+      })
+      assert.equal(toeic.status, 200)
+
+      assert.equal((await edit({ name: 'University of Tokyo' })).status, 409)
+      assert.equal((await edit({ name: '  UNIVERSITY of tokyo!' })).status, 409)
+      assert.equal((await edit({ name: '!!!' })).status, 400)
+      assert.equal(
+        (await edit({ name: 'Université de test (Lyon)' })).body.name,
+        'Université de test (Lyon)'
+      )
+    })
+
+    it('deletes a destination that nothing uses', async () => {
+      const impact = await admin.get(`/api/universities/${createdId}/deletion-impact`)
+      assert.deepEqual(impact.body, { publishedRun: null, simulations: 0, students: 0 })
+      assert.equal((await admin.delete(`/api/universities/${createdId}`)).status, 204)
+      assert.equal((await anonymous.get(`/api/universities/${createdId}`)).status, 404)
+    })
+
+    it('deletes a destination with the unpublished simulations and the wishes that use it', async () => {
+      const { body: before } = await student.get('/api/me/wishes')
+      const removed = before.wishes[1].universityId
+      const runs = (await admin.get('/api/assignment-runs')).body
+      const impactUrl = `/api/universities/${removed}/deletion-impact`
+
+      assert.equal((await admin.post(`/api/assignment-runs/${runs[0].id}/publication`)).status, 200)
+      assert.equal((await admin.get(impactUrl)).body.publishedRun.id, runs[0].id)
+      assert.equal((await admin.delete(`/api/universities/${removed}`)).status, 409)
+      await admin.delete(`/api/assignment-runs/${runs[0].id}/publication`)
+
+      const impact = (await admin.get(impactUrl)).body
+      assert.equal(impact.publishedRun, null)
+      assert.equal(impact.simulations, runs.length)
+      assert.ok(impact.students >= 1)
+      assert.equal((await admin.delete(`/api/universities/${removed}`)).status, 204)
+
+      assert.equal((await admin.get('/api/assignment-runs')).body.length, 0)
+      assert.equal((await anonymous.get('/api/universities')).body.length, 99)
+      const { body: after } = await student.get('/api/me/wishes')
+      assert.deepEqual(
+        after.wishes.map(({ rank }: { rank: number }) => rank),
+        [1, 2, 3, 4]
+      )
+      assert.deepEqual(
+        after.wishes.map(({ universityId }: { universityId: string }) => universityId),
+        before.wishes
+          .map(({ universityId }: { universityId: string }) => universityId)
+          .filter((id: string) => id !== removed)
+      )
     })
   })
 

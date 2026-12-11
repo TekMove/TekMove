@@ -43,7 +43,7 @@ L'API applique les migrations (`prisma migrate deploy`) au démarrage du contene
 
 ## Données de démo
 
-Au premier démarrage sur une base vide, l'API charge les 100 destinations (`universities.json`), génère les étudiants, crée la « Configuration par défaut » et le compte ADMIN. Aux démarrages suivants, rien n'est rechargé : les comptes, les vœux et les simulations sont conservés.
+Au premier démarrage sur une base vide, l'API charge les 100 destinations (`universities.json`), génère les étudiants, crée la « Configuration par défaut » et le compte ADMIN. Aux démarrages suivants, rien n'est rechargé : les comptes, les universités (avec les ajouts et modifications faits depuis l'administration), les vœux et les simulations sont conservés.
 
 | Variable | Défaut | Rôle |
 |---|---|---|
@@ -92,9 +92,10 @@ Toutes les routes de l'API sont préfixées par `/api` (nginx transmet `/api/*` 
 | GET | `/api/auth/me` | Connecté | Utilisateur courant |
 | GET | `/api/universities` | Public | Catalogue, filtrable : `continent`, `country`, `language`, `maxEnglishTier`, `maxMonthlyCost`, `minRequiredGpa`, `maxRequiredGpa`, `search` |
 | GET | `/api/universities/:id` | Public | Fiche d'une destination, avec photos, modules et sources |
-| POST | `/api/universities` | ADMIN | Ajoute une destination |
-| PATCH | `/api/universities/:id` | ADMIN | Modifie les champs envoyés |
-| DELETE | `/api/universities/:id` | ADMIN | Supprime une destination (409 si des simulations ou un résultat publié en dépendent) |
+| POST | `/api/universities` | ADMIN | Ajoute une destination : champs essentiels obligatoires, `totalMonthlyCost` calculé, photos de Wikimedia Commons uniquement ; 409 si le nom (ou un nom très proche) existe déjà |
+| PATCH | `/api/universities/:id` | ADMIN | Modifie les champs envoyés (`null` vide un champ facultatif), mêmes contrôles |
+| GET | `/api/universities/:id/deletion-impact` | ADMIN | Ce que la suppression entraînerait : simulation publiée qui l'utilise, nombre de simulations non publiées et de vœux concernés |
+| DELETE | `/api/universities/:id` | ADMIN | Supprime une destination avec les simulations non publiées qui l'utilisent et les vœux qui la citent (vœux suivants renumérotés) ; 409 si la simulation publiée l'utilise |
 | GET | `/api/me/profile` | STUDENT | Profil de l'étudiant connecté : vœux et valeurs de critères |
 | GET | `/api/me/wishes` | STUDENT | Ses 5 vœux classés + `locked` (saisie close après publication) |
 | PUT | `/api/me/wishes` | STUDENT | Remplace ses 5 vœux (rangs 1 à 5 uniques, universités distinctes), 409 si verrouillés |

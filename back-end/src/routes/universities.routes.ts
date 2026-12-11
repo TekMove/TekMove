@@ -6,6 +6,7 @@ import { authenticate, requireRole, SESSION_SECURITY } from '../middlewares/auth
 import { errorResponses, noContentResponse } from '../schemas/common.schema.js'
 import {
   createUniversityBody,
+  deletionImpactSchema,
   universityIdParams,
   universityQuerySchema,
   universitySchema,
@@ -51,6 +52,8 @@ export async function universitiesRoutes(app: FastifyInstance) {
       schema: {
         tags: ['universities'],
         summary: 'Ajoute une destination',
+        description:
+          'Champs essentiels obligatoires ; frais, coûts de la vie, photos, modules et sources facultatifs. `totalMonthlyCost` est calculé quand les trois coûts sont renseignés. Photos : Wikimedia Commons uniquement (`url` en `Special:FilePath`, `credit` vers la page `File:` du même fichier), avec texte alternatif, auteur et licence ; la première est le campus, la seconde la ville. 400 si la période finit avant de commencer ou si le score d’anglais sort de l’échelle du test (IELTS 0 à 9 par 0,5, TOEIC 10 à 990 par 5) ; 409 si une destination porte déjà le même nom ou un nom qui donne la même adresse de page.',
         security: SESSION_SECURITY,
         body: createUniversityBody,
         response: { 201: universitySchema, ...errorResponses(400, 401, 403, 409) },
@@ -66,6 +69,8 @@ export async function universitiesRoutes(app: FastifyInstance) {
       schema: {
         tags: ['universities'],
         summary: 'Modifie une destination (seuls les champs envoyés changent)',
+        description:
+          '`null` vide un champ facultatif (score d’anglais, frais, coûts). `photos`, `modules` et `sources`, quand ils sont envoyés, remplacent la liste entière. Mêmes règles que la création, vérifiées sur la fiche telle qu’elle sera enregistrée.',
         security: SESSION_SECURITY,
         params: universityIdParams,
         body: updateUniversityBody,
@@ -81,13 +86,31 @@ export async function universitiesRoutes(app: FastifyInstance) {
       onRequest: adminOnly,
       schema: {
         tags: ['universities'],
-        summary:
-          'Supprime une destination (409 si des simulations ou un résultat publié en dépendent)',
+        summary: 'Supprime une destination, avec les simulations non publiées qui l’utilisent',
+        description:
+          'Supprime aussi les simulations non publiées qui l’utilisent et les vœux qui la citent : les vœux suivants de chaque étudiant remontent d’un rang. 409 tant que la simulation publiée l’utilise. Voir `GET /:id/deletion-impact` pour l’annoncer avant de confirmer.',
         security: SESSION_SECURITY,
         params: universityIdParams,
         response: { 204: noContentResponse, ...errorResponses(400, 401, 403, 404, 409) },
       },
     },
     universityController.remove
+  )
+
+  router.get(
+    '/:id/deletion-impact',
+    {
+      onRequest: adminOnly,
+      schema: {
+        tags: ['universities'],
+        summary: 'Ce que la suppression d’une destination emporterait',
+        description:
+          '`publishedRun` : simulation publiée qui l’utilise (suppression refusée tant qu’elle est publiée). `simulations` : simulations non publiées supprimées avec elle. `students` : étudiants qui perdent ce vœu.',
+        security: SESSION_SECURITY,
+        params: universityIdParams,
+        response: { 200: deletionImpactSchema, ...errorResponses(400, 401, 403, 404) },
+      },
+    },
+    universityController.deletionImpact
   )
 }

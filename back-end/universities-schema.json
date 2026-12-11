@@ -103,12 +103,15 @@
           },
           "photos": {
             "type": "array",
+            "maxItems": 2,
+            "description": "Au plus deux photos de Wikimedia Commons : le campus, puis la ville",
             "items": {
               "type": "object",
               "properties": {
                 "url": {
                   "type": "string",
-                  "format": "uri"
+                  "pattern": "^https://commons\\.wikimedia\\.org/wiki/Special:FilePath/[^/?#\\s]+$",
+                  "description": "Lien Special:FilePath vers le fichier sur Wikimedia Commons"
                 },
                 "alt": {
                   "type": "string",
@@ -119,16 +122,22 @@
                   "type": ["string", "null"]
                 },
                 "license": {
-                  "type": ["string", "null"]
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Licence indiquée sur la page Commons du fichier"
                 },
                 "author": {
-                  "type": ["string", "null"]
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Auteur à créditer, tel qu'indiqué sur la page Commons"
                 },
                 "credit": {
-                  "type": ["string", "null"]
+                  "type": "string",
+                  "pattern": "^https://commons\\.wikimedia\\.org/wiki/File:[^/?#\\s]+$",
+                  "description": "Page File: de Commons du même fichier, qui fait foi pour l'auteur et la licence"
                 }
               },
-              "required": ["url", "alt"],
+              "required": ["url", "alt", "license", "author", "credit"],
               "additionalProperties": false
             }
           },
