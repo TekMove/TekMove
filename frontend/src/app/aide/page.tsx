@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const STUDENT_STEPS = [
   {
     title: "Explorer les destinations",
-    text: "Ouvrez « Destinations » : les 100 universités sont sur une carte du monde, ou dans une liste (bouton « Liste »). Filtrez par continent, pays, langue des cours, niveau d’anglais requis ou coût de la vie. Cliquez sur une épingle pour voir la fiche résumée.",
+    text: "Ouvrez « Destinations » : les universités partenaires sont sur une carte du monde, ou dans une liste (bouton « Liste »). Filtrez par continent, pays, langue des cours, niveau d’anglais requis ou coût de la vie. Cliquez sur une épingle pour voir la fiche résumée.",
   },
   {
     title: "Consulter une fiche",

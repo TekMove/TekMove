@@ -9,7 +9,7 @@ import type { ApiContinent, ApiSourceField, ApiUniversity } from "@/lib/types"
 export const metadata: Metadata = {
   title: "Sources des données",
   description:
-    "D’où viennent les données des 100 universités, ce qui est réel et ce qui est fictif, et les crédits des photos.",
+    "D’où viennent les données des universités partenaires, ce qui est réel et ce qui est fictif, et les crédits des photos.",
 }
 
 /* Ce tableau reprend la fiche université du sujet : nature de chaque rubrique. */
@@ -135,7 +135,7 @@ export default function SourcesPage() {
     <div className="mx-auto max-w-6xl px-4 py-14">
       <h1>Sources des données</h1>
       <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-        {FICTIVE_NOTICE}. ECCSYS est une école fictive : les 100 universités sont réelles, mais aucun
+        {FICTIVE_NOTICE}. ECCSYS est une école fictive : les universités sont réelles, mais aucun
         accord d’échange n’existe. Cette page indique, pour chaque donnée, si elle est réelle ou
         fictive, et d’où elle vient.
       </p>

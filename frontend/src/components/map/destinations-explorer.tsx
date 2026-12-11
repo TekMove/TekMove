@@ -106,7 +106,7 @@ export function DestinationsExplorer({ destinations }: { destinations: MapDestin
         <div>
           <h1 className="text-3xl lg:text-4xl">Destinations</h1>
           <p className="mt-2 text-muted-foreground">
-            Les 100 universités partenaires, sur une carte ou dans une liste, avec les mêmes filtres.
+            Les {destinations.length} universités partenaires, sur une carte ou dans une liste, avec les mêmes filtres.
           </p>
         </div>
 
