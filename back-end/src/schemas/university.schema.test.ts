@@ -26,18 +26,47 @@ describe('university creation body', () => {
     assert.ok(createPhotoBody.safeParse(photo).success)
   })
 
-  it('refuses a photo from elsewhere, or without its author, licence or text alternative', () => {
+  it('accepts a photo from any site when it is sourced', () => {
+    const elsewhere = {
+      ...photo,
+      url: 'https://images.example.org/campus/munich.jpg?w=1600',
+      credit: 'https://www.example.org/photos/munich',
+    }
+    assert.ok(createPhotoBody.safeParse(elsewhere).success)
+  })
+
+  it('refuses a photo without a secure link, its source page, author, licence or alternative', () => {
+    const elsewhere = {
+      ...photo,
+      url: 'https://images.example.org/munich.jpg',
+      credit: 'https://www.example.org/photos/munich',
+    }
     const refused = [
-      { ...photo, url: 'https://example.com/munich.jpg' },
+      { ...elsewhere, url: 'http://images.example.org/munich.jpg' },
+      { ...elsewhere, url: 'https://localhost/munich.jpg' },
+      { ...elsewhere, url: 'data:image/png;base64,AAAA' },
+      { ...elsewhere, credit: undefined },
+      { ...elsewhere, credit: 'javascript:alert(1)' },
+      { ...elsewhere, credit: elsewhere.url },
+      { ...elsewhere, author: undefined },
+      { ...elsewhere, license: '' },
+      { ...elsewhere, alt: '   ' },
+    ]
+    for (const body of refused) {
+      assert.equal(createPhotoBody.safeParse(body).success, false, JSON.stringify(body))
+    }
+  })
+
+  it('checks that a Wikimedia Commons photo and its page are the same file', () => {
+    const refused = [
+      { ...photo, url: 'https://images.example.org/munich.jpg' },
       {
         ...photo,
         url: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/Stadtbild_M%C3%BCnchen.jpg',
       },
+      { ...photo, credit: 'https://www.example.org/photos/munich' },
       { ...photo, credit: 'https://commons.wikimedia.org/wiki/File:Other.jpg' },
       { ...photo, credit: 'https://commons.wikimedia.org/wiki/File:%E0%A4%A' },
-      { ...photo, author: undefined },
-      { ...photo, license: '' },
-      { ...photo, alt: '   ' },
     ]
     for (const body of refused) {
       assert.equal(createPhotoBody.safeParse(body).success, false, JSON.stringify(body))

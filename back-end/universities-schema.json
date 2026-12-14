@@ -104,14 +104,14 @@
           "photos": {
             "type": "array",
             "maxItems": 2,
-            "description": "Au plus deux photos de Wikimedia Commons : le campus, puis la ville",
+            "description": "Au plus deux photos sourcées : le campus, puis la ville. Tous les sites sont acceptés ; pour Wikimedia Commons, url en Special:FilePath et credit vers la page File: du même fichier",
             "items": {
               "type": "object",
               "properties": {
                 "url": {
                   "type": "string",
-                  "pattern": "^https://commons\\.wikimedia\\.org/wiki/Special:FilePath/[^/?#\\s]+$",
-                  "description": "Lien Special:FilePath vers le fichier sur Wikimedia Commons"
+                  "pattern": "^https://[^/?#\\s]+\\.[^/?#\\s]+/\\S+$",
+                  "description": "Lien https de l'image"
                 },
                 "alt": {
                   "type": "string",
@@ -124,17 +124,17 @@
                 "license": {
                   "type": "string",
                   "minLength": 1,
-                  "description": "Licence indiquée sur la page Commons du fichier"
+                  "description": "Licence indiquée sur la page source"
                 },
                 "author": {
                   "type": "string",
                   "minLength": 1,
-                  "description": "Auteur à créditer, tel qu'indiqué sur la page Commons"
+                  "description": "Auteur à créditer, tel qu'indiqué sur la page source"
                 },
                 "credit": {
                   "type": "string",
-                  "pattern": "^https://commons\\.wikimedia\\.org/wiki/File:[^/?#\\s]+$",
-                  "description": "Page File: de Commons du même fichier, qui fait foi pour l'auteur et la licence"
+                  "pattern": "^https://[^/?#\\s]+\\.[^/?#\\s]+/\\S*$",
+                  "description": "Page source : page web qui présente la photo et qui fait foi pour l'auteur et la licence"
                 }
               },
               "required": ["url", "alt", "license", "author", "credit"],

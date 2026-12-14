@@ -24,9 +24,11 @@ export const moduleSchema = z.object({
 })
 
 /*
- * Photos come from Wikimedia Commons only (free licence, stable author and licence page):
- * `url` is the Special:FilePath address of the file and `credit` its description page.
+ * Photos can come from any site, as long as they are sourced: `url` is the image itself and
+ * `credit` the web page that shows it with its author and licence. The API never downloads the
+ * image. On Wikimedia Commons, both must point to the same file.
  */
+const COMMONS_HOST = 'commons.wikimedia.org'
 const COMMONS_FILE_PATH = /^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/([^/?#\s]+)$/
 const COMMONS_FILE_PAGE = /^https:\/\/commons\.wikimedia\.org\/wiki\/File:([^/?#\s]+)$/
 
@@ -43,28 +45,34 @@ function commonsFileName(address: string, pattern: RegExp) {
   }
 }
 
+const photoLink = z.url({ protocol: /^https$/, hostname: z.regexes.domain }).max(2000)
+
 export const createPhotoBody = z
   .object({
-    url: z
-      .string()
-      .regex(
-        COMMONS_FILE_PATH,
-        'Must be https://commons.wikimedia.org/wiki/Special:FilePath/<file name>'
-      ),
+    url: photoLink,
     alt: z.string().trim().min(1).max(300),
     caption: z.string().trim().min(1).max(500).nullable().optional(),
     license: z.string().trim().min(1).max(100),
     author: z.string().trim().min(1).max(300),
-    credit: z
-      .string()
-      .regex(COMMONS_FILE_PAGE, 'Must be https://commons.wikimedia.org/wiki/File:<file name>'),
+    credit: photoLink,
+  })
+  .refine(({ url, credit }) => url !== credit, {
+    message: 'credit must be the page that shows the photo, not the image itself',
+    path: ['credit'],
   })
   .refine(
     ({ url, credit }) => {
+      if (![url, credit].some((address) => URL.parse(address)?.hostname === COMMONS_HOST)) {
+        return true
+      }
       const file = commonsFileName(url, COMMONS_FILE_PATH)
       return file !== null && file === commonsFileName(credit, COMMONS_FILE_PAGE)
     },
-    { message: 'url and credit must point to the same Wikimedia Commons file', path: ['credit'] }
+    {
+      message:
+        'On Wikimedia Commons, url must be /wiki/Special:FilePath/<file name> and credit /wiki/File:<file name>, for the same file',
+      path: ['credit'],
+    }
   )
 
 export const createModuleBody = z.object({
@@ -86,6 +94,7 @@ export const universitySourceSchema = z.object({
 
 const sourceBody = universitySourceSchema.extend({
   title: z.string().trim().min(1).max(300),
+  url: z.url({ protocol: /^https?$/ }),
   accessedAt: z.iso.date(),
 })
 
