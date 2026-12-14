@@ -2,6 +2,8 @@
 
 Partie web de la plateforme de mobilité internationale **TekMove** : exploration des destinations partenaires (carte interactive et liste), classement et gestion des vœux étudiants, administration des critères/règles, et simulations d'affectation multi-tours (**Gale-Shapley** et **Boston**).
 
+L'application mobile (iOS) des étudiants est dans un autre dépôt : [TekMove Mobile](https://github.com/TekMove/TekMoveMobile). Elle utilise la même API que le site.
+
 > [!NOTE]
 > Projet pédagogique : partenariats fictifs (les universités et données réelles associées sont sourcées, tandis que les accords d'échange, l'école ECCSYS et certains paramètres/modules sont fictifs).
 
@@ -69,7 +71,7 @@ docker compose up --build
 Pour utiliser les images préconstruites publiées sur GHCR (après authentification sur `ghcr.io`) :
 
 ```bash
-docker compose -f docker-compose-ci.yml up
+docker compose -f docker-compose.ci.yml up
 ```
 
 Accès locaux une fois les services démarrés :

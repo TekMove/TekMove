@@ -24,9 +24,11 @@ export const moduleSchema = z.object({
 })
 
 /*
- * Photos can come from any site, as long as they are sourced: `url` is the image itself and
- * `credit` the web page that shows it with its author and licence. The API never downloads the
- * image. On Wikimedia Commons, both must point to the same file.
+ * Photos must be under a free licence and sourced: `url` is the image itself and `credit` the web
+ * page that shows it with its author and licence. They can come from another site than Wikimedia
+ * Commons, but never from a search engine or a university website: the API does not check this
+ * rule, the form and the guide remind it. The API never downloads the image. On Wikimedia Commons,
+ * both links must point to the same file.
  */
 const COMMONS_HOST = 'commons.wikimedia.org'
 const COMMONS_FILE_PATH = /^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/([^/?#\s]+)$/
