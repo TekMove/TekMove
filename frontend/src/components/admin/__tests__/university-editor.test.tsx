@@ -277,13 +277,15 @@ describe("UniversityEditor : photos, modules et sources", () => {
     })
   })
 
-  it("prévient quand le lien ne mène pas à une image", async () => {
+  it("prévient quand le lien ne mène pas à une image, sans retirer la place de l'aperçu", async () => {
     render(<UniversityEditor />)
+    // Place réservée dès le départ : l'arrivée de l'aperçu ne doit pas décaler la page pendant un clic
+    expect(within(campus()).getByText("Aperçu : aucune image")).toBeInTheDocument()
     await userEvent.type(within(campus()).getByLabelText("Lien de l’image"), "https://www.example.org/photos")
     await userEvent.tab()
     fireEvent.error(campus().querySelector("img")!)
     expect(within(campus()).getByText(/^L’image ne s’affiche pas : vérifiez que le lien mène à l’image elle-même/)).toBeInTheDocument()
-    expect(within(campus()).queryByText("Aperçu")).not.toBeInTheDocument()
+    expect(within(campus()).getByText("Aperçu : aucune image")).toBeInTheDocument()
   })
 
   it("retire une photo et rend le focus au champ du lien", async () => {
