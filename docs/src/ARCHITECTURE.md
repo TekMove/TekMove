@@ -229,7 +229,118 @@ Dans ces mesures, tous les étudiants des tours de placement ont reçu une unive
 
 ### Complexité
 
-TODO
+Notations, avec les valeurs du scénario de référence :
+
+| Symbole | Signification | Valeur |
+|---|---|---|
+| `S` | Étudiants | `1000` |
+| `U` | Universités | `100` |
+| `V` | Voeux par étudiant, dans un tour | `5` |
+| `C` | Places de la plus grande université | `18` |
+| `K` | Règles, bonus et critères de départage de la configuration | `7` |
+| `T` | Tours de voeux joués | `2`, au plus `10` (`MAX_WISH_ROUNDS`) |
+
+#### Les deux algorithmes
+
+Coût d'un tour de voeux, dans le pire cas :
+
+| | `GALE_SHAPLEY` | `BOSTON` |
+|---|---|---|
+| Temps | `O(S × V × C)` | `O(S × V × log S)` |
+| Mémoire | `O(S)` | `O(S)` |
+| Voeux examinés au tour 1, sur `5000` | environ `2700` | environ `2600` |
+
+* **Gale-Shapley** : un étudiant ne demande jamais deux fois la même université, il y a donc au plus `S × V` demandes. Pour chacune, l'université insère l'étudiant dans sa liste triée par priorité : la position se trouve en `O(log C)` par dichotomie, puis l'insertion décale au plus `C` étudiants. Le moins prioritaire est toujours le dernier de la liste, il se retire donc en temps constant.
+* **Boston** : il y a `V` étapes, une par rang de voeu. Chacune parcourt les `S` étudiants, puis trie les candidats de chaque université, soit au plus `S` étudiants à trier par étape.
+
+Les deux algorithmes s'arrêtent donc toujours. Avec `5` voeux et des universités de `18` places au plus, leur temps est presque proportionnel au nombre d'étudiants.
+
+#### L'exécution complète
+
+L'algorithme n'est qu'une partie du calcul. Les autres étapes sont communes aux deux :
+
+| Étape | Fonction | Temps (pire cas) | Fréquence |
+|---|---|---|---|
+| Classement des étudiants | `rankStudents` | `O(S × K × log S)` | Une fois |
+| Éligibilité des voeux | `buildEligibility` | `O(S × V)` | Chaque tour de voeux |
+| Affectation | `galeShapley` ou `boston` | Voir ci-dessus | Chaque tour de voeux |
+| Explications et paires bloquantes | `evaluateMatching` | `O(S × V)` | Chaque tour de voeux |
+| Tirage des nouveaux voeux | `drawNewWishes` | `O(S × U)` | Après chaque tour de voeux, sauf le dixième |
+| Tour de placement | `placeOnFreeSeats` | `O(S × log S + S × U)` | Au plus deux fois |
+
+* **Paires bloquantes** : elles se comptent en comparant chaque étudiant au dernier admis de chacune des universités qu'il préfère, sans comparer les étudiants deux à deux.
+* **Nouveaux voeux et placement** : chaque étudiant sans place est comparé aux universités. Ce sont les seules étapes qui dépendent de `U`. Le tirage a lieu dès la fin du tour précédent, pour annoncer le type du tour suivant (`nextRound`).
+* **Total** : `V`, `C` et `K` restent petits et `T` ne dépasse pas `10`. Le temps évolue donc en `O(S × log S + S × U)`, quel que soit l'algorithme.
+* **Mémoire** : `O(S × (U + V × T))`, pour les universités accessibles à chaque étudiant sans place et les explications de chaque tour.
+* **Lancement tour par tour** : jouer le tour `n` recalcule les tours `1` à `n`. Une exécution compte au plus `12` tours (`10` de voeux et `2` de placement), ce qui borne ce surcoût.
+
+### Temps de calcul
+
+#### Ce que mesure `durationMs`
+
+Le temps affiché dans l'administration est `AlgorithmRun.durationMs`, en millisecondes. Il est mesuré par `runMatching` avec `performance.now()`.
+
+* **Inclus** : le classement des étudiants et tous les tours joués, y compris le tirage qui annonce le tour suivant.
+* **Exclus** : la lecture et l'écriture en base, la validation des données et le calcul des empreintes (`inputChecksum`, `resultChecksum`).
+* **Valeur enregistrée** : celle du dernier lancement. Comme chaque lancement recalcule les tours précédents, elle couvre les tours `1` à `n` et augmente avec le nombre de tours. Deux simulations ne se comparent donc sur ce point qu'avec tous leurs tours lancés.
+
+#### Temps pour 1000 étudiants
+
+Données des [mesures précédentes](#mesures) : `1000` étudiants du scénario de référence, `100` universités, `1100` places, graine `42`. Chaque cellule donne la médiane, puis entre parenthèses le temps sous lequel restent 95 % des exécutions.
+
+| Configuration | Tours joués | Gale-Shapley | Boston |
+|---|---|---|---|
+| Par défaut | Tour 1 | 13,1 ms (16,0) | 13,4 ms (16,2) |
+| Par défaut | Tous | **19,6 ms** (26,0) | **20,5 ms** (28,8) |
+| Seuil de GPA à `3,0` | Tour 1 | 9,9 ms (11,7) | 10,2 ms (11,8) |
+| Seuil de GPA à `3,0` | Tous | 17,5 ms (24,3) | 18,3 ms (21,3) |
+
+**Les deux algorithmes prennent le même temps, à environ 1 ms près** : le temps de calcul n'est pas un critère pour choisir entre eux. Boston est un peu plus long au total alors que son affectation est plus rapide, car il laisse plus d'étudiants sans place au tour 1.
+
+Répartition des étapes, avec la configuration par défaut (médianes) :
+
+| Étape | Gale-Shapley | Boston |
+|---|---|---|
+| Classement des étudiants | 4,1 ms | 4,1 ms |
+| Éligibilité des voeux (tour 1) | 1,1 ms | 1,1 ms |
+| **Affectation seule (tour 1)** | **0,6 ms** | **0,5 ms** |
+| Explications et paires bloquantes (tour 1) | 0,5 ms | 0,5 ms |
+| Recherche des universités accessibles aux étudiants sans place | 5,6 ms | 5,8 ms |
+| Tour de placement | 6,4 ms | 6,6 ms |
+
+L'essentiel du temps va au classement et à la comparaison des étudiants sans place avec les universités, et non à l'algorithme lui-même.
+
+#### Évolution avec le nombre d'étudiants
+
+Même configuration par défaut, tous les tours joués, `100` universités dont les places augmentent dans la même proportion que les étudiants (médianes) :
+
+| Étudiants | Gale-Shapley | Boston |
+|---|---|---|
+| `1000` | 19,1 ms | 19,9 ms |
+| `2000` | 38,8 ms | 40,8 ms |
+| `4000` | 82,6 ms | 85,6 ms |
+| `8000` | 175,0 ms | 178,8 ms |
+
+Le temps fait un peu plus que doubler quand le nombre d'étudiants double, ce qui correspond à la complexité annoncée.
+
+#### Temps observé dans l'application
+
+Les mêmes simulations lancées par l'API, sur une base PostgreSQL locale, donnent des `durationMs` un peu plus élevés :
+
+| Lancement | `durationMs` | Réponse complète de l'API |
+|---|---|---|
+| Tour 1 | 16 à 24 ms | 0,2 à 0,3 s |
+| Dernier tour | 24 à 38 ms | 0,2 à 0,3 s |
+
+La première simulation après un démarrage du serveur est plus lente (environ 30 ms au tour 1, 40 ms au dernier), le temps que Node.js optimise le code. L'attente de l'administrateur vient donc surtout de la base de données et de la préparation des données, pas du calcul.
+
+#### Protocole de mesure
+
+* **Machine** : Intel Core i7-13650HX, Linux sous WSL2, Node.js 22.23. Les valeurs changent d'une machine à l'autre ; les rapports entre elles sont plus parlants que les valeurs elles-mêmes.
+* **Temps pour 1000 étudiants** : `runMatching` appelé directement, sans base de données, `500` fois par cas après `100` exécutions de mise en route. Les deux algorithmes tournent en alternance dans le même processus, sur les mêmes données.
+* **Évolution** : même méthode, `100` mesures par cas.
+* **Application** : `24` simulations complètes par algorithme, sur deux démarrages du serveur, un par algorithme lancé en premier.
+* **Pour vérifier sur une autre machine** : lancer tous les tours d'une simulation, puis utiliser **Rejouer** plusieurs fois. Chaque rejeu recalcule la même affectation et affiche son propre temps (`POST /api/assignment-runs/:id/replay`).
 
 ### Protocole de test et résultats du comparatif
 
