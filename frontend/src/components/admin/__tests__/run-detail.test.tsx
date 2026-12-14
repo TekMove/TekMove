@@ -1,11 +1,12 @@
 import { render, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { describe, expect, it } from "vitest"
+import { Activity } from "react"
+import { describe, expect, it, vi } from "vitest"
 
 import { RunDetail } from "@/components/admin/run-detail"
 import { formatPercent } from "@/lib/admin"
 import type { ApiRoundSummary, ApiRunResults, ApiRunStatistics } from "@/lib/admin-types"
-import { httpError, mockApi } from "@/test/api"
+import { deferred, httpError, mockApi, networkError } from "@/test/api"
 import { run, summary } from "@/test/fixtures"
 
 const stats = (overrides: Partial<ApiRunStatistics> = {}): ApiRunStatistics => ({
@@ -80,7 +81,7 @@ describe("RunDetail", () => {
     mock()
     render(<RunDetail id="run-1" />)
     const table = await screen.findByRole("table", { name: "Étudiants affectés à chaque tour, en nombre et en part de l’ensemble des étudiants" })
-    expect(screen.getByText(/Le lancement a enchaîné 3 tours pour affecter chaque étudiant/)).toBeInTheDocument()
+    expect(screen.getByText(/^Simulation terminée en 3 tours\. Les vœux des étudiants passent d’abord/)).toBeInTheDocument()
     const [, first, second, third, end] = within(table).getAllByRole("row")
     expect(within(first).getByRole("rowheader")).toHaveTextContent("Tour 1")
     expect(cells(first).slice(2)).toEqual(["700", formatPercent(70), formatPercent(70)])
@@ -161,7 +162,7 @@ describe("RunDetail", () => {
       }),
     })
     render(<RunDetail id="run-1" />)
-    expect(await screen.findByText(/Le lancement a enchaîné 1 tour pour/)).toBeInTheDocument()
+    expect(await screen.findByText(/^Simulation terminée en 1 tour\./)).toBeInTheDocument()
     const table = screen.getByRole("table", { name: /affectés à chaque tour/ })
     expect(cells(within(table).getAllByRole("row")[1]).slice(2)).toEqual(["0", formatPercent(0), formatPercent(0)])
     const ranks = screen.getByRole("table", { name: /selon le rang du vœu obtenu/ })
@@ -176,7 +177,7 @@ describe("RunDetail", () => {
       "GET /assignment-runs/run-1/results": httpError(404),
     })
     render(<RunDetail id="run-1" />)
-    await waitFor(() => expect(screen.getAllByRole("alert")).toHaveLength(3))
+    await waitFor(() => expect(screen.getAllByRole("alert")).toHaveLength(2))
     expect(screen.queryByRole("navigation", { name: "Pages de résultats" })).not.toBeInTheDocument()
   })
 
@@ -227,5 +228,112 @@ describe("RunDetail", () => {
     render(<RunDetail id="run-1" />)
     expect(await screen.findByText("Page 1 sur 1")).toBeInTheDocument()
     expect(screen.getByText("0 étudiant")).toBeInTheDocument()
+  })
+})
+
+describe("RunDetail : tours lancés un par un", () => {
+  const first = run({ successfulAssignments: 700, nonAssignedPercentage: 30, rounds: run().rounds.slice(0, 1), nextRound: "NEW_WISHES", completedAt: null })
+  const second = run({ successfulAssignments: 730, nonAssignedPercentage: 27, rounds: run().rounds.slice(0, 2), nextRound: "REMAINING_SEATS", completedAt: null })
+  const ROUNDS = "POST /assignment-runs/run-1/rounds"
+  const RESULTS = "GET /assignment-runs/run-1/results"
+  const panel = () => screen.getByRole("region", { name: /^Tour \d terminé/ })
+
+  it("montre les étudiants affectés au tour 1 et annonce le tour suivant", async () => {
+    const api = mock({ "GET /assignment-runs/run-1": first })
+    render(<RunDetail id="run-1" />)
+    expect(await screen.findByRole("heading", { name: "Tour 1 terminé : 700 étudiants affectés" })).toBeInTheDocument()
+    expect(panel()).toHaveTextContent(/300 étudiants sont sans affectation sur 1\s000/)
+    expect(within(panel()).getByRole("heading", { name: "Tour 2 : Nouveaux vœux" })).toBeInTheDocument()
+    expect(panel()).toHaveTextContent("la plateforme tire au sort jusqu’à 5 nouveaux vœux")
+    expect(screen.getByLabelText("Tour d’affectation")).toHaveValue("1")
+    await waitFor(() => expect(api.calls(`${RESULTS}?page=1&pageSize=20&round=1`)).toHaveLength(1))
+
+    const table = screen.getByRole("table", { name: /affectés à chaque tour/ })
+    expect(screen.getByText(/^1 tour lancé pour l’instant\./)).toBeInTheDocument()
+    expect(within(within(table).getAllByRole("row").at(-1)!).getByRole("rowheader")).toHaveTextContent("À ce stade")
+  })
+
+  it("lance le tour suivant, montre ses étudiants et place le focus sur son bilan", async () => {
+    const pending = deferred()
+    const api = mock({ "GET /assignment-runs/run-1": first, [ROUNDS]: pending.reply })
+    render(<RunDetail id="run-1" />)
+    await userEvent.click(await screen.findByRole("button", { name: "Lancer le tour 2" }))
+    expect(screen.getByRole("button", { name: "Calcul en cours…" })).toBeDisabled()
+    expect(screen.getByText("Calcul du tour 2 en cours…")).toBeInTheDocument()
+    pending.resolve(second)
+
+    const title = await screen.findByRole("heading", { name: "Tour 2 terminé : 30 étudiants affectés" })
+    await waitFor(() => expect(title).toHaveFocus())
+    expect(screen.getByRole("button", { name: "Lancer le tour 3" })).toBeEnabled()
+    expect(screen.getByLabelText("Tour d’affectation")).toHaveValue("2")
+    await waitFor(() => expect(api.calls(`${RESULTS}?page=1&pageSize=20&round=2`)).toHaveLength(1))
+    expect(api.calls(ROUNDS)).toHaveLength(1)
+    expect(api.calls("GET /assignment-runs/run-1/statistics")).toHaveLength(2)
+    expect(screen.getByText(/^2 tours lancés pour l’instant\./)).toBeInTheDocument()
+  })
+
+  it("n'affiche plus une erreur passée quand on revient sur la page", async () => {
+    // Next garde la page montée mais cachée : même comportement ici avec Activity
+    mock({ "GET /assignment-runs/run-1": first, [ROUNDS]: httpError(404) })
+    const page = (mode: "visible" | "hidden") => <Activity mode={mode}><RunDetail id="run-1" /></Activity>
+    const { rerender } = render(page("visible"))
+    await userEvent.click(await screen.findByRole("button", { name: "Lancer le tour 2" }))
+    expect(await screen.findByRole("alert")).toBeInTheDocument()
+    rerender(page("hidden"))
+    rerender(page("visible"))
+    await waitFor(() => expect(screen.getByRole("button", { name: "Lancer le tour 2" })).toBeVisible())
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument()
+  })
+
+  it("propose la publication quand il ne reste aucun tour", async () => {
+    mock({ "GET /assignment-runs/run-1": second, [ROUNDS]: run({ successfulAssignments: 1000, nonAssignedPercentage: 0 }) })
+    render(<RunDetail id="run-1" />)
+    await userEvent.click(await screen.findByRole("button", { name: "Lancer le tour 3" }))
+    expect(await screen.findByText(/Il ne reste aucun tour à lancer : tous les étudiants sont affectés\./)).toBeInTheDocument()
+    expect(screen.getByRole("link", { name: "liste des simulations" })).toHaveAttribute("href", "/admin/simulations")
+    expect(screen.queryByRole("button", { name: /Lancer le tour/ })).not.toBeInTheDocument()
+  })
+
+  it.each([
+    [run({ successfulAssignments: 999 }), /aucun tour à lancer : 1 étudiant est sans affectation\./],
+    [run({ publishedAt: "2026-12-01T14:00:00.000Z" }), /Cette simulation est publiée : les étudiants voient leur résultat\./],
+  ])("décrit une simulation terminée", async (data, message) => {
+    mock({ "GET /assignment-runs/run-1": data })
+    render(<RunDetail id="run-1" />)
+    expect(await screen.findByText(message)).toBeInTheDocument()
+    expect(screen.getByLabelText("Tour d’affectation")).toHaveValue("")
+  })
+
+  it("accorde le bilan d'un tour au singulier", async () => {
+    mock({ "GET /assignment-runs/run-1": run({ studentCount: 3, successfulAssignments: 2, rounds: [roundOf({ assigned: 1 })], nextRound: "ELIMINATED_STUDENTS" }) })
+    render(<RunDetail id="run-1" />)
+    expect(await screen.findByRole("heading", { name: "Tour 1 terminé : 1 étudiant affecté" })).toBeInTheDocument()
+    expect(panel()).toHaveTextContent("1 étudiant est sans affectation sur 3")
+  })
+
+  it("recharge la simulation quand le tour a été lancé ailleurs", async () => {
+    const api = mock({ "GET /assignment-runs/run-1": first, [ROUNDS]: httpError(409) })
+    render(<RunDetail id="run-1" />)
+    const button = await screen.findByRole("button", { name: "Lancer le tour 2" })
+    api.set("GET /assignment-runs/run-1", second)
+    await userEvent.click(button)
+    expect(await screen.findByRole("alert")).toHaveTextContent("Ce tour vient d’être lancé depuis une autre page : la simulation a été rechargée.")
+    expect(await screen.findByRole("button", { name: "Lancer le tour 3" })).toBeInTheDocument()
+  })
+
+  it.each([
+    ["une panne du serveur", httpError(500), "Une erreur est survenue sur le serveur"],
+    ["une coupure réseau", networkError(), "Le serveur est injoignable"],
+    ["une réponse illisible", () => ({ toJSON: () => { throw new Error("boom") } }), "Le serveur est injoignable"],
+  ])("explique %s et permet de réessayer", async (_, reply, message) => {
+    vi.spyOn(console, "error").mockImplementation(() => {})
+    const api = mock({ "GET /assignment-runs/run-1": first, [ROUNDS]: reply })
+    render(<RunDetail id="run-1" />)
+    await userEvent.click(await screen.findByRole("button", { name: "Lancer le tour 2" }))
+    expect(await screen.findByRole("alert")).toHaveTextContent(message)
+    api.set(ROUNDS, second)
+    await userEvent.click(screen.getByRole("button", { name: "Lancer le tour 2" }))
+    expect(await screen.findByRole("heading", { name: /^Tour 2 terminé/ })).toBeInTheDocument()
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument()
   })
 })

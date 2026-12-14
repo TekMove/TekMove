@@ -204,6 +204,7 @@ export const run = (overrides: Partial<ApiAssignmentRun> = {}): ApiAssignmentRun
       outsideConditions: 215,
     },
   ],
+  nextRound: null,
   durationMs: 120,
   inputChecksum: "abcdef0123456789abcdef",
   resultChecksum: "0123456789abcdef012345",

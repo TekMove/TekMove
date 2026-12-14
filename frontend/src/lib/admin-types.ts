@@ -58,8 +58,8 @@ export type RuleConfigurationBody = {
 export type AlgorithmName = "GALE_SHAPLEY" | "BOSTON"
 
 /**
- * Tours d'un lancement : vœux des étudiants, nouveaux vœux, répartition sur les places restantes,
- * puis placement des étudiants écartés par un seuil éliminatoire
+ * Tours d'une simulation, lancés un par un par l'administrateur : vœux des étudiants, nouveaux vœux,
+ * répartition sur les places restantes, puis placement des étudiants écartés par un seuil éliminatoire
  */
 export type RoundKind = "INITIAL_WISHES" | "NEW_WISHES" | "REMAINING_SEATS" | "ELIMINATED_STUDENTS"
 
@@ -93,7 +93,10 @@ export type ApiAssignmentRun = {
   averageRank: number | null
   blockingPairCount: number
   isStable: boolean
+  /** Tours déjà joués */
   rounds: ApiRoundSummary[]
+  /** Prochain tour à lancer ; null quand la simulation est terminée, donc publiable */
+  nextRound: RoundKind | null
   durationMs: number
   inputChecksum: string
   resultChecksum: string
@@ -204,7 +207,7 @@ export type UniversityBody = {
   costAccommodation: number | null
   costFood: number | null
   costTransport: number | null
-  /** Photo du campus, puis photo de la ville (Wikimedia Commons) */
+  /** Photo du campus, puis photo de la ville ; `credit` est la page source de la photo */
   photos: { url: string; credit: string; alt: string; author: string; license: string; caption: string | null }[]
   modules: { name: string; code: string; ECTS: number; description: string }[]
   sources: ApiSource[]

@@ -5,7 +5,7 @@ const plural = (count: number, word: string) => `${formatNumber(count)} ${word}$
 const share = (count: number, total: number) => formatPercent((count / Math.max(total, 1)) * 100)
 
 /*
- * Affectation tour par tour : un lancement enchaîne les tours jusqu'à ce que chaque étudiant soit affecté.
+ * Affectation tour par tour : les tours déjà lancés par l'administrateur (le suivant se lance dans NextRound).
  * Tableau récapitulatif (part des étudiants affectés à chaque tour), puis le détail de chaque tour.
  */
 export function RunRounds({ run }: { run: ApiAssignmentRun }) {
@@ -18,9 +18,12 @@ export function RunRounds({ run }: { run: ApiAssignmentRun }) {
     <section aria-labelledby="tours-titre" className="mt-10">
       <h2 id="tours-titre" className="text-xl">Affectation tour par tour</h2>
       <p className="mt-2 max-w-3xl text-muted-foreground">
-        Le lancement a enchaîné {plural(run.rounds.length, "tour")} pour affecter chaque étudiant : ses vœux d’abord, puis de
-        nouveaux vœux parmi les universités qui ont encore des places, puis la répartition sur les places restantes. Les
-        étudiants écartés par un seuil éliminatoire sont placés tout à la fin, sur les places encore libres.
+        {run.nextRound
+          ? `${plural(run.rounds.length, "tour")} ${run.rounds.length > 1 ? "lancés" : "lancé"} pour l’instant.`
+          : `Simulation terminée en ${plural(run.rounds.length, "tour")}.`}{" "}
+        Les vœux des étudiants passent d’abord, puis de nouveaux vœux parmi les universités qui ont encore des places, puis la
+        répartition sur les places restantes. Les étudiants écartés par un seuil éliminatoire sont placés tout à la fin, sur
+        les places encore libres.
       </p>
 
       <div className="relative mt-4 overflow-x-auto rounded-xl border border-border" role="region" tabIndex={0} aria-labelledby="tours-titre">
@@ -50,7 +53,7 @@ export function RunRounds({ run }: { run: ApiAssignmentRun }) {
           </tbody>
           <tfoot>
             <tr className="border-t-2 border-border">
-              <th scope="row" className="px-3 py-2">Fin</th>
+              <th scope="row" className="px-3 py-2">{run.nextRound ? "À ce stade" : "Fin"}</th>
               <td className="px-3 py-2">Non affectés</td>
               <td className="px-3 py-2 text-right">—</td>
               <td className="px-3 py-2 text-right">{formatNumber(unassigned)}</td>

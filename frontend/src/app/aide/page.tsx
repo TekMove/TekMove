@@ -44,7 +44,7 @@ const ADMIN_STEPS = [
   },
   {
     title: "Lancer et comparer des simulations",
-    text: "Dans « Simulations », choisissez un algorithme (Gale-Shapley ou Boston), une configuration et une graine, puis « Lancer la simulation ». Pour une comparaison « et si », lancez la seconde avec la population de la première, puis utilisez « Comparer » : les indicateurs et leurs écarts s’affichent côte à côte.",
+    text: "Dans « Simulations », choisissez un algorithme (Gale-Shapley ou Boston), une configuration et une graine, puis « Lancer le tour 1 ». La page de la simulation montre les étudiants affectés à ce tour et propose de lancer le suivant, jusqu’à ce que chaque étudiant ait une place. Pour une comparaison « et si », lancez la seconde avec la population de la première, puis utilisez « Comparer » : les indicateurs et leurs écarts s’affichent côte à côte.",
   },
   {
     title: "Rejouer une affectation",
@@ -52,7 +52,7 @@ const ADMIN_STEPS = [
   },
   {
     title: "Publier les résultats",
-    text: "« Publier » rend une simulation visible des étudiants et verrouille leurs vœux. Une seule simulation peut être publiée ; « Dépublier » rouvre les vœux.",
+    text: "« Publier » rend une simulation visible des étudiants et verrouille leurs vœux. Ce bouton apparaît une fois tous les tours lancés. Une seule simulation peut être publiée ; « Dépublier » rouvre les vœux.",
   },
   {
     title: "Lire les statistiques",

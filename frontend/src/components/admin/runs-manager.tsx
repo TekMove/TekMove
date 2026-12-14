@@ -14,18 +14,18 @@ import { apiFetch, ApiError } from "@/lib/api-client"
 import { useApi } from "@/lib/use-api"
 
 const runLabel = (run: ApiAssignmentRun) =>
-  `${ALGORITHM_LABELS[run.algorithm].split(" (")[0]} · ${run.configuration.name} v${run.configuration.version} · ${formatDateTime(run.startedAt)}`
+  `${ALGORITHM_LABELS[run.algorithm].split(" (")[0]} · ${run.configuration.name} v${run.configuration.version} · ${formatDateTime(run.startedAt)}${run.nextRound ? " · en cours" : ""}`
 
-const plural = (count: number, word: string) => `${count} ${word}${count > 1 ? "s" : ""}`
 const roundShare = (run: ApiAssignmentRun, assigned: number) =>
   formatPercent((assigned / Math.max(run.studentCount, 1)) * 100)
 
 /*
  * Simulations d'affectation : lancement, comparaison « et si », rejeu, publication.
- * Un lancement enchaîne les tours jusqu'à ce que chaque étudiant soit affecté.
+ * Un lancement joue le tour 1 ; les tours suivants se lancent un par un sur la page de la simulation.
  * Indicateurs du sujet : % de premiers vœux, % de non-affectés, rang moyen, stabilité, part affectée à chaque tour.
  */
 export function RunsManager() {
+  const router = useRouter()
   const runs = useApi<ApiAssignmentRun[]>("/assignment-runs")
   const rules = useApi<ApiRuleConfiguration[]>("/rules")
   const [message, setMessage] = useState<string | null>(null)
@@ -50,10 +50,9 @@ export function RunsManager() {
         simulations côte à côte, puis publiez celle que les étudiants verront.
       </p>
       <p className="mt-3 max-w-3xl">
-        Un seul lancement affecte tous les étudiants, en plusieurs tours : leurs vœux d’abord, puis de nouveaux vœux parmi les
-        universités qui ont encore des places, puis la répartition des derniers étudiants sur les places restantes ; les
-        étudiants écartés par un seuil éliminatoire sont placés tout à la fin. La part
-        d’étudiants affectés à chaque tour figure dans la liste ; le détail de chaque tour, dans « Détails ».
+        Les tours se lancent un par un. Le tour 1 porte sur les vœux des étudiants : vous voyez qui est affecté, puis vous
+        lancez le tour suivant depuis la page de la simulation, jusqu’à ce que chaque étudiant ait une place. Une simulation
+        ne peut être publiée qu’une fois tous ses tours lancés.
       </p>
 
       <p role="status" className="mt-4 font-semibold text-success">{message ?? ""}</p>
@@ -65,12 +64,7 @@ export function RunsManager() {
         <LaunchForm
           rules={rules.data}
           runs={runs.data ?? []}
-          onLaunched={(run) => {
-            setMessage(
-              `Simulation terminée en ${formatNumber(run.durationMs)} ms et ${plural(run.rounds.length, "tour")} : ${formatPercent(run.firstChoicePercentage)} de premiers vœux, ${formatPercent(run.nonAssignedPercentage)} de non-affectés.`,
-            )
-            runs.reload()
-          }}
+          onLaunched={(run) => router.push(`/admin/simulations/${run.id}`)}
         />
       )}
 
@@ -106,6 +100,9 @@ export function RunsManager() {
                         {run.publishedAt && (
                           <span className="ml-2 rounded-sm bg-navy px-1.5 py-0.5 text-xs font-semibold text-on-navy">Publiée</span>
                         )}
+                        {run.nextRound && (
+                          <span className="ml-2 inline-block rounded-sm border border-navy px-1.5 py-0.5 text-xs font-semibold whitespace-nowrap">En cours</span>
+                        )}
                         <span className="block font-normal">{run.configuration.name} v{run.configuration.version}</span>
                         <span className="block font-normal text-muted-foreground">
                           {formatDateTime(run.startedAt)} · graine {run.seed} · {run.studentCount} étudiants
@@ -120,6 +117,12 @@ export function RunsManager() {
                               <span className="sr-only">, {ROUND_KIND_LABELS[round.kind]}</span>
                             </li>
                           ))}
+                          {run.nextRound && (
+                            <li className="whitespace-nowrap">
+                              Tour {run.rounds.length + 1} : à lancer
+                              <span className="sr-only">, {ROUND_KIND_LABELS[run.nextRound]}</span>
+                            </li>
+                          )}
                         </ol>
                       </td>
                       <td className="px-3 py-3 text-right">{formatPercent(run.nonAssignedPercentage)}</td>
@@ -145,6 +148,10 @@ export function RunsManager() {
                             >
                               Dépublier<span className="sr-only"> : {runLabel(run)}</span>
                             </button>
+                          ) : run.nextRound ? (
+                            <Link href={`/admin/simulations/${run.id}`} className={buttonVariants({ size: "sm" })}>
+                              Continuer (tour {run.rounds.length + 1})<span className="sr-only"> : {runLabel(run)}</span>
+                            </Link>
                           ) : (
                             <button
                               type="button"
@@ -253,8 +260,9 @@ function LaunchForm({ rules, runs, onLaunched }: LaunchProps) {
             ))}
           </div>
           <p id={`${id}-algorithm-hint`} className="mt-3 text-sm text-muted-foreground">
-            Avec les deux algorithmes, chaque étudiant reçoit une place dès qu’il y a au moins autant de places que
-            d’étudiants : ils diffèrent par la façon d’attribuer les vœux, pas par le nombre d’étudiants affectés.
+            Avec les deux algorithmes, une fois tous les tours lancés, chaque étudiant reçoit une place dès qu’il y a au
+            moins autant de places que d’étudiants : ils diffèrent par la façon d’attribuer les vœux, pas par le nombre
+            d’étudiants affectés.
           </p>
         </fieldset>
 
@@ -291,9 +299,9 @@ function LaunchForm({ rules, runs, onLaunched }: LaunchProps) {
         {error && <p role="alert" className={ERROR}>Erreur : {error}</p>}
         <div className="flex flex-wrap items-center gap-4">
           <button type="submit" disabled={pending || !configurationId} className={buttonVariants({ size: "lg" })}>
-            {pending ? "Calcul en cours…" : "Lancer la simulation"}
+            {pending ? "Calcul en cours…" : "Lancer le tour 1"}
           </button>
-          {pending && <p role="status">Calcul de l’affectation en cours…</p>}
+          {pending && <p role="status">Calcul du tour 1 en cours…</p>}
         </div>
       </form>
     </section>

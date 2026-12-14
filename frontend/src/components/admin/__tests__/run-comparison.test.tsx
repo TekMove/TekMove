@@ -30,7 +30,7 @@ describe("RunComparison", () => {
     expect(labels).toEqual([
       "Étudiants affectés",
       "Non affectés",
-      "Nombre de tours",
+      "Tours lancés",
       "Affectés au tour 1",
       "Répartis sur les places restantes",
       "Écartés par un seuil, placés en dernier",
@@ -41,7 +41,7 @@ describe("RunComparison", () => {
     ])
     expect(rows[0]).toHaveTextContent("+10")
     expect(rows[1]).toHaveTextContent("−1 pt")
-    expect(rows[2]).toHaveTextContent("Nombre de tours330")
+    expect(rows[2]).toHaveTextContent("Tours lancés330")
     expect(rows[3]).toHaveTextContent("Affectés au tour 170 %70 %0 pt")
     expect(rows[4]).toHaveTextContent("Répartis sur les places restantes2202200")
     expect(rows[5]).toHaveTextContent("Écartés par un seuil, placés en dernier000")
@@ -50,6 +50,15 @@ describe("RunComparison", () => {
     expect(rows[9]).toHaveTextContent("0 ms")
     expect(screen.getByText(/A est stable, B est instable/)).toBeInTheDocument()
     expect(screen.getByText(/portent sur la même population/)).toBeInTheDocument()
+  })
+
+  it("prévient quand une simulation a encore des tours à lancer", async () => {
+    setLocation("/admin/simulations/comparaison", "gauche=run-1&droite=run-2")
+    mockApi({ [PATH]: comparison({ right: run({ id: "run-2", rounds: run().rounds.slice(0, 2), nextRound: "REMAINING_SEATS" }) }) })
+    render(<RunComparison />)
+    expect(await screen.findByText(/la simulation B est en cours, ses chiffres changeront aux prochains tours/)).toBeInTheDocument()
+    expect(screen.getByRole("link", { name: "Ouvrir la simulation B pour lancer le tour 3" })).toHaveAttribute("href", "/admin/simulations/run-2")
+    expect(screen.queryByText(/la simulation A est en cours/)).not.toBeInTheDocument()
   })
 
   it("liste les universités et les étudiants dont l'affectation change", async () => {
@@ -91,7 +100,7 @@ describe("RunComparison", () => {
     expect(screen.getByText("0 étudiant.")).toBeInTheDocument()
     expect(screen.getByText("−0,2")).toBeInTheDocument()
     const rows = within(screen.getByRole("table", { name: /Indicateurs des simulations A et B/ })).getAllByRole("row")
-    expect(rows[3]).toHaveTextContent("Nombre de tours34+1")
+    expect(rows[3]).toHaveTextContent("Tours lancés34+1")
     expect(rows[6]).toHaveTextContent("Écartés par un seuil, placés en dernier012+12")
     expect(screen.queryByRole("table", { name: /Affectation de chaque étudiant/ })).not.toBeInTheDocument()
   })
