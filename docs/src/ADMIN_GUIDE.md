@@ -66,7 +66,12 @@ Après l'ajout, la fiche s'ouvre en modification avec le message « Université 
 
 Chaque université peut avoir deux photos, affichées en haut de sa fiche : **la photo du campus**, puis **la photo de la ville**. La photo de la ville ne peut pas être ajoutée sans celle du campus.
 
-Les photos peuvent venir de **n'importe quel site**, à condition d'être **sous licence libre** (Creative Commons, domaine public…) et **sourcées**. Pour chaque photo ajoutée, ces champs sont obligatoires :
+Les photos peuvent venir de Wikimedia Commons ou d'un autre site, à condition d'être **sous licence libre** (Creative Commons, domaine public…) et **sourcées**. Deux origines sont **interdites**, même en citant l'auteur :
+
+* **un moteur de recherche** (Google Images, Bing Images…) : il affiche des photos prises sur d'autres sites, sans garantir leur licence. Si une photo trouvée ainsi vous intéresse, ouvrez sa page d'origine et vérifiez qu'elle respecte ces règles ;
+* **le site d'une université** : ses photos lui appartiennent.
+
+Le formulaire ne bloque pas ces liens : c'est à vous de vérifier d'où vient la photo. Pour chaque photo ajoutée, ces champs sont obligatoires :
 
 | Champ | Ce qu'il faut saisir |
 |---|---|

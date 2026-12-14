@@ -75,7 +75,7 @@ Cette commande construit les images du frontend et du backend localement avant d
 >
 > Si vous préférez utiliser ces images préconstruites, authentifiez-vous sur `ghcr.io` et utilisez le fichier dédié :
 > ```bash
-> docker compose -f docker-compose-ci.yml up
+> docker compose -f docker-compose.ci.yml up
 > ```
 
 
