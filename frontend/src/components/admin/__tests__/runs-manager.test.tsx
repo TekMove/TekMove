@@ -32,6 +32,31 @@ describe("RunsManager : liste", () => {
     expect(row("run-1")).toHaveTextContent("3 paires bloquantes")
     expect(row("run-1")).toHaveTextContent("40,9 %")
     expect(row("run-1")).toHaveTextContent("120 ms")
+    expect(screen.getByText(/Les tours se lancent un par un\. Le tour 1 porte sur les vœux des étudiants/)).toBeInTheDocument()
+  })
+
+  it("signale une simulation en cours et mène au tour suivant au lieu de la publier", async () => {
+    await renderManager({ "GET /assignment-runs": [published, run({ rounds: run().rounds.slice(0, 1), nextRound: "NEW_WISHES", completedAt: null })] })
+    const running = within(row("run-1"))
+    expect(running.getByText("En cours")).toBeInTheDocument()
+    expect(running.getAllByRole("listitem").map((li) => li.textContent)).toEqual([
+      "Tour 1 : 70 %, Vœux des étudiants",
+      "Tour 2 : à lancer, Nouveaux vœux",
+    ])
+    expect(running.getByRole("link", { name: /^Continuer \(tour 2\) ?: Gale-Shapley/ })).toHaveAttribute("href", "/admin/simulations/run-1")
+    expect(running.queryByRole("button", { name: /Publier/ })).not.toBeInTheDocument()
+    expect(within(row("run-pub")).queryByText("En cours")).not.toBeInTheDocument()
+    expect(within(screen.getByLabelText("Simulation A")).getByRole("option", { name: /· en cours$/ })).toHaveValue("run-1")
+  })
+
+  it("donne la part d'étudiants affectés à chaque tour", async () => {
+    await renderManager()
+    const rounds = within(within(row("run-1")).getByRole("list")).getAllByRole("listitem").map((li) => li.textContent)
+    expect(rounds).toEqual([
+      "Tour 1 : 70 %, Vœux des étudiants",
+      "Tour 2 : 3 %, Nouveaux vœux",
+      "Tour 3 : 22 %, Répartition sur les places restantes",
+    ])
   })
 
   it("affiche « Stable » pour une affectation sans paire bloquante", async () => {
@@ -114,27 +139,30 @@ describe("RunsManager : actions", () => {
 describe("RunsManager : lancement", () => {
   const launch = () => screen.getByRole("region", { name: "Lancer une simulation" })
 
-  it("lance une simulation avec l'algorithme, la configuration, la graine et la population choisis", async () => {
+  it("lance le tour 1 avec l'algorithme, la configuration, la graine et la population choisis, puis ouvre la simulation", async () => {
     const pending = deferred()
     const api = await renderManager({ "POST /assignment-runs": pending.reply })
+    expect(within(launch()).getByRole("group", { name: "Algorithme" })).toHaveAccessibleDescription(
+      /une fois tous les tours lancés, chaque étudiant reçoit une place dès qu’il y a au moins autant de places que d’étudiants/,
+    )
     await userEvent.click(within(launch()).getByRole("radio", { name: /Boston/ }))
     await userEvent.selectOptions(within(launch()).getByLabelText("Configuration de règles"), "r2")
     await userEvent.clear(within(launch()).getByLabelText("Graine (seed)"))
     await userEvent.type(within(launch()).getByLabelText("Graine (seed)"), "7")
     await userEvent.selectOptions(within(launch()).getByLabelText("Population"), "run-1")
-    await userEvent.click(within(launch()).getByRole("button", { name: "Lancer la simulation" }))
+    await userEvent.click(within(launch()).getByRole("button", { name: "Lancer le tour 1" }))
     expect(within(launch()).getByRole("button", { name: "Calcul en cours…" })).toBeDisabled()
-    expect(within(launch()).getByText("Calcul de l’affectation en cours…")).toBeInTheDocument()
-    pending.resolve(run({ id: "run-new", durationMs: 250 }))
+    expect(within(launch()).getByText("Calcul du tour 1 en cours…")).toBeInTheDocument()
+    pending.resolve(run({ id: "run-new", nextRound: "NEW_WISHES" }))
 
-    expect(await screen.findByText("Simulation terminée en 250 ms : 40,9 % de premiers vœux, 5 % de non-affectés.")).toBeInTheDocument()
+    await waitFor(() => expect(router.push).toHaveBeenCalledWith("/admin/simulations/run-new"))
     expect(api.calls("POST /assignment-runs")).toEqual([{ algorithm: "BOSTON", configurationId: "r2", seed: 7, sourceRunId: "run-1" }])
   })
 
   it("n'envoie pas de population quand on garde les étudiants actuels", async () => {
     const api = await renderManager({ "POST /assignment-runs": run() })
     expect(within(launch()).getByLabelText("Population")).toHaveAccessibleDescription(/Reprendre la population/)
-    await userEvent.click(within(launch()).getByRole("button", { name: "Lancer la simulation" }))
+    await userEvent.click(within(launch()).getByRole("button", { name: "Lancer le tour 1" }))
     await waitFor(() => expect(api.calls("POST /assignment-runs")).toEqual([{ algorithm: "GALE_SHAPLEY", configurationId: "r1", seed: 42 }]))
   })
 
@@ -142,7 +170,7 @@ describe("RunsManager : lancement", () => {
     const api = await renderManager()
     await userEvent.clear(within(launch()).getByLabelText("Graine (seed)"))
     await userEvent.type(within(launch()).getByLabelText("Graine (seed)"), "-3")
-    await userEvent.click(within(launch()).getByRole("button", { name: "Lancer la simulation" }))
+    await userEvent.click(within(launch()).getByRole("button", { name: "Lancer le tour 1" }))
     expect(within(launch()).getByRole("alert")).toHaveTextContent("La graine doit être un nombre entier positif")
     expect(within(launch()).getByLabelText("Graine (seed)")).toHaveAttribute("aria-invalid", "true")
     expect(api.calls("POST /assignment-runs")).toHaveLength(0)
@@ -154,7 +182,7 @@ describe("RunsManager : lancement", () => {
   ])("explique un échec du lancement", async (reply, message) => {
     vi.spyOn(console, "error").mockImplementation(() => {})
     await renderManager({ "POST /assignment-runs": reply })
-    await userEvent.click(within(launch()).getByRole("button", { name: "Lancer la simulation" }))
+    await userEvent.click(within(launch()).getByRole("button", { name: "Lancer le tour 1" }))
     expect(await within(launch()).findByRole("alert")).toHaveTextContent(message)
     expect(within(launch()).getByLabelText("Graine (seed)")).toHaveAttribute("aria-invalid", "false")
   })
@@ -162,14 +190,14 @@ describe("RunsManager : lancement", () => {
   it("traite une erreur inattendue comme une coupure réseau", async () => {
     const api = await renderManager()
     api.fetch.mockImplementationOnce(async () => unexpected())
-    await userEvent.click(within(launch()).getByRole("button", { name: "Lancer la simulation" }))
+    await userEvent.click(within(launch()).getByRole("button", { name: "Lancer le tour 1" }))
     expect(await within(launch()).findByRole("alert")).toHaveTextContent("Le serveur est injoignable")
   })
 
   it("ne peut rien lancer sans configuration de règles", async () => {
     mockApi({ "GET /assignment-runs": [], "GET /rules": [] })
     render(<RunsManager />)
-    expect(await screen.findByRole("button", { name: "Lancer la simulation" })).toBeDisabled()
+    expect(await screen.findByRole("button", { name: "Lancer le tour 1" })).toBeDisabled()
   })
 })
 

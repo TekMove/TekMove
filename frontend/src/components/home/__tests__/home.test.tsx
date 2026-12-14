@@ -26,7 +26,11 @@ describe("Hero", () => {
         <Hero />
       </SessionProvider>,
     )
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("100 universités, 6 continents")
+    // Nombres calculés : l'administration peut ajouter ou supprimer des universités
+    const continents = new Set(UNIVERSITIES.map((u) => u.continent)).size
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      `Un semestre ailleurs. ${UNIVERSITIES.length} universités, ${continents} continents.`,
+    )
     expect(screen.getByRole("link", { name: "Explorer les destinations" })).toHaveAttribute("href", "/destinations")
     expect(screen.getByRole("link", { name: "Se connecter" })).toBeInTheDocument()
     expect(container.querySelectorAll("[aria-hidden='true'] span")).toHaveLength(UNIVERSITIES.length)
@@ -40,6 +44,17 @@ describe("Hero", () => {
       </SessionProvider>,
     )
     expect(container.querySelectorAll("[aria-hidden='true'] span")).toHaveLength(0)
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/^Un semestre ailleurs\.$/)
+  })
+
+  it("accorde le titre au singulier", async () => {
+    mockedGetUniversities.mockResolvedValue([university()])
+    await renderServer(
+      <SessionProvider>
+        <Hero />
+      </SessionProvider>,
+    )
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Un semestre ailleurs. 1 université, 1 continent.")
   })
 })
 

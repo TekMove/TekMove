@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | ECCSYS",
   },
   description:
-    "Plateforme de mobilité internationale d’ECCSYS, école d’ingénieurs fictive : explorez 100 universités, consultez vos vœux et votre affectation expliquée. Projet pédagogique : partenariats fictifs.",
+    "Plateforme de mobilité internationale d’ECCSYS, école d’ingénieurs fictive : explorez les universités partenaires, consultez vos vœux et votre affectation expliquée. Projet pédagogique : partenariats fictifs.",
   icons: {
     icon: [
       { url: "/brand/eccsys-favicon-light.png", type: "image/png", media: "(prefers-color-scheme: light)" },

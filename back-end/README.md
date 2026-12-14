@@ -43,15 +43,15 @@ L'API applique les migrations (`prisma migrate deploy`) au démarrage du contene
 
 ## Données de démo
 
-Au premier démarrage sur une base vide, l'API charge les 100 destinations (`universities.json`), génère les étudiants, crée la « Configuration par défaut » et le compte ADMIN. Aux démarrages suivants, rien n'est rechargé : les comptes, les vœux et les simulations sont conservés.
+Au premier démarrage sur une base vide, l'API charge les 100 destinations (`universities.json`), génère les étudiants, crée la « Configuration par défaut » et le compte ADMIN. Aux démarrages suivants, rien n'est rechargé : les comptes, les universités (avec les ajouts et modifications faits depuis l'administration), les vœux et les simulations sont conservés.
 
-| Variable | Défaut | Rôle |
-|---|---|---|
-| `SEED` | `42` | Graine du générateur : même graine, mêmes étudiants |
-| `STUDENT_COUNT` | `1000` | Nombre d'étudiants générés |
-| `SCENARIO` | `BASELINE` | Scénario de tension (voir ci-dessous) |
-| `STUDENT_PASSWORD_SECRET` | vide | Secret dont dérive le mot de passe de chaque étudiant |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | vide | Compte ADMIN, créé au démarrage s'il n'existe pas |
+| Variable                        | Défaut     | Rôle                                                  |
+| ------------------------------- | ---------- | ----------------------------------------------------- |
+| `SEED`                          | `42`       | Graine du générateur : même graine, mêmes étudiants   |
+| `STUDENT_COUNT`                 | `1000`     | Nombre d'étudiants générés                            |
+| `SCENARIO`                      | `BASELINE` | Scénario de tension (voir ci-dessous)                 |
+| `STUDENT_PASSWORD_SECRET`       | vide       | Secret dont dérive le mot de passe de chaque étudiant |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | vide       | Compte ADMIN, créé au démarrage s'il n'existe pas     |
 
 Pour tout effacer et recharger (par exemple avec un autre scénario) :
 
@@ -62,12 +62,12 @@ docker compose exec backend node dist/scripts/seed.js     # dans Docker (variabl
 
 Scénarios disponibles :
 
-| Scénario | Effet |
-|---|---|
-| `BASELINE` | Cohorte de référence |
+| Scénario         | Effet                                                                                           |
+| ---------------- | ----------------------------------------------------------------------------------------------- |
+| `BASELINE`       | Cohorte de référence                                                                            |
 | `OVERSUBSCRIBED` | Destinations surdemandées : l'attrait des destinations d'Amérique du Nord est multiplié par six |
-| `LOW_ENGLISH` | Cohorte faible en anglais : scores TOEIC et IELTS 12 % plus bas |
-| `LOW_GPA` | Cohorte faible académiquement : GPA 10 % plus bas |
+| `LOW_ENGLISH`    | Cohorte faible en anglais : scores TOEIC et IELTS 12 % plus bas                                 |
+| `LOW_GPA`        | Cohorte faible académiquement : GPA 10 % plus bas                                               |
 
 Le générateur (`src/utils/students-generator.ts`) est pur et reproductible. Le GPA, le TOEIC et l'IELTS suivent des lois normales bornées ; 25 % des étudiants passent l'IELTS, les autres le TOEIC. Chaque étudiant classe 5 destinations distinctes, en privilégiant celles dont il remplit les conditions d'accès et celles qui sont populaires dans la cohorte.
 
@@ -84,60 +84,62 @@ Sans `STUDENT_PASSWORD_SECRET`, les mots de passe sont aléatoires : l'ADMIN doi
 
 Toutes les routes de l'API sont préfixées par `/api` (nginx transmet `/api/*` tel quel au back-end).
 
-| Méthode | Route | Accès | Description |
-|---|---|---|---|
-| GET | `/api/health` | Public | État de l'API et de la DB |
-| POST | `/api/auth/login` | Public | Connexion (email + mot de passe), pose le cookie de session ; 10 tentatives par minute et par IP |
-| POST | `/api/auth/logout` | Public | Révoque la session et efface le cookie |
-| GET | `/api/auth/me` | Connecté | Utilisateur courant |
-| GET | `/api/universities` | Public | Catalogue, filtrable : `continent`, `country`, `language`, `maxEnglishTier`, `maxMonthlyCost`, `minRequiredGpa`, `maxRequiredGpa`, `search` |
-| GET | `/api/universities/:id` | Public | Fiche d'une destination, avec photos, modules et sources |
-| POST | `/api/universities` | ADMIN | Ajoute une destination |
-| PATCH | `/api/universities/:id` | ADMIN | Modifie les champs envoyés |
-| DELETE | `/api/universities/:id` | ADMIN | Supprime une destination (409 si des simulations ou un résultat publié en dépendent) |
-| GET | `/api/me/profile` | STUDENT | Profil de l'étudiant connecté : vœux et valeurs de critères |
-| GET | `/api/me/wishes` | STUDENT | Ses 5 vœux classés + `locked` (saisie close après publication) |
-| PUT | `/api/me/wishes` | STUDENT | Remplace ses 5 vœux (rangs 1 à 5 uniques, universités distinctes), 409 si verrouillés |
-| GET | `/api/me/assignment` | STUDENT | Résultat publié (`NOT_PUBLISHED`, `ASSIGNED`, `UNASSIGNED`) + explication par vœu |
-| POST | `/api/me/push-tokens` | STUDENT | Enregistre le jeton de notification de l'appareil (idempotent sur le token) |
-| DELETE | `/api/me/push-tokens/:id` | STUDENT | Supprime un de ses jetons |
-| GET | `/api/users` | ADMIN | Liste des comptes |
-| GET | `/api/users/:id` | ADMIN | Détail d'un compte |
-| GET | `/api/users/:id/student` | ADMIN | Profil étudiant rattaché à un compte |
-| POST | `/api/users` | ADMIN | Crée un compte (un compte STUDENT reçoit toujours un profil) |
-| PATCH | `/api/users/:id` | ADMIN | Modifie un compte ; changer le mot de passe ferme ses sessions (409 si on retire son rôle au dernier ADMIN) |
-| DELETE | `/api/users/:id` | ADMIN | Supprime un compte et ses données (409 pour le dernier ADMIN) |
-| GET | `/api/student/:studentId` | ADMIN | Profil d'un étudiant : compte, vœux, valeurs de critères |
-| GET | `/api/student/:studentId/values` | ADMIN | Valeurs de critères d'un étudiant |
-| PUT | `/api/student/:studentId/values` | ADMIN | Définit la valeur d'un critère (contrôlée selon le type et les bornes) |
-| POST | `/api/student/:studentId/values/batch` | ADMIN | Définit plusieurs valeurs pour un étudiant |
-| DELETE | `/api/student/:studentId/values/:criterionId` | ADMIN | Supprime une valeur |
-| GET | `/api/criteria` | ADMIN | Liste des critères |
-| GET | `/api/criteria/:id` | ADMIN | Détail d'un critère |
-| POST | `/api/criteria` | ADMIN | Ajoute un critère (409 si le nom existe déjà) |
-| PATCH | `/api/criteria/:id` | ADMIN | Modifie un critère (nom, bornes, activation) |
-| DELETE | `/api/criteria/:id` | ADMIN | Supprime un critère (409 s'il est natif ou utilisé par une configuration) |
-| GET | `/api/criteria/:id/values` | ADMIN | Valeurs de ce critère pour tous les étudiants |
-| PUT | `/api/criteria/:id/values` | ADMIN | Saisit en masse la valeur de ce critère pour plusieurs étudiants |
-| GET | `/api/rules` | ADMIN | Configurations de règles, dernière version de chacune (`?includeHistorical=true` pour toutes) |
-| GET | `/api/rules/:id` | ADMIN | Détail d'une version |
-| GET | `/api/rules/:id/versions` | ADMIN | Historique des versions d'une configuration |
-| POST | `/api/rules` | ADMIN | Crée une configuration (version 1) |
-| PATCH | `/api/rules/:id` | ADMIN | Crée la version suivante (nouvel `id`), l'ancienne est conservée |
-| DELETE | `/api/rules/:id` | ADMIN | Supprime une version (409 si des simulations l'utilisent) |
-| GET | `/api/algorithms` | ADMIN | Algorithmes d'affectation disponibles (Gale-Shapley, Boston) |
-| POST | `/api/assignment-runs` | ADMIN | Lance une simulation (`algorithm`, `configurationId`, `seed`, `sourceRunId` pour le mode « et si ») |
-| GET | `/api/assignment-runs` | ADMIN | Historique des simulations et leurs métriques |
-| GET | `/api/assignment-runs/comparison?left=&right=` | ADMIN | Compare deux simulations côte à côte |
-| GET | `/api/assignment-runs/:id` | ADMIN | Détail et métriques d'une simulation |
-| GET | `/api/assignment-runs/:id/results` | ADMIN | Résultat de chaque étudiant (paginé, filtres `status`, `universityId`, `search`) |
-| GET | `/api/assignment-runs/:id/statistics` | ADMIN | Répartition des rangs, remplissage et demande par université |
-| POST | `/api/assignment-runs/:id/replay` | ADMIN | Rejoue la simulation depuis ses entrées figées et vérifie que le résultat est identique |
-| POST | `/api/assignment-runs/:id/publication` | ADMIN | Publie le résultat officiel (remplace la publication précédente, verrouille les vœux, notifie les étudiants) |
-| DELETE | `/api/assignment-runs/:id/publication` | ADMIN | Annule la publication |
-| DELETE | `/api/assignment-runs/:id` | ADMIN | Supprime une simulation (409 si publiée) |
-| GET | `/api/statistics/wishes` | ADMIN | Demande actuelle par université comparée aux places |
-| GET | `/docs` | Public | Swagger UI |
+| Méthode | Route                                          | Accès    | Description                                                                                                                                                                                                                                    |
+| ------- | ---------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET     | `/api/health`                                  | Public   | État de l'API et de la DB                                                                                                                                                                                                                      |
+| POST    | `/api/auth/login`                              | Public   | Connexion (email + mot de passe), pose le cookie de session ; 10 tentatives par minute et par IP                                                                                                                                               |
+| POST    | `/api/auth/logout`                             | Public   | Révoque la session et efface le cookie                                                                                                                                                                                                         |
+| GET     | `/api/auth/me`                                 | Connecté | Utilisateur courant                                                                                                                                                                                                                            |
+| GET     | `/api/universities`                            | Public   | Catalogue, filtrable : `continent`, `country`, `language`, `maxEnglishTier`, `maxMonthlyCost`, `minRequiredGpa`, `maxRequiredGpa`, `search`                                                                                                    |
+| GET     | `/api/universities/:id`                        | Public   | Fiche d'une destination, avec photos, modules et sources                                                                                                                                                                                       |
+| POST    | `/api/universities`                            | ADMIN    | Ajoute une destination : champs essentiels obligatoires, `totalMonthlyCost` calculé, photos de n'importe quel site en `https`, toujours avec leur page source, leur auteur et leur licence ; 409 si le nom (ou un nom très proche) existe déjà |
+| PATCH   | `/api/universities/:id`                        | ADMIN    | Modifie les champs envoyés (`null` vide un champ facultatif), mêmes contrôles                                                                                                                                                                  |
+| GET     | `/api/universities/:id/deletion-impact`        | ADMIN    | Ce que la suppression entraînerait : simulation publiée qui l'utilise, nombre de simulations non publiées et de vœux concernés                                                                                                                 |
+| DELETE  | `/api/universities/:id`                        | ADMIN    | Supprime une destination avec les simulations non publiées qui l'utilisent et les vœux qui la citent (vœux suivants renumérotés) ; 409 si la simulation publiée l'utilise                                                                      |
+| GET     | `/api/me/profile`                              | STUDENT  | Profil de l'étudiant connecté : vœux et valeurs de critères                                                                                                                                                                                    |
+| GET     | `/api/me/wishes`                               | STUDENT  | Ses 5 vœux classés + `locked` (saisie close après publication)                                                                                                                                                                                 |
+| PUT     | `/api/me/wishes`                               | STUDENT  | Remplace ses 5 vœux (rangs 1 à 5 uniques, universités distinctes), 409 si verrouillés                                                                                                                                                          |
+| GET     | `/api/me/assignment`                           | STUDENT  | Résultat publié (`NOT_PUBLISHED`, `ASSIGNED`, `UNASSIGNED`) + explication par vœu                                                                                                                                                              |
+| POST    | `/api/me/push-tokens`                          | STUDENT  | Enregistre le jeton de notification de l'appareil (idempotent sur le token)                                                                                                                                                                    |
+| DELETE  | `/api/me/push-tokens/:id`                      | STUDENT  | Supprime un de ses jetons                                                                                                                                                                                                                      |
+| GET     | `/api/users`                                   | ADMIN    | Liste des comptes                                                                                                                                                                                                                              |
+| GET     | `/api/users/:id`                               | ADMIN    | Détail d'un compte                                                                                                                                                                                                                             |
+| GET     | `/api/users/:id/student`                       | ADMIN    | Profil étudiant rattaché à un compte                                                                                                                                                                                                           |
+| POST    | `/api/users`                                   | ADMIN    | Crée un compte (un compte STUDENT reçoit toujours un profil)                                                                                                                                                                                   |
+| PATCH   | `/api/users/:id`                               | ADMIN    | Modifie un compte ; changer le mot de passe ferme ses sessions (409 si on retire son rôle au dernier ADMIN)                                                                                                                                    |
+| DELETE  | `/api/users/:id`                               | ADMIN    | Supprime un compte et ses données (409 pour le dernier ADMIN)                                                                                                                                                                                  |
+| GET     | `/api/student/:studentId`                      | ADMIN    | Profil d'un étudiant : compte, vœux, valeurs de critères                                                                                                                                                                                       |
+| GET     | `/api/student/:studentId/values`               | ADMIN    | Valeurs de critères d'un étudiant                                                                                                                                                                                                              |
+| PUT     | `/api/student/:studentId/values`               | ADMIN    | Définit la valeur d'un critère (contrôlée selon le type et les bornes)                                                                                                                                                                         |
+| POST    | `/api/student/:studentId/values/batch`         | ADMIN    | Définit plusieurs valeurs pour un étudiant                                                                                                                                                                                                     |
+| DELETE  | `/api/student/:studentId/values/:criterionId`  | ADMIN    | Supprime une valeur                                                                                                                                                                                                                            |
+| GET     | `/api/criteria`                                | ADMIN    | Liste des critères                                                                                                                                                                                                                             |
+| GET     | `/api/criteria/:id`                            | ADMIN    | Détail d'un critère                                                                                                                                                                                                                            |
+| POST    | `/api/criteria`                                | ADMIN    | Ajoute un critère (409 si le nom existe déjà)                                                                                                                                                                                                  |
+| PATCH   | `/api/criteria/:id`                            | ADMIN    | Modifie un critère (nom, bornes, activation)                                                                                                                                                                                                   |
+| DELETE  | `/api/criteria/:id`                            | ADMIN    | Supprime un critère (409 s'il est natif ou utilisé par une configuration)                                                                                                                                                                      |
+| GET     | `/api/criteria/:id/values`                     | ADMIN    | Valeurs de ce critère pour tous les étudiants                                                                                                                                                                                                  |
+| PUT     | `/api/criteria/:id/values`                     | ADMIN    | Saisit en masse la valeur de ce critère pour plusieurs étudiants                                                                                                                                                                               |
+| GET     | `/api/rules`                                   | ADMIN    | Configurations de règles, dernière version de chacune (`?includeHistorical=true` pour toutes)                                                                                                                                                  |
+| GET     | `/api/rules/:id`                               | ADMIN    | Détail d'une version                                                                                                                                                                                                                           |
+| GET     | `/api/rules/:id/versions`                      | ADMIN    | Historique des versions d'une configuration                                                                                                                                                                                                    |
+| POST    | `/api/rules`                                   | ADMIN    | Crée une configuration (version 1)                                                                                                                                                                                                             |
+| PATCH   | `/api/rules/:id`                               | ADMIN    | Crée la version suivante (nouvel `id`), l'ancienne est conservée                                                                                                                                                                               |
+| DELETE  | `/api/rules/:id`                               | ADMIN    | Supprime une version (409 si des simulations l'utilisent)                                                                                                                                                                                      |
+| GET     | `/api/algorithms`                              | ADMIN    | Algorithmes d'affectation disponibles (Gale-Shapley, Boston)                                                                                                                                                                                   |
+| POST    | `/api/assignment-runs`                         | ADMIN    | Lance une simulation (`algorithm`, `configurationId`, `seed`, `sourceRunId` pour le mode « et si ») et joue son tour 1, sur les vœux des étudiants                                                                                             |
+| POST    | `/api/assignment-runs/:id/rounds`              | ADMIN    | Joue le tour suivant, annoncé par `nextRound` ; les affectations des tours précédents ne changent pas (409 s'il ne reste aucun tour)                                                                                                           |
+| GET     | `/api/assignment-runs`                         | ADMIN    | Historique des simulations et leurs métriques                                                                                                                                                                                                  |
+| GET     | `/api/assignment-runs/comparison?left=&right=` | ADMIN    | Compare deux simulations côte à côte                                                                                                                                                                                                           |
+| GET     | `/api/assignment-runs/:id`                     | ADMIN    | Détail et métriques d'une simulation, avec le résumé de chaque tour joué (`rounds`) et le prochain tour à lancer (`nextRound`, `null` quand la simulation est terminée)                                                                        |
+| GET     | `/api/assignment-runs/:id/results`             | ADMIN    | Résultat de chaque étudiant, avec son tour d'affectation (paginé, filtres `status`, `round`, `universityId`, `search`)                                                                                                                         |
+| GET     | `/api/assignment-runs/:id/statistics`          | ADMIN    | Remplissage et demande par université                                                                                                                                                                                                          |
+| POST    | `/api/assignment-runs/:id/replay`              | ADMIN    | Rejoue la simulation depuis ses entrées figées et vérifie que le résultat est identique                                                                                                                                                        |
+| POST    | `/api/assignment-runs/:id/publication`         | ADMIN    | Publie le résultat officiel (remplace la publication précédente, verrouille les vœux, notifie les étudiants) ; 409 tant qu'il reste des tours à lancer                                                                                         |
+| DELETE  | `/api/assignment-runs/:id/publication`         | ADMIN    | Annule la publication                                                                                                                                                                                                                          |
+| DELETE  | `/api/assignment-runs/:id`                     | ADMIN    | Supprime une simulation (409 si publiée)                                                                                                                                                                                                       |
+| GET     | `/api/statistics/wishes`                       | ADMIN    | Demande actuelle par université comparée aux places                                                                                                                                                                                            |
+| GET     | `/docs`                                        | Public   | Swagger UI                                                                                                                                                                                                                                     |
 
 `maxEnglishTier` garde les destinations dont l'exigence d'anglais ne dépasse pas un palier, commun aux deux tests : 1 = IELTS 5,5 / TOEIC 700, 2 = 6,0 / 750, 3 = 6,5 / 800, 4 = 7,0 / 850, 5 = 7,5 / 900.
 
@@ -145,10 +147,10 @@ Toutes les routes de l'API sont préfixées par `/api` (nginx transmet `/api/*` 
 
 La documentation interactive de l'API est générée automatiquement par Swagger à partir des schémas Zod des routes : résumé de chaque route, schémas, exemple pour chaque corps de requête, codes de réponse (succès et erreurs possibles), routes protégées par le cookie de session.
 
-| URL | Contenu |
-|---|---|
-| http://localhost:3000/docs | Swagger UI : liste des endpoints, testables depuis le navigateur |
-| http://localhost:3000/docs/json | Spécification OpenAPI brute (JSON) |
+| URL                             | Contenu                                                          |
+| ------------------------------- | ---------------------------------------------------------------- |
+| http://localhost:3000/docs      | Swagger UI : liste des endpoints, testables depuis le navigateur |
+| http://localhost:3000/docs/json | Spécification OpenAPI brute (JSON)                               |
 
 Pour tester les routes protégées : appeler `POST /api/auth/login` depuis Swagger, le cookie de session est ensuite envoyé automatiquement avec les requêtes suivantes.
 
@@ -174,9 +176,10 @@ Le code est dans `src/algorithms/` : il est pur (sans Prisma) et testé par `npm
 - **Conditions d'accès d'une université** : GPA ≥ `minGpa` et niveau d'anglais suffisant. Si le test est le même, les scores sont comparés directement, sinon on compare les niveaux CECRL (grilles officielles ETS pour le TOEIC et IELTS).
 - **Algorithmes** :
   - Gale-Shapley : acceptation différée, les étudiants proposent. Le résultat est stable.
-  - Boston : acceptation immédiate tour par tour. Il donne plus de premiers vœux, mais peut laisser des paires bloquantes.
+  - Boston : acceptation immédiate, un rang de vœu après l'autre. Il donne plus de premiers vœux, mais peut laisser des paires bloquantes.
+- **Tours successifs** (`rounds.ts`) : l'ADMIN lance les tours un par un. Créer une simulation joue le tour 1, puis `POST /api/assignment-runs/:id/rounds` joue le suivant, jusqu'à ce que `nextRound` vaille `null`. Les tours précédents sont recalculés à l'identique depuis les entrées figées : une affectation obtenue ne change plus. Tour 1 : les vœux des étudiants. Tours suivants : jusqu'à 5 nouveaux vœux par étudiant sans place, tirés avec la `seed` parmi les universités qui ont encore des places et dont il remplit les conditions, puis le même algorithme. Puis les étudiants restants (`REMAINING_SEATS`), et tout à la fin ceux éliminés par un seuil de règle (`ELIMINATED_STUDENTS`), reçoivent du meilleur score au plus faible la place libre aux conditions les plus proches de leur profil. Une fois tous les tours joués, et avec au moins autant de places que d'étudiants, chaque étudiant est affecté, quel que soit l'algorithme. Le détail est dans la documentation (Architecture, « Tours successifs » et « Comportement des algorithmes »).
 - **Rejeu** : chaque simulation enregistre ses entrées figées (étudiants, vœux, universités, règles), sa `seed` et des checksums. `POST /replay` recalcule à partir de ces entrées et compare les checksums. `inputChecksum` identifie le jeu de données : deux simulations qui ont le même `inputChecksum` ont tourné sur les mêmes étudiants.
-- **Explication** : pour chaque étudiant et chaque vœu, on enregistre l'issue (`OBTAINED`, `NOT_OBTAINED`, `NOT_NEEDED`), les raisons et le score du dernier admis. L'étudiant les lit via `GET /api/me/assignment`.
+- **Explication** : pour chaque étudiant et chaque vœu, on enregistre le tour, l'issue (`OBTAINED`, `NOT_OBTAINED`, `NOT_NEEDED`), les raisons et le score du dernier admis. L'étudiant les lit via `GET /api/me/assignment`, qui donne aussi le tour (`round`) et le type (`kind`) de son affectation.
 
 ## Notifications push (iOS)
 
@@ -216,20 +219,20 @@ Un seul fichier : `node --import tsx --test src/algorithms/scoring.test.ts`.
 
 ## Scripts
 
-| Script | Rôle |
-|---|---|
-| `npm run dev` | Serveur en watch (tsx) |
-| `npm run build` | `prisma generate` + compilation dans `dist/` (sans les tests) |
-| `npm start` | Lance `dist/server.js` |
-| `npm run typecheck` | Vérification TypeScript |
-| `npm run lint` | ESLint |
-| `npm run format:check` | Vérifie le formatage Prettier (`npm run format` pour corriger) |
-| `npm test` | Tests unitaires et tests d'API |
-| `npm run db:migrate` | `prisma migrate dev` |
-| `npm run db:generate` | Régénère le client Prisma |
-| `npm run db:studio` | Prisma Studio |
-| `npm run db:seed` | Efface les données et recharge le jeu de démo |
-| `npm run student:password -- <email>` | Affiche le mot de passe d'un étudiant généré |
+| Script                                | Rôle                                                           |
+| ------------------------------------- | -------------------------------------------------------------- |
+| `npm run dev`                         | Serveur en watch (tsx)                                         |
+| `npm run build`                       | `prisma generate` + compilation dans `dist/` (sans les tests)  |
+| `npm start`                           | Lance `dist/server.js`                                         |
+| `npm run typecheck`                   | Vérification TypeScript                                        |
+| `npm run lint`                        | ESLint                                                         |
+| `npm run format:check`                | Vérifie le formatage Prettier (`npm run format` pour corriger) |
+| `npm test`                            | Tests unitaires et tests d'API                                 |
+| `npm run db:migrate`                  | `prisma migrate dev`                                           |
+| `npm run db:generate`                 | Régénère le client Prisma                                      |
+| `npm run db:studio`                   | Prisma Studio                                                  |
+| `npm run db:seed`                     | Efface les données et recharge le jeu de démo                  |
+| `npm run student:password -- <email>` | Affiche le mot de passe d'un étudiant généré                   |
 
 ## Ajouter une ressource
 

@@ -4,8 +4,8 @@ import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 
 import { ErrorState, LoadingState } from "@/components/ui/status"
-import { ALGORITHM_LABELS, formatDateTime, formatDelta, formatNumber, formatPercent } from "@/lib/admin"
-import type { ApiAssignmentRun, ApiComparison } from "@/lib/admin-types"
+import { ALGORITHM_LABELS, formatDateTime, formatDelta, formatNumber, formatPercent, obtainedLabel } from "@/lib/admin"
+import type { ApiAssignmentRun, ApiComparison, RoundKind } from "@/lib/admin-types"
 import { useApi } from "@/lib/use-api"
 
 const title = (run: ApiAssignmentRun) =>
@@ -39,14 +39,39 @@ export function RunComparison() {
   )
 }
 
+const firstRoundShare = (run: ApiAssignmentRun) =>
+  ((run.rounds.find((round) => round.kind === "INITIAL_WISHES")?.assigned ?? 0) / Math.max(run.studentCount, 1)) * 100
+const placedIn = (run: ApiAssignmentRun, kind: RoundKind) => run.rounds.find((round) => round.kind === kind)?.assigned ?? 0
+const remainingSeats = (run: ApiAssignmentRun) => placedIn(run, "REMAINING_SEATS")
+const eliminatedStudents = (run: ApiAssignmentRun) => placedIn(run, "ELIMINATED_STUDENTS")
+
 function ComparisonView({ data }: { data: ApiComparison }) {
   const { left, right, delta } = data
   const rows: [string, string, string, string][] = [
     ["Étudiants affectés", formatNumber(left.successfulAssignments), formatNumber(right.successfulAssignments), formatDelta(delta.successfulAssignments)],
-    ["Premiers vœux obtenus", formatPercent(left.firstChoicePercentage), formatPercent(right.firstChoicePercentage), `${formatDelta(delta.firstChoicePercentage)} pt`],
     ["Non affectés", formatPercent(left.nonAssignedPercentage), formatPercent(right.nonAssignedPercentage), `${formatDelta(delta.nonAssignedPercentage)} pt`],
+    ["Tours lancés", formatNumber(left.rounds.length), formatNumber(right.rounds.length), formatDelta(right.rounds.length - left.rounds.length)],
     [
-      "Rang moyen obtenu",
+      "Affectés au tour 1",
+      formatPercent(firstRoundShare(left)),
+      formatPercent(firstRoundShare(right)),
+      `${formatDelta(Math.round((firstRoundShare(right) - firstRoundShare(left)) * 10) / 10)} pt`,
+    ],
+    [
+      "Répartis sur les places restantes",
+      formatNumber(remainingSeats(left)),
+      formatNumber(remainingSeats(right)),
+      formatDelta(remainingSeats(right) - remainingSeats(left)),
+    ],
+    [
+      "Écartés par un seuil, placés en dernier",
+      formatNumber(eliminatedStudents(left)),
+      formatNumber(eliminatedStudents(right)),
+      formatDelta(eliminatedStudents(right) - eliminatedStudents(left)),
+    ],
+    ["Premiers vœux obtenus (tour 1)", formatPercent(left.firstChoicePercentage), formatPercent(right.firstChoicePercentage), `${formatDelta(delta.firstChoicePercentage)} pt`],
+    [
+      "Rang moyen obtenu (tour 1)",
       left.averageRank === null ? "—" : formatNumber(left.averageRank),
       right.averageRank === null ? "—" : formatNumber(right.averageRank),
       delta.averageRank === null ? "—" : formatDelta(delta.averageRank),
@@ -54,6 +79,7 @@ function ComparisonView({ data }: { data: ApiComparison }) {
     ["Paires bloquantes (instabilité)", formatNumber(left.blockingPairCount), formatNumber(right.blockingPairCount), formatDelta(delta.blockingPairCount)],
     ["Temps de calcul", `${formatNumber(left.durationMs)} ms`, `${formatNumber(right.durationMs)} ms`, `${formatDelta(delta.durationMs)} ms`],
   ]
+  const running = [left, right].flatMap((run, index) => (run.nextRound ? [{ run, name: index === 0 ? "A" : "B" }] : []))
   const changedUniversities = data.universities.filter((u) => u.delta !== 0)
 
   return (
@@ -63,6 +89,15 @@ function ComparisonView({ data }: { data: ApiComparison }) {
           ? "Les deux simulations portent sur la même population (mêmes étudiants, mêmes vœux) : les écarts viennent uniquement de l’algorithme ou des règles."
           : "Attention : les deux simulations ne portent pas sur la même population. Pour une comparaison « et si », lancez la seconde en reprenant la population de la première."}
       </p>
+
+      {running.map(({ run, name }) => (
+        <p key={name} className="mt-4 rounded-lg border-2 border-error p-4">
+          Attention : la simulation {name} est en cours, ses chiffres changeront aux prochains tours.{" "}
+          <Link href={`/admin/simulations/${run.id}`} className="link">
+            Ouvrir la simulation {name} pour lancer le tour {run.rounds.length + 1}
+          </Link>
+        </p>
+      ))}
 
       <section aria-labelledby="indicateurs-titre" className="mt-8">
         <h2 id="indicateurs-titre">Indicateurs</h2>
@@ -155,8 +190,8 @@ function ComparisonView({ data }: { data: ApiComparison }) {
                     <th scope="row" className="px-3 py-2 font-normal">
                       {s.name ?? "Étudiant supprimé"} <span className="block text-muted-foreground">{s.email}</span>
                     </th>
-                    <td className="px-3 py-2">{s.left ? `${s.left.universityName} (vœu n° ${s.left.rank})` : "Non affecté"}</td>
-                    <td className="px-3 py-2">{s.right ? `${s.right.universityName} (vœu n° ${s.right.rank})` : "Non affecté"}</td>
+                    <td className="px-3 py-2">{s.left ? `${s.left.universityName} (${obtainedLabel(s.left.round, s.left.rank)})` : "Non affecté"}</td>
+                    <td className="px-3 py-2">{s.right ? `${s.right.universityName} (${obtainedLabel(s.right.round, s.right.rank)})` : "Non affecté"}</td>
                   </tr>
                 ))}
               </tbody>

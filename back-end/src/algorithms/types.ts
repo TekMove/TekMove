@@ -1,7 +1,19 @@
 import type { WishExplanation, WishReason } from '../schemas/assignmentResult.schema.js'
-import type { AssignmentAlgorithmName, MatchingInput } from '../schemas/assignmentRun.schema.js'
+import type {
+  AssignmentAlgorithmName,
+  MatchingInput,
+  RoundKind,
+  RoundSummary,
+} from '../schemas/assignmentRun.schema.js'
 
-export type { AssignmentAlgorithmName, MatchingInput, WishExplanation, WishReason }
+export type {
+  AssignmentAlgorithmName,
+  MatchingInput,
+  RoundKind,
+  RoundSummary,
+  WishExplanation,
+  WishReason,
+}
 
 export type SnapshotStudent = MatchingInput['students'][number]
 export type SnapshotUniversity = MatchingInput['universities'][number]
@@ -30,7 +42,10 @@ export type Matching = {
 export type StudentOutcome = {
   studentId: string
   universityId: string | null
+  // Rank of the obtained wish in its round; null when unassigned or assigned on the remaining seats
   finalRank: number | null
+  // Round in which the student was assigned; null when unassigned
+  round: number | null
   score: number
   explanation: WishExplanation[]
 }
@@ -48,6 +63,9 @@ export type MatchingMetrics = {
 export type MatchingResult = {
   outcomes: StudentOutcome[]
   metrics: MatchingMetrics
+  rounds: RoundSummary[]
+  // Kind of the round that can still be played, null when the assignment is complete
+  nextRound: RoundKind | null
   inputChecksum: string
   resultChecksum: string
   durationMs: number

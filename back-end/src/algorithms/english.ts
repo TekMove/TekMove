@@ -33,6 +33,16 @@ function cefrIndex(english: EnglishScore) {
   return CEFR_LEVELS.indexOf(toCefrLevel(english))
 }
 
+/** Number of CEFR levels missing to meet the requirement (0 when it is met). */
+export function englishLevelGap(scores: EnglishScore[], requirement: EnglishRequirement) {
+  if (meetsEnglishRequirement(scores, requirement) || requirement.score === null) {
+    return 0
+  }
+  const required = cefrIndex({ type: requirement.type, score: requirement.score })
+  const best = scores.reduce((max, english) => Math.max(max, cefrIndex(english)), -1)
+  return Math.max(1, required - best)
+}
+
 export function meetsEnglishRequirement(scores: EnglishScore[], requirement: EnglishRequirement) {
   const { score: requiredScore } = requirement
   if (requiredScore === null) {

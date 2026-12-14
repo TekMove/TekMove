@@ -1,7 +1,7 @@
 /*
  * Types des réponses de l'API d'administration (back-end/src/schemas/*.schema.ts).
  */
-import type { ApiCriterion, ApiUniversitySummary } from "@/lib/types"
+import type { ApiContinent, ApiCriterion, ApiSource, ApiUniversitySummary, EnglishTest } from "@/lib/types"
 
 /** GET /api/statistics/wishes */
 export type ApiWishDemand = {
@@ -57,6 +57,28 @@ export type RuleConfigurationBody = {
 
 export type AlgorithmName = "GALE_SHAPLEY" | "BOSTON"
 
+/**
+ * Tours d'une simulation, lancés un par un par l'administrateur : vœux des étudiants, nouveaux vœux,
+ * répartition sur les places restantes, puis placement des étudiants écartés par un seuil éliminatoire
+ */
+export type RoundKind = "INITIAL_WISHES" | "NEW_WISHES" | "REMAINING_SEATS" | "ELIMINATED_STUDENTS"
+
+export type ApiRoundSummary = {
+  round: number
+  kind: RoundKind
+  /** Étudiants sans affectation au début du tour */
+  unassignedBefore: number
+  /** Étudiants qui participent au tour (au moins un vœu possible, ou une place à recevoir) */
+  participants: number
+  assigned: number
+  /** Places libres au début du tour */
+  seatsBefore: number
+  /** Affectés selon le rang du vœu obtenu dans le tour (vide pour les tours de placement) */
+  rankDistribution: { rank: number; count: number }[]
+  /** Affectés sans remplir toutes les conditions d'accès (tours de placement) */
+  outsideConditions: number
+}
+
 /** GET /api/assignment-runs */
 export type ApiAssignmentRun = {
   id: string
@@ -71,6 +93,10 @@ export type ApiAssignmentRun = {
   averageRank: number | null
   blockingPairCount: number
   isStable: boolean
+  /** Tours déjà joués */
+  rounds: ApiRoundSummary[]
+  /** Prochain tour à lancer ; null quand la simulation est terminée, donc publiable */
+  nextRound: RoundKind | null
   durationMs: number
   inputChecksum: string
   resultChecksum: string
@@ -84,7 +110,6 @@ export type ApiRunStatistics = {
   studentCount: number
   assigned: number
   unassigned: number
-  rankDistribution: { rank: number; count: number }[]
   universities: {
     universityId: string
     name: string
@@ -108,7 +133,9 @@ export type ApiRunResults = {
     name: string
     email: string
     score: number
+    /** Rang du vœu obtenu dans son tour ; null pour un tour de placement */
     finalRank: number | null
+    round: number | null
     university: ApiUniversitySummary | null
   }[]
 }
@@ -123,7 +150,7 @@ export type ApiReplay = {
   durationMs: number
 }
 
-type Placement = { rank: number; universityId: string; universityName: string | null }
+type Placement = { rank: number | null; round: number; universityId: string; universityName: string | null }
 
 /** GET /api/assignment-runs/comparison?left=&right= */
 export type ApiComparison = {
@@ -158,3 +185,40 @@ export type { ApiCriterion }
 
 /** Scénarios du générateur d'étudiants (back-end/src/utils/students-generator.ts) */
 export type Scenario = "BASELINE" | "OVERSUBSCRIBED" | "LOW_ENGLISH" | "LOW_GPA"
+
+/** Corps de POST /api/universities et PATCH /api/universities/:id ; null vide un champ facultatif */
+export type UniversityBody = {
+  name: string
+  country: string
+  city: string
+  latitude: number
+  longitude: number
+  continent: ApiContinent
+  description: string
+  language: string
+  placesAvailable: number
+  minGpa: number
+  requiredEnglishLevelType: EnglishTest
+  requiredEnglishLevelScore: number | null
+  durationMonths: number
+  periodStart: string
+  periodEnd: string
+  fees: number | null
+  costAccommodation: number | null
+  costFood: number | null
+  costTransport: number | null
+  /** Photo du campus, puis photo de la ville ; `credit` est la page source de la photo */
+  photos: { url: string; credit: string; alt: string; author: string; license: string; caption: string | null }[]
+  modules: { name: string; code: string; ECTS: number; description: string }[]
+  sources: ApiSource[]
+}
+
+/** GET /api/universities/:id/deletion-impact */
+export type ApiDeletionImpact = {
+  /** Simulation publiée qui utilise l'université : suppression refusée tant qu'elle est publiée */
+  publishedRun: { id: string; algorithm: AlgorithmName; startedAt: string } | null
+  /** Simulations non publiées supprimées avec l'université */
+  simulations: number
+  /** Étudiants qui perdent ce vœu */
+  students: number
+}

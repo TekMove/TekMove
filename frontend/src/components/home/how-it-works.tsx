@@ -9,7 +9,7 @@ const STEPS = [
   },
   {
     title: "Affectation équitable",
-    text: "L’administration lance l’algorithme d’affectation selon des règles configurables : GPA, niveau d’anglais, vie associative…",
+    text: "L’administration lance l’affectation selon des règles configurables (GPA, niveau d’anglais, vie associative…), en plusieurs tours, jusqu’à ce que chaque étudiant ait une place.",
   },
   {
     title: "Résultat expliqué",

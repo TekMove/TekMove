@@ -8,19 +8,24 @@ import { buttonVariants } from "@/components/ui/button"
 import { TrashIcon } from "@/components/ui/icons"
 import { CONTROL, ERROR, HINT, LABEL } from "@/components/ui/form"
 import { ErrorState, LoadingState } from "@/components/ui/status"
-import { ALGORITHM_DESCRIPTIONS, ALGORITHM_LABELS, formatDateTime, formatNumber, formatPercent } from "@/lib/admin"
+import { ALGORITHM_DESCRIPTIONS, ALGORITHM_LABELS, ROUND_KIND_LABELS, formatDateTime, formatNumber, formatPercent } from "@/lib/admin"
 import type { AlgorithmName, ApiAssignmentRun, ApiReplay, ApiRuleConfiguration } from "@/lib/admin-types"
 import { apiFetch, ApiError } from "@/lib/api-client"
 import { useApi } from "@/lib/use-api"
 
 const runLabel = (run: ApiAssignmentRun) =>
-  `${ALGORITHM_LABELS[run.algorithm].split(" (")[0]} · ${run.configuration.name} v${run.configuration.version} · ${formatDateTime(run.startedAt)}`
+  `${ALGORITHM_LABELS[run.algorithm].split(" (")[0]} · ${run.configuration.name} v${run.configuration.version} · ${formatDateTime(run.startedAt)}${run.nextRound ? " · en cours" : ""}`
+
+const roundShare = (run: ApiAssignmentRun, assigned: number) =>
+  formatPercent((assigned / Math.max(run.studentCount, 1)) * 100)
 
 /*
  * Simulations d'affectation : lancement, comparaison « et si », rejeu, publication.
- * Indicateurs du sujet : % de premiers vœux, % de non-affectés, rang moyen, stabilité.
+ * Un lancement joue le tour 1 ; les tours suivants se lancent un par un sur la page de la simulation.
+ * Indicateurs du sujet : % de premiers vœux, % de non-affectés, rang moyen, stabilité, part affectée à chaque tour.
  */
 export function RunsManager() {
+  const router = useRouter()
   const runs = useApi<ApiAssignmentRun[]>("/assignment-runs")
   const rules = useApi<ApiRuleConfiguration[]>("/rules")
   const [message, setMessage] = useState<string | null>(null)
@@ -44,6 +49,11 @@ export function RunsManager() {
         Lancez une affectation avec un algorithme et une configuration de règles, comparez deux
         simulations côte à côte, puis publiez celle que les étudiants verront.
       </p>
+      <p className="mt-3 max-w-3xl">
+        Les tours se lancent un par un. Le tour 1 porte sur les vœux des étudiants : vous voyez qui est affecté, puis vous
+        lancez le tour suivant depuis la page de la simulation, jusqu’à ce que chaque étudiant ait une place. Une simulation
+        ne peut être publiée qu’une fois tous ses tours lancés.
+      </p>
 
       <p role="status" className="mt-4 font-semibold text-success">{message ?? ""}</p>
       {actionError && <p role="alert" className="mt-2 rounded-lg border-2 border-error p-3 text-error">{actionError}</p>}
@@ -54,12 +64,7 @@ export function RunsManager() {
         <LaunchForm
           rules={rules.data}
           runs={runs.data ?? []}
-          onLaunched={(run) => {
-            setMessage(
-              `Simulation terminée en ${formatNumber(run.durationMs)} ms : ${formatPercent(run.firstChoicePercentage)} de premiers vœux, ${formatPercent(run.nonAssignedPercentage)} de non-affectés.`,
-            )
-            runs.reload()
-          }}
+          onLaunched={(run) => router.push(`/admin/simulations/${run.id}`)}
         />
       )}
 
@@ -73,14 +78,15 @@ export function RunsManager() {
             {/* Recréé quand la liste change : les deux simulations proposées par défaut restent différentes */}
             <CompareForm key={runs.data.map((run) => run.id).join()} runs={runs.data} />
             <div className="relative mt-6 overflow-x-auto rounded-xl border border-border" role="region" tabIndex={0} aria-labelledby="liste-simulations">
-              <table className="w-full min-w-[64rem] border-collapse text-left text-sm">
+              <table className="w-full min-w-[66rem] border-collapse text-left text-sm">
                 <caption className="sr-only">Simulations, de la plus récente à la plus ancienne</caption>
                 <thead className="bg-surface">
                   <tr>
                     <th scope="col" className="px-3 py-3">Simulation</th>
-                    <th scope="col" className="px-3 py-3 text-right">1ers vœux</th>
+                    <th scope="col" className="px-3 py-3">Affectés par tour</th>
                     <th scope="col" className="px-3 py-3 text-right">Non affectés</th>
-                    <th scope="col" className="px-3 py-3 text-right">Rang moyen</th>
+                    <th scope="col" className="px-3 py-3 text-right">1ers vœux (tour 1)</th>
+                    <th scope="col" className="px-3 py-3 text-right">Rang moyen (tour 1)</th>
                     <th scope="col" className="px-3 py-3">Stabilité</th>
                     <th scope="col" className="px-3 py-3 text-right">Calcul</th>
                     <th scope="col" className="px-3 py-3"><span className="sr-only">Actions</span></th>
@@ -94,14 +100,33 @@ export function RunsManager() {
                         {run.publishedAt && (
                           <span className="ml-2 rounded-sm bg-navy px-1.5 py-0.5 text-xs font-semibold text-on-navy">Publiée</span>
                         )}
+                        {run.nextRound && (
+                          <span className="ml-2 inline-block rounded-sm border border-navy px-1.5 py-0.5 text-xs font-semibold whitespace-nowrap">En cours</span>
+                        )}
                         <span className="block font-normal">{run.configuration.name} v{run.configuration.version}</span>
                         <span className="block font-normal text-muted-foreground">
                           {formatDateTime(run.startedAt)} · graine {run.seed} · {run.studentCount} étudiants
                           {run.sourceRunId ? " · population figée" : ""}
                         </span>
                       </th>
-                      <td className="px-3 py-3 text-right">{formatPercent(run.firstChoicePercentage)}</td>
+                      <td className="px-3 py-3">
+                        <ol>
+                          {run.rounds.map((round) => (
+                            <li key={round.round} className="whitespace-nowrap">
+                              Tour {round.round} : {roundShare(run, round.assigned)}
+                              <span className="sr-only">, {ROUND_KIND_LABELS[round.kind]}</span>
+                            </li>
+                          ))}
+                          {run.nextRound && (
+                            <li className="whitespace-nowrap">
+                              Tour {run.rounds.length + 1} : à lancer
+                              <span className="sr-only">, {ROUND_KIND_LABELS[run.nextRound]}</span>
+                            </li>
+                          )}
+                        </ol>
+                      </td>
                       <td className="px-3 py-3 text-right">{formatPercent(run.nonAssignedPercentage)}</td>
+                      <td className="px-3 py-3 text-right">{formatPercent(run.firstChoicePercentage)}</td>
                       <td className="px-3 py-3 text-right">{run.averageRank === null ? "—" : formatNumber(run.averageRank)}</td>
                       <td className="px-3 py-3">
                         {run.isStable ? "Stable" : `${run.blockingPairCount} paire${run.blockingPairCount > 1 ? "s" : ""} bloquante${run.blockingPairCount > 1 ? "s" : ""}`}
@@ -123,6 +148,10 @@ export function RunsManager() {
                             >
                               Dépublier<span className="sr-only"> : {runLabel(run)}</span>
                             </button>
+                          ) : run.nextRound ? (
+                            <Link href={`/admin/simulations/${run.id}`} className={buttonVariants({ size: "sm" })}>
+                              Continuer (tour {run.rounds.length + 1})<span className="sr-only"> : {runLabel(run)}</span>
+                            </Link>
                           ) : (
                             <button
                               type="button"
@@ -217,7 +246,7 @@ function LaunchForm({ rules, runs, onLaunched }: LaunchProps) {
     <section aria-labelledby={`${id}-titre`} className="mt-8 rounded-xl border border-border p-6">
       <h2 id={`${id}-titre`} className="text-xl">Lancer une simulation</h2>
       <form noValidate onSubmit={onSubmit} aria-busy={pending} className="mt-4 space-y-6">
-        <fieldset>
+        <fieldset aria-describedby={`${id}-algorithm-hint`}>
           <legend className="font-semibold">Algorithme</legend>
           <div className="mt-2 grid grid-cols-1 gap-3 md:grid-cols-2">
             {(Object.keys(ALGORITHM_LABELS) as AlgorithmName[]).map((name) => (
@@ -230,6 +259,11 @@ function LaunchForm({ rules, runs, onLaunched }: LaunchProps) {
               </label>
             ))}
           </div>
+          <p id={`${id}-algorithm-hint`} className="mt-3 text-sm text-muted-foreground">
+            Avec les deux algorithmes, une fois tous les tours lancés, chaque étudiant reçoit une place dès qu’il y a au
+            moins autant de places que d’étudiants : ils diffèrent par la façon d’attribuer les vœux, pas par le nombre
+            d’étudiants affectés.
+          </p>
         </fieldset>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
@@ -265,9 +299,9 @@ function LaunchForm({ rules, runs, onLaunched }: LaunchProps) {
         {error && <p role="alert" className={ERROR}>Erreur : {error}</p>}
         <div className="flex flex-wrap items-center gap-4">
           <button type="submit" disabled={pending || !configurationId} className={buttonVariants({ size: "lg" })}>
-            {pending ? "Calcul en cours…" : "Lancer la simulation"}
+            {pending ? "Calcul en cours…" : "Lancer le tour 1"}
           </button>
-          {pending && <p role="status">Calcul de l’affectation en cours…</p>}
+          {pending && <p role="status">Calcul du tour 1 en cours…</p>}
         </div>
       </form>
     </section>

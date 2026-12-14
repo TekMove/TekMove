@@ -9,6 +9,7 @@ type ApiState<T> = { data: T | undefined; error: ApiError | undefined; loading: 
 /*
  * Lecture d'une ressource de l'API depuis le navigateur.
  * `reload()` relance la requête (après un enregistrement, par exemple).
+ * `setData()` affiche directement la ressource renvoyée par un enregistrement.
  */
 export function useApi<T>(path: string | null) {
   const [state, setState] = useState<ApiState<T>>({ data: undefined, error: undefined, loading: path !== null })
@@ -29,5 +30,6 @@ export function useApi<T>(path: string | null) {
   }, [path, version])
 
   const reload = useCallback(() => setVersion((v) => v + 1), [])
-  return { ...state, reload }
+  const setData = useCallback((data: T) => setState({ data, error: undefined, loading: false }), [])
+  return { ...state, reload, setData }
 }

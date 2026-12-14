@@ -37,7 +37,7 @@ export function AdminDashboard() {
         <>
           <dl className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Stat label="Étudiants" value={formatNumber(demand.data.totalStudents)} />
-            <Stat label="Places proposées" value={formatNumber(demand.data.totalCapacity)} hint="Somme des places des 100 universités" />
+            <Stat label="Places proposées" value={formatNumber(demand.data.totalCapacity)} hint="Somme des places de toutes les universités" />
             <Stat
               label="Places par étudiant"
               value={formatNumber(demand.data.totalCapacity / Math.max(demand.data.totalStudents, 1))}

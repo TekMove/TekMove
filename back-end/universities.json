@@ -10,7 +10,7 @@
       "continent": "ASIA",
       "description": "Université nationale fondée en 1877, la plus ancienne des universités impériales du Japon. Son campus principal de Hongo, dans l'arrondissement de Bunkyō, s'organise autour de l'auditorium Yasuda. Elle couvre toutes les grandes disciplines : sciences, ingénierie, médecine, droit, économie et lettres. L'enseignement est en japonais, avec des cours en anglais pour les étudiants en échange. Le campus est au cœur de Tokyo, capitale très sûre et parfaitement desservie par les transports en commun.",
       "language": "EN",
-      "placesAvailable": 8,
+      "placesAvailable": 9,
       "minGpa": 3.4,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 800,
@@ -74,26 +74,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Tokyo",
           "url": "https://en.wikipedia.org/wiki/University_of_Tokyo",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Tokyo (Q7842)",
           "url": "https://www.wikidata.org/wiki/Q7842",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Tokyo, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/japan/tokyo",
           "accessedAt": "2026-11-05"
@@ -109,7 +102,7 @@
       "continent": "EUROPE",
       "description": "Université publique de recherche fondée en 1583, l'une des plus anciennes du monde anglophone. Ses bâtiments, dont l'Old College, sont répartis dans le centre historique d'Édimbourg, capitale de l'Écosse. Elle enseigne toutes les grandes disciplines, de la médecine à l'informatique en passant par le droit et les lettres. L'enseignement est en anglais. La ville, dont le centre est classé au patrimoine mondial de l'UNESCO, accueille chaque mois d'août le festival Fringe.",
       "language": "EN",
-      "placesAvailable": 8,
+      "placesAvailable": 9,
       "minGpa": 3.4,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -173,26 +166,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Edinburgh",
           "url": "https://en.wikipedia.org/wiki/University_of_Edinburgh",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Edinburgh (Q160302)",
           "url": "https://www.wikidata.org/wiki/Q160302",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Edinburgh, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/united-kingdom/sct/edinburgh",
           "accessedAt": "2026-11-05"
@@ -208,7 +194,7 @@
       "continent": "OCEANIA",
       "description": "Université publique fondée en 1853, la deuxième plus ancienne d'Australie. Son campus principal de Parkville jouxte le centre de Melbourne. Elle couvre l'ensemble des disciplines, notamment médecine, droit, ingénierie, sciences, commerce et architecture. L'enseignement est en anglais. Melbourne, capitale de l'État de Victoria, est réputée pour sa vie culturelle, ses cafés et ses grands événements sportifs.",
       "language": "EN",
-      "placesAvailable": 9,
+      "placesAvailable": 11,
       "minGpa": 3.3,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -266,26 +252,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Melbourne",
           "url": "https://en.wikipedia.org/wiki/University_of_Melbourne",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Melbourne (Q319078)",
           "url": "https://www.wikidata.org/wiki/Q319078",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Melbourne, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/australia/melbourne",
           "accessedAt": "2026-11-05"
@@ -301,7 +280,7 @@
       "continent": "NORTH_AMERICA",
       "description": "Université publique fondée en 1827, la plus grande du Canada par le nombre d'étudiants. Son campus historique de St. George est au centre de Toronto, complété par deux campus à Mississauga et Scarborough. Elle enseigne toutes les disciplines, avec des points forts en médecine, ingénierie, informatique et sciences humaines. L'enseignement est en anglais. Toronto, première ville du pays, est une métropole très multiculturelle.",
       "language": "EN",
-      "placesAvailable": 6,
+      "placesAvailable": 8,
       "minGpa": 3.5,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 7.0,
@@ -365,26 +344,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Toronto",
           "url": "https://en.wikipedia.org/wiki/University_of_Toronto",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Toronto (Q180865)",
           "url": "https://www.wikidata.org/wiki/Q180865",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Toronto, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/canada/on/toronto",
           "accessedAt": "2026-11-05"
@@ -400,7 +372,7 @@
       "continent": "AFRICA",
       "description": "Plus ancienne université d'Afrique du Sud, fondée en 1829 sous le nom de South African College. Son campus principal s'étage sur les pentes de Devil's Peak, au-dessus de la ville. Elle couvre toutes les disciplines : santé, sciences, commerce, ingénierie, droit et lettres. L'enseignement est en anglais. Le Cap offre une vie étudiante animée entre océan, montagne de la Table et vignobles.",
       "language": "EN",
-      "placesAvailable": 13,
+      "placesAvailable": 15,
       "minGpa": 3.0,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.0,
@@ -458,26 +430,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Cape Town",
           "url": "https://en.wikipedia.org/wiki/University_of_Cape_Town",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Cape Town (Q951305)",
           "url": "https://www.wikidata.org/wiki/Q951305",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Cape Town, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/south-africa/cape-town",
           "accessedAt": "2026-11-05"
@@ -493,7 +458,7 @@
       "continent": "ASIA",
       "description": "Université privée fondée en 1947, avec deux campus : Jukjeon à Yongin, à environ 40 km au sud de Séoul, et Cheonan. Elle propose des formations en ingénierie, sciences, économie, lettres, arts et santé. L'enseignement est en coréen ; les étudiants en échange peuvent suivre des cours en anglais et des cours de langue coréenne. Ils logent dans la résidence du campus de Jukjeon, relié à Séoul par le métro.",
       "language": "EN",
-      "placesAvailable": 13,
+      "placesAvailable": 15,
       "minGpa": 3.0,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 750,
@@ -557,26 +522,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Dankook University",
           "url": "https://en.wikipedia.org/wiki/Dankook_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Dankook University (Q491127)",
           "url": "https://www.wikidata.org/wiki/Q491127",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Yongin, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/south-korea/yongin",
           "accessedAt": "2026-11-05"
@@ -592,7 +550,7 @@
       "continent": "EUROPE",
       "description": "Université publique de recherche créée le 1er janvier 2018 par la fusion des universités Paris-Sorbonne et Pierre-et-Marie-Curie, héritières de l'ancienne université de Paris. Elle est organisée en trois facultés : lettres, sciences et ingénierie, médecine. L'enseignement est en français. Ses principaux sites, la Sorbonne et le campus Pierre et Marie Curie à Jussieu, sont au cœur du Quartier latin, à Paris.",
       "language": "FR",
-      "placesAvailable": 9,
+      "placesAvailable": 11,
       "minGpa": 3.3,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -656,26 +614,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Sorbonne University",
           "url": "https://en.wikipedia.org/wiki/Sorbonne_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Sorbonne University (Q41497113)",
           "url": "https://www.wikidata.org/wiki/Q41497113",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Paris, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/france/idf/paris",
           "accessedAt": "2026-11-05"
@@ -691,7 +642,7 @@
       "continent": "EUROPE",
       "description": "Université technique publique fondée en 1868. Elle enseigne l'ingénierie, l'informatique, les sciences naturelles, la médecine et les sciences de la vie, ainsi que le management. Son bâtiment historique est sur l'Arcisstraße, au centre de Munich, et son grand campus de recherche à Garching, au nord de la ville. De nombreux masters sont enseignés en anglais, la licence surtout en allemand. Munich, capitale de la Bavière, offre une grande qualité de vie mais un logement cher.",
       "language": "EN",
-      "placesAvailable": 9,
+      "placesAvailable": 11,
       "minGpa": 3.3,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 800,
@@ -761,26 +712,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Technical University of Munich",
           "url": "https://en.wikipedia.org/wiki/Technical_University_of_Munich",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Technical University of Munich (Q157808)",
           "url": "https://www.wikidata.org/wiki/Q157808",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Munich, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/germany/by/munich",
           "accessedAt": "2026-11-05"
@@ -796,7 +740,7 @@
       "continent": "EUROPE",
       "description": "Université publique fondée en 1450, la plus ancienne de Barcelone. Son bâtiment historique est place de l'Université, au centre de la ville, et ses facultés sont réparties sur plusieurs campus. Elle couvre toutes les disciplines : lettres, droit, économie, sciences, médecine. L'enseignement est en catalan et en espagnol, avec quelques cours en anglais. Barcelone, au bord de la Méditerranée, est une grande ville étudiante et culturelle.",
       "language": "ES",
-      "placesAvailable": 12,
+      "placesAvailable": 14,
       "minGpa": 3.1,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.0,
@@ -860,26 +804,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Barcelona",
           "url": "https://en.wikipedia.org/wiki/University_of_Barcelona",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Barcelona (Q219615)",
           "url": "https://www.wikidata.org/wiki/Q219615",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Barcelona, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/spain/barcelona",
           "accessedAt": "2026-11-05"
@@ -895,7 +832,7 @@
       "continent": "EUROPE",
       "description": "Université publique fondée en 1303 par le pape Boniface VIII, l'une des plus grandes d'Europe par le nombre d'étudiants. Son campus principal, la Città universitaria, est près de la gare Termini, dans le centre de Rome. Elle couvre toutes les disciplines et est réputée en lettres classiques, archéologie, ingénierie et médecine. L'enseignement est en italien, avec des masters en anglais. Rome offre un patrimoine historique exceptionnel et une vie étudiante très riche.",
       "language": "IT",
-      "placesAvailable": 13,
+      "placesAvailable": 15,
       "minGpa": 3.0,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.0,
@@ -953,26 +890,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Sapienza University of Rome",
           "url": "https://en.wikipedia.org/wiki/Sapienza_University_of_Rome",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Sapienza University of Rome (Q209344)",
           "url": "https://www.wikidata.org/wiki/Q209344",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Rome, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/italy/lz/rome",
           "accessedAt": "2026-11-05"
@@ -988,7 +918,7 @@
       "continent": "ASIA",
       "description": "Principale université publique de Singapour, dont les origines remontent à 1905. Son campus de Kent Ridge, au sud-ouest de l'île, regroupe la plupart des facultés, des résidences et des laboratoires. Elle couvre toutes les disciplines : ingénierie, informatique, commerce, sciences, médecine, droit et lettres. L'enseignement est en anglais. Singapour, cité-État très internationale, est sûre et bien desservie par les transports en commun.",
       "language": "EN",
-      "placesAvailable": 5,
+      "placesAvailable": 6,
       "minGpa": 3.6,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 7.0,
@@ -1058,26 +988,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : National University of Singapore",
           "url": "https://en.wikipedia.org/wiki/National_University_of_Singapore",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : National University of Singapore (Q738236)",
           "url": "https://www.wikidata.org/wiki/Q738236",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Singapore, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/singapore/singapore",
           "accessedAt": "2026-11-05"
@@ -1093,7 +1016,7 @@
       "continent": "NORTH_AMERICA",
       "description": "Université privée de recherche fondée en 1861, à Cambridge (Massachusetts), sur la rive de la Charles River face à Boston. Elle est réputée pour l'ingénierie, l'informatique, la physique et l'économie, et enseigne aussi l'architecture et le management. L'enseignement est en anglais. La région de Boston concentre de nombreuses universités et start-up, ce qui en fait l'un des plus grands pôles étudiants des États-Unis.",
       "language": "EN",
-      "placesAvailable": 2,
+      "placesAvailable": 3,
       "minGpa": 3.8,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 900,
@@ -1163,26 +1086,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Massachusetts Institute of Technology",
           "url": "https://en.wikipedia.org/wiki/Massachusetts_Institute_of_Technology",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Massachusetts Institute of Technology (Q49108)",
           "url": "https://www.wikidata.org/wiki/Q49108",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Cambridge, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/united-states/ma/cambridge",
           "accessedAt": "2026-11-05"
@@ -1198,7 +1114,7 @@
       "continent": "EUROPE",
       "description": "École polytechnique fédérale fondée en 1969, héritière d'une école d'ingénieurs créée en 1853. Son campus est au bord du lac Léman, à l'ouest de Lausanne. Elle enseigne l'ingénierie, l'informatique, les mathématiques, la physique, la chimie, l'architecture et les sciences de la vie. La licence est en français, la plupart des masters en anglais. Lausanne est une ville étudiante entre lac et Alpes, au coût de la vie élevé.",
       "language": "FR",
-      "placesAvailable": 6,
+      "placesAvailable": 8,
       "minGpa": 3.5,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 7.0,
@@ -1268,26 +1184,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : École Polytechnique Fédérale de Lausanne",
           "url": "https://en.wikipedia.org/wiki/%C3%89cole_Polytechnique_F%C3%A9d%C3%A9rale_de_Lausanne",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : École Polytechnique Fédérale de Lausanne (Q262760)",
           "url": "https://www.wikidata.org/wiki/Q262760",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Lausanne, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/switzerland/lausanne",
           "accessedAt": "2026-11-05"
@@ -1303,7 +1212,7 @@
       "continent": "ASIA",
       "description": "Université publique fondée en 1911 à Pékin, membre de la Ligue C9 des universités chinoises d'élite. Son campus, dans le district de Haidian au nord-ouest de la ville, occupe d'anciens jardins impériaux. Elle est réputée pour l'ingénierie, l'informatique, l'architecture et l'économie. L'enseignement est en chinois, avec des cours et des programmes en anglais pour les étudiants internationaux. Pékin, capitale de la Chine, réunit un patrimoine historique majeur et de nombreuses universités.",
       "language": "EN",
-      "placesAvailable": 3,
+      "placesAvailable": 5,
       "minGpa": 3.7,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 900,
@@ -1373,26 +1282,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Tsinghua University",
           "url": "https://en.wikipedia.org/wiki/Tsinghua_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Tsinghua University (Q16955)",
           "url": "https://www.wikidata.org/wiki/Q16955",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Beijing, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/china/beijing",
           "accessedAt": "2026-11-05"
@@ -1408,7 +1310,7 @@
       "continent": "SOUTH_AMERICA",
       "description": "Plus grande université publique du Brésil, fondée en 1934. Son campus principal, la Cidade Universitária, est dans l'ouest de São Paulo, et elle compte d'autres campus dans l'État. Elle couvre toutes les disciplines : médecine, ingénierie, droit, économie, sciences et lettres. L'enseignement est en portugais, avec une offre limitée de cours en anglais. São Paulo, première métropole d'Amérique du Sud, a une vie culturelle intense.",
       "language": "PT",
-      "placesAvailable": 10,
+      "placesAvailable": 12,
       "minGpa": 3.2,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -1472,26 +1374,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of São Paulo",
           "url": "https://en.wikipedia.org/wiki/University_of_S%C3%A3o_Paulo",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of São Paulo (Q835960)",
           "url": "https://www.wikidata.org/wiki/Q835960",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à São Paulo, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/brazil/sao-paulo",
           "accessedAt": "2026-11-05"
@@ -1507,7 +1402,7 @@
       "continent": "EUROPE",
       "description": "Université publique fondée en 1632, l'une des plus grandes universités généralistes d'Europe. Ses bâtiments sont répartis dans la ville, du Maagdenhuis sur le Spui au campus scientifique de Science Park. Elle couvre toutes les disciplines, avec des points forts en sciences sociales, communication, économie et sciences. De nombreux masters et une partie des licences sont enseignés en anglais. Amsterdam est une ville cosmopolite où l'on circule à vélo, mais le logement y est rare et cher.",
       "language": "EN",
-      "placesAvailable": 9,
+      "placesAvailable": 11,
       "minGpa": 3.3,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -1571,26 +1466,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Amsterdam",
           "url": "https://en.wikipedia.org/wiki/University_of_Amsterdam",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Amsterdam (Q214341)",
           "url": "https://www.wikidata.org/wiki/Q214341",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Amsterdam, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/netherlands/amsterdam",
           "accessedAt": "2026-11-05"
@@ -1606,7 +1494,7 @@
       "continent": "EUROPE",
       "description": "Université fondée en 1425, l'une des plus anciennes d'Europe, devenue une université néerlandophone indépendante en 1968. Elle occupe une grande partie du centre de Louvain, petite ville à 25 km de Bruxelles. Elle couvre toutes les disciplines, notamment ingénierie, médecine, droit, économie et théologie. L'enseignement est en néerlandais, avec de nombreux masters en anglais. Louvain est une ville très étudiante, à taille humaine.",
       "language": "EN",
-      "placesAvailable": 10,
+      "placesAvailable": 12,
       "minGpa": 3.2,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -1670,26 +1558,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : KU Leuven",
           "url": "https://en.wikipedia.org/wiki/KU_Leuven",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : KU Leuven (Q833670)",
           "url": "https://www.wikidata.org/wiki/Q833670",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Leuven, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/belgium/leuven",
           "accessedAt": "2026-11-05"
@@ -1705,7 +1586,7 @@
       "continent": "EUROPE",
       "description": "Université publique fondée en 1365, la plus ancienne du monde germanophone. Son bâtiment principal est sur le Ring, au centre de Vienne. Elle couvre l'ensemble des disciplines, avec une forte tradition en lettres, sciences humaines, droit et sciences naturelles. L'enseignement est surtout en allemand, avec des masters et des cours en anglais pour les étudiants en échange. Vienne, capitale de l'Autriche, est réputée pour sa vie culturelle, sa musique et ses transports en commun.",
       "language": "EN",
-      "placesAvailable": 12,
+      "placesAvailable": 14,
       "minGpa": 3.1,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 750,
@@ -1769,26 +1650,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Vienna",
           "url": "https://en.wikipedia.org/wiki/University_of_Vienna",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Vienna (Q165980)",
           "url": "https://www.wikidata.org/wiki/Q165980",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Vienna, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/austria/vienna",
           "accessedAt": "2026-11-05"
@@ -1804,7 +1678,7 @@
       "continent": "EUROPE",
       "description": "Université publique fondée en 1816, la plus grande de Pologne. Son campus principal borde la voie royale Krakowskie Przedmieście, dans le centre historique de Varsovie. Elle couvre toutes les disciplines : lettres, droit, économie, sciences et informatique. L'enseignement est en polonais, avec une offre de cours en anglais pour les étudiants en échange. Varsovie, capitale reconstruite après la Seconde Guerre mondiale, est une ville dynamique au coût de la vie modéré.",
       "language": "EN",
-      "placesAvailable": 13,
+      "placesAvailable": 15,
       "minGpa": 3.0,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.0,
@@ -1868,26 +1742,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Warsaw",
           "url": "https://en.wikipedia.org/wiki/University_of_Warsaw",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Warsaw (Q144488)",
           "url": "https://www.wikidata.org/wiki/Q144488",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Warsaw, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/poland/warsaw",
           "accessedAt": "2026-11-05"
@@ -1903,7 +1770,7 @@
       "continent": "EUROPE",
       "description": "Université fondée en 1348, la plus ancienne d'Europe centrale. Son siège historique, le Karolinum, est dans la vieille ville de Prague, et ses facultés sont réparties dans toute la ville. Elle couvre toutes les disciplines, notamment médecine, droit, lettres, sciences et mathématiques. L'enseignement est en tchèque, avec des programmes et des cours en anglais. Prague offre un centre historique classé à l'UNESCO et une vie étudiante animée.",
       "language": "EN",
-      "placesAvailable": 12,
+      "placesAvailable": 14,
       "minGpa": 3.1,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.0,
@@ -1961,26 +1828,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Charles University",
           "url": "https://en.wikipedia.org/wiki/Charles_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Charles University (Q31519)",
           "url": "https://www.wikidata.org/wiki/Q31519",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Prague, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/czech-republic/prague",
           "accessedAt": "2026-11-05"
@@ -1996,7 +1856,7 @@
       "continent": "SOUTH_AMERICA",
       "description": "Plus ancienne université publique du Chili, fondée en 1842. Sa Casa Central néoclassique est sur l'Alameda, dans le centre de Santiago, et ses facultés sont réparties sur plusieurs campus. Elle couvre toutes les disciplines : médecine, droit, sciences, ingénierie, économie et arts. L'enseignement est surtout en espagnol, avec quelques cours en anglais à la faculté d'économie et de gestion ; il n'y a pas de logement sur le campus pour les étudiants en échange. Santiago est adossée à la cordillère des Andes.",
       "language": "ES",
-      "placesAvailable": 13,
+      "placesAvailable": 15,
       "minGpa": 3.0,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.0,
@@ -2060,26 +1920,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Chile",
           "url": "https://en.wikipedia.org/wiki/University_of_Chile",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Chile (Q232141)",
           "url": "https://www.wikidata.org/wiki/Q232141",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Santiago, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/chile/santiago",
           "accessedAt": "2026-11-05"
@@ -2095,7 +1948,7 @@
       "continent": "NORTH_AMERICA",
       "description": "Université publique fondée en 1821, dont le campus du centre-ville s'étend au pied du mont Royal, à Montréal. Elle couvre toutes les disciplines, avec des points forts en médecine, droit, sciences et ingénierie. L'enseignement est en anglais, mais les travaux et examens peuvent être rédigés en français. Montréal, ville à majorité francophone, est l'une des grandes villes étudiantes d'Amérique du Nord.",
       "language": "EN",
-      "placesAvailable": 6,
+      "placesAvailable": 8,
       "minGpa": 3.5,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 7.0,
@@ -2153,26 +2006,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : McGill University",
           "url": "https://en.wikipedia.org/wiki/McGill_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : McGill University (Q201492)",
           "url": "https://www.wikidata.org/wiki/Q201492",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Montreal, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/canada/qc/montreal",
           "accessedAt": "2026-11-05"
@@ -2188,7 +2034,7 @@
       "continent": "OCEANIA",
       "description": "Plus grande université de Nouvelle-Zélande, fondée en 1883. Son campus principal est au centre d'Auckland ; son symbole est la tour de l'horloge de l'Old Arts Building, achevée en 1926. Elle couvre toutes les disciplines : ingénierie, médecine, commerce, droit, sciences et lettres. L'enseignement est en anglais. Auckland, première ville du pays, s'étend entre deux ports et des volcans éteints.",
       "language": "EN",
-      "placesAvailable": 9,
+      "placesAvailable": 11,
       "minGpa": 3.3,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -2258,26 +2104,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Auckland",
           "url": "https://en.wikipedia.org/wiki/University_of_Auckland",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Auckland (Q492467)",
           "url": "https://www.wikidata.org/wiki/Q492467",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Auckland, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/new-zealand/auckland",
           "accessedAt": "2026-11-05"
@@ -2293,7 +2132,7 @@
       "continent": "EUROPE",
       "description": "École polytechnique fédérale fondée en 1855. Elle enseigne l'ingénierie, l'architecture, l'informatique, les mathématiques et les sciences naturelles. Son bâtiment principal domine la vieille ville de Zurich depuis la Polyterrasse, et un second campus se trouve à Hönggerberg. La licence est en allemand, la plupart des masters en anglais. Zurich, au bord de son lac, offre une grande qualité de vie mais l'un des coûts de la vie les plus élevés d'Europe.",
       "language": "EN",
-      "placesAvailable": 5,
+      "placesAvailable": 6,
       "minGpa": 3.6,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 850,
@@ -2357,26 +2196,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : ETH Zurich",
           "url": "https://en.wikipedia.org/wiki/ETH_Zurich",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : ETH Zurich (Q11942)",
           "url": "https://www.wikidata.org/wiki/Q11942",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Zurich, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/switzerland/zurich",
           "accessedAt": "2026-11-05"
@@ -2392,7 +2224,7 @@
       "continent": "EUROPE",
       "description": "Plus ancienne université du monde anglophone, où l'on enseigne depuis 1096. Elle est organisée en une quarantaine de collèges, répartis dans le centre d'Oxford autour de monuments comme la Radcliffe Camera et la bibliothèque Bodléienne. Elle couvre toutes les disciplines, des lettres classiques à la médecine. L'enseignement est en anglais, avec des tutorats en très petits groupes. Oxford est une ville étudiante à environ 90 km de Londres.",
       "language": "EN",
-      "placesAvailable": 6,
+      "placesAvailable": 8,
       "minGpa": 3.5,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 7.0,
@@ -2450,26 +2282,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Oxford",
           "url": "https://en.wikipedia.org/wiki/University_of_Oxford",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Oxford (Q34433)",
           "url": "https://www.wikidata.org/wiki/Q34433",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Oxford, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/united-kingdom/eng/oxford",
           "accessedAt": "2026-11-05"
@@ -2485,7 +2310,7 @@
       "continent": "EUROPE",
       "description": "Plus ancienne université de Suède, fondée en 1477. Son bâtiment principal, l'Universitetshuset, a été inauguré en 1887 dans le centre d'Uppsala, à 70 km au nord de Stockholm. Elle couvre toutes les disciplines : sciences, médecine, pharmacie, droit, théologie et lettres. L'enseignement est en suédois, avec de nombreux cours et masters en anglais. La vie étudiante s'organise autour des « nations », des associations étudiantes historiques.",
       "language": "EN",
-      "placesAvailable": 10,
+      "placesAvailable": 12,
       "minGpa": 3.2,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 800,
@@ -2555,26 +2380,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Uppsala University",
           "url": "https://en.wikipedia.org/wiki/Uppsala_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Uppsala University (Q185246)",
           "url": "https://www.wikidata.org/wiki/Q185246",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Uppsala, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/sweden/uppsala",
           "accessedAt": "2026-11-05"
@@ -2590,7 +2408,7 @@
       "continent": "EUROPE",
       "description": "Plus ancienne université du Danemark, fondée en 1479. Son bâtiment historique est sur Frue Plads, au centre de Copenhague, et ses facultés sont réparties sur plusieurs campus. Elle couvre les sciences, la santé, le droit, les sciences sociales, les lettres et la théologie. L'enseignement est en danois, avec une large offre en anglais en master. Copenhague est une capitale où l'on se déplace surtout à vélo.",
       "language": "EN",
-      "placesAvailable": 9,
+      "placesAvailable": 11,
       "minGpa": 3.3,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -2648,26 +2466,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Copenhagen",
           "url": "https://en.wikipedia.org/wiki/University_of_Copenhagen",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Copenhagen (Q186285)",
           "url": "https://www.wikidata.org/wiki/Q186285",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Copenhagen, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/denmark/copenhagen",
           "accessedAt": "2026-11-05"
@@ -2683,7 +2494,7 @@
       "continent": "EUROPE",
       "description": "Plus ancienne et plus grande université de Finlande, fondée en 1640 à Turku et installée à Helsinki en 1828. Son bâtiment principal, dessiné par Carl Ludvig Engel, est sur la place du Sénat, au centre-ville. Elle couvre toutes les disciplines, des sciences à la médecine en passant par le droit et les lettres. L'enseignement est en finnois et en suédois, avec de nombreux masters en anglais. Helsinki, capitale au bord de la Baltique, a une vie étudiante active et des hivers longs.",
       "language": "EN",
-      "placesAvailable": 10,
+      "placesAvailable": 12,
       "minGpa": 3.2,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 800,
@@ -2747,26 +2558,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Helsinki",
           "url": "https://en.wikipedia.org/wiki/University_of_Helsinki",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Helsinki (Q28695)",
           "url": "https://www.wikidata.org/wiki/Q28695",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Helsinki, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/finland/helsinki",
           "accessedAt": "2026-11-05"
@@ -2782,7 +2586,7 @@
       "continent": "EUROPE",
       "description": "Plus ancienne université d'Irlande, fondée en 1592. Son campus est au centre de Dublin, autour de Front Square, et sa Old Library conserve le Livre de Kells. Elle couvre toutes les disciplines : lettres, droit, sciences, ingénierie, informatique et santé. L'enseignement est en anglais. Dublin est une capitale jeune et animée, mais le logement y est très cher.",
       "language": "EN",
-      "placesAvailable": 10,
+      "placesAvailable": 12,
       "minGpa": 3.2,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -2846,26 +2650,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Trinity College Dublin",
           "url": "https://en.wikipedia.org/wiki/Trinity_College_Dublin",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Trinity College Dublin (Q258464)",
           "url": "https://www.wikidata.org/wiki/Q258464",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Dublin, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/ireland/dublin",
           "accessedAt": "2026-11-05"
@@ -2881,7 +2678,7 @@
       "continent": "EUROPE",
       "description": "Plus ancienne université d'Allemagne, fondée en 1386, installée dans la vieille ville de Heidelberg au bord du Neckar. Elle couvre toutes les disciplines, avec une forte réputation en médecine, sciences naturelles et sciences humaines. Beaucoup de cours d'échange sont en allemand, avec une offre plus réduite en anglais. Avec son château et ses ruelles, Heidelberg est l'une des villes étudiantes les plus prisées du pays.",
       "language": "DE",
-      "placesAvailable": 8,
+      "placesAvailable": 9,
       "minGpa": 3.4,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 800,
@@ -2945,26 +2742,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Heidelberg University",
           "url": "https://en.wikipedia.org/wiki/Heidelberg_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Heidelberg University (Q151510)",
           "url": "https://www.wikidata.org/wiki/Q151510",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Heidelberg, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/germany/bw/heidelberg",
           "accessedAt": "2026-11-05"
@@ -2980,7 +2770,7 @@
       "continent": "EUROPE",
       "description": "Université technique publique fondée en 1863, la plus grande d'Italie dans son domaine. Elle enseigne l'ingénierie, l'architecture et le design. Son campus historique Leonardo est dans le quartier Città Studi, à Milan, avec un second campus à Bovisa. De nombreux masters sont enseignés en anglais. Milan, capitale économique de l'Italie, est aussi un centre international de la mode et du design.",
       "language": "EN",
-      "placesAvailable": 9,
+      "placesAvailable": 11,
       "minGpa": 3.3,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -3044,26 +2834,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Polytechnic University of Milan",
           "url": "https://en.wikipedia.org/wiki/Polytechnic_University_of_Milan",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Polytechnic University of Milan (Q392904)",
           "url": "https://www.wikidata.org/wiki/Q392904",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Milan, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/italy/lo/milan",
           "accessedAt": "2026-11-05"
@@ -3079,7 +2862,7 @@
       "continent": "EUROPE",
       "description": "Université publique de la capitale portugaise, née en 2013 de la fusion de l'université de Lisbonne et de l'université technique de Lisbonne, avec des racines remontant à 1290. Elle couvre toutes les disciplines : lettres, droit, sciences, ingénierie à l'Instituto Superior Técnico, médecine et architecture. L'enseignement est en portugais, avec une offre en anglais surtout en master. Ses écoles sont réparties dans la ville, notamment autour de la Cidade Universitária ; Lisbonne est une capitale ensoleillée au bord du Tage.",
       "language": "PT",
-      "placesAvailable": 13,
+      "placesAvailable": 15,
       "minGpa": 3.0,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.0,
@@ -3149,26 +2932,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Lisbon",
           "url": "https://en.wikipedia.org/wiki/University_of_Lisbon",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Lisbon (Q1122926)",
           "url": "https://www.wikidata.org/wiki/Q1122926",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Lisbon, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/portugal/lisbon",
           "accessedAt": "2026-11-05"
@@ -3184,7 +2960,7 @@
       "continent": "EUROPE",
       "description": "Université technique publique néerlandaise fondée en 1842, consacrée à l'ingénierie, à l'architecture et aux sciences appliquées, de l'aérospatiale au génie civil. Son campus est à Delft, entre La Haye et Rotterdam. La licence est surtout enseignée en néerlandais, les masters en anglais. Delft est une petite ville historique à canaux, très étudiante.",
       "language": "EN",
-      "placesAvailable": 9,
+      "placesAvailable": 11,
       "minGpa": 3.3,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 800,
@@ -3248,26 +3024,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Delft University of Technology",
           "url": "https://en.wikipedia.org/wiki/Delft_University_of_Technology",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Delft University of Technology (Q752663)",
           "url": "https://www.wikidata.org/wiki/Q752663",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Delft, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/netherlands/delft",
           "accessedAt": "2026-11-05"
@@ -3283,7 +3052,7 @@
       "continent": "EUROPE",
       "description": "Plus ancienne université de Norvège, fondée en 1811. Ses bâtiments historiques sont sur Karl Johans gate, au centre d'Oslo, et son campus principal à Blindern, au nord de la ville. Elle couvre toutes les disciplines : droit, médecine, sciences, sciences sociales et lettres. L'enseignement est en norvégien, avec des masters et des cours en anglais. Oslo, entre forêts et fjord, est l'une des capitales les plus chères d'Europe.",
       "language": "EN",
-      "placesAvailable": 9,
+      "placesAvailable": 11,
       "minGpa": 3.3,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 800,
@@ -3353,26 +3122,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Oslo",
           "url": "https://en.wikipedia.org/wiki/University_of_Oslo",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Oslo (Q486156)",
           "url": "https://www.wikidata.org/wiki/Q486156",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Oslo, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/norway/oslo",
           "accessedAt": "2026-11-05"
@@ -3388,7 +3150,7 @@
       "continent": "EUROPE",
       "description": "Plus ancienne université de Grèce, fondée en 1837. Son bâtiment principal néoclassique est sur la rue Panepistimiou, au centre d'Athènes, et son campus de Zografou, à l'est, accueille notamment les facultés de sciences. Elle couvre toutes les disciplines : lettres, droit, médecine, sciences, théologie. La plupart des cours sont en grec, avec une offre en anglais pour les étudiants en échange. Athènes conjugue sites antiques et vie nocturne animée.",
       "language": "EN",
-      "placesAvailable": 15,
+      "placesAvailable": 17,
       "minGpa": 2.9,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 700,
@@ -3452,26 +3214,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : National and Kapodistrian University of Athens",
           "url": "https://en.wikipedia.org/wiki/National_and_Kapodistrian_University_of_Athens",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : National and Kapodistrian University of Athens (Q547867)",
           "url": "https://www.wikidata.org/wiki/Q547867",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Athens, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/greece/athens",
           "accessedAt": "2026-11-05"
@@ -3487,7 +3242,7 @@
       "continent": "EUROPE",
       "description": "Plus ancienne université de Hongrie en activité continue, fondée en 1635 et nommée d'après le physicien Loránd Eötvös. Ses bâtiments historiques sont dans le centre de Budapest. Elle couvre les lettres, le droit, les sciences, l'informatique, l'éducation et la psychologie. L'enseignement est en hongrois, avec de nombreux programmes en anglais. Budapest, traversée par le Danube, est réputée pour ses bains thermaux et son coût de la vie modéré.",
       "language": "EN",
-      "placesAvailable": 15,
+      "placesAvailable": 17,
       "minGpa": 2.9,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 700,
@@ -3551,26 +3306,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Eötvös Loránd University",
           "url": "https://en.wikipedia.org/wiki/E%C3%B6tv%C3%B6s_Lor%C3%A1nd_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Eötvös Loránd University (Q390287)",
           "url": "https://www.wikidata.org/wiki/Q390287",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Budapest, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/hungary/budapest",
           "accessedAt": "2026-11-05"
@@ -3586,7 +3334,7 @@
       "continent": "EUROPE",
       "description": "Fondée en 1088, considérée comme la plus ancienne université en activité continue au monde. Ses bâtiments sont répartis dans le centre historique de Bologne, autour de la via Zamboni. Elle couvre toutes les disciplines : droit, lettres, économie, sciences, médecine, ingénierie. L'enseignement est en italien, avec des masters en anglais. Bologne, surnommée « la Dotta » (la savante), est une ville très étudiante aux kilomètres d'arcades.",
       "language": "IT",
-      "placesAvailable": 10,
+      "placesAvailable": 12,
       "minGpa": 3.2,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 800,
@@ -3644,26 +3392,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Bologna",
           "url": "https://en.wikipedia.org/wiki/University_of_Bologna",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Bologna (Q131262)",
           "url": "https://www.wikidata.org/wiki/Q131262",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Bologna, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/italy/er/bologna",
           "accessedAt": "2026-11-05"
@@ -3679,7 +3420,7 @@
       "continent": "EUROPE",
       "description": "Plus ancienne université de Pologne, fondée en 1364 à Cracovie. Son Collegium Maius historique est dans la vieille ville, et l'université dispose aussi de grands campus modernes. Elle couvre toutes les disciplines : lettres, droit, médecine, sciences et informatique. L'enseignement est en polonais, avec des cours et des programmes en anglais. Cracovie, ancienne capitale royale, est une ville étudiante au centre historique classé à l'UNESCO.",
       "language": "EN",
-      "placesAvailable": 13,
+      "placesAvailable": 15,
       "minGpa": 3.0,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.0,
@@ -3737,26 +3478,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Jagiellonian University",
           "url": "https://en.wikipedia.org/wiki/Jagiellonian_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Jagiellonian University (Q189441)",
           "url": "https://www.wikidata.org/wiki/Q189441",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Krakow, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/poland/krakow",
           "accessedAt": "2026-11-05"
@@ -3772,7 +3506,7 @@
       "continent": "EUROPE",
       "description": "Université publique suédoise fondée en 1666, à Lund, ville étudiante du sud de la Suède. Son bâtiment principal historique est au centre-ville. Elle couvre toutes les disciplines, de l'ingénierie à la médecine en passant par le droit et les sciences sociales. L'enseignement est en suédois, avec de nombreux masters en anglais. La vie étudiante s'organise autour des « nations », et Copenhague est à moins d'une heure de train.",
       "language": "EN",
-      "placesAvailable": 10,
+      "placesAvailable": 12,
       "minGpa": 3.2,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 800,
@@ -3830,26 +3564,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Lund University",
           "url": "https://en.wikipedia.org/wiki/Lund_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Lund University (Q218506)",
           "url": "https://www.wikidata.org/wiki/Q218506",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Lund, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/sweden/lund",
           "accessedAt": "2026-11-05"
@@ -3865,7 +3592,7 @@
       "continent": "EUROPE",
       "description": "Plus grande université technique de Suède, fondée en 1827, avec son campus principal sur Valhallavägen, au centre de Stockholm. Elle enseigne l'ingénierie, l'informatique, l'architecture et les sciences appliquées, avec de nombreux masters en anglais. La licence est surtout en suédois. Stockholm, bâtie sur une quinzaine d'îles, est une capitale verte où l'eau et les parcs sont partout.",
       "language": "EN",
-      "placesAvailable": 10,
+      "placesAvailable": 12,
       "minGpa": 3.2,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 800,
@@ -3935,26 +3662,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : KTH Royal Institute of Technology",
           "url": "https://en.wikipedia.org/wiki/KTH_Royal_Institute_of_Technology",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : KTH Royal Institute of Technology (Q854280)",
           "url": "https://www.wikidata.org/wiki/Q854280",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Stockholm, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/sweden/stockholm",
           "accessedAt": "2026-11-05"
@@ -3970,7 +3690,7 @@
       "continent": "EUROPE",
       "description": "Université publique belge fondée en 1817 à Gand. Sa tour-bibliothèque, la Boekentoren, est un monument de la ville. Elle couvre toutes les disciplines : sciences, ingénierie, médecine, médecine vétérinaire, lettres, droit et économie. Le néerlandais est la langue principale, avec des masters enseignés en anglais. Gand est une ville médiévale animée, l'une des plus étudiantes de Belgique.",
       "language": "EN",
-      "placesAvailable": 8,
+      "placesAvailable": 9,
       "minGpa": 3.4,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 800,
@@ -4034,26 +3754,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Ghent University",
           "url": "https://en.wikipedia.org/wiki/Ghent_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Ghent University (Q1137665)",
           "url": "https://www.wikidata.org/wiki/Q1137665",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Ghent, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/belgium/ghent",
           "accessedAt": "2026-11-05"
@@ -4069,7 +3782,7 @@
       "continent": "EUROPE",
       "description": "Plus ancienne université d'Estonie, fondée en 1632 par le roi Gustave II Adolphe de Suède. Son bâtiment principal néoclassique est au centre de Tartu. Elle couvre toutes les disciplines : médecine, sciences, informatique, droit et lettres. L'enseignement est en estonien, avec de nombreux programmes en anglais. Tartu est une petite ville universitaire où les étudiants donnent le rythme de la vie locale.",
       "language": "EN",
-      "placesAvailable": 13,
+      "placesAvailable": 15,
       "minGpa": 3.0,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.0,
@@ -4139,19 +3852,13 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "COORDINATES",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "COORDINATES", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Tartu",
           "url": "https://en.wikipedia.org/wiki/University_of_Tartu",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Tartu, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/estonia/tartu",
           "accessedAt": "2026-11-05"
@@ -4167,7 +3874,7 @@
       "continent": "EUROPE",
       "description": "Université berlinoise fondée en 1809, dont le bâtiment principal est sur l'avenue Unter den Linden, dans le centre historique. Elle couvre les lettres, les sciences humaines et sociales, le droit, les sciences naturelles et, avec l'hôpital de la Charité, la médecine. Beaucoup de cours d'échange sont en allemand, avec une offre en anglais dans certaines disciplines. Berlin, capitale de l'Allemagne, a une scène culturelle et nocturne foisonnante.",
       "language": "DE",
-      "placesAvailable": 10,
+      "placesAvailable": 12,
       "minGpa": 3.2,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -4237,26 +3944,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Humboldt University of Berlin",
           "url": "https://en.wikipedia.org/wiki/Humboldt_University_of_Berlin",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Humboldt University of Berlin (Q152087)",
           "url": "https://www.wikidata.org/wiki/Q152087",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Berlin, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/germany/bb/berlin",
           "accessedAt": "2026-11-05"
@@ -4272,7 +3972,7 @@
       "continent": "ASIA",
       "description": "Principale université nationale de Corée du Sud, fondée en 1946. Son campus principal de Gwanak est au sud de Séoul, au pied du mont Gwanak. Elle couvre toutes les disciplines : ingénierie, sciences, médecine, droit, économie, lettres et arts. L'enseignement est en coréen, avec des cours en anglais pour les étudiants en échange. Séoul est une mégapole très connectée, avec un réseau de métro étendu.",
       "language": "EN",
-      "placesAvailable": 6,
+      "placesAvailable": 8,
       "minGpa": 3.5,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 850,
@@ -4336,26 +4036,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Seoul National University",
           "url": "https://en.wikipedia.org/wiki/Seoul_National_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Seoul National University (Q39913)",
           "url": "https://www.wikidata.org/wiki/Q39913",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Seoul, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/south-korea/seoul",
           "accessedAt": "2026-11-05"
@@ -4371,7 +4064,7 @@
       "continent": "ASIA",
       "description": "Institut supérieur coréen des sciences et technologies, fondé en 1971 et spécialisé en sciences et en ingénierie. Son campus est à Daejeon, ville de recherche au sud de Séoul. Une grande partie des cours est donnée en anglais. Daejeon, cinquième ville du pays, accueille de nombreux centres de recherche publics et privés, à une heure de Séoul en train à grande vitesse.",
       "language": "EN",
-      "placesAvailable": 6,
+      "placesAvailable": 8,
       "minGpa": 3.5,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 850,
@@ -4429,26 +4122,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : KAIST",
           "url": "https://en.wikipedia.org/wiki/KAIST",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : KAIST (Q39949)",
           "url": "https://www.wikidata.org/wiki/Q39949",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Daejeon, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/south-korea/daejeon",
           "accessedAt": "2026-11-05"
@@ -4464,7 +4150,7 @@
       "continent": "ASIA",
       "description": "Université privée fondée en 1885, avec son campus principal de Sinchon dans l'ouest de Séoul. Elle couvre toutes les disciplines, notamment commerce, médecine, ingénierie et sciences sociales. Elle accueille un grand programme d'échange avec de nombreux cours en anglais. Le quartier de Sinchon, voisin du campus, est l'un des plus animés de Séoul pour les étudiants.",
       "language": "EN",
-      "placesAvailable": 10,
+      "placesAvailable": 12,
       "minGpa": 3.2,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 800,
@@ -4522,26 +4208,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Yonsei University",
           "url": "https://en.wikipedia.org/wiki/Yonsei_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Yonsei University (Q39988)",
           "url": "https://www.wikidata.org/wiki/Q39988",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Seoul, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/south-korea/seoul",
           "accessedAt": "2026-11-05"
@@ -4557,7 +4236,7 @@
       "continent": "ASIA",
       "description": "Université privée fondée en 1939, avec son campus principal dans l'arrondissement de Seongdong, à l'est de Séoul. Elle est réputée pour l'ingénierie et enseigne aussi l'architecture, le commerce, les sciences sociales et les lettres. L'enseignement est en coréen, avec de nombreux cours en anglais. Le campus a sa propre station de métro, à quelques minutes du centre de Séoul.",
       "language": "EN",
-      "placesAvailable": 8,
+      "placesAvailable": 9,
       "minGpa": 3.4,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 800,
@@ -4615,26 +4294,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Hanyang University",
           "url": "https://en.wikipedia.org/wiki/Hanyang_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Hanyang University (Q40006)",
           "url": "https://www.wikidata.org/wiki/Q40006",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Seoul, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/south-korea/seoul",
           "accessedAt": "2026-11-05"
@@ -4650,7 +4322,7 @@
       "continent": "ASIA",
       "description": "Deuxième université impériale du Japon, fondée en 1897. Son campus principal de Yoshida est dans l'est de Kyoto. Elle couvre toutes les disciplines et est réputée en sciences, avec plusieurs lauréats du prix Nobel. L'enseignement est en japonais, avec des programmes en anglais pour les étudiants en échange. Kyoto, ancienne capitale impériale, compte des centaines de temples et de sanctuaires.",
       "language": "EN",
-      "placesAvailable": 3,
+      "placesAvailable": 5,
       "minGpa": 3.7,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 7.5,
@@ -4708,26 +4380,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Kyoto University",
           "url": "https://en.wikipedia.org/wiki/Kyoto_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Kyoto University (Q336264)",
           "url": "https://www.wikidata.org/wiki/Q336264",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Kyoto, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/japan/kyoto",
           "accessedAt": "2026-11-05"
@@ -4743,7 +4408,7 @@
       "continent": "ASIA",
       "description": "Grande université nationale fondée en 1931, avec ses principaux campus à Suita et Toyonaka, au nord de l'agglomération d'Osaka. Elle couvre toutes les disciplines : médecine, ingénierie, sciences, économie, droit, lettres et langues étrangères. L'enseignement est en japonais, avec des programmes en anglais pour les étudiants en échange. Osaka, deuxième agglomération du Japon, est réputée pour sa cuisine de rue et son ambiance détendue.",
       "language": "EN",
-      "placesAvailable": 2,
+      "placesAvailable": 3,
       "minGpa": 3.8,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 900,
@@ -4807,26 +4472,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Osaka",
           "url": "https://en.wikipedia.org/wiki/University_of_Osaka",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Osaka (Q651233)",
           "url": "https://www.wikidata.org/wiki/Q651233",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Osaka, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/japan/osaka",
           "accessedAt": "2026-11-05"
@@ -4842,7 +4500,7 @@
       "continent": "ASIA",
       "description": "Université privée fondée en 1882 à Tokyo, connue pour l'auditorium Ōkuma de son campus de Waseda. Elle couvre les sciences politiques, l'économie, le droit, le commerce, les lettres, l'ingénierie et les sciences. Elle accueille l'une des plus grandes populations d'étudiants internationaux du Japon et propose de nombreux cours en anglais. Le campus est dans un quartier étudiant vivant, proche du centre de Tokyo.",
       "language": "EN",
-      "placesAvailable": 8,
+      "placesAvailable": 9,
       "minGpa": 3.4,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -4900,26 +4558,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Waseda University",
           "url": "https://en.wikipedia.org/wiki/Waseda_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Waseda University (Q274486)",
           "url": "https://www.wikidata.org/wiki/Q274486",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Tokyo, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/japan/tokyo",
           "accessedAt": "2026-11-05"
@@ -4935,7 +4586,7 @@
       "continent": "ASIA",
       "description": "Première université nationale généraliste de Chine, fondée en 1898, dans le district de Haidian au nord-ouest de Pékin. Son campus paysager est connu pour le lac Weiming. Elle couvre toutes les disciplines : lettres, sciences, économie, droit et médecine. L'enseignement est en chinois, avec des cours en anglais pour les étudiants internationaux. Le quartier de Haidian concentre aussi Tsinghua et de nombreuses entreprises technologiques.",
       "language": "EN",
-      "placesAvailable": 3,
+      "placesAvailable": 5,
       "minGpa": 3.7,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 7.5,
@@ -4993,26 +4644,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Peking University",
           "url": "https://en.wikipedia.org/wiki/Peking_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Peking University (Q16952)",
           "url": "https://www.wikidata.org/wiki/Q16952",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Beijing, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/china/beijing",
           "accessedAt": "2026-11-05"
@@ -5028,7 +4672,7 @@
       "continent": "ASIA",
       "description": "Université de Shanghai fondée en 1905, avec son campus principal de Handan au nord-est de la ville. C'est l'une des principales universités chinoises ; elle couvre les lettres, les sciences, la médecine, l'économie, le journalisme et les relations internationales. L'enseignement est en chinois, avec des cours en anglais pour les étudiants en échange. Shanghai est la plus grande ville de Chine et son centre financier.",
       "language": "EN",
-      "placesAvailable": 2,
+      "placesAvailable": 3,
       "minGpa": 3.8,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 900,
@@ -5092,26 +4736,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Fudan University",
           "url": "https://en.wikipedia.org/wiki/Fudan_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Fudan University (Q495015)",
           "url": "https://www.wikidata.org/wiki/Q495015",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Shanghai, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/china/shanghai",
           "accessedAt": "2026-11-05"
@@ -5127,7 +4764,7 @@
       "continent": "ASIA",
       "description": "Université fondée en 1896 à Shanghai, l'une des grandes universités chinoises, réputée en ingénierie, médecine et management. Son campus historique de Xuhui est en centre-ville, et la plupart des cours ont lieu sur le grand campus de Minhang, au sud-ouest. L'enseignement est en chinois, avec des cours en anglais pour les étudiants en échange. Shanghai, métropole internationale, est très bien desservie par le métro.",
       "language": "EN",
-      "placesAvailable": 6,
+      "placesAvailable": 8,
       "minGpa": 3.5,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 850,
@@ -5191,26 +4828,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Shanghai Jiao Tong University",
           "url": "https://en.wikipedia.org/wiki/Shanghai_Jiao_Tong_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Shanghai Jiao Tong University (Q525169)",
           "url": "https://www.wikidata.org/wiki/Q525169",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Shanghai, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/china/shanghai",
           "accessedAt": "2026-11-05"
@@ -5226,7 +4856,7 @@
       "continent": "ASIA",
       "description": "Plus ancienne université de Hong Kong, fondée en 1911, avec son campus principal sur Pokfulam Road, sur l'île de Hong Kong. Elle couvre toutes les disciplines : médecine, droit, architecture, commerce, ingénierie et lettres. L'enseignement est en anglais. Hong Kong mêle gratte-ciel, sentiers de randonnée et plages, mais le logement y est très cher.",
       "language": "EN",
-      "placesAvailable": 2,
+      "placesAvailable": 3,
       "minGpa": 3.8,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 7.5,
@@ -5290,26 +4920,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Hong Kong",
           "url": "https://en.wikipedia.org/wiki/University_of_Hong_Kong",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Hong Kong (Q15568)",
           "url": "https://www.wikidata.org/wiki/Q15568",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Hong Kong, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/china/hong-kong",
           "accessedAt": "2026-11-05"
@@ -5325,7 +4948,7 @@
       "continent": "ASIA",
       "description": "Principale université de Taïwan, fondée en 1928, sur un grand campus au sud de Taipei. Elle couvre toutes les disciplines : ingénierie, médecine, sciences, droit, commerce, agronomie et lettres. L'enseignement est en chinois mandarin, avec des cours en anglais pour les étudiants en échange. Taipei est une ville sûre et bien desservie, réputée pour ses marchés de nuit.",
       "language": "EN",
-      "placesAvailable": 3,
+      "placesAvailable": 5,
       "minGpa": 3.7,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 7.5,
@@ -5389,26 +5012,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : National Taiwan University",
           "url": "https://en.wikipedia.org/wiki/National_Taiwan_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : National Taiwan University (Q32746)",
           "url": "https://www.wikidata.org/wiki/Q32746",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Taipei, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/taiwan/taipei",
           "accessedAt": "2026-11-05"
@@ -5424,7 +5040,7 @@
       "continent": "ASIA",
       "description": "Plus ancienne université de Thaïlande, fondée en 1917, au centre de Bangkok. Elle couvre toutes les disciplines : ingénierie, médecine, commerce, sciences politiques et lettres. L'enseignement est en thaï, avec de nombreux programmes internationaux en anglais. Le campus jouxte Siam, le grand quartier commerçant de Bangkok, desservi par le métro aérien.",
       "language": "EN",
-      "placesAvailable": 9,
+      "placesAvailable": 11,
       "minGpa": 3.3,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -5488,26 +5104,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Chulalongkorn University",
           "url": "https://en.wikipedia.org/wiki/Chulalongkorn_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Chulalongkorn University (Q855730)",
           "url": "https://www.wikidata.org/wiki/Q855730",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Bangkok, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/thailand/bangkok",
           "accessedAt": "2026-11-05"
@@ -5523,7 +5132,7 @@
       "continent": "ASIA",
       "description": "Université publique de recherche thaïlandaise, héritière de l'école de médecine de l'hôpital Siriraj fondée en 1888. Elle est réputée pour la médecine et les sciences de la santé, et enseigne aussi les sciences, l'ingénierie et les arts. Son campus principal de Salaya est dans la province de Nakhon Pathom, à l'ouest de Bangkok. Elle propose de nombreux programmes internationaux en anglais, sur un campus vert et largement piéton.",
       "language": "EN",
-      "placesAvailable": 8,
+      "placesAvailable": 9,
       "minGpa": 3.4,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -5593,26 +5202,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Mahidol University",
           "url": "https://en.wikipedia.org/wiki/Mahidol_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Mahidol University (Q626804)",
           "url": "https://www.wikidata.org/wiki/Q626804",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Nakhon Pathom (ville la plus proche de Salaya référencée), mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/thailand/nakhon-pathom",
           "accessedAt": "2026-11-05"
@@ -5628,7 +5230,7 @@
       "continent": "ASIA",
       "description": "Plus ancienne université de Malaisie, issue d'un collège de médecine fondé en 1905. Son campus verdoyant est au sud-ouest de Kuala Lumpur. Elle couvre toutes les disciplines : médecine, ingénierie, sciences, économie, droit et lettres. L'enseignement est en anglais et en malais. Kuala Lumpur est une capitale multiculturelle au coût de la vie modéré.",
       "language": "EN",
-      "placesAvailable": 12,
+      "placesAvailable": 14,
       "minGpa": 3.1,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.0,
@@ -5692,26 +5294,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Malaya",
           "url": "https://en.wikipedia.org/wiki/University_of_Malaya",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Malaya (Q1142924)",
           "url": "https://www.wikidata.org/wiki/Q1142924",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Kuala Lumpur, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/malaysia/kuala-lumpur",
           "accessedAt": "2026-11-05"
@@ -5727,7 +5322,7 @@
       "continent": "ASIA",
       "description": "L'une des plus anciennes et des plus grandes universités d'Indonésie, avec des racines remontant à 1849. Son campus principal est à Depok, au sud de Jakarta, autour de plusieurs lacs. Elle couvre toutes les disciplines : médecine, ingénierie, économie, droit et sciences sociales. L'enseignement est en indonésien, avec des programmes internationaux en anglais. Le campus est relié à Jakarta par le train de banlieue.",
       "language": "EN",
-      "placesAvailable": 16,
+      "placesAvailable": 18,
       "minGpa": 2.8,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 700,
@@ -5785,26 +5380,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Indonesia",
           "url": "https://en.wikipedia.org/wiki/University_of_Indonesia",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Indonesia (Q534515)",
           "url": "https://www.wikidata.org/wiki/Q534515",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Depok, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/indonesia/depok",
           "accessedAt": "2026-11-05"
@@ -5820,7 +5408,7 @@
       "continent": "ASIA",
       "description": "Institut indien de technologie fondé en 1958 à Powai, à Mumbai, l'une des écoles d'ingénieurs les plus sélectives d'Inde. Elle forme surtout des ingénieurs et des scientifiques, avec aussi du design et du management. L'enseignement est en anglais. Son grand campus borde le lac de Powai ; Mumbai, capitale économique de l'Inde, est une mégapole intense et animée.",
       "language": "EN",
-      "placesAvailable": 10,
+      "placesAvailable": 12,
       "minGpa": 3.2,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -5890,26 +5478,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : IIT Bombay",
           "url": "https://en.wikipedia.org/wiki/IIT_Bombay",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : IIT Bombay (Q1661242)",
           "url": "https://www.wikidata.org/wiki/Q1661242",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Mumbai, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/india/mh/mumbai",
           "accessedAt": "2026-11-05"
@@ -5925,7 +5506,7 @@
       "continent": "ASIA",
       "description": "L'une des plus grandes universités publiques d'Inde, fondée en 1922. Son campus nord accueille de nombreuses facultés de lettres et de sciences, et elle fédère des dizaines de collèges dans toute la ville. Elle couvre les lettres, les sciences, le commerce et le droit. L'enseignement est en anglais et en hindi. Delhi, capitale de l'Inde, offre un patrimoine historique très riche.",
       "language": "EN",
-      "placesAvailable": 16,
+      "placesAvailable": 18,
       "minGpa": 2.8,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 5.5,
@@ -5989,26 +5570,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Delhi University",
           "url": "https://en.wikipedia.org/wiki/Delhi_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Delhi University (Q665105)",
           "url": "https://www.wikidata.org/wiki/Q665105",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Delhi, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/india/hr/delhi",
           "accessedAt": "2026-11-05"
@@ -6024,7 +5598,7 @@
       "continent": "ASIA",
       "description": "Université nationale formée en 1993, qui prolonge l'université indochinoise fondée en 1906. Ses établissements sont répartis dans Hanoï, notamment dans les districts de Cầu Giấy et Thanh Xuân, et un grand campus se développe à Hòa Lạc, à l'ouest de la ville. Elle couvre les sciences, la technologie, les lettres, les langues étrangères, l'économie et le droit. L'enseignement est en vietnamien, avec des programmes en anglais. Hanoï, capitale du Vietnam, offre un coût de la vie très bas.",
       "language": "EN",
-      "placesAvailable": 16,
+      "placesAvailable": 18,
       "minGpa": 2.8,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 700,
@@ -6088,26 +5662,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Vietnam National University, Hanoi",
           "url": "https://en.wikipedia.org/wiki/Vietnam_National_University,_Hanoi",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Vietnam National University, Hanoi (Q1076729)",
           "url": "https://www.wikidata.org/wiki/Q1076729",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Hanoi, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/vietnam/hanoi",
           "accessedAt": "2026-11-05"
@@ -6123,7 +5690,7 @@
       "continent": "ASIA",
       "description": "Plus ancienne université technologique d'Israël : sa première pierre a été posée en 1912 et les cours ont commencé en 1924. Son campus est sur le mont Carmel, à Haïfa. Elle enseigne l'ingénierie, l'informatique, les sciences, l'architecture et la médecine. L'enseignement est en hébreu, avec des programmes en anglais pour les étudiants internationaux. Haïfa, ville portuaire, est connue pour ses jardins bahaïs en terrasses.",
       "language": "EN",
-      "placesAvailable": 3,
+      "placesAvailable": 5,
       "minGpa": 3.7,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 900,
@@ -6187,26 +5754,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Technion – Israel Institute of Technology",
           "url": "https://en.wikipedia.org/wiki/Technion_%E2%80%93_Israel_Institute_of_Technology",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Technion – Israel Institute of Technology (Q333705)",
           "url": "https://www.wikidata.org/wiki/Q333705",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Haifa, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/israel/haifa",
           "accessedAt": "2026-11-05"
@@ -6222,7 +5782,7 @@
       "continent": "ASIA",
       "description": "Université israélienne fondée en 1918 et ouverte en 1925, dont le campus du mont Scopus domine Jérusalem. Elle couvre toutes les disciplines : lettres, sciences sociales, droit, sciences, médecine et agronomie. L'enseignement est en hébreu, avec des programmes en anglais à la Rothberg International School. Jérusalem est une ville au patrimoine religieux et historique exceptionnel.",
       "language": "EN",
-      "placesAvailable": 8,
+      "placesAvailable": 9,
       "minGpa": 3.4,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -6286,26 +5846,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Hebrew University of Jerusalem",
           "url": "https://en.wikipedia.org/wiki/Hebrew_University_of_Jerusalem",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Hebrew University of Jerusalem (Q174158)",
           "url": "https://www.wikidata.org/wiki/Q174158",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Jerusalem, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/israel/jerusalem",
           "accessedAt": "2026-11-05"
@@ -6321,7 +5874,7 @@
       "continent": "ASIA",
       "description": "Université privée fondée en 1866 sous le nom de Syrian Protestant College, sur un campus en bord de mer à Beyrouth. Elle couvre l'ingénierie, la médecine, le commerce, les sciences, les lettres et l'agronomie. L'enseignement est en anglais. Le campus surplombe la Méditerranée, à côté du quartier de Hamra, l'un des plus vivants de la ville.",
       "language": "EN",
-      "placesAvailable": 8,
+      "placesAvailable": 9,
       "minGpa": 3.4,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -6391,26 +5944,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : American University of Beirut",
           "url": "https://en.wikipedia.org/wiki/American_University_of_Beirut",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : American University of Beirut (Q469482)",
           "url": "https://www.wikidata.org/wiki/Q469482",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Beirut, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/lebanon/beirut",
           "accessedAt": "2026-11-05"
@@ -6426,7 +5972,7 @@
       "continent": "NORTH_AMERICA",
       "description": "Université publique fondée en 1908, sur un campus en bord de mer à Point Grey, à Vancouver. Elle couvre toutes les disciplines : sciences, ingénierie, commerce, médecine, droit, foresterie et lettres. L'enseignement est en anglais. Vancouver, entre océan et montagnes, est réputée pour sa qualité de vie mais son logement cher.",
       "language": "EN",
-      "placesAvailable": 2,
+      "placesAvailable": 3,
       "minGpa": 3.8,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 7.5,
@@ -6484,26 +6030,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of British Columbia",
           "url": "https://en.wikipedia.org/wiki/University_of_British_Columbia",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of British Columbia (Q391028)",
           "url": "https://www.wikidata.org/wiki/Q391028",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Vancouver, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/canada/bc/vancouver",
           "accessedAt": "2026-11-05"
@@ -6519,7 +6058,7 @@
       "continent": "NORTH_AMERICA",
       "description": "Université francophone fondée en 1878, sur le versant nord du mont Royal, à Montréal. Son bâtiment principal, le pavillon Roger-Gaudry, est un repère de la ville. Elle couvre toutes les disciplines : médecine, droit, sciences, lettres et sciences sociales, et forme avec HEC Montréal et Polytechnique Montréal l'un des plus grands pôles universitaires du Canada. L'enseignement est en français. Montréal est une grande ville étudiante, vivante et abordable pour l'Amérique du Nord.",
       "language": "FR",
-      "placesAvailable": 10,
+      "placesAvailable": 12,
       "minGpa": 3.2,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -6589,26 +6128,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Université de Montréal",
           "url": "https://en.wikipedia.org/wiki/Universit%C3%A9_de_Montr%C3%A9al",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Université de Montréal (Q392189)",
           "url": "https://www.wikidata.org/wiki/Q392189",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Montreal, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/canada/qc/montreal",
           "accessedAt": "2026-11-05"
@@ -6624,7 +6156,7 @@
       "continent": "NORTH_AMERICA",
       "description": "Université privée de recherche fondée en 1885 et ouverte en 1891, sur un vaste campus à côté de Palo Alto, au cœur de la Silicon Valley, à environ 55 km au sud de San Francisco. Son Main Quad est le cœur historique du campus. Elle couvre l'ingénierie, l'informatique, le commerce, la médecine, le droit et les sciences humaines. L'enseignement est en anglais. La région offre un climat doux mais un coût du logement parmi les plus élevés des États-Unis.",
       "language": "EN",
-      "placesAvailable": 3,
+      "placesAvailable": 5,
       "minGpa": 3.7,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 7.5,
@@ -6694,26 +6226,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Stanford University",
           "url": "https://en.wikipedia.org/wiki/Stanford_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Stanford University (Q41506)",
           "url": "https://www.wikidata.org/wiki/Q41506",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à San José (ville la plus proche de Stanford référencée), mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/united-states/ca/san-jose",
           "accessedAt": "2026-11-05"
@@ -6729,7 +6254,7 @@
       "continent": "NORTH_AMERICA",
       "description": "Université publique de recherche fondée en 1868, campus historique de l'université de Californie. La tour Sather, le Campanile, est son monument le plus connu. Elle couvre toutes les disciplines : ingénierie, informatique, sciences, économie, droit et lettres. L'enseignement est en anglais. Berkeley est une ville étudiante située de l'autre côté de la baie, face à San Francisco.",
       "language": "EN",
-      "placesAvailable": 5,
+      "placesAvailable": 6,
       "minGpa": 3.6,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 7.0,
@@ -6799,26 +6324,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of California, Berkeley",
           "url": "https://en.wikipedia.org/wiki/University_of_California,_Berkeley",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of California, Berkeley (Q168756)",
           "url": "https://www.wikidata.org/wiki/Q168756",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Berkeley, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/united-states/ca/berkeley",
           "accessedAt": "2026-11-05"
@@ -6834,7 +6352,7 @@
       "continent": "NORTH_AMERICA",
       "description": "Campus principal du système de l'université du Texas, fondé en 1883. Son Main Building et sa tour dominent le campus, près du centre d'Austin. Elle couvre toutes les disciplines : ingénierie, informatique, commerce, droit, communication et lettres. L'enseignement est en anglais. Austin, capitale du Texas, est connue pour sa scène musicale et son secteur technologique.",
       "language": "EN",
-      "placesAvailable": 8,
+      "placesAvailable": 9,
       "minGpa": 3.4,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -6904,26 +6422,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Texas at Austin",
           "url": "https://en.wikipedia.org/wiki/University_of_Texas_at_Austin",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Texas at Austin (Q49213)",
           "url": "https://www.wikidata.org/wiki/Q49213",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Austin, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/united-states/tx/austin",
           "accessedAt": "2026-11-05"
@@ -6939,7 +6450,7 @@
       "continent": "NORTH_AMERICA",
       "description": "Université privée de recherche fondée en 1890, avec un campus de style gothique à Hyde Park, dans le sud de Chicago. Elle est réputée en économie, physique, droit, sociologie et sciences humaines. L'enseignement est en anglais. Le centre de Chicago, troisième ville des États-Unis, est accessible en transports en commun.",
       "language": "EN",
-      "placesAvailable": 3,
+      "placesAvailable": 5,
       "minGpa": 3.7,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 7.5,
@@ -6997,26 +6508,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Chicago",
           "url": "https://en.wikipedia.org/wiki/University_of_Chicago",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Chicago (Q131252)",
           "url": "https://www.wikidata.org/wiki/Q131252",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Chicago, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/united-states/il/chicago",
           "accessedAt": "2026-11-05"
@@ -7032,7 +6536,7 @@
       "continent": "NORTH_AMERICA",
       "description": "Plus ancienne université des États-Unis, fondée en 1636 à Cambridge (Massachusetts), de l'autre côté de la Charles River face à Boston. Harvard Yard est le cœur historique du campus. Elle couvre toutes les disciplines : droit, médecine, commerce, sciences, sciences sociales et lettres. L'enseignement est en anglais. Cambridge et Boston forment l'un des plus grands pôles universitaires du monde.",
       "language": "EN",
-      "placesAvailable": 6,
+      "placesAvailable": 8,
       "minGpa": 3.5,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 7.0,
@@ -7096,26 +6600,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Harvard University",
           "url": "https://en.wikipedia.org/wiki/Harvard_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Harvard University (Q13371)",
           "url": "https://www.wikidata.org/wiki/Q13371",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Cambridge, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/united-states/ma/cambridge",
           "accessedAt": "2026-11-05"
@@ -7131,7 +6628,7 @@
       "continent": "NORTH_AMERICA",
       "description": "Université nationale du Mexique, refondée en 1910, l'une des plus grandes d'Amérique latine. Son campus de la Cité universitaire, au sud de Mexico, est inscrit au patrimoine mondial de l'UNESCO. Elle couvre toutes les disciplines : médecine, ingénierie, droit, sciences, architecture et lettres. L'enseignement est en espagnol. Mexico est une immense capitale au patrimoine culturel très riche.",
       "language": "ES",
-      "placesAvailable": 16,
+      "placesAvailable": 18,
       "minGpa": 2.8,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 5.5,
@@ -7195,26 +6692,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : National Autonomous University of Mexico",
           "url": "https://en.wikipedia.org/wiki/National_Autonomous_University_of_Mexico",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : National Autonomous University of Mexico (Q222738)",
           "url": "https://www.wikidata.org/wiki/Q222738",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Mexico City, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/mexico/mexico",
           "accessedAt": "2026-11-05"
@@ -7230,7 +6720,7 @@
       "continent": "NORTH_AMERICA",
       "description": "Université privée fondée en 1943 à Monterrey, dans le nord du Mexique, réputée en ingénierie et en commerce, avec des campus dans tout le pays. L'enseignement est en espagnol, avec des cours en anglais. Monterrey, troisième agglomération du Mexique, est un grand centre industriel entouré de montagnes.",
       "language": "ES",
-      "placesAvailable": 8,
+      "placesAvailable": 9,
       "minGpa": 3.4,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -7294,26 +6784,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Monterrey Institute of Technology and Higher Education",
           "url": "https://en.wikipedia.org/wiki/Monterrey_Institute_of_Technology_and_Higher_Education",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Monterrey Institute of Technology and Higher Education (Q1343885)",
           "url": "https://www.wikidata.org/wiki/Q1343885",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Monterrey, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/mexico/monterrey",
           "accessedAt": "2026-11-05"
@@ -7329,7 +6812,7 @@
       "continent": "SOUTH_AMERICA",
       "description": "Plus grande université publique d'Argentine, fondée en 1821, avec des facultés réparties dans tout Buenos Aires. Elle couvre toutes les disciplines : médecine, droit, économie, ingénierie, architecture et sciences sociales. L'enseignement est en espagnol. Buenos Aires est une capitale culturelle connue pour ses théâtres, ses librairies et le tango.",
       "language": "ES",
-      "placesAvailable": 9,
+      "placesAvailable": 11,
       "minGpa": 3.3,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 800,
@@ -7399,26 +6882,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Buenos Aires",
           "url": "https://en.wikipedia.org/wiki/University_of_Buenos_Aires",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Buenos Aires (Q194223)",
           "url": "https://www.wikidata.org/wiki/Q194223",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Buenos Aires, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/argentina/buenos-aires",
           "accessedAt": "2026-11-05"
@@ -7434,7 +6910,7 @@
       "continent": "SOUTH_AMERICA",
       "description": "Université publique de recherche créée en 1966, avec son campus principal à Barão Geraldo, à Campinas, à environ 100 km au nord-ouest de São Paulo. Elle est réputée pour l'ingénierie, l'informatique, la physique et la médecine. L'enseignement est en portugais. Campinas est une grande ville universitaire et technologique, plus calme et moins chère que São Paulo.",
       "language": "PT",
-      "placesAvailable": 10,
+      "placesAvailable": 12,
       "minGpa": 3.2,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -7498,26 +6974,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : State University of Campinas",
           "url": "https://en.wikipedia.org/wiki/State_University_of_Campinas",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : State University of Campinas (Q2060678)",
           "url": "https://www.wikidata.org/wiki/Q2060678",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Campinas, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/brazil/campinas",
           "accessedAt": "2026-11-05"
@@ -7533,7 +7002,7 @@
       "continent": "SOUTH_AMERICA",
       "description": "Plus grande université fédérale du Brésil, dont les origines remontent à 1920. Son campus principal, la Cidade Universitária, est sur l'île du Fundão, et son Palácio Universitário historique est à Praia Vermelha, au bord de la baie de Guanabara. Elle couvre toutes les disciplines : médecine, ingénierie, sciences, économie et lettres. L'essentiel de l'enseignement est en portugais. Rio de Janeiro est célèbre pour ses plages et ses mornes.",
       "language": "PT",
-      "placesAvailable": 15,
+      "placesAvailable": 17,
       "minGpa": 2.9,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 700,
@@ -7603,26 +7072,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Federal University of Rio de Janeiro",
           "url": "https://en.wikipedia.org/wiki/Federal_University_of_Rio_de_Janeiro",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Federal University of Rio de Janeiro (Q586904)",
           "url": "https://www.wikidata.org/wiki/Q586904",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Rio de Janeiro, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/brazil/rio-de-janeiro",
           "accessedAt": "2026-11-05"
@@ -7638,7 +7100,7 @@
       "continent": "SOUTH_AMERICA",
       "description": "Université catholique privée fondée en 1888 à Santiago. Sa Casa Central est dans le centre-ville et la plupart des facultés sont sur le campus de San Joaquín, au sud-est. Elle couvre toutes les disciplines : ingénierie, médecine, droit, économie, sciences et arts. L'enseignement est en espagnol. Santiago, capitale du Chili, est adossée à la cordillère des Andes.",
       "language": "ES",
-      "placesAvailable": 9,
+      "placesAvailable": 11,
       "minGpa": 3.3,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 800,
@@ -7708,26 +7170,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Pontifical Catholic University of Chile",
           "url": "https://en.wikipedia.org/wiki/Pontifical_Catholic_University_of_Chile",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Pontifical Catholic University of Chile (Q1129925)",
           "url": "https://www.wikidata.org/wiki/Q1129925",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Santiago, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/chile/santiago",
           "accessedAt": "2026-11-05"
@@ -7743,7 +7198,7 @@
       "continent": "SOUTH_AMERICA",
       "description": "Université publique nationale de Colombie, fondée en 1867, avec son campus principal, la Ciudad Universitaria, à Bogotá. Elle couvre toutes les disciplines : ingénierie, médecine, sciences, sciences humaines, arts et agronomie. L'enseignement est en espagnol. Bogotá, capitale perchée à plus de 2 600 m d'altitude, a une vie culturelle et universitaire très riche.",
       "language": "ES",
-      "placesAvailable": 16,
+      "placesAvailable": 18,
       "minGpa": 2.8,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 700,
@@ -7807,26 +7262,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : National University of Colombia",
           "url": "https://en.wikipedia.org/wiki/National_University_of_Colombia",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : National University of Colombia (Q1150419)",
           "url": "https://www.wikidata.org/wiki/Q1150419",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Bogotá, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/colombia/bogota",
           "accessedAt": "2026-11-05"
@@ -7842,7 +7290,7 @@
       "continent": "SOUTH_AMERICA",
       "description": "Université privée fondée en 1948 à Bogotá, au pied des collines orientales. Elle est réputée pour l'ingénierie, l'économie, le droit et les arts. L'enseignement est surtout en espagnol. Le campus est à côté du centre historique de La Candelaria, quartier étudiant et culturel de Bogotá.",
       "language": "ES",
-      "placesAvailable": 9,
+      "placesAvailable": 11,
       "minGpa": 3.3,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -7912,26 +7360,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of the Andes (Colombia)",
           "url": "https://en.wikipedia.org/wiki/University_of_the_Andes_(Colombia)",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of the Andes (Colombia) (Q1569421)",
           "url": "https://www.wikidata.org/wiki/Q1569421",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Bogotá, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/colombia/bogota",
           "accessedAt": "2026-11-05"
@@ -7947,7 +7388,7 @@
       "continent": "SOUTH_AMERICA",
       "description": "Université privée fondée en 1917 à Lima, avec son campus dans le district de San Miguel. Elle couvre toutes les disciplines : ingénierie, droit, sciences sociales, lettres, arts et architecture. L'enseignement est en espagnol. Lima, capitale du Pérou au bord du Pacifique, est réputée pour sa gastronomie.",
       "language": "ES",
-      "placesAvailable": 16,
+      "placesAvailable": 18,
       "minGpa": 2.8,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 700,
@@ -8011,26 +7452,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Pontifical Catholic University of Peru",
           "url": "https://en.wikipedia.org/wiki/Pontifical_Catholic_University_of_Peru",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Pontifical Catholic University of Peru (Q200601)",
           "url": "https://www.wikidata.org/wiki/Q200601",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Lima, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/peru/lima",
           "accessedAt": "2026-11-05"
@@ -8046,7 +7480,7 @@
       "continent": "SOUTH_AMERICA",
       "description": "Université fédérale fondée en 1927 à Belo Horizonte, avec son campus principal de Pampulha, au nord de la ville. Elle couvre toutes les disciplines : médecine, ingénierie, sciences, droit, économie et lettres. L'enseignement est en portugais. Belo Horizonte, capitale de l'État du Minas Gerais, est connue pour sa cuisine et ses nombreux bars.",
       "language": "PT",
-      "placesAvailable": 12,
+      "placesAvailable": 14,
       "minGpa": 3.1,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.0,
@@ -8116,26 +7550,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Federal University of Minas Gerais",
           "url": "https://en.wikipedia.org/wiki/Federal_University_of_Minas_Gerais",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Federal University of Minas Gerais (Q132140)",
           "url": "https://www.wikidata.org/wiki/Q132140",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Belo Horizonte, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/brazil/belo-horizonte",
           "accessedAt": "2026-11-05"
@@ -8151,7 +7578,7 @@
       "continent": "AFRICA",
       "description": "Université publique sud-africaine dont les origines remontent à 1866, dans la ville de Stellenbosch, au cœur des vignobles du Cap, à environ 50 km à l'est du Cap. Elle couvre l'ingénierie, les sciences, le commerce, la médecine, les lettres et la viticulture. L'enseignement est en afrikaans et en anglais. Stellenbosch est une petite ville étudiante très vivante.",
       "language": "EN",
-      "placesAvailable": 8,
+      "placesAvailable": 9,
       "minGpa": 3.4,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -8215,26 +7642,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Stellenbosch University",
           "url": "https://en.wikipedia.org/wiki/Stellenbosch_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Stellenbosch University (Q1066492)",
           "url": "https://www.wikidata.org/wiki/Q1066492",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Le Cap (ville la plus proche de Stellenbosch référencée), mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/south-africa/cape-town",
           "accessedAt": "2026-11-05"
@@ -8250,7 +7670,7 @@
       "continent": "AFRICA",
       "description": "Université publique de recherche de Johannesburg, fondée en 1922, avec des racines remontant à 1896. Elle couvre l'ingénierie, les mines, la médecine, le droit, le commerce et les sciences, et est connue pour ses recherches en paléoanthropologie. L'enseignement est en anglais. Johannesburg est la capitale économique de l'Afrique du Sud.",
       "language": "EN",
-      "placesAvailable": 8,
+      "placesAvailable": 9,
       "minGpa": 3.4,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -8314,26 +7734,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of the Witwatersrand",
           "url": "https://en.wikipedia.org/wiki/University_of_the_Witwatersrand",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of the Witwatersrand (Q534643)",
           "url": "https://www.wikidata.org/wiki/Q534643",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Johannesburg, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/south-africa/johannesburg",
           "accessedAt": "2026-11-05"
@@ -8349,7 +7762,7 @@
       "continent": "AFRICA",
       "description": "Université publique de recherche fondée en 1908 dans la capitale administrative de l'Afrique du Sud. Son campus de Hatfield est le site principal, et sa faculté vétérinaire est à Onderstepoort. Elle couvre l'ingénierie, les sciences, le commerce, le droit, la médecine et les lettres. L'enseignement est en anglais et en afrikaans. Pretoria est surnommée la « ville des jacarandas ».",
       "language": "EN",
-      "placesAvailable": 12,
+      "placesAvailable": 14,
       "minGpa": 3.1,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.0,
@@ -8413,26 +7826,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Pretoria",
           "url": "https://en.wikipedia.org/wiki/University_of_Pretoria",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Pretoria (Q604444)",
           "url": "https://www.wikidata.org/wiki/Q604444",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Pretoria, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/south-africa/pretoria",
           "accessedAt": "2026-11-05"
@@ -8448,7 +7854,7 @@
       "continent": "AFRICA",
       "description": "Université née en 2004 de la fusion des universités du Natal et de Durban-Westville. Son campus de Howard College domine Durban, et elle a aussi un campus à Pietermaritzburg. Elle couvre la santé, l'ingénierie, les sciences, le droit, le commerce et les lettres. L'enseignement est en anglais. Durban, sur l'océan Indien, offre des plages et un climat chaud toute l'année.",
       "language": "EN",
-      "placesAvailable": 16,
+      "placesAvailable": 18,
       "minGpa": 2.8,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 5.5,
@@ -8512,26 +7918,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of KwaZulu-Natal",
           "url": "https://en.wikipedia.org/wiki/University_of_KwaZulu-Natal",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of KwaZulu-Natal (Q727516)",
           "url": "https://www.wikidata.org/wiki/Q727516",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Durban, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/south-africa/durban",
           "accessedAt": "2026-11-05"
@@ -8547,7 +7946,7 @@
       "continent": "AFRICA",
       "description": "Université privée anglophone fondée en 1919 au Caire, installée depuis 2008 sur un campus à New Cairo, avec son site historique place Tahrir. Elle couvre le commerce, l'ingénierie, les sciences, les sciences sociales, les lettres et les études arabes. L'enseignement est en anglais. Le Caire, plus grande ville du monde arabe, offre un patrimoine historique immense.",
       "language": "EN",
-      "placesAvailable": 9,
+      "placesAvailable": 11,
       "minGpa": 3.3,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -8611,26 +8010,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : American University in Cairo",
           "url": "https://en.wikipedia.org/wiki/American_University_in_Cairo",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : American University in Cairo (Q469476)",
           "url": "https://www.wikidata.org/wiki/Q469476",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Cairo, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/egypt/cairo",
           "accessedAt": "2026-11-05"
@@ -8646,7 +8038,7 @@
       "continent": "AFRICA",
       "description": "Principale université publique d'Égypte, fondée en 1908, à Gizeh, sur la rive ouest du Nil face au Caire. Son grand hall à coupole est un monument de la ville. Elle couvre toutes les disciplines : médecine, ingénierie, droit, économie, sciences et lettres. L'enseignement est en arabe, avec des programmes en anglais dans certaines facultés. Les pyramides de Gizeh sont à quelques kilomètres du campus.",
       "language": "EN",
-      "placesAvailable": 15,
+      "placesAvailable": 17,
       "minGpa": 2.9,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 5.5,
@@ -8704,26 +8096,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Cairo University",
           "url": "https://en.wikipedia.org/wiki/Cairo_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Cairo University (Q194445)",
           "url": "https://www.wikidata.org/wiki/Q194445",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Giza, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/egypt/giza",
           "accessedAt": "2026-11-05"
@@ -8739,7 +8124,7 @@
       "continent": "AFRICA",
       "description": "Université publique égyptienne fondée en 1938, sur la côte méditerranéenne. Elle couvre la médecine, l'ingénierie, les sciences, le commerce, le droit et les lettres. L'enseignement est en arabe et en anglais. Alexandrie, deuxième ville d'Égypte, s'étire le long de la mer et de sa corniche.",
       "language": "EN",
-      "placesAvailable": 16,
+      "placesAvailable": 18,
       "minGpa": 2.8,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 700,
@@ -8803,26 +8188,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Alexandria University",
           "url": "https://en.wikipedia.org/wiki/Alexandria_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Alexandria University (Q1424632)",
           "url": "https://www.wikidata.org/wiki/Q1424632",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Alexandria, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/egypt/alexandria",
           "accessedAt": "2026-11-05"
@@ -8838,7 +8216,7 @@
       "continent": "AFRICA",
       "description": "Université publique de la capitale marocaine, fondée en 1957, avec des facultés dans tout Rabat. Elle couvre le droit, l'économie, les sciences, la médecine, l'ingénierie et les lettres. L'enseignement est en arabe et en français. Rabat, capitale au bord de l'Atlantique, est une ville calme dont la médina et la kasbah des Oudayas sont classées à l'UNESCO.",
       "language": "FR",
-      "placesAvailable": 15,
+      "placesAvailable": 17,
       "minGpa": 2.9,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 700,
@@ -8908,26 +8286,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Mohammed V University",
           "url": "https://en.wikipedia.org/wiki/Mohammed_V_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Mohammed V University (Q1360237)",
           "url": "https://www.wikidata.org/wiki/Q1360237",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Rabat, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/morocco/rabat",
           "accessedAt": "2026-11-05"
@@ -8943,7 +8314,7 @@
       "continent": "AFRICA",
       "description": "Université publique de Marrakech, fondée en 1978, avec des facultés dans la ville et dans des villes voisines. Elle couvre les sciences, le droit, l'économie, la médecine, l'ingénierie et les lettres. L'enseignement est en arabe et en français. Marrakech, au pied de l'Atlas, est connue pour sa médina et la place Jemaa el-Fna.",
       "language": "FR",
-      "placesAvailable": 16,
+      "placesAvailable": 18,
       "minGpa": 2.8,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 5.5,
@@ -9013,26 +8384,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Cadi Ayyad University",
           "url": "https://en.wikipedia.org/wiki/Cadi_Ayyad_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Cadi Ayyad University (Q737095)",
           "url": "https://www.wikidata.org/wiki/Q737095",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Marrakech, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/morocco/marrakesh",
           "accessedAt": "2026-11-05"
@@ -9048,7 +8412,7 @@
       "continent": "AFRICA",
       "description": "Université anglophone fondée en 1995 à Ifrane, ville de montagne du Moyen Atlas, sur un campus de style alpin. Elle suit le modèle américain et propose des formations en commerce, en sciences humaines et sociales, et en sciences et ingénierie. L'enseignement est en anglais. Ifrane, à plus de 1 600 m d'altitude, est surnommée la « petite Suisse » du Maroc.",
       "language": "EN",
-      "placesAvailable": 8,
+      "placesAvailable": 9,
       "minGpa": 3.4,
       "requiredEnglishLevelType": "TOEIC",
       "requiredEnglishLevelScore": 800,
@@ -9106,26 +8470,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Al Akhawayn University",
           "url": "https://en.wikipedia.org/wiki/Al_Akhawayn_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Al Akhawayn University (Q2829294)",
           "url": "https://www.wikidata.org/wiki/Q2829294",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Meknès (ville la plus proche de Ifrane référencée), mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/morocco/meknes",
           "accessedAt": "2026-11-05"
@@ -9141,7 +8498,7 @@
       "continent": "AFRICA",
       "description": "Principale université publique du Sénégal, créée en 1957 à Dakar et nommée en 1987 d'après l'historien Cheikh Anta Diop. Elle couvre le droit, l'économie, les sciences, la médecine et les lettres. L'enseignement est en français. Dakar, à la pointe ouest de l'Afrique, est une capitale animée tournée vers l'océan.",
       "language": "FR",
-      "placesAvailable": 13,
+      "placesAvailable": 15,
       "minGpa": 3.0,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.0,
@@ -9205,26 +8562,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Cheikh Anta Diop University",
           "url": "https://en.wikipedia.org/wiki/Cheikh_Anta_Diop_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Cheikh Anta Diop University (Q671363)",
           "url": "https://www.wikidata.org/wiki/Q671363",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Dakar, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/senegal/dakar",
           "accessedAt": "2026-11-05"
@@ -9240,7 +8590,7 @@
       "continent": "OCEANIA",
       "description": "Première université d'Australie, fondée en 1850, connue pour le Quadrangle en grès de son campus de Camperdown, près du centre de Sydney. Elle couvre toutes les disciplines : médecine, droit, ingénierie, commerce, sciences et lettres. L'enseignement est en anglais. Sydney, plus grande ville d'Australie, est célèbre pour son port et ses plages.",
       "language": "EN",
-      "placesAvailable": 5,
+      "placesAvailable": 6,
       "minGpa": 3.6,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 7.0,
@@ -9310,26 +8660,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Sydney",
           "url": "https://en.wikipedia.org/wiki/University_of_Sydney",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Sydney (Q487556)",
           "url": "https://www.wikidata.org/wiki/Q487556",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Sydney, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/australia/sydney",
           "accessedAt": "2026-11-05"
@@ -9345,7 +8688,7 @@
       "continent": "OCEANIA",
       "description": "Université nationale d'Australie, fondée en 1946 à Canberra, la capitale fédérale. Elle est réputée en sciences politiques, relations internationales, sciences et études asiatiques. L'enseignement est en anglais. Canberra est une ville calme et verte, organisée autour d'un lac.",
       "language": "EN",
-      "placesAvailable": 6,
+      "placesAvailable": 8,
       "minGpa": 3.5,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 7.0,
@@ -9409,26 +8752,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Australian National University",
           "url": "https://en.wikipedia.org/wiki/Australian_National_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Australian National University (Q127990)",
           "url": "https://www.wikidata.org/wiki/Q127990",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Canberra, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/australia/canberra",
           "accessedAt": "2026-11-05"
@@ -9444,7 +8780,7 @@
       "continent": "OCEANIA",
       "description": "Université publique de recherche fondée en 1949, avec son campus principal de Kensington dans la banlieue est de Sydney. Elle est réputée en ingénierie, commerce, droit et médecine. L'enseignement est en anglais. Le campus est relié au centre-ville par le tramway et proche des plages de Coogee et Bondi.",
       "language": "EN",
-      "placesAvailable": 9,
+      "placesAvailable": 11,
       "minGpa": 3.3,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -9508,26 +8844,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of New South Wales",
           "url": "https://en.wikipedia.org/wiki/University_of_New_South_Wales",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of New South Wales (Q734764)",
           "url": "https://www.wikidata.org/wiki/Q734764",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Sydney, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/australia/sydney",
           "accessedAt": "2026-11-05"
@@ -9543,7 +8872,7 @@
       "continent": "OCEANIA",
       "description": "Plus ancienne université du Queensland, fondée en 1909, avec son campus principal de St Lucia dans une boucle du fleuve Brisbane. Elle couvre toutes les disciplines : sciences, ingénierie, médecine, commerce, droit et lettres. L'enseignement est en anglais. Brisbane offre un climat subtropical et se trouve à une heure des plages de la Gold Coast et de la Sunshine Coast.",
       "language": "EN",
-      "placesAvailable": 9,
+      "placesAvailable": 11,
       "minGpa": 3.3,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -9607,26 +8936,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Queensland",
           "url": "https://en.wikipedia.org/wiki/University_of_Queensland",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Queensland (Q866012)",
           "url": "https://www.wikidata.org/wiki/Q866012",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Brisbane, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/australia/brisbane",
           "accessedAt": "2026-11-05"
@@ -9642,7 +8964,7 @@
       "continent": "OCEANIA",
       "description": "Université publique de recherche australienne fondée en 1958, avec son campus principal de Clayton dans le sud-est de Melbourne. C'est la plus grande université d'Australie ; elle couvre la médecine, la pharmacie, l'ingénierie, le commerce, le droit et les lettres. L'enseignement est en anglais. Melbourne est réputée pour sa vie culturelle et sportive.",
       "language": "EN",
-      "placesAvailable": 10,
+      "placesAvailable": 12,
       "minGpa": 3.2,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -9700,26 +9022,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Monash University",
           "url": "https://en.wikipedia.org/wiki/Monash_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Monash University (Q598841)",
           "url": "https://www.wikidata.org/wiki/Q598841",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Melbourne, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/australia/melbourne",
           "accessedAt": "2026-11-05"
@@ -9735,7 +9050,7 @@
       "continent": "OCEANIA",
       "description": "Université publique néo-zélandaise fondée en 1897, avec son campus de Kelburn qui domine le centre de Wellington ; le Hunter Building en est le monument. Elle est réputée en droit, sciences politiques, relations internationales et lettres. L'enseignement est en anglais. Wellington, capitale compacte et ventée, a une vie culturelle animée.",
       "language": "EN",
-      "placesAvailable": 10,
+      "placesAvailable": 12,
       "minGpa": 3.2,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 6.5,
@@ -9805,26 +9120,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Victoria University of Wellington",
           "url": "https://en.wikipedia.org/wiki/Victoria_University_of_Wellington",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Victoria University of Wellington (Q1150437)",
           "url": "https://www.wikidata.org/wiki/Q1150437",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Wellington, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/new-zealand/wellington",
           "accessedAt": "2026-11-05"
@@ -9840,7 +9148,7 @@
       "continent": "EUROPE",
       "description": "Université collégiale de recherche fondée en 1209, la deuxième plus ancienne du monde anglophone. Ses 31 collèges bordent la rivière Cam, avec des monuments comme la chapelle du King's College et la bibliothèque Wren. Elle couvre toutes les disciplines, des mathématiques à la médecine en passant par les lettres. L'enseignement est en anglais, avec des séances en très petits groupes (supervisions). Cambridge est une ville étudiante à moins d'une heure de Londres en train.",
       "language": "EN",
-      "placesAvailable": 5,
+      "placesAvailable": 6,
       "minGpa": 3.6,
       "requiredEnglishLevelType": "IELTS",
       "requiredEnglishLevelScore": 7.0,
@@ -9904,26 +9212,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Cambridge",
           "url": "https://en.wikipedia.org/wiki/University_of_Cambridge",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Cambridge (Q35794)",
           "url": "https://www.wikidata.org/wiki/Q35794",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Cambridge, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/united-kingdom/eng/cambridge",
           "accessedAt": "2026-11-05"

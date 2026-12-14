@@ -7,7 +7,7 @@ import { toMapDestination } from "@/lib/destinations"
 export const metadata: Metadata = {
   title: "Destinations : carte et liste",
   description:
-    "Les 100 universités partenaires sur une carte du monde interactive ou dans une liste, avec des filtres par continent, pays, langue, niveau d’anglais et coût de la vie.",
+    "Les universités partenaires sur une carte du monde interactive ou dans une liste, avec des filtres par continent, pays, langue, niveau d’anglais et coût de la vie.",
 }
 
 export default async function DestinationsPage() {

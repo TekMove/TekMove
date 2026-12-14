@@ -88,20 +88,55 @@ function randomInput(seed: number, studentCount = 300, universityCount = 25): Ma
   }
 }
 
+const GPA_RULE = {
+  criterionId: 'gpa',
+  name: 'GPA',
+  weight: 1,
+  minValue: null,
+  maxValue: null,
+  minThreshold: null,
+  maxThreshold: null,
+  isPenalty: false,
+}
+
 function assertConsistent(input: MatchingInput, result: MatchingResult) {
   const capacities = new Map(input.universities.map(({ id, capacity }) => [id, capacity]))
   const load = new Map<string, number>()
   for (const outcome of result.outcomes) {
+    const obtained = outcome.explanation.filter(({ outcome: status }) => status === 'OBTAINED')
     if (outcome.universityId === null) {
+      assert.equal(obtained.length, 0)
+      assert.equal(outcome.round, null)
       continue
     }
     load.set(outcome.universityId, (load.get(outcome.universityId) ?? 0) + 1)
-    const obtained = outcome.explanation.find(({ outcome: status }) => status === 'OBTAINED')
-    assert.equal(obtained?.universityId, outcome.universityId)
-    assert.equal(obtained?.rank, outcome.finalRank)
+    assert.equal(obtained.length, 1)
+    assert.equal(obtained[0].universityId, outcome.universityId)
+    assert.equal(obtained[0].round, outcome.round)
+    assert.equal(obtained[0].rank, outcome.finalRank ?? 1)
   }
   for (const [universityId, count] of load) {
     assert.ok(count <= (capacities.get(universityId) ?? 0), `${universityId} is over capacity`)
+  }
+
+  const { rounds, metrics } = result
+  assert.deepEqual(
+    rounds.map(({ round }) => round),
+    rounds.map((_, index) => index + 1)
+  )
+  assert.match(
+    rounds.map(({ kind }) => kind).join(' '),
+    /^INITIAL_WISHES( NEW_WISHES)*( REMAINING_SEATS)?( ELIMINATED_STUDENTS)?$/
+  )
+  assert.equal(
+    rounds.reduce((sum, { assigned }) => sum + assigned, 0),
+    metrics.successfulAssignments
+  )
+  for (const summary of rounds) {
+    const assignedInRound = result.outcomes.filter(({ round }) => round === summary.round)
+    assert.equal(summary.assigned, assignedInRound.length)
+    assert.ok(summary.assigned <= summary.participants)
+    assert.ok(summary.participants <= summary.unassignedBefore)
   }
 }
 
@@ -254,6 +289,229 @@ describe('explanations', () => {
   })
 })
 
+describe('successive rounds', () => {
+  it('assigns every student when there are more seats than students', () => {
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const input = randomInput(seed, 120)
+      const seats = input.universities.reduce((sum, { capacity }) => sum + capacity, 0)
+      assert.ok(seats >= 120, `instance ${seed} has ${seats} seats`)
+      for (const algorithm of ['GALE_SHAPLEY', 'BOSTON'] as const) {
+        const result = runMatching(input, algorithm, seed)
+        assertConsistent(input, result)
+        assert.equal(result.metrics.successfulAssignments, 120, `${algorithm} instance ${seed}`)
+        assert.equal(result.metrics.nonAssignedPercentage, 0)
+      }
+    }
+  })
+
+  it('fills every seat when there are fewer seats than students', () => {
+    for (let seed = 1; seed <= 10; seed += 1) {
+      const input = randomInput(seed, 400)
+      const seats = input.universities.reduce((sum, { capacity }) => sum + capacity, 0)
+      const result = runMatching(input, 'GALE_SHAPLEY', seed)
+      assertConsistent(input, result)
+      assert.equal(result.metrics.successfulAssignments, Math.min(seats, 400))
+    }
+  })
+
+  it('draws new wishes among eligible universities with free seats not wished yet', () => {
+    const input: MatchingInput = {
+      nativeCriteria: { gpa: 'gpa', ielts: null, toeic: null },
+      rules: [GPA_RULE],
+      bonuses: [],
+      tieBreakers: [],
+      students: [
+        { id: 'best', values: { gpa: 3.9 }, wishes: ['A'] },
+        { id: 'other', values: { gpa: 3 }, wishes: ['A'] },
+      ],
+      universities: [
+        { id: 'A', capacity: 1, minGpa: 2, englishType: 'IELTS', englishScore: null },
+        { id: 'B', capacity: 1, minGpa: 2, englishType: 'IELTS', englishScore: null },
+        { id: 'C', capacity: 1, minGpa: 3.5, englishType: 'IELTS', englishScore: null },
+        { id: 'D', capacity: 2, minGpa: 2, englishType: 'IELTS', englishScore: null },
+      ],
+    }
+
+    for (const algorithm of ['GALE_SHAPLEY', 'BOSTON'] as const) {
+      const result = runMatching(input, algorithm, 5)
+      const other = result.outcomes.find(({ studentId }) => studentId === 'other')
+      const newWishes = other?.explanation.filter(({ round }) => round === 2) ?? []
+
+      assert.deepEqual(
+        newWishes.map(({ universityId }) => universityId).sort(),
+        ['B', 'D'],
+        algorithm
+      )
+      assert.equal(other?.round, 2)
+      assert.equal(other?.finalRank, 1)
+      assert.equal(newWishes[0].outcome, 'OBTAINED')
+      assert.deepEqual(
+        result.rounds.map(({ kind, participants, assigned }) => [kind, participants, assigned]),
+        [
+          ['INITIAL_WISHES', 2, 1],
+          ['NEW_WISHES', 1, 1],
+        ]
+      )
+      // Rank metrics describe the students' own wishes: round 1 only.
+      assert.equal(result.metrics.successfulAssignments, 2)
+      assert.equal(result.metrics.firstChoicePercentage, 50)
+      assert.equal(result.metrics.averageRank, 1)
+    }
+  })
+
+  it('gives the students left the free seat with the closest entry conditions', () => {
+    const input: MatchingInput = {
+      nativeCriteria: { gpa: 'gpa', ielts: null, toeic: 'toeic' },
+      rules: [GPA_RULE],
+      bonuses: [],
+      tieBreakers: [],
+      students: [{ id: 's', values: { gpa: 2.5, toeic: 700 }, wishes: ['selective'] }],
+      universities: [
+        { id: 'selective', capacity: 3, minGpa: 3.5, englishType: 'TOEIC', englishScore: null },
+        { id: 'english', capacity: 3, minGpa: 2.6, englishType: 'TOEIC', englishScore: 900 },
+        { id: 'far', capacity: 3, minGpa: 3, englishType: 'TOEIC', englishScore: null },
+        { id: 'close', capacity: 3, minGpa: 2.8, englishType: 'TOEIC', englishScore: null },
+      ],
+    }
+
+    const result = runMatching(input, 'GALE_SHAPLEY', 1)
+    const [outcome] = result.outcomes
+    assertConsistent(input, result)
+    assert.equal(outcome.universityId, 'close')
+    assert.equal(outcome.finalRank, null)
+    assert.equal(outcome.round, 2)
+    assert.deepEqual(outcome.explanation.at(-1), {
+      round: 2,
+      rank: 1,
+      universityId: 'close',
+      outcome: 'OBTAINED',
+      reasons: ['GPA_BELOW_MINIMUM'],
+      cutoffScore: null,
+    })
+    assert.deepEqual(result.rounds[1], {
+      round: 2,
+      kind: 'REMAINING_SEATS',
+      unassignedBefore: 1,
+      participants: 1,
+      assigned: 1,
+      seatsBefore: 12,
+      rankDistribution: [],
+      outsideConditions: 1,
+    })
+  })
+
+  it('places the students eliminated by a rule threshold at the very end, closest first', () => {
+    const input: MatchingInput = {
+      nativeCriteria: { gpa: 'gpa', ielts: null, toeic: 'toeic' },
+      rules: [
+        GPA_RULE,
+        { ...GPA_RULE, criterionId: 'absences', name: 'Absences', weight: 0, maxThreshold: 10 },
+      ],
+      bonuses: [],
+      tieBreakers: [],
+      students: [
+        { id: 'kept', values: { gpa: 3.6, toeic: 950, absences: 0 }, wishes: ['A'] },
+        { id: 'late', values: { gpa: 2.6, toeic: 700, absences: 0 }, wishes: ['A'] },
+        // Better score than `late`, but eliminated by the absences threshold
+        { id: 'eliminated', values: { gpa: 3.2, toeic: 700, absences: 20 }, wishes: ['A'] },
+      ],
+      universities: [
+        { id: 'A', capacity: 1, minGpa: 0, englishType: 'TOEIC', englishScore: null },
+        { id: 'B', capacity: 1, minGpa: 3.5, englishType: 'TOEIC', englishScore: null },
+        { id: 'C', capacity: 1, minGpa: 0, englishType: 'TOEIC', englishScore: 900 },
+        { id: 'D', capacity: 1, minGpa: 3.9, englishType: 'TOEIC', englishScore: 900 },
+      ],
+    }
+
+    const result = runMatching(input, 'GALE_SHAPLEY', 1)
+    assertConsistent(input, result)
+    const placement = Object.fromEntries(
+      result.outcomes.map(({ studentId, universityId, round }) => [
+        studentId,
+        [universityId, round],
+      ])
+    )
+    // `late` takes C first, although `eliminated` would also have chosen it
+    assert.deepEqual(placement, { kept: ['A', 1], late: ['C', 2], eliminated: ['B', 3] })
+    assert.equal(result.metrics.nonAssignedPercentage, 0)
+
+    const eliminated = result.outcomes.find(({ studentId }) => studentId === 'eliminated')
+    assert.deepEqual(eliminated?.explanation[0].reasons, ['RULE_THRESHOLD_NOT_MET'])
+    assert.deepEqual(eliminated?.explanation.at(-1), {
+      round: 3,
+      rank: 1,
+      universityId: 'B',
+      outcome: 'OBTAINED',
+      reasons: ['GPA_BELOW_MINIMUM'],
+      cutoffScore: null,
+    })
+    assert.deepEqual(
+      result.rounds.map(({ kind, participants, assigned, outsideConditions }) => [
+        kind,
+        participants,
+        assigned,
+        outsideConditions,
+      ]),
+      [
+        ['INITIAL_WISHES', 3, 1, 0],
+        ['REMAINING_SEATS', 1, 1, 1],
+        ['ELIMINATED_STUDENTS', 1, 1, 1],
+      ]
+    )
+  })
+
+  it('plays the rounds one by one with the same result as all at once', () => {
+    for (const algorithm of ['GALE_SHAPLEY', 'BOSTON'] as const) {
+      for (let seed = 0; seed < 20; seed += 1) {
+        const input = randomInput(seed)
+        const full = runMatching(input, algorithm, seed)
+        assert.equal(full.nextRound, null)
+
+        let previous = runMatching(input, algorithm, seed, 1)
+        assert.equal(previous.rounds.length, 1)
+        while (previous.nextRound !== null) {
+          const next = runMatching(input, algorithm, seed, previous.rounds.length + 1)
+          // The launch plays the announced round and keeps the seats already obtained
+          assert.equal(next.rounds.length, previous.rounds.length + 1)
+          assert.equal(next.rounds.at(-1)?.kind, previous.nextRound)
+          assert.deepEqual(next.rounds.slice(0, -1), previous.rounds)
+          const after = new Map(next.outcomes.map((outcome) => [outcome.studentId, outcome]))
+          for (const { studentId, universityId, round } of previous.outcomes) {
+            if (universityId !== null) {
+              assert.equal(after.get(studentId)?.universityId, universityId)
+              assert.equal(after.get(studentId)?.round, round)
+            }
+          }
+          previous = next
+        }
+        assert.equal(previous.resultChecksum, full.resultChecksum)
+        assert.deepEqual(previous.outcomes, full.outcomes)
+        assert.deepEqual(previous.rounds, full.rounds)
+      }
+    }
+  })
+
+  it('leaves students unassigned only when no seat is left', () => {
+    const input: MatchingInput = {
+      nativeCriteria: { gpa: 'gpa', ielts: null, toeic: null },
+      rules: [{ ...GPA_RULE, minThreshold: 2.5 }],
+      bonuses: [],
+      tieBreakers: [],
+      students: [
+        { id: 'kept', values: { gpa: 3 }, wishes: ['A'] },
+        { id: 'eliminated', values: { gpa: 2 }, wishes: ['A'] },
+      ],
+      universities: [{ id: 'A', capacity: 1, minGpa: 0, englishType: 'IELTS', englishScore: null }],
+    }
+
+    const result = runMatching(input, 'GALE_SHAPLEY', 1)
+    assertConsistent(input, result)
+    const eliminated = result.outcomes.find(({ studentId }) => studentId === 'eliminated')
+    assert.equal(eliminated?.universityId, null)
+    assert.equal(result.rounds.length, 1)
+  })
+})
+
 describe('reproducibility', () => {
   it('produces the same checksums for the same input and seed', () => {
     const input = randomInput(7)
@@ -263,6 +521,8 @@ describe('reproducibility', () => {
       assert.equal(first.resultChecksum, second.resultChecksum)
       assert.equal(first.inputChecksum, second.inputChecksum)
       assert.deepEqual(first.metrics, second.metrics)
+      assert.deepEqual(first.rounds, second.rounds)
+      assert.deepEqual(first.outcomes, second.outcomes)
     }
   })
 })

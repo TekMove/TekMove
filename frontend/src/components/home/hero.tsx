@@ -8,7 +8,16 @@ import { InfoIcon } from "@/components/ui/icons"
 import { getUniversities } from "@/lib/api"
 import { slugify } from "@/lib/destinations"
 
-/* Un point par université du jeu de données ; carte vide si l'API ne répond pas (illustration décorative). */
+/* Nombre réel d'universités et de continents : l'administration peut en ajouter ou en supprimer. */
+async function DestinationsCount() {
+  const universities = await getUniversities()
+  if (!universities?.length) return null
+  const continents = new Set(universities.map((u) => u.continent)).size
+  const plural = (count: number, word: string) => `${count} ${word}${count > 1 ? "s" : ""}`
+  return ` ${plural(universities.length, "université")}, ${plural(continents, "continent")}.`
+}
+
+/* Un point par université ; carte vide si l'API ne répond pas (illustration décorative). */
 async function DestinationsMap() {
   const universities = (await getUniversities()) ?? []
   const points = universities.map((u) => ({ slug: slugify(u.name), lat: u.latitude, lon: u.longitude }))
@@ -24,7 +33,10 @@ export function Hero() {
             Campagne 2027–2028, élèves de 4e année
           </p>
           <h1 id="hero-title" className="mt-3">
-            Un semestre ailleurs. 100 universités, 6 continents.
+            Un semestre ailleurs.
+            <Suspense fallback={null}>
+              <DestinationsCount />
+            </Suspense>
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted-foreground">
             Explorez les destinations partenaires, classez vos 5 vœux et consultez votre

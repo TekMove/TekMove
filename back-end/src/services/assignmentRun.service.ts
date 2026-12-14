@@ -1,9 +1,12 @@
 import { runMatching } from '../algorithms/index.js'
+import type { MatchingResult, StudentOutcome } from '../algorithms/types.js'
 import type { Prisma } from '../generated/prisma/client.js'
 import { NativeCriterion } from '../generated/prisma/enums.js'
 import { prisma } from '../lib/prisma.js'
+import { z } from 'zod'
 import {
   matchingInputSchema,
+  roundSummarySchema,
   type AssignmentRun,
   type AssignmentRunResults,
   type AssignmentRunResultsQuery,
@@ -31,6 +34,8 @@ const runSelect = {
   averageRank: true,
   blockingPairCount: true,
   isStable: true,
+  rounds: true,
+  nextRound: true,
   durationMs: true,
   inputChecksum: true,
   resultChecksum: true,
@@ -47,6 +52,7 @@ function formatRun(
     firstChoicePercentage: Number(run.firstChoicePercentage),
     nonAssignedPercentage: Number(run.nonAssignedPercentage),
     averageRank: run.averageRank === null ? null : Number(run.averageRank),
+    rounds: z.array(roundSummarySchema).parse(run.rounds),
   }
 }
 
@@ -58,7 +64,8 @@ async function loadSnapshot(id: string) {
   if (!run) {
     throw new NotFoundError('Assignment run not found')
   }
-  return { run, input: matchingInputSchema.parse(run.inputSnapshot) }
+  const { inputSnapshot, ...fields } = run
+  return { run: formatRun(fields), input: matchingInputSchema.parse(inputSnapshot) }
 }
 
 async function rulesOf(
@@ -207,6 +214,49 @@ export async function findById(id: string) {
   return formatRun(run)
 }
 
+/** Columns of a run that change each time a round is played. */
+function playedColumns({ metrics, rounds, nextRound, resultChecksum, durationMs }: MatchingResult) {
+  return {
+    ...metrics,
+    rounds,
+    nextRound,
+    resultChecksum,
+    durationMs,
+    completedAt: nextRound === null ? new Date() : null,
+  }
+}
+
+/** One row per student; the students and universities deleted since the snapshot are left out. */
+async function resultRows(input: MatchingInput, outcomes: StudentOutcome[]) {
+  const [existingStudents, existingUniversities] = await Promise.all([
+    prisma.studentProfile.findMany({
+      where: { id: { in: input.students.map(({ id }) => id) } },
+      select: { id: true },
+    }),
+    prisma.university.findMany({
+      where: { id: { in: input.universities.map(({ id }) => id) } },
+      select: { id: true },
+    }),
+  ])
+  const studentIds = new Set(existingStudents.map(({ id }) => id))
+  const universityIds = new Set(existingUniversities.map(({ id }) => id))
+
+  return outcomes
+    .filter(({ studentId }) => studentIds.has(studentId))
+    .map(({ studentId, universityId, finalRank, round: assignedRound, score, explanation }) => {
+      const known = universityId !== null && universityIds.has(universityId)
+      return {
+        studentProfileId: studentId,
+        universityId: known ? universityId : null,
+        finalRank: known ? finalRank : null,
+        round: known ? assignedRound : null,
+        score,
+        explanation,
+      }
+    })
+}
+
+/** Creates a run and plays its first round; `launchNextRound` plays the following ones. */
 export async function create({
   algorithm,
   configurationId,
@@ -228,21 +278,8 @@ export async function create({
   }
 
   const startedAt = new Date()
-  const result = runMatching(input, algorithm, seed)
-  const completedAt = new Date()
-
-  const [existingStudents, existingUniversities] = await Promise.all([
-    prisma.studentProfile.findMany({
-      where: { id: { in: input.students.map(({ id }) => id) } },
-      select: { id: true },
-    }),
-    prisma.university.findMany({
-      where: { id: { in: input.universities.map(({ id }) => id) } },
-      select: { id: true },
-    }),
-  ])
-  const studentIds = new Set(existingStudents.map(({ id }) => id))
-  const universityIds = new Set(existingUniversities.map(({ id }) => id))
+  const result = runMatching(input, algorithm, seed, 1)
+  const rows = await resultRows(input, result.outcomes)
 
   const run = await prisma.$transaction(
     async (tx) => {
@@ -254,28 +291,13 @@ export async function create({
           seed,
           inputSnapshot: input,
           inputChecksum: result.inputChecksum,
-          resultChecksum: result.resultChecksum,
-          durationMs: result.durationMs,
-          ...result.metrics,
+          ...playedColumns(result),
           startedAt,
-          completedAt,
         },
         select: runSelect,
       })
       await tx.assignmentResult.createMany({
-        data: result.outcomes
-          .filter(({ studentId }) => studentIds.has(studentId))
-          .map(({ studentId, universityId, finalRank, score, explanation }) => {
-            const known = universityId !== null && universityIds.has(universityId)
-            return {
-              algorithmRunId: created.id,
-              studentProfileId: studentId,
-              universityId: known ? universityId : null,
-              finalRank: known ? finalRank : null,
-              score,
-              explanation,
-            }
-          }),
+        data: rows.map((row) => ({ ...row, algorithmRunId: created.id })),
       })
       return created
     },
@@ -285,9 +307,43 @@ export async function create({
   return formatRun(run)
 }
 
+/**
+ * Plays the next round of a run. The rounds already played are computed again from the frozen
+ * input and the seed: they give the same result, so no student loses the seat they obtained.
+ */
+export async function launchNextRound(id: string) {
+  const { run, input } = await loadSnapshot(id)
+  if (run.nextRound === null) {
+    throw new ConflictError('This run is complete, it has no round left to launch')
+  }
+
+  const result = runMatching(input, run.algorithm, run.seed, run.rounds.length + 1)
+  const rows = await resultRows(input, result.outcomes)
+
+  await prisma.$transaction(
+    async (tx) => {
+      // The result checksum changes with each round: two simultaneous launches play one round.
+      const { count } = await tx.algorithmRun.updateMany({
+        where: { id, resultChecksum: run.resultChecksum },
+        data: playedColumns(result),
+      })
+      if (count === 0) {
+        throw new ConflictError('This run changed in the meantime, reload it')
+      }
+      await tx.assignmentResult.deleteMany({ where: { algorithmRunId: id } })
+      await tx.assignmentResult.createMany({
+        data: rows.map((row) => ({ ...row, algorithmRunId: id })),
+      })
+    },
+    { timeout: 30_000 }
+  )
+
+  return findById(id)
+}
+
 export async function findResults(
   id: string,
-  { page, pageSize, status, universityId, search }: AssignmentRunResultsQuery
+  { page, pageSize, status, round: assignedRound, universityId, search }: AssignmentRunResultsQuery
 ): Promise<AssignmentRunResults> {
   await findById(id)
   const where: Prisma.AssignmentResultWhereInput = {
@@ -295,6 +351,7 @@ export async function findResults(
     AND: [
       status === 'ASSIGNED' ? { universityId: { not: null } } : {},
       status === 'UNASSIGNED' ? { universityId: null } : {},
+      assignedRound ? { round: assignedRound } : {},
       universityId ? { universityId } : {},
       search
         ? {
@@ -322,6 +379,7 @@ export async function findResults(
         studentProfileId: true,
         score: true,
         finalRank: true,
+        round: true,
         university: { select: universitySummarySelect },
         studentProfile: { select: { user: { select: { name: true, email: true } } } },
       },
@@ -332,14 +390,17 @@ export async function findResults(
     total,
     page,
     pageSize,
-    items: rows.map(({ studentProfileId, score, finalRank, university, studentProfile }) => ({
-      studentProfileId,
-      name: studentProfile.user.name,
-      email: studentProfile.user.email,
-      score,
-      finalRank,
-      university: university ? formatUniversitySummary(university) : null,
-    })),
+    items: rows.map(
+      ({ studentProfileId, score, finalRank, round, university, studentProfile }) => ({
+        studentProfileId,
+        name: studentProfile.user.name,
+        email: studentProfile.user.email,
+        score,
+        finalRank,
+        round,
+        university: university ? formatUniversitySummary(university) : null,
+      })
+    ),
   }
 }
 
@@ -348,7 +409,7 @@ export async function statistics(id: string): Promise<AssignmentRunStatistics> {
   const [results, universities] = await Promise.all([
     prisma.assignmentResult.findMany({
       where: { algorithmRunId: id },
-      select: { universityId: true, finalRank: true },
+      select: { universityId: true },
     }),
     prisma.university.findMany({
       where: { id: { in: input.universities.map(({ id: universityId }) => universityId) } },
@@ -374,17 +435,12 @@ export async function statistics(id: string): Promise<AssignmentRunStatistics> {
   }
 
   const names = new Map(universities.map((university) => [university.id, university]))
-  const maxRank = input.students.reduce((max, { wishes }) => Math.max(max, wishes.length), 0)
   const assigned = results.filter(({ universityId }) => universityId !== null).length
 
   return {
     studentCount: results.length,
     assigned,
     unassigned: results.length - assigned,
-    rankDistribution: Array.from({ length: maxRank }, (_, index) => ({
-      rank: index + 1,
-      count: results.filter(({ finalRank }) => finalRank === index + 1).length,
-    })),
     universities: input.universities
       .flatMap(({ id: universityId, capacity }) => {
         const university = names.get(universityId)
@@ -415,7 +471,7 @@ export async function statistics(id: string): Promise<AssignmentRunStatistics> {
 
 export async function replay(id: string): Promise<ReplayResult> {
   const { run, input } = await loadSnapshot(id)
-  const result = runMatching(input, run.algorithm, run.seed)
+  const result = runMatching(input, run.algorithm, run.seed, run.rounds.length)
   return {
     identical: result.resultChecksum === run.resultChecksum,
     inputIntact: result.inputChecksum === run.inputChecksum,
@@ -429,7 +485,7 @@ export async function replay(id: string): Promise<ReplayResult> {
 function placementsOf(algorithmRunId: string) {
   return prisma.assignmentResult.findMany({
     where: { algorithmRunId },
-    select: { studentProfileId: true, universityId: true, finalRank: true },
+    select: { studentProfileId: true, universityId: true, finalRank: true, round: true },
   })
 }
 
@@ -478,9 +534,10 @@ export async function compare({ left, right, limit }: ComparisonQuery): Promise<
   const users = new Map(students.map(({ id, user }) => [id, user]))
 
   const placement = (result: (typeof leftResults)[number] | undefined) =>
-    result && result.universityId !== null && result.finalRank !== null
+    result && result.universityId !== null
       ? {
           rank: result.finalRank,
+          round: result.round ?? 1,
           universityId: result.universityId,
           universityName: universityNames.get(result.universityId) ?? null,
         }
@@ -536,8 +593,12 @@ export async function compare({ left, right, limit }: ComparisonQuery): Promise<
   }
 }
 
+/** Publishes a complete run: no student may read a result that a later round would change. */
 export async function publish(id: string) {
-  await findById(id)
+  const { nextRound } = await findById(id)
+  if (nextRound !== null) {
+    throw new ConflictError('This run has rounds left, launch them before publishing it')
+  }
   const newlyPublished = await prisma.$transaction(async (tx) => {
     const { count } = await tx.algorithmRun.updateMany({
       where: { id, publishedAt: null },

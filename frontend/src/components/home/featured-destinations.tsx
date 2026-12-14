@@ -51,7 +51,7 @@ export function FeaturedDestinations() {
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <h2 id="destinations-title">Quelques destinations</h2>
         <Link href="/destinations" className="link font-medium">
-          Voir les 100 destinations
+          Voir toutes les destinations
         </Link>
       </div>
       <Suspense fallback={<p className="mt-8 text-muted-foreground">Chargement des destinations…</p>}>

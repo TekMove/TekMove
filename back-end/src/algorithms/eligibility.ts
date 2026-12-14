@@ -10,7 +10,7 @@ import type {
 
 type NativeCriteria = MatchingInput['nativeCriteria']
 
-function numericValue(student: SnapshotStudent, criterionId: string | null) {
+export function numericValue(student: SnapshotStudent, criterionId: string | null) {
   const value = criterionId ? student.values[criterionId] : undefined
   return typeof value === 'number' ? value : null
 }

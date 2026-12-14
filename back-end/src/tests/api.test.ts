@@ -44,6 +44,7 @@ const ADMIN_ROUTES = [
   'GET /assignment-runs/comparison',
   `GET /assignment-runs/${UNKNOWN_ID}/results`,
   `GET /assignment-runs/${UNKNOWN_ID}/statistics`,
+  `POST /assignment-runs/${UNKNOWN_ID}/rounds`,
   `POST /assignment-runs/${UNKNOWN_ID}/replay`,
   `POST /assignment-runs/${UNKNOWN_ID}/publication`,
   `DELETE /assignment-runs/${UNKNOWN_ID}/publication`,
@@ -52,6 +53,7 @@ const ADMIN_ROUTES = [
   'POST /universities',
   `PATCH /universities/${UNKNOWN_ID}`,
   `DELETE /universities/${UNKNOWN_ID}`,
+  `GET /universities/${UNKNOWN_ID}/deletion-impact`,
 ]
 
 describe('API', { skip: skipWithoutDatabase }, () => {
@@ -70,8 +72,19 @@ describe('API', { skip: skipWithoutDatabase }, () => {
     const { body } = await admin.get('/api/rules')
     return body.find(({ name }: { name: string }) => name === 'Configuration par défaut')
   }
-  const run = (configurationId: string, extra: object = {}) =>
+  /** Creates a run: only its first round is played. */
+  const launch = (configurationId: string, extra: object = {}) =>
     admin.post('/api/assignment-runs', { algorithm: 'GALE_SHAPLEY', configurationId, ...extra })
+  const launchNextRound = (id: string) => admin.post(`/api/assignment-runs/${id}/rounds`)
+  /** Creates a run and launches its rounds until the last one. */
+  const run = async (configurationId: string, extra: object = {}) => {
+    let response = await launch(configurationId, extra)
+    while (response.body.nextRound) {
+      response = await launchNextRound(response.body.id)
+      assert.equal(response.status, 200)
+    }
+    return response
+  }
 
   before(async () => {
     app = await startTestApp()
@@ -487,19 +500,95 @@ describe('API', { skip: skipWithoutDatabase }, () => {
 
     it('runs a stable assignment that can be replayed identically', async () => {
       const configuration = await defaultConfiguration()
-      const { status, body } = await run(configuration.id)
+      const { body } = await run(configuration.id)
       firstRunId = body.id
 
-      assert.equal(status, 201)
       assert.equal(body.isStable, true)
       assert.equal(body.blockingPairCount, 0)
       assert.equal(body.configuration.version, 1)
-      assert.ok(body.successfulAssignments > 0)
       assert.ok(body.durationMs >= 0)
 
       const replay = await admin.post(`/api/assignment-runs/${body.id}/replay`)
       assert.equal(replay.body.identical, true)
       assert.equal(replay.body.inputIntact, true)
+    })
+
+    it('assigns every student over successive rounds and details each round', async () => {
+      const { body } = await admin.get(`/api/assignment-runs/${firstRunId}`)
+      const rounds: { round: number; kind: string; assigned: number }[] = body.rounds
+
+      assert.equal(body.successfulAssignments, body.studentCount)
+      assert.equal(body.nonAssignedPercentage, 0)
+      assert.equal(rounds[0].kind, 'INITIAL_WISHES')
+      assert.equal(
+        rounds.reduce((sum, { assigned }) => sum + assigned, 0),
+        body.studentCount
+      )
+
+      for (const { round, assigned } of rounds) {
+        const results = await admin.get(
+          `/api/assignment-runs/${firstRunId}/results?round=${round}&pageSize=100`
+        )
+        assert.equal(results.body.total, assigned)
+        assert.ok(
+          results.body.items.every(
+            (item: { round: number; university: unknown }) =>
+              item.round === round && item.university !== null
+          )
+        )
+      }
+      const statistics = await admin.get(`/api/assignment-runs/${firstRunId}/statistics`)
+      assert.equal(statistics.body.unassigned, 0)
+    })
+
+    it('plays one round per launch and never moves a student already assigned', async () => {
+      const configuration = await defaultConfiguration()
+      const launched = await launch(configuration.id)
+      const { id } = launched.body
+      assert.equal(launched.status, 201)
+      assert.equal(launched.body.rounds.length, 1)
+      assert.ok(launched.body.nextRound)
+      assert.equal(launched.body.completedAt, null)
+      assert.ok(launched.body.nonAssignedPercentage > 0)
+
+      const firstRound = async () =>
+        (await admin.get(`/api/assignment-runs/${id}/results?round=1&pageSize=100`)).body
+      const { total, items } = await firstRound()
+      assert.equal(total, launched.body.successfulAssignments)
+      const { unassigned } = (await admin.get(`/api/assignment-runs/${id}/statistics`)).body
+      assert.equal(unassigned, launched.body.studentCount - total)
+      assert.equal((await admin.post(`/api/assignment-runs/${id}/replay`)).body.identical, true)
+
+      // Two clicks at the same time: each accepted launch plays exactly one round
+      const statuses = (await Promise.all([launchNextRound(id), launchNextRound(id)])).map(
+        ({ status }) => status
+      )
+      const played = statuses.filter((status) => status === 200).length
+      const second = (await admin.get(`/api/assignment-runs/${id}`)).body
+      assert.ok(played >= 1 && statuses.every((status) => status === 200 || status === 409))
+      assert.equal(second.rounds.length, 1 + played)
+      assert.equal(second.rounds[1].kind, launched.body.nextRound)
+      assert.deepEqual(second.rounds[0], launched.body.rounds[0])
+      assert.deepEqual((await firstRound()).items, items)
+      assert.equal((await admin.delete(`/api/assignment-runs/${id}`)).status, 204)
+    })
+
+    it('publishes a run only once all its rounds are launched', async () => {
+      const configuration = await defaultConfiguration()
+      const { body: launched } = await launch(configuration.id)
+      const publication = `/api/assignment-runs/${launched.id}/publication`
+      assert.equal((await admin.post(publication)).status, 409)
+      assert.equal((await student.get('/api/me/assignment')).body.status, 'NOT_PUBLISHED')
+
+      let last = launched
+      while (last.nextRound) {
+        last = (await launchNextRound(launched.id)).body
+      }
+      assert.ok(last.completedAt)
+      assert.equal(last.nonAssignedPercentage, 0)
+      assert.equal((await launchNextRound(launched.id)).status, 409)
+      assert.equal((await launchNextRound(UNKNOWN_ID)).status, 404)
+      assert.equal((await admin.delete(`/api/assignment-runs/${launched.id}`)).status, 204)
     })
 
     it('still checks the minimum GPA after the GPA criterion is renamed', async () => {
@@ -523,9 +612,12 @@ describe('API', { skip: skipWithoutDatabase }, () => {
         criterionWeights: [{ criterionId: gpa, weight: 5, minThreshold: 3.2 }],
       })
       const whatIf = await run(next.body.id, { sourceRunId: firstRunId })
-      assert.equal(whatIf.status, 201)
       assert.equal(whatIf.body.configuration.version, 2)
       assert.equal(whatIf.body.sourceRunId, firstRunId)
+      // The students under the GPA threshold are placed last, on the seats still free
+      assert.equal(whatIf.body.successfulAssignments, whatIf.body.studentCount)
+      assert.equal(whatIf.body.rounds.at(-1).kind, 'ELIMINATED_STUDENTS')
+      assert.ok(whatIf.body.rounds.at(-1).assigned > 0)
 
       const comparison = await admin.get(
         `/api/assignment-runs/comparison?left=${firstRunId}&right=${whatIf.body.id}`
@@ -546,11 +638,24 @@ describe('API', { skip: skipWithoutDatabase }, () => {
       assert.ok(published.body.publishedAt)
 
       const { body: assignment } = await student.get('/api/me/assignment')
-      assert.ok(['ASSIGNED', 'UNASSIGNED'].includes(assignment.status))
-      assert.equal(assignment.wishes.length, 5)
+      assert.equal(assignment.status, 'ASSIGNED')
       assert.ok(
-        assignment.wishes.every(({ outcome }: { outcome: string }) =>
-          ['OBTAINED', 'NOT_OBTAINED', 'NOT_NEEDED'].includes(outcome)
+        ['INITIAL_WISHES', 'NEW_WISHES', 'REMAINING_SEATS'].includes(assignment.assignment.kind)
+      )
+      assert.equal(
+        assignment.wishes.filter(({ round }: { round: number }) => round === 1).length,
+        5
+      )
+      assert.equal(
+        assignment.wishes.filter(({ outcome }: { outcome: string }) => outcome === 'OBTAINED')
+          .length,
+        1
+      )
+      assert.ok(
+        assignment.wishes.every(
+          ({ outcome, round }: { outcome: string; round: number }) =>
+            ['OBTAINED', 'NOT_OBTAINED', 'NOT_NEEDED'].includes(outcome) &&
+            round <= assignment.assignment.round
         )
       )
 
@@ -592,6 +697,160 @@ describe('API', { skip: skipWithoutDatabase }, () => {
       assert.equal(outcomes.filter(({ newlyPublished }) => newlyPublished).length, 1)
       assert.ok(outcomes.every(({ run }) => run.publishedAt !== null))
       await unpublish(firstRunId)
+    })
+  })
+
+  describe('university management', () => {
+    const essentials = {
+      name: 'Université de test',
+      country: 'France',
+      city: 'Lyon',
+      latitude: 45.76,
+      longitude: 4.83,
+      continent: 'EUROPE',
+      description: 'Destination créée par les tests.',
+      language: 'FR',
+      placesAvailable: 4,
+      minGpa: 2.8,
+      requiredEnglishLevelType: 'IELTS',
+      requiredEnglishLevelScore: 6.5,
+      durationMonths: 5,
+      periodStart: '2027-09-01T00:00:00.000Z',
+      periodEnd: '2028-01-31T00:00:00.000Z',
+    }
+    const photo = {
+      url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lyon_Fourvi%C3%A8re.jpg',
+      credit: 'https://commons.wikimedia.org/wiki/File:Lyon_Fourvi%C3%A8re.jpg',
+      alt: 'La colline de Fourvière à Lyon',
+      author: 'Auteur de test',
+      license: 'CC BY-SA 4.0',
+    }
+    let createdId: string
+    const edit = (body: object) => admin.patch(`/api/universities/${createdId}`, body)
+
+    it('creates a destination with only its essential fields', async () => {
+      const { status, body } = await admin.post('/api/universities', essentials)
+      createdId = body.id
+
+      assert.equal(status, 201)
+      assert.equal(body.fees, null)
+      assert.equal(body.totalMonthlyCost, null)
+      assert.deepEqual(body.photos, [])
+      const { country: _country, ...withoutCountry } = essentials
+      assert.equal(
+        (await admin.post('/api/universities', { ...withoutCountry, name: 'Sans pays' })).status,
+        400
+      )
+    })
+
+    it('computes the monthly total and empties an optional field with null', async () => {
+      const costs = await edit({
+        costAccommodation: 500,
+        costFood: 250.5,
+        costTransport: 40,
+        fees: 1200,
+        totalMonthlyCost: 1,
+      })
+      assert.equal(costs.status, 200)
+      assert.equal(costs.body.totalMonthlyCost, 790.5)
+
+      const emptied = await edit({ costFood: null, fees: null, requiredEnglishLevelScore: null })
+      assert.equal(emptied.status, 200)
+      assert.equal(emptied.body.totalMonthlyCost, null)
+      assert.equal(emptied.body.fees, null)
+      assert.equal(emptied.body.requiredEnglishLevelScore, null)
+      assert.equal(emptied.body.costAccommodation, 500)
+    })
+
+    it('accepts photos from any site, always with their source, author and licence', async () => {
+      const saved = await edit({ photos: [photo] })
+      assert.equal(saved.status, 200)
+      assert.equal(saved.body.photos[0].credit, photo.credit)
+
+      const elsewhere = {
+        ...photo,
+        url: 'https://images.example.org/lyon.jpg',
+        credit: 'https://www.example.org/photos/lyon',
+      }
+      const mixed = await edit({ photos: [photo, elsewhere] })
+      assert.equal(mixed.status, 200)
+      assert.equal(mixed.body.photos[1].url, elsewhere.url)
+
+      const refused = [
+        [{ ...elsewhere, url: 'http://images.example.org/lyon.jpg' }],
+        [{ ...elsewhere, credit: undefined }],
+        [{ ...photo, credit: 'https://commons.wikimedia.org/wiki/File:Other.jpg' }],
+        [{ ...photo, license: '' }],
+        [photo, photo, photo],
+      ]
+      for (const photos of refused) {
+        assert.equal((await edit({ photos })).status, 400)
+      }
+    })
+
+    it('checks the period, the scale of the English test and the name', async () => {
+      assert.equal((await edit({ periodEnd: '2027-08-01T00:00:00.000Z' })).status, 400)
+      assert.equal((await edit({ requiredEnglishLevelScore: 6.3 })).status, 400)
+      assert.equal(
+        (await edit({ requiredEnglishLevelType: 'TOEIC', requiredEnglishLevelScore: 6.5 })).status,
+        400
+      )
+      assert.equal(
+        (await edit({ requiredEnglishLevelType: 'TOEIC', requiredEnglishLevelScore: 787 })).status,
+        400
+      )
+      const toeic = await edit({
+        requiredEnglishLevelType: 'TOEIC',
+        requiredEnglishLevelScore: 785,
+      })
+      assert.equal(toeic.status, 200)
+
+      assert.equal((await edit({ name: 'University of Tokyo' })).status, 409)
+      assert.equal((await edit({ name: '  UNIVERSITY of tokyo!' })).status, 409)
+      assert.equal((await edit({ name: '!!!' })).status, 400)
+      assert.equal(
+        (await edit({ name: 'Université de test (Lyon)' })).body.name,
+        'Université de test (Lyon)'
+      )
+    })
+
+    it('deletes a destination that nothing uses', async () => {
+      const impact = await admin.get(`/api/universities/${createdId}/deletion-impact`)
+      assert.deepEqual(impact.body, { publishedRun: null, simulations: 0, students: 0 })
+      assert.equal((await admin.delete(`/api/universities/${createdId}`)).status, 204)
+      assert.equal((await anonymous.get(`/api/universities/${createdId}`)).status, 404)
+    })
+
+    it('deletes a destination with the unpublished simulations and the wishes that use it', async () => {
+      const { body: before } = await student.get('/api/me/wishes')
+      const removed = before.wishes[1].universityId
+      const runs = (await admin.get('/api/assignment-runs')).body
+      const impactUrl = `/api/universities/${removed}/deletion-impact`
+
+      assert.equal((await admin.post(`/api/assignment-runs/${runs[0].id}/publication`)).status, 200)
+      assert.equal((await admin.get(impactUrl)).body.publishedRun.id, runs[0].id)
+      assert.equal((await admin.delete(`/api/universities/${removed}`)).status, 409)
+      await admin.delete(`/api/assignment-runs/${runs[0].id}/publication`)
+
+      const impact = (await admin.get(impactUrl)).body
+      assert.equal(impact.publishedRun, null)
+      assert.equal(impact.simulations, runs.length)
+      assert.ok(impact.students >= 1)
+      assert.equal((await admin.delete(`/api/universities/${removed}`)).status, 204)
+
+      assert.equal((await admin.get('/api/assignment-runs')).body.length, 0)
+      assert.equal((await anonymous.get('/api/universities')).body.length, 99)
+      const { body: after } = await student.get('/api/me/wishes')
+      assert.deepEqual(
+        after.wishes.map(({ rank }: { rank: number }) => rank),
+        [1, 2, 3, 4]
+      )
+      assert.deepEqual(
+        after.wishes.map(({ universityId }: { universityId: string }) => universityId),
+        before.wishes
+          .map(({ universityId }: { universityId: string }) => universityId)
+          .filter((id: string) => id !== removed)
+      )
     })
   })
 

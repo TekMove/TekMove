@@ -2,14 +2,14 @@ import type { Metadata } from "next"
 import { Suspense } from "react"
 
 import { getUniversities } from "@/lib/api"
-import { CONTINENT_LABELS, countryLabel, licenseUrl } from "@/lib/destinations"
+import { CONTINENT_LABELS, countryLabel, licenseUrl, photoSource } from "@/lib/destinations"
 import { FICTIVE_NOTICE } from "@/lib/constants"
 import type { ApiContinent, ApiSourceField, ApiUniversity } from "@/lib/types"
 
 export const metadata: Metadata = {
   title: "Sources des données",
   description:
-    "D’où viennent les données des 100 universités, ce qui est réel et ce qui est fictif, et les crédits des photos.",
+    "D’où viennent les données des universités partenaires, ce qui est réel et ce qui est fictif, et les crédits des photos.",
 }
 
 /* Ce tableau reprend la fiche université du sujet : nature de chaque rubrique. */
@@ -74,6 +74,7 @@ function UniversitySources({ university }: { university: ApiUniversity }) {
 
       {photos.map((photo, index) => {
         const url = photo.license ? licenseUrl(photo.license) : undefined
+        const { sourceUrl, sourceName } = photoSource(photo)
         return (
           <p key={photo.id} className="mt-2 text-sm">
             {/* Convention du jeu de données : photos[0] = campus, photos[1] = ville */}
@@ -86,8 +87,8 @@ function UniversitySources({ university }: { university: ApiUniversity }) {
               (photo.license ?? "licence non précisée")
             )}
             , via{" "}
-            <a href={photo.credit ?? photo.url} className="link">
-              Wikimedia Commons
+            <a href={sourceUrl} className="link">
+              {sourceName}
             </a>
           </p>
         )
@@ -135,7 +136,7 @@ export default function SourcesPage() {
     <div className="mx-auto max-w-6xl px-4 py-14">
       <h1>Sources des données</h1>
       <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-        {FICTIVE_NOTICE}. ECCSYS est une école fictive : les 100 universités sont réelles, mais aucun
+        {FICTIVE_NOTICE}. ECCSYS est une école fictive : les universités sont réelles, mais aucun
         accord d’échange n’existe. Cette page indique, pour chaque donnée, si elle est réelle ou
         fictive, et d’où elle vient.
       </p>
@@ -176,8 +177,9 @@ export default function SourcesPage() {
             utilisée.
           </li>
           <li>
-            Aucun logo d’université n’est affiché (ce sont des marques déposées). Les photos viennent
-            uniquement de Wikimedia Commons, sous licence libre ou dans le domaine public.
+            Aucun logo d’université n’est affiché (ce sont des marques déposées). Les photos sont sous
+            licence libre ou dans le domaine public : l’auteur, la licence et la page source de chacune
+            sont indiqués plus bas.
           </li>
         </ul>
       </section>

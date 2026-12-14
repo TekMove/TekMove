@@ -100,8 +100,8 @@ export default function AccessibilityPage() {
           <li>Lien d’évitement « Aller au contenu » en début de page, et focus clavier toujours visible.</li>
           <li>
             Carte des destinations utilisable au clavier : chaque université est un bouton (Tab, puis Entrée
-            ou Espace), un lien permet de passer la carte, et une <strong>vue Liste</strong> présente les mêmes
-            informations avec les mêmes filtres.
+            ou Espace), les commandes et les filtres sont placés avant la carte, et une <strong>vue Liste</strong>
+            présente les mêmes informations avec les mêmes filtres.
           </li>
           <li>Titres hiérarchisés, régions nommées, tableaux avec en-têtes de lignes et de colonnes.</li>
           <li>Texte alternatif sur chaque photo ; les illustrations décoratives sont ignorées des lecteurs d’écran.</li>

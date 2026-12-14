@@ -46,3 +46,11 @@ export async function remove(
   await universityService.remove(request.params.id)
   return reply.code(204).send()
 }
+
+export async function deletionImpact(
+  request: FastifyRequest<{ Params: UniversityIdParams }>,
+  reply: FastifyReply
+) {
+  const impact = await universityService.deletionImpact(request.params.id)
+  return reply.send(impact)
+}
