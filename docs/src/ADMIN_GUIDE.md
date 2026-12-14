@@ -76,7 +76,7 @@ Les photos peuvent venir de **n'importe quel site**, à condition d'être **sous
 | **Auteur** | Le nom de l'auteur, tel qu'indiqué sur la page source. |
 | **Licence** | La licence indiquée sur la page source (par exemple `CC BY-SA 4.0`, `CC0` ou `Domaine public`). |
 
-Si l'aperçu est remplacé par le message « L'image ne s'affiche pas », le lien mène à une page et non à une image, ou le site d'origine interdit d'afficher ses images ailleurs : choisissez un autre lien, sinon la photo ne s'affichera pas non plus sur la fiche publique.
+Si l'aperçu reste vide et que le message « L'image ne s'affiche pas » apparaît, le lien mène à une page et non à une image, ou le site d'origine interdit d'afficher ses images ailleurs : choisissez un autre lien, sinon la photo ne s'affichera pas non plus sur la fiche publique.
 
 **Avec Wikimedia Commons, c'est plus rapide** : toutes ses photos sont sous licence libre, et le formulaire remplit presque tout.
 

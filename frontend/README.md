@@ -33,6 +33,7 @@ dans Docker, c’est nginx qui le fait.
 | `npm run build` / `npm start` | Build et serveur de production |
 | `npm test` | Tests de la logique et des composants (Vitest, Testing Library, jsdom), fichiers `src/**/__tests__/*.test.{ts,tsx}` |
 | `npm run test:coverage` | Mêmes tests avec le rapport de couverture dans `coverage/` ; échoue sous 95 % (instructions, branches, fonctions ou lignes) |
+| `npm run test:e2e` | Tests de bout en bout (Playwright) sur la plateforme complète, lancée avec Docker : voir [plus bas](#tests-de-bout-en-bout) |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Vérification TypeScript |
 | `npm run check:contrast` | Contrastes WCAG 2.2 AA des couleurs de la charte |
@@ -51,6 +52,29 @@ Les outils partagés sont dans [src/test/](src/test/) :
 - [leaflet.ts](src/test/leaflet.ts) : faux Leaflet pour la carte (jsdom ne fait aucune mise en page).
 
 Les tests interrogent la page comme un utilisateur ou un lecteur d'écran (rôles, noms et descriptions accessibles), ce qui vérifie aussi les libellés et les messages d'erreur reliés aux champs.
+
+### Tests de bout en bout
+
+Les tests précédents simulent l'API. Ceux de [e2e/](e2e/) jouent les parcours dans un vrai navigateur, avec le vrai site, la vraie API et PostgreSQL :
+
+| Fichier | Parcours vérifiés |
+|---|---|
+| [universites.spec.ts](e2e/universites.spec.ts) | Ajouter, modifier et supprimer une université depuis l'administration : effet sur le site public et les vœux, erreurs du formulaire, photos, confirmation, suppression refusée si la simulation est publiée, accès refusé aux visiteurs et aux étudiants |
+| [simulations.spec.ts](e2e/simulations.spec.ts) | Avec chaque algorithme : un étudiant choisit une université ajoutée, l'administration lance les tours un par un puis publie, et l'étudiant lit son résultat |
+
+```bash
+npx playwright install chromium                  # la première fois
+npm run test:e2e                                 # tous les tests
+npm run test:e2e -- e2e/universites.spec.ts      # un seul fichier
+npm run test:e2e -- -g "même nom"                # un seul test, par son nom
+npm run test:e2e -- --ui                         # pas à pas, dans l'interface de Playwright
+npx playwright show-report                       # rapport du dernier lancement
+```
+
+- **Base à part** : [docker-compose.e2e.yml](../docker-compose.e2e.yml) démarre une seconde plateforme sur http://localhost:8088, avec une base en mémoire de 300 étudiants. Les données de développement ne sont jamais touchées, et les deux plateformes peuvent tourner en même temps.
+- **Pour enchaîner les lancements**, laissez cette plateforme allumée, les tests la réutilisent : `docker compose -f docker-compose.yml -f docker-compose.e2e.yml up --build` à la racine du dépôt. Relancez cette commande après une modification du code.
+- **Sans Internet** : les sites externes (photos, fond de carte, Wikimedia Commons) sont remplacés par des réponses fixes.
+- **Écrire un test** : importez `test` depuis [support.ts](e2e/support.ts), qui fournit `admin` et `student` (accès direct à l'API pour préparer les données), `field()`, `answerDialog()` et `expectAccessible()` (analyse axe, WCAG 2.2 AA). Nommez les universités créées avec `testName()` : elles sont supprimées avant chaque test.
 
 ## Où se trouve quoi
 

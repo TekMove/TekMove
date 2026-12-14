@@ -174,6 +174,7 @@ Le détail technique de chaque brique est dans [Architecture](./ARCHITECTURE.md)
 * **Options envisagées** : vérifications et déploiement à la main ; une plateforme de CI/CD externe ; GitHub Actions, intégré au dépôt.
 * **Choix retenu** : **GitHub Actions**, avec un workflow par rôle :
   * lint, typage et tests de l'API et du site sur chaque pull request ;
+  * tests de bout en bout sur la plateforme complète, dans un vrai navigateur, sur chaque pull request ;
   * images Docker publiées sur le registre de GitHub (GHCR) ;
   * déploiement par un runner auto-hébergé à chaque fusion sur `main` ;
   * analyse d'accessibilité des pages publiques.

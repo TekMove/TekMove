@@ -236,6 +236,8 @@ TODO
 Les tests automatisés (`matching.test.ts` et `scoring.test.ts`) vérifient les propriétés suivantes :
 
 * **Stabilité (`Gale-Shapley`)** : sur **50 instances aléatoires** (`seed = 1..50`, `300` étudiants, `25` universités), aucune paire bloquante n'est détectée (`blockingPairCount === 0`, `isStable === true`) et les capacités des universités sont respectées.
+  * Un second comptage, écrit dans le test à partir de la définition d'une paire bloquante et non avec le code de l'algorithme, donne aussi zéro sur 20 instances, et trouve bien des paires bloquantes avec `Boston`.
+  * Quand une université ouvre des places, aucun étudiant n'obtient un moins bon voeu au tour 1 (20 instances).
 * **Premier choix vs stabilité (`Boston` vs `Gale-Shapley`)** : sur **20 instances aléatoires** (`seed = 1..20`), `Boston` obtient toujours un `firstChoicePercentage` supérieur ou égal à celui de `Gale-Shapley`, tout en pouvant laisser des paires bloquantes (par exemple `blockingPairCount = 1` sur le cas test à 3 étudiants et 2 universités avec raison `FILLED_IN_EARLIER_ROUND`, contre `blockingPairCount = 0` pour `Gale-Shapley`).
 * **Reproductibilité** : pour une instance donnée (`seed = 7`) et un `seed` d'exécution fixé (`42`), `inputChecksum`, `resultChecksum`, `metrics`, `rounds` et les résultats individuels sont identiques d'une exécution à l'autre.
 * **Tours successifs** :
@@ -248,6 +250,8 @@ Les tests automatisés (`matching.test.ts` et `scoring.test.ts`) vérifient les 
   * joués un par un (20 instances, les deux algorithmes), les tours donnent le même résultat que joués d'un coup, chaque tour est du type annoncé par `nextRound`, et aucune affectation déjà obtenue ne change ;
   * pour chaque exécution, une seule ligne `OBTAINED` par étudiant affecté, dans le tour où il est affecté, des tours numérotés de 1 à n, et une somme des affectés par tour égale à `successfulAssignments`.
 * **API** (`api.test.ts`) : un lancement joue un seul tour, même pour deux lancements simultanés ; la publication est refusée tant qu'il reste un tour ; une fois tous les tours lancés, la simulation sur la base de test affecte tous les étudiants, le filtre `round` des résultats renvoie exactement les affectés de chaque tour, et le résultat publié côté étudiant contient ses 5 voeux du tour 1 et une seule ligne `OBTAINED`.
+* **Universités et simulations** (`api.test.ts`) : une université ajoutée ou modifiée ne compte que dans les simulations lancées ensuite ; les précédentes gardent leurs données et se rejouent à l'identique ; la supprimer ne retire que les simulations qui l'utilisent.
+* **Bout en bout** (`frontend/e2e/`) : avec chaque algorithme, un étudiant qui met en premier voeu une université ajoutée par l'administration l'obtient, et la somme des affectés de chaque tour est égale au nombre d'étudiants.
 
 ## Flux de données et Docker
 
