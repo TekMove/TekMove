@@ -1,0 +1,47 @@
+name: tekmove-e2e
+
+services:
+  db:
+    environment:
+      POSTGRES_USER: e2e
+      POSTGRES_PASSWORD: e2e
+      POSTGRES_DB: e2e
+    ports: !reset []
+    volumes: !reset []
+    tmpfs:
+      - /var/lib/postgresql
+
+  backend:
+    environment:
+      DATABASE_URL: postgresql://e2e:e2e@db:5432/e2e?schema=public
+      LOGIN_RATE_LIMIT_MAX: 1000
+      ADMIN_EMAIL: admin@eccsys.com
+      ADMIN_PASSWORD: e2e-admin-password
+      SEED: 42
+      STUDENT_COUNT: 300
+      SCENARIO: OVERSUBSCRIBED
+      STUDENT_PASSWORD_SECRET: e2e-student-password-secret
+      APNS_KEY_ID: ""
+      APNS_TEAM_ID: ""
+      APNS_BUNDLE_ID: ""
+      APNS_PRIVATE_KEY: ""
+    ports: !reset []
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+
+  proxy:
+    ports: !override
+      - "127.0.0.1:8088:80"
+    volumes: !override
+      - ./nginx.conf.ci.template:/etc/nginx/templates/default.conf.template:z
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_started
+
+  mdbook:
+    profiles: ["docs"]
