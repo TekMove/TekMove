@@ -92,7 +92,7 @@ Toutes les routes de l'API sont préfixées par `/api` (nginx transmet `/api/*` 
 | GET | `/api/auth/me` | Connecté | Utilisateur courant |
 | GET | `/api/universities` | Public | Catalogue, filtrable : `continent`, `country`, `language`, `maxEnglishTier`, `maxMonthlyCost`, `minRequiredGpa`, `maxRequiredGpa`, `search` |
 | GET | `/api/universities/:id` | Public | Fiche d'une destination, avec photos, modules et sources |
-| POST | `/api/universities` | ADMIN | Ajoute une destination : champs essentiels obligatoires, `totalMonthlyCost` calculé, photos de Wikimedia Commons uniquement ; 409 si le nom (ou un nom très proche) existe déjà |
+| POST | `/api/universities` | ADMIN | Ajoute une destination : champs essentiels obligatoires, `totalMonthlyCost` calculé, photos de n'importe quel site en `https`, toujours avec leur page source, leur auteur et leur licence ; 409 si le nom (ou un nom très proche) existe déjà |
 | PATCH | `/api/universities/:id` | ADMIN | Modifie les champs envoyés (`null` vide un champ facultatif), mêmes contrôles |
 | GET | `/api/universities/:id/deletion-impact` | ADMIN | Ce que la suppression entraînerait : simulation publiée qui l'utilise, nombre de simulations non publiées et de vœux concernés |
 | DELETE | `/api/universities/:id` | ADMIN | Supprime une destination avec les simulations non publiées qui l'utilisent et les vœux qui la citent (vœux suivants renumérotés) ; 409 si la simulation publiée l'utilise |
@@ -127,14 +127,15 @@ Toutes les routes de l'API sont préfixées par `/api` (nginx transmet `/api/*` 
 | PATCH | `/api/rules/:id` | ADMIN | Crée la version suivante (nouvel `id`), l'ancienne est conservée |
 | DELETE | `/api/rules/:id` | ADMIN | Supprime une version (409 si des simulations l'utilisent) |
 | GET | `/api/algorithms` | ADMIN | Algorithmes d'affectation disponibles (Gale-Shapley, Boston) |
-| POST | `/api/assignment-runs` | ADMIN | Lance une simulation (`algorithm`, `configurationId`, `seed`, `sourceRunId` pour le mode « et si ») : tous les tours, jusqu'à ce que chaque étudiant soit affecté ou que les places soient épuisées |
+| POST | `/api/assignment-runs` | ADMIN | Lance une simulation (`algorithm`, `configurationId`, `seed`, `sourceRunId` pour le mode « et si ») et joue son tour 1, sur les vœux des étudiants |
+| POST | `/api/assignment-runs/:id/rounds` | ADMIN | Joue le tour suivant, annoncé par `nextRound` ; les affectations des tours précédents ne changent pas (409 s'il ne reste aucun tour) |
 | GET | `/api/assignment-runs` | ADMIN | Historique des simulations et leurs métriques |
 | GET | `/api/assignment-runs/comparison?left=&right=` | ADMIN | Compare deux simulations côte à côte |
-| GET | `/api/assignment-runs/:id` | ADMIN | Détail et métriques d'une simulation, avec le résumé de chaque tour (`rounds`) |
+| GET | `/api/assignment-runs/:id` | ADMIN | Détail et métriques d'une simulation, avec le résumé de chaque tour joué (`rounds`) et le prochain tour à lancer (`nextRound`, `null` quand la simulation est terminée) |
 | GET | `/api/assignment-runs/:id/results` | ADMIN | Résultat de chaque étudiant, avec son tour d'affectation (paginé, filtres `status`, `round`, `universityId`, `search`) |
 | GET | `/api/assignment-runs/:id/statistics` | ADMIN | Remplissage et demande par université |
 | POST | `/api/assignment-runs/:id/replay` | ADMIN | Rejoue la simulation depuis ses entrées figées et vérifie que le résultat est identique |
-| POST | `/api/assignment-runs/:id/publication` | ADMIN | Publie le résultat officiel (remplace la publication précédente, verrouille les vœux, notifie les étudiants) |
+| POST | `/api/assignment-runs/:id/publication` | ADMIN | Publie le résultat officiel (remplace la publication précédente, verrouille les vœux, notifie les étudiants) ; 409 tant qu'il reste des tours à lancer |
 | DELETE | `/api/assignment-runs/:id/publication` | ADMIN | Annule la publication |
 | DELETE | `/api/assignment-runs/:id` | ADMIN | Supprime une simulation (409 si publiée) |
 | GET | `/api/statistics/wishes` | ADMIN | Demande actuelle par université comparée aux places |
@@ -176,7 +177,7 @@ Le code est dans `src/algorithms/` : il est pur (sans Prisma) et testé par `npm
 - **Algorithmes** :
   - Gale-Shapley : acceptation différée, les étudiants proposent. Le résultat est stable.
   - Boston : acceptation immédiate, un rang de vœu après l'autre. Il donne plus de premiers vœux, mais peut laisser des paires bloquantes.
-- **Tours successifs** (`rounds.ts`) : un lancement enchaîne les tours jusqu'à ce que chaque étudiant soit affecté. Tour 1 : les vœux des étudiants. Tours suivants : jusqu'à 5 nouveaux vœux par étudiant sans place, tirés avec la `seed` parmi les universités qui ont encore des places et dont il remplit les conditions, puis le même algorithme. Puis les étudiants restants (`REMAINING_SEATS`), et tout à la fin ceux éliminés par un seuil de règle (`ELIMINATED_STUDENTS`), reçoivent du meilleur score au plus faible la place libre aux conditions les plus proches de leur profil. Avec au moins autant de places que d'étudiants, chaque étudiant est affecté, quel que soit l'algorithme. Le détail est dans la documentation (Architecture, « Tours successifs » et « Comportement des algorithmes »).
+- **Tours successifs** (`rounds.ts`) : l'ADMIN lance les tours un par un. Créer une simulation joue le tour 1, puis `POST /api/assignment-runs/:id/rounds` joue le suivant, jusqu'à ce que `nextRound` vaille `null`. Les tours précédents sont recalculés à l'identique depuis les entrées figées : une affectation obtenue ne change plus. Tour 1 : les vœux des étudiants. Tours suivants : jusqu'à 5 nouveaux vœux par étudiant sans place, tirés avec la `seed` parmi les universités qui ont encore des places et dont il remplit les conditions, puis le même algorithme. Puis les étudiants restants (`REMAINING_SEATS`), et tout à la fin ceux éliminés par un seuil de règle (`ELIMINATED_STUDENTS`), reçoivent du meilleur score au plus faible la place libre aux conditions les plus proches de leur profil. Une fois tous les tours joués, et avec au moins autant de places que d'étudiants, chaque étudiant est affecté, quel que soit l'algorithme. Le détail est dans la documentation (Architecture, « Tours successifs » et « Comportement des algorithmes »).
 - **Rejeu** : chaque simulation enregistre ses entrées figées (étudiants, vœux, universités, règles), sa `seed` et des checksums. `POST /replay` recalcule à partir de ces entrées et compare les checksums. `inputChecksum` identifie le jeu de données : deux simulations qui ont le même `inputChecksum` ont tourné sur les mêmes étudiants.
 - **Explication** : pour chaque étudiant et chaque vœu, on enregistre le tour, l'issue (`OBTAINED`, `NOT_OBTAINED`, `NOT_NEEDED`), les raisons et le score du dernier admis. L'étudiant les lit via `GET /api/me/assignment`, qui donne aussi le tour (`round`) et le type (`kind`) de son affectation.
 

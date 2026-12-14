@@ -23,8 +23,9 @@ Le détail technique de chaque brique est dans [Architecture](./ARCHITECTURE.md)
 | [ADR-15](#adr-15--accessibilité-wcag-22-aa-vérifiée-automatiquement) | Accessibilité WCAG 2.2 AA, vérifiée automatiquement | Qualité |
 | [ADR-16](#adr-16--documentation-en-mdbook-servie-avec-la-plateforme) | Documentation en mdBook, servie avec la plateforme | Documentation |
 | [ADR-17](#adr-17--des-tours-successifs-pour-affecter-chaque-étudiant) | Des tours successifs pour affecter chaque étudiant | Métier |
-| [ADR-18](#adr-18--photos-des-universités--wikimedia-commons-uniquement-avec-pré-remplissage) | Photos des universités : Wikimedia Commons uniquement, avec pré-remplissage | Données |
+| [ADR-18](#adr-18--photos-des-universités--tous-les-sites-acceptés-toujours-sourcées) | Photos des universités : tous les sites acceptés, toujours sourcées | Données |
 | [ADR-19](#adr-19--supprimer-une-université-supprime-les-simulations-non-publiées-qui-lutilisent) | Supprimer une université supprime les simulations non publiées qui l'utilisent | Métier |
+| [ADR-20](#adr-20--ladministrateur-lance-les-tours-un-par-un) | L'administrateur lance les tours un par un | Métier |
 
 ---
 
@@ -208,6 +209,8 @@ Le détail technique de chaque brique est dans [Architecture](./ARCHITECTURE.md)
 
 ## ADR-17 : Des tours successifs pour affecter chaque étudiant
 
+> **Modifiée par [ADR-20](#adr-20--ladministrateur-lance-les-tours-un-par-un)** : les tours décrits ici restent les mêmes, mais ne s'enchaînent plus automatiquement.
+
 * **Contexte** : une simulation ne traitait que les vœux des étudiants. Avec 924 places pour 1000 étudiants et des conditions d'accès (GPA, anglais) que beaucoup ne remplissent pas, environ un tiers des étudiants restait sans affectation. Or chaque étudiant doit partir. Dans une campagne réelle, un étudiant refusé partout formule de nouveaux vœux, puis il est réparti sur les places restantes.
 * **Options envisagées** :
   * relancer des simulations à la main, une par tour, jusqu'à ce que tout le monde soit affecté ;
@@ -221,25 +224,28 @@ Le détail technique de chaque brique est dans [Architecture](./ARCHITECTURE.md)
   * le taux de premiers vœux et le rang moyen portent sur le tour 1 ; le taux de non-affectés porte sur tous les tours ;
   * dans ces deux tours de placement, des étudiants reçoivent une université dont ils ne remplissent pas toutes les conditions : leur nombre est affiché dans le détail du tour, et l'étudiant voit les conditions concernées ;
   * un étudiant ne reste sans affectation que s'il n'y a plus de place libre, c'est-à-dire avec moins de places que d'étudiants ;
-  * une migration Prisma ajoute les deux colonnes, reprend les anciennes simulations comme un seul tour et met à jour les places ; rejouées, les simulations enregistrées avant elle ne donnent plus un résultat identique, puisque l'algorithme a changé ;
+  * une migration Prisma ajoute les deux colonnes, reprend les anciennes simulations comme un seul tour et met à jour les places ; rejouées, les simulations enregistrées avant elle ne donnaient plus un résultat identique, puisque l'algorithme avait changé (ce n'est plus le cas depuis l'[ADR-20](#adr-20--ladministrateur-lance-les-tours-un-par-un)) ;
   * la réponse de `GET /api/me/assignment` change pour l'application mobile : `assignment.rank` peut valoir `null` (tours de placement), `assignment.round` et `assignment.kind` (`INITIAL_WISHES`, `NEW_WISHES`, `REMAINING_SEATS` ou `ELIMINATED_STUDENTS`) sont ajoutés, et chaque vœu porte son tour (`round`) ;
   * le résultat reste reproductible : les nouveaux vœux sont tirés avec la graine de la simulation.
 
-## ADR-18 : Photos des universités : Wikimedia Commons uniquement, avec pré-remplissage
+## ADR-18 : Photos des universités : tous les sites acceptés, toujours sourcées
 
-* **Contexte** : l'administration peut ajouter et modifier les universités depuis le site, photos comprises. Les 200 photos du jeu de données viennent de Wikimedia Commons, avec un auteur et une licence vérifiés sur la page de chaque fichier (voir [Sources des données](./SOURCES.md#photos)). Une photo ajoutée sans droit de réutilisation ou sans crédit exposerait le projet ; une photo sans texte alternatif rendrait la fiche moins accessible.
+* **Contexte** : l'administration peut ajouter et modifier les universités depuis le site, photos comprises. Les 200 photos du jeu de données viennent de Wikimedia Commons, avec un auteur et une licence vérifiés sur la page de chaque fichier (voir [Sources des données](./SOURCES.md#photos)). Le sujet demande des photos sous licence libre, avec auteur, licence et texte alternatif. Une première version du formulaire n'acceptait que Wikimedia Commons : la revue de code a jugé cette limite trop stricte, car de bonnes photos libres sont publiées ailleurs.
 * **Options envisagées** :
   * un lien vers n'importe quelle image, avec un crédit facultatif ;
-  * un lien vers n'importe quelle image, avec l'auteur, la licence et la source obligatoires, saisis à la main ;
-  * le téléversement des photos sur le serveur ;
-  * Wikimedia Commons uniquement, avec l'auteur et la licence remplis depuis Commons.
-* **Choix retenu** : **Wikimedia Commons uniquement**. L'administrateur colle le lien du fichier ; le site accepte la page du fichier, un lien de Wikipédia ou de `upload.wikimedia.org`, et le convertit en lien `Special:FilePath` et en page `File:`. Le bouton « Remplir depuis Wikimedia Commons » lit l'auteur et la licence dans l'API publique de Commons (`extmetadata` : `Artist`, `LicenseShortName`), à vérifier par l'administrateur. Le lien, le texte alternatif, l'auteur et la licence sont obligatoires. L'API refuse tout autre site et vérifie que les deux liens désignent le même fichier.
+  * un lien et le nom de l'auteur, sans la licence ;
+  * un lien vers n'importe quelle image, avec la page source, l'auteur et la licence obligatoires ;
+  * Wikimedia Commons uniquement, avec l'auteur et la licence remplis depuis Commons ;
+  * le téléversement des photos sur le serveur.
+* **Choix retenu** : **tous les sites sont acceptés, à condition que la photo soit sourcée**. Le lien de l'image, la page source, l'auteur, la licence et le texte alternatif sont obligatoires, dans le formulaire comme dans l'API. La licence reste demandée en plus du lien et de l'auteur : ceux-ci prouvent d'où vient la photo, pas que son auteur autorise à la réutiliser. Wikimedia Commons garde un traitement à part, plus rapide : l'administrateur colle la page du fichier (ou un lien de Wikipédia ou de `upload.wikimedia.org`), le site en déduit l'image et la page source, et le bouton « Remplir depuis Wikimedia Commons » lit l'auteur et la licence dans l'API publique de Commons (`extmetadata` : `Artist`, `LicenseShortName`). L'API vérifie alors que les deux liens désignent le même fichier.
 * **Conséquences** :
-  * chaque photo a une licence libre et un crédit vérifiable, affichés comme ceux du jeu de données ;
-  * c'est compatible avec la licence du projet (PolyForm Strict) : les photos ne sont pas dans le dépôt et gardent leur propre licence, Commons n'accepte que des licences qui autorisent la réutilisation, y compris commerciale, et le site remplit la seule obligation, le crédit (voir [Licence des photos et licence du projet](./SOURCES.md#licence-des-photos-et-licence-du-projet)) ;
-  * aucun fichier n'est stocké ni téléversé sur le serveur : les images restent servies par Wikimedia, en miniature ;
+  * chaque photo a un crédit vérifiable, affiché comme ceux du jeu de données, avec le nom du site d'origine ;
+  * hors de Commons, rien ne garantit automatiquement que la licence est libre ou bien recopiée : c'est à l'administrateur de le vérifier sur la page source, et le guide le lui rappelle ;
+  * c'est compatible avec la licence du projet (PolyForm Strict) : les photos ne sont pas dans le dépôt et gardent leur propre licence (voir [Licence des photos et licence du projet](./SOURCES.md#licence-des-photos-et-licence-du-projet)) ;
+  * aucun fichier n'est stocké ni téléversé sur le serveur, et l'API ne télécharge pas les images : le navigateur du visiteur les charge depuis leur site d'origine, qui voit donc sa requête ;
+  * une photo disparaît de la fiche si son site la supprime, la déplace ou interdit son affichage ailleurs. Le formulaire montre un aperçu et prévient quand l'image ne s'affiche pas ;
+  * les photos de Commons sont chargées en miniature ; les autres le sont à la taille du lien fourni ;
   * le pré-remplissage dépend de l'API de Commons, appelée depuis le navigateur de l'administrateur ; si elle ne répond pas, l'auteur et la licence se saisissent à la main ;
-  * une photo absente de Commons doit d'abord y être versée sous licence libre par son auteur ;
   * la légende (`caption`) n'est pas saisie dans le formulaire, car le site ne l'affiche pas ; celle des photos du jeu de données est conservée.
 
 ## ADR-19 : Supprimer une université supprime les simulations non publiées qui l'utilisent
@@ -256,3 +262,21 @@ Le détail technique de chaque brique est dans [Architecture](./ARCHITECTURE.md)
   * les simulations supprimées ne peuvent pas être retrouvées : il faut les relancer ;
   * un étudiant qui perd un vœu garde les autres dans le même ordre, et peut en ajouter un tant que les résultats ne sont pas publiés ;
   * pas de suppression logique : aucune université « archivée » à filtrer dans chaque requête.
+
+## ADR-20 : L'administrateur lance les tours un par un
+
+* **Contexte** : depuis l'[ADR-17](#adr-17--des-tours-successifs-pour-affecter-chaque-étudiant), un seul lancement enchaînait tous les tours. L'administrateur découvrait le résultat final sans avoir vu qui obtenait un de ses vœux au tour 1, ni choisi de passer aux tours suivants, alors que ceux-ci reposent sur des vœux tirés au sort par la plateforme, puis sur une répartition des places restantes.
+* **Options envisagées** :
+  * garder l'enchaînement automatique ;
+  * un bouton par tour, l'administrateur voyant le résultat de chacun avant de lancer le suivant ;
+  * rouvrir la saisie des vœux entre deux tours, pour que les étudiants sans affectation choisissent eux-mêmes leurs nouveaux vœux ;
+  * autoriser, ou non, la publication d'une simulation dont il reste des tours.
+* **Choix retenu** : **un bouton par tour**. Créer une simulation joue le tour 1 ; la page de la simulation montre les étudiants affectés à ce tour, décrit le suivant et propose de le lancer (`POST /api/assignment-runs/:id/rounds`). La nature et l'ordre des tours restent ceux de l'ADR-17, nouveaux vœux tirés au sort compris. Une simulation ne peut être **publiée qu'une fois tous ses tours lancés**, pour que chaque étudiant soit affecté et qu'un résultat publié ne change plus.
+* **Conséquences** :
+  * l'administrateur suit la campagne étape par étape, et peut s'arrêter puis reprendre plus tard : la simulation est conservée « en cours » ;
+  * jouer un tour recalcule les précédents à partir des entrées figées et de la graine, ce qui donne le même résultat : aucune affectation déjà obtenue ne change, et le résultat final est identique à celui de l'enchaînement automatique ;
+  * modifier un étudiant, une règle ou une université entre deux tours est sans effet sur une simulation en cours ; il faut en lancer une nouvelle ;
+  * le rejeu joue le nombre de tours enregistré : les simulations antérieures à l'ADR-17, qui n'avaient qu'un tour, se rejouent donc à nouveau à l'identique ;
+  * une migration Prisma ajoute `AlgorithmRun.nextRound` (type du prochain tour, `null` quand la simulation est terminée) ; les simulations déjà enregistrées sont considérées comme terminées ;
+  * rien ne change pour les étudiants ni pour l'application mobile, qui ne voient que des résultats publiés, donc complets ;
+  * les étudiants ne choisissent toujours pas leurs nouveaux vœux eux-mêmes : cela demanderait une période de saisie entre deux tours.

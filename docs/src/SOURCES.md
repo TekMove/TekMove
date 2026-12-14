@@ -110,7 +110,9 @@ Les deux sont compatibles :
 * **Le partage à l'identique (licences CC BY-SA)** s'applique à une version modifiée de la photo elle-même (retouche, montage), pas au site qui l'affiche. Le site affiche les photos sans les modifier.
 * **Captures d'écran de la documentation** : certaines reproduisent des photos, réduites et recadrées. Leurs crédits sont indiqués sous chaque capture ; ces photos restent sous leur licence et ne sont pas couvertes par la licence du projet.
 
-Ces règles valent aussi pour les photos ajoutées par l'administration depuis le site. Certaines pages Commons signalent d'autres restrictions que le droit d'auteur, par exemple le droit à l'image d'une personne reconnaissable ou une marque : en cas de doute, mieux vaut choisir une autre photo.
+Les photos ajoutées par l'administration depuis le site peuvent venir d'un autre site que Commons (voir [ADR-18](./DECISIONS.md#adr-18--photos-des-universités--tous-les-sites-acceptés-toujours-sourcées)). Les mêmes règles s'appliquent, avec une vérification de plus : hors de Commons, rien ne garantit que la photo est libre. La **licence doit être indiquée sur la page source et autoriser la réutilisation**. Une photo sans licence, ou « tous droits réservés », ne peut pas être ajoutée, même en citant son auteur et en mettant un lien : le crédit ne remplace pas l'autorisation.
+
+Certaines pages signalent d'autres restrictions que le droit d'auteur, par exemple le droit à l'image d'une personne reconnaissable ou une marque : en cas de doute, mieux vaut choisir une autre photo.
 
 ### Données fictives
 
@@ -190,7 +192,7 @@ Les descriptifs, les textes alternatifs, la collecte des sources et les modules 
 
 Le front transforme `license` en lien vers le texte de la licence (Creative Commons, Licence Art Libre, KOGL). Le domaine public et « Copyrighted free use » n'ont pas de lien.
 
-Une université a au plus deux photos, le campus puis la ville. Ces règles valent aussi pour les photos ajoutées par l'administration depuis le site : l'API refuse une photo qui ne vient pas de Wikimedia Commons, dont `url` et `credit` désignent deux fichiers différents, ou à laquelle il manque le texte alternatif, l'auteur ou la licence (voir [ADR-18](./DECISIONS.md#adr-18--photos-des-universités--wikimedia-commons-uniquement-avec-pré-remplissage)).
+Une université a au plus deux photos, le campus puis la ville. Toutes les photos du jeu de données viennent de Commons. Une photo ajoutée par l'administration depuis le site peut venir **d'un autre site** : `url` est alors le lien `https` de l'image, chargée telle quelle, et `credit` la page web qui la présente avec son auteur et sa licence. L'API refuse une photo dont un lien n'est pas en `https`, dont `credit` est égal à `url`, ou à laquelle il manque la page source, le texte alternatif, l'auteur ou la licence. Pour une photo de Commons, elle vérifie aussi que `url` et `credit` désignent le même fichier (voir [ADR-18](./DECISIONS.md#adr-18--photos-des-universités--tous-les-sites-acceptés-toujours-sourcées)).
 
 ### Modules
 
@@ -250,7 +252,7 @@ Les données fictives (dont les modules) n'ont pas de source. Les crédits photo
 
 ## Ajouter ou modifier une université
 
-Sur une plateforme en service, l'administration ajoute, modifie et supprime les universités depuis le site, onglet **Universités** (voir le [guide administrateur](./ADMIN_GUIDE.md#2-gestion-des-universités)). Les règles de cette page s'y appliquent : photos de Wikimedia Commons créditées, texte alternatif en français, données réelles rattachées à une source. Ces modifications sont enregistrées en base, pas dans `universities.json`.
+Sur une plateforme en service, l'administration ajoute, modifie et supprime les universités depuis le site, onglet **Universités** (voir le [guide administrateur](./ADMIN_GUIDE.md#2-gestion-des-universités)). Les règles de cette page s'y appliquent : photos sous licence libre, sourcées et créditées, texte alternatif en français, données réelles rattachées à une source. Ces modifications sont enregistrées en base, pas dans `universities.json`.
 
 Pour modifier le jeu de données lui-même, c'est-à-dire les universités chargées au premier démarrage :
 

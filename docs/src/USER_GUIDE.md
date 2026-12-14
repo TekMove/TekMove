@@ -79,7 +79,7 @@ Trois situations peuvent s'afficher :
 * **Non affecté :** aucune place ne vous a été attribuée. Cela n'arrive que si toutes les places ont été attribuées avant votre tour, c'est-à-dire s'il y a moins de places que d'étudiants.
 * **Non publié :** les résultats ne sont pas encore disponibles.
 
-L'affectation se déroule en plusieurs **tours**, jusqu'à ce que chaque étudiant ait une place :
+L'affectation se déroule en plusieurs **tours**, lancés un par un par l'administration, jusqu'à ce que chaque étudiant ait une place. Vous ne voyez votre résultat qu'une fois tous les tours terminés et les résultats publiés :
 
 1. **Tour 1 : vos voeux.** Vos voeux sont examinés dans l'ordre où vous les avez classés. Si vous en obtenez un, la page indique « votre voeu n° X ».
 2. **Tours suivants : nouveaux voeux.** Si aucun de vos voeux n'a pu être retenu, de nouveaux voeux sont formulés pour vous parmi les universités qui ont encore des places et dont vous remplissez les conditions d'accès. La page indique alors le tour et le rang du voeu obtenu dans ce tour.

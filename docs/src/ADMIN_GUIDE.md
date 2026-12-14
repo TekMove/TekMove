@@ -66,16 +66,31 @@ Après l'ajout, la fiche s'ouvre en modification avec le message « Université 
 
 Chaque université peut avoir deux photos, affichées en haut de sa fiche : **la photo du campus**, puis **la photo de la ville**. La photo de la ville ne peut pas être ajoutée sans celle du campus.
 
-Seules les photos de **Wikimedia Commons** sont acceptées : elles sont sous licence libre, et leur page indique l'auteur et la licence à créditer. Pour ajouter une photo :
+Les photos peuvent venir de **n'importe quel site**, à condition d'être **sous licence libre** (Creative Commons, domaine public…) et **sourcées**. Pour chaque photo ajoutée, ces champs sont obligatoires :
+
+| Champ | Ce qu'il faut saisir |
+|---|---|
+| **Lien de l'image** | L'adresse de l'image elle-même, en `https://` : clic droit sur l'image, puis « Copier l'adresse de l'image ». Un aperçu s'affiche quand vous quittez le champ. |
+| **Page source** | L'adresse de la page web qui présente la photo, avec son auteur et sa licence. Elle est différente du lien de l'image. |
+| **Texte alternatif** | Ce que montre la photo, en une phrase et en français, pour les personnes qui ne la voient pas (par exemple « Le bâtiment Charles-Darwin, sur le campus de la Doua à Villeurbanne »). |
+| **Auteur** | Le nom de l'auteur, tel qu'indiqué sur la page source. |
+| **Licence** | La licence indiquée sur la page source (par exemple `CC BY-SA 4.0`, `CC0` ou `Domaine public`). |
+
+Si l'aperçu est remplacé par le message « L'image ne s'affiche pas », le lien mène à une page et non à une image, ou le site d'origine interdit d'afficher ses images ailleurs : choisissez un autre lien, sinon la photo ne s'affichera pas non plus sur la fiche publique.
+
+**Avec Wikimedia Commons, c'est plus rapide** : toutes ses photos sont sous licence libre, et le formulaire remplit presque tout.
 
 1. Trouvez une photo avec le lien **Chercher des photos sur Wikimedia Commons**, puis ouvrez la page du fichier.
-2. Copiez l'adresse de la page (par exemple `https://commons.wikimedia.org/wiki/File:Nom.jpg`) et collez-la dans **Lien du fichier sur Wikimedia Commons**. Les liens d'une image de Wikipédia (`…/wiki/Fichier:Nom.jpg`) ou de `upload.wikimedia.org` sont aussi acceptés.
-3. Cliquez sur **Remplir depuis Wikimedia Commons** : l'**auteur** et la **licence** sont remplis depuis la page du fichier, et un aperçu de la photo s'affiche. Vérifiez-les ; vous pouvez les corriger.
-4. Rédigez le **texte alternatif**, en français : ce que montre la photo, en une phrase, pour les personnes qui ne la voient pas (par exemple « Le bâtiment Charles-Darwin, sur le campus de la Doua à Villeurbanne »).
+2. Copiez l'adresse de la page (par exemple `https://commons.wikimedia.org/wiki/File:Nom.jpg`) et collez-la dans **Lien de l'image**. Les liens d'une image de Wikipédia (`…/wiki/Fichier:Nom.jpg`) ou de `upload.wikimedia.org` conviennent aussi. La page source est trouvée automatiquement : le champ est remplacé par un lien vers la page du fichier.
+3. Cliquez sur **Remplir depuis Wikimedia Commons** : l'**auteur** et la **licence** sont remplis depuis la page du fichier. Vérifiez-les ; vous pouvez les corriger.
+4. Rédigez le **texte alternatif**.
 
-Pour chaque photo ajoutée, le lien, le texte alternatif, l'auteur et la licence sont obligatoires. Toutes les photos de Commons peuvent être utilisées par TekMove, à condition d'être créditées : le site s'en charge (voir [Licence des photos et licence du projet](SOURCES.md#licence-des-photos-et-licence-du-projet)). Évitez une photo dont la page Commons signale une autre restriction, comme le droit à l'image d'une personne reconnaissable. Sur la fiche publique, la photo est créditée ainsi : « Photo : auteur, licence, via Wikimedia Commons », avec un lien vers la page du fichier. Le bouton **Retirer la photo** vide les champs de la photo.
+> [!IMPORTANT] Vérifiez la licence avant d'ajouter une photo
+> Le lien et le nom de l'auteur prouvent d'où vient la photo, pas que son auteur autorise à la réutiliser : c'est la **licence** qui le dit. Le site vérifie que les champs sont remplis, pas que la licence est la bonne. Une photo sans licence indiquée, ou marquée « tous droits réservés », ne doit pas être ajoutée (voir [Licence des photos et licence du projet](SOURCES.md#licence-des-photos-et-licence-du-projet)). Évitez aussi une photo où une personne est reconnaissable.
 
-![Photos d'une université : lien Commons, auteur et licence remplis, aperçu et texte alternatif](AdminDoc-Universite-Photos.png)
+Sur la fiche publique, la photo est créditée ainsi : « Photo : auteur, licence, via Wikimedia Commons » (ou le nom du site d'origine), avec un lien vers la page source. Le bouton **Retirer la photo** vide les champs de la photo.
+
+![Photos d'une université : photo du campus venue de Wikimedia Commons, avec aperçu, page source, texte alternatif, auteur et licence](AdminDoc-Universite-Photos.png)
 
 *Photo visible dans la capture : le bâtiment Charles-Darwin, campus de la Doua, par Cayambe, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:UCB-Lyon-1,_Campus_La_Doua,_b%C3%A2timent_Charles-Darwin_01.jpg), réduite et recadrée.*
 
@@ -195,35 +210,51 @@ Paramétrez une nouvelle exécution en sélectionnant :
   * **Gale-Shapley** (acceptation différée) : garantit une affectation **stable** (aucune paire bloquante : aucun étudiant n'est refusé dans une université éligible qui aurait accueilli un candidat moins bien classé que lui)
   * **Boston** (acceptation immédiate) : attribue les places étape par étape selon le rang des voeux ; maximise le taux d'obtention du premier voeu mais peut engendrer des paires bloquantes.
 
-  Avec les deux algorithmes, chaque étudiant reçoit une place dès qu'il y a au moins autant de places que d'étudiants (voir [Comportement des algorithmes](#comportement-des-algorithmes)).
+  Avec les deux algorithmes, une fois tous les tours lancés, chaque étudiant reçoit une place dès qu'il y a au moins autant de places que d'étudiants (voir [Comportement des algorithmes](#comportement-des-algorithmes)).
 
 ![Simulation](AdminDoc-Image-3.png)
 
-Un seul clic sur **Lancer la simulation** affecte tous les étudiants : le lancement enchaîne automatiquement plusieurs **tours d'affectation** (voir [Comprendre les tours d'affectation](#comprendre-les-tours-daffectation)).
+Cliquez sur **Lancer le tour 1** : les étudiants sont affectés selon leurs voeux, et la page de la simulation s'ouvre avec le résultat de ce tour.
 
-L'historique des simulations réalisées s'affiche ensuite dans le tableau récapitulatif. La colonne **Affectés par tour** donne la part des étudiants affectés à chaque tour ; les premiers voeux et le rang moyen portent sur le tour 1.
+### Lancer les tours suivants
 
-![Simulations](AdminDoc-Image-2.png)
+Les **tours d'affectation** se lancent **un par un** (voir [Comprendre les tours d'affectation](#comprendre-les-tours-daffectation)). Après chaque tour, la page de la simulation affiche :
+
+* le **bilan du tour** : combien d'étudiants viennent d'être affectés, et combien sont encore sans affectation ;
+* le **tour suivant** : ce qu'il va faire, et le bouton **Lancer le tour N** ;
+* les **étudiants affectés à ce tour**, avec l'université obtenue, dans « Résultats par étudiant ».
+
+![Page d'une simulation en cours : bilan du tour 1, bouton « Lancer le tour 2 » et étudiants affectés au tour 1](AdminDoc-Tour-Suivant.png)
+
+Vérifiez ces résultats, puis lancez le tour suivant. Les affectations des tours précédents ne changent plus : un tour ne porte que sur les étudiants sans affectation et les places encore libres. Quand il ne reste aucun tour, la page indique que tous les étudiants sont affectés et la simulation peut être publiée.
+
+Vous n'êtes pas obligé de lancer tous les tours d'affilée : une simulation en cours est conservée. Elle porte la mention **En cours** dans la liste, avec le bouton **Continuer (tour N)** à la place de **Publier**.
+
+### Suivre les simulations
+
+Les simulations lancées s'affichent dans le tableau récapitulatif. La colonne **Affectés par tour** donne la part des étudiants affectés à chaque tour, et le prochain tour à lancer s'il en reste un ; les premiers voeux et le rang moyen portent sur le tour 1.
+
+![Liste des simulations : une simulation en cours, avec le bouton « Continuer », et des simulations terminées](AdminDoc-Image-2.png)
 
 ### Comprendre les tours d'affectation
 
-Comme dans une vraie campagne de mobilité, un étudiant qui n'obtient aucun de ses voeux en formule de nouveaux, puis est réparti sur les places restantes. Une simulation enchaîne donc :
+Comme dans une vraie campagne de mobilité, un étudiant qui n'obtient aucun de ses voeux passe par un tour de nouveaux voeux, puis est réparti sur les places restantes. Les tours se lancent dans cet ordre :
 
 | Tour | Déroulement | Ce qui se passe |
 |---|---|---|
 | Tour 1 | **Voeux des étudiants** | L'algorithme choisi affecte les étudiants selon les voeux qu'ils ont classés (jusqu'à 5). |
-| Tours 2 et suivants | **Nouveaux voeux** | Chaque étudiant encore sans place formule jusqu'à 5 nouveaux voeux parmi les universités qui ont encore des places, dont il remplit les conditions d'accès (GPA et anglais) et qu'il n'a pas déjà demandées. Les universités les plus demandées au tour 1 ont plus de chances d'être choisies. L'algorithme choisi les affecte sur les places restantes. Ces tours continuent tant qu'au moins un étudiant a une université possible. |
+| Tours 2 et suivants | **Nouveaux voeux** | Pour chaque étudiant encore sans place, la plateforme **tire au sort** jusqu'à 5 nouveaux voeux parmi les universités qui ont encore des places, dont il remplit les conditions d'accès (GPA et anglais) et qu'il n'a pas déjà demandées. Les universités les plus demandées au tour 1 ont plus de chances d'être tirées. L'algorithme choisi affecte ensuite les étudiants selon ces voeux, sur les places restantes. Ces tours sont proposés tant qu'au moins un étudiant a une université possible. |
 | Après les tours de voeux | **Répartition sur les places restantes** | Les étudiants qui n'ont plus aucun voeu possible reçoivent, du meilleur score au plus faible, la place libre dont les conditions d'accès sont les plus proches de leur profil : le moins de conditions non remplies, puis le plus petit écart de GPA, puis le plus petit écart de niveau d'anglais. |
 | Tout à la fin | **Placement des étudiants écartés par un seuil** | Les étudiants écartés par un seuil éliminatoire d'une règle ne peuvent obtenir aucun voeu. Ils sont placés après tous les autres, du meilleur score au plus faible, sur les places encore libres, dans l'université dont ils remplissent le plus de conditions d'accès (même ordre que le tour précédent). |
 
 Les deux derniers types de tour, appelés **tours de placement**, n'ont lieu que s'il reste des étudiants concernés et des places libres.
 
-Les nouveaux voeux sont générés par la plateforme, de façon reproductible : la même graine et les mêmes données donnent les mêmes voeux et le même résultat.
+Le tirage des nouveaux voeux dépend de la graine : la même graine et les mêmes données donnent les mêmes voeux et le même résultat. Les étudiants ne saisissent pas eux-mêmes ces nouveaux voeux.
 
 > [!IMPORTANT] Qui peut rester sans affectation ?
-> * Les universités de démonstration offrent **1100 places** pour 1000 étudiants : **chaque étudiant est affecté**, y compris ceux écartés par un seuil éliminatoire.
+> * Les universités de démonstration offrent **1100 places** pour 1000 étudiants : une fois tous les tours lancés, **chaque étudiant est affecté**, y compris ceux écartés par un seuil éliminatoire.
 >
-> * Un étudiant ne reste sans affectation que s'il ne reste plus aucune place libre, c'est-à-dire s'il y a moins de places que d'étudiants (par exemple après une baisse du nombre de places des universités). Les étudiants écartés par un seuil, placés en dernier, sont alors les premiers concernés.
+> * À la fin des tours, un étudiant ne reste sans affectation que s'il ne reste plus aucune place libre, c'est-à-dire s'il y a moins de places que d'étudiants (par exemple après une baisse du nombre de places des universités). Les étudiants écartés par un seuil, placés en dernier, sont alors les premiers concernés.
 >
 > * Dans les tours de placement, un étudiant peut recevoir une université dont il ne remplit pas toutes les conditions d'accès, faute de place ailleurs. Le détail du tour indique combien d'étudiants sont dans ce cas, et l'étudiant voit les conditions concernées sur sa page de résultat.
 
@@ -231,7 +262,7 @@ Les nouveaux voeux sont générés par la plateforme, de façon reproductible : 
 
 Les deux algorithmes ont en commun :
 
-* **Chaque étudiant est placé** dès qu'il y a au moins autant de places que d'étudiants. Les deux algorithmes affectent donc le même nombre d'étudiants ; ils diffèrent par la façon d'attribuer les voeux.
+* **Chaque étudiant est placé**, une fois tous les tours lancés, dès qu'il y a au moins autant de places que d'étudiants. Les deux algorithmes affectent donc le même nombre d'étudiants ; ils diffèrent par la façon d'attribuer les voeux.
 * **Les capacités sont respectées** : une université ne reçoit jamais plus d'étudiants que son nombre de places.
 * **Les conditions d'accès sont respectées pour les voeux** : un étudiant n'obtient un voeu que s'il remplit les conditions de l'université (GPA et anglais) et n'est pas écarté par un seuil. Seuls les tours de placement peuvent placer un étudiant hors conditions.
 * **Une place obtenue est définitive** : chaque tour ne porte que sur les places restées libres.
@@ -266,7 +297,7 @@ Sélectionnez deux exécutions (par exemple une simulation **Boston** et une sim
 
 * **Nombre d'étudiants affectés**
 * **Taux de non-affectés**
-* **Nombre de tours**
+* **Tours lancés**
 * **Part des étudiants affectés au tour 1**
 * **Nombre d'étudiants répartis sur les places restantes**
 * **Nombre d'étudiants écartés par un seuil, placés en dernier**
@@ -277,23 +308,30 @@ Sélectionnez deux exécutions (par exemple une simulation **Boston** et une sim
 * **Écarts d'affectation par université**
 * **Écarts d'affectation par étudiant** (changements d'université, avec le tour et le rang du voeu obtenu, ou « places restantes »).
 
-![Comparaison entre Boston et Gale-Shapley](AdminDoc-Image-1.png)
+Si l'une des deux simulations est encore en cours, un message le signale et propose de l'ouvrir pour lancer le tour suivant : ses chiffres changeront tant qu'il reste des tours.
+
+![Comparaison de deux simulations Gale-Shapley, sans et avec un seuil éliminatoire sur le GPA](AdminDoc-Image-1.png)
 
 ### Consulter le détail et publier une simulation
 
 Ouvrez la fiche détaillée d'une simulation pour analyser finement ses résultats :
 
 * **Indicateurs globaux** : nombre d'étudiants affectés, part de non-affectés, part de premiers voeux et rang moyen (tour 1), statut de stabilité
-* **Affectation tour par tour** : pour chaque tour, son déroulement, le nombre de participants, le nombre d'affectés, la part des étudiants affectés à ce tour et la part cumulée ; la dernière ligne donne les non-affectés à la fin
+* **Bilan du dernier tour** et bouton du **tour suivant**, s'il en reste un (voir [Lancer les tours suivants](#lancer-les-tours-suivants))
+* **Résultats individuels par étudiant** : score calculé, université attribuée, tour et rang du voeu obtenu (ou « places restantes ») ; la liste se filtre par nom, par situation et par tour d'affectation. Pour une simulation en cours, elle s'ouvre sur les étudiants affectés au dernier tour
+* **Affectation tour par tour** : pour chaque tour lancé, son déroulement, le nombre de participants, le nombre d'affectés, la part des étudiants affectés à ce tour et la part cumulée ; la dernière ligne donne les non-affectés à ce stade, ou à la fin
 * **Détail de chaque tour** (panneau à déplier, au clavier avec Entrée ou Espace) : étudiants sans affectation au début du tour, participants, affectés, places libres au début et à la fin du tour, répartition selon le rang du voeu obtenu, et pour les tours de placement, le nombre d'étudiants affectés sans remplir toutes les conditions d'accès
-* **Taux de remplissage par université** : capacité, places attribuées, taux de remplissage et premiers voeux reçus
-* **Résultats individuels par étudiant** : score calculé, université attribuée, tour et rang du voeu obtenu (ou « places restantes ») ; la liste se filtre par nom, par situation et par tour d'affectation.
+* **Taux de remplissage par université** : capacité, places attribuées, taux de remplissage et premiers voeux reçus.
 
 ![Détail d'une simulation](AdminDoc-Image-10.png)
 
 ![Affectation tour par tour et détail du tour de placement des étudiants écartés par un seuil](AdminDoc-Tours.png)
 
+Pour publier une simulation, revenez à la liste et cliquez sur **Publier**.
+
 > [!IMPORTANT] Publication auprès des étudiants
+> * Une simulation ne peut être publiée qu'**une fois tous ses tours lancés** : les étudiants ne voient jamais un résultat provisoire.
+>
 > * Une seule simulation peut être **publiée** à la fois : publier une nouvelle simulation dépublie automatiquement la précédente.
 >
 > * Dès qu'une simulation est publiée, les résultats deviennent visibles dans l'espace des étudiants et **la modification des voeux est verrouillée** pour l'ensemble de la promotion.
