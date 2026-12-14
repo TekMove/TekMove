@@ -304,7 +304,7 @@ Sélectionnez deux exécutions (par exemple une simulation **Boston** et une sim
 * **Proportion de premiers voeux obtenus** (tour 1)
 * **Rang moyen obtenu** (tour 1)
 * **Nombre de paires bloquantes** (indicateur de stabilité)
-* **Temps de calcul** (en millisecondes)
+* **Temps de calcul** (en millisecondes) : environ 20 à 40 ms pour 1000 étudiants, presque identique pour les deux algorithmes. Il couvre tous les tours lancés, donc comparez des simulations terminées (voir [Temps de calcul](ARCHITECTURE.md#temps-de-calcul)).
 * **Écarts d'affectation par université**
 * **Écarts d'affectation par étudiant** (changements d'université, avec le tour et le rang du voeu obtenu, ou « places restantes »).
 
