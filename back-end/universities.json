@@ -74,26 +74,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Tokyo",
           "url": "https://en.wikipedia.org/wiki/University_of_Tokyo",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Tokyo (Q7842)",
           "url": "https://www.wikidata.org/wiki/Q7842",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Tokyo, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/japan/tokyo",
           "accessedAt": "2026-11-05"
@@ -173,26 +166,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Edinburgh",
           "url": "https://en.wikipedia.org/wiki/University_of_Edinburgh",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Edinburgh (Q160302)",
           "url": "https://www.wikidata.org/wiki/Q160302",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Edinburgh, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/united-kingdom/sct/edinburgh",
           "accessedAt": "2026-11-05"
@@ -266,26 +252,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Melbourne",
           "url": "https://en.wikipedia.org/wiki/University_of_Melbourne",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Melbourne (Q319078)",
           "url": "https://www.wikidata.org/wiki/Q319078",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Melbourne, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/australia/melbourne",
           "accessedAt": "2026-11-05"
@@ -365,26 +344,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Toronto",
           "url": "https://en.wikipedia.org/wiki/University_of_Toronto",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Toronto (Q180865)",
           "url": "https://www.wikidata.org/wiki/Q180865",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Toronto, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/canada/on/toronto",
           "accessedAt": "2026-11-05"
@@ -458,26 +430,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Cape Town",
           "url": "https://en.wikipedia.org/wiki/University_of_Cape_Town",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Cape Town (Q951305)",
           "url": "https://www.wikidata.org/wiki/Q951305",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Cape Town, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/south-africa/cape-town",
           "accessedAt": "2026-11-05"
@@ -557,26 +522,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Dankook University",
           "url": "https://en.wikipedia.org/wiki/Dankook_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Dankook University (Q491127)",
           "url": "https://www.wikidata.org/wiki/Q491127",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Yongin, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/south-korea/yongin",
           "accessedAt": "2026-11-05"
@@ -656,26 +614,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Sorbonne University",
           "url": "https://en.wikipedia.org/wiki/Sorbonne_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Sorbonne University (Q41497113)",
           "url": "https://www.wikidata.org/wiki/Q41497113",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Paris, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/france/idf/paris",
           "accessedAt": "2026-11-05"
@@ -761,26 +712,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Technical University of Munich",
           "url": "https://en.wikipedia.org/wiki/Technical_University_of_Munich",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Technical University of Munich (Q157808)",
           "url": "https://www.wikidata.org/wiki/Q157808",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Munich, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/germany/by/munich",
           "accessedAt": "2026-11-05"
@@ -860,26 +804,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Barcelona",
           "url": "https://en.wikipedia.org/wiki/University_of_Barcelona",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Barcelona (Q219615)",
           "url": "https://www.wikidata.org/wiki/Q219615",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Barcelona, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/spain/barcelona",
           "accessedAt": "2026-11-05"
@@ -953,26 +890,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Sapienza University of Rome",
           "url": "https://en.wikipedia.org/wiki/Sapienza_University_of_Rome",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Sapienza University of Rome (Q209344)",
           "url": "https://www.wikidata.org/wiki/Q209344",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Rome, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/italy/lz/rome",
           "accessedAt": "2026-11-05"
@@ -1058,26 +988,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : National University of Singapore",
           "url": "https://en.wikipedia.org/wiki/National_University_of_Singapore",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : National University of Singapore (Q738236)",
           "url": "https://www.wikidata.org/wiki/Q738236",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Singapore, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/singapore/singapore",
           "accessedAt": "2026-11-05"
@@ -1163,26 +1086,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Massachusetts Institute of Technology",
           "url": "https://en.wikipedia.org/wiki/Massachusetts_Institute_of_Technology",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Massachusetts Institute of Technology (Q49108)",
           "url": "https://www.wikidata.org/wiki/Q49108",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Cambridge, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/united-states/ma/cambridge",
           "accessedAt": "2026-11-05"
@@ -1268,26 +1184,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : École Polytechnique Fédérale de Lausanne",
           "url": "https://en.wikipedia.org/wiki/%C3%89cole_Polytechnique_F%C3%A9d%C3%A9rale_de_Lausanne",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : École Polytechnique Fédérale de Lausanne (Q262760)",
           "url": "https://www.wikidata.org/wiki/Q262760",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Lausanne, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/switzerland/lausanne",
           "accessedAt": "2026-11-05"
@@ -1373,26 +1282,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Tsinghua University",
           "url": "https://en.wikipedia.org/wiki/Tsinghua_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Tsinghua University (Q16955)",
           "url": "https://www.wikidata.org/wiki/Q16955",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Beijing, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/china/beijing",
           "accessedAt": "2026-11-05"
@@ -1472,26 +1374,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of São Paulo",
           "url": "https://en.wikipedia.org/wiki/University_of_S%C3%A3o_Paulo",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of São Paulo (Q835960)",
           "url": "https://www.wikidata.org/wiki/Q835960",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à São Paulo, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/brazil/sao-paulo",
           "accessedAt": "2026-11-05"
@@ -1571,26 +1466,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Amsterdam",
           "url": "https://en.wikipedia.org/wiki/University_of_Amsterdam",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Amsterdam (Q214341)",
           "url": "https://www.wikidata.org/wiki/Q214341",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Amsterdam, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/netherlands/amsterdam",
           "accessedAt": "2026-11-05"
@@ -1670,26 +1558,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : KU Leuven",
           "url": "https://en.wikipedia.org/wiki/KU_Leuven",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : KU Leuven (Q833670)",
           "url": "https://www.wikidata.org/wiki/Q833670",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Leuven, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/belgium/leuven",
           "accessedAt": "2026-11-05"
@@ -1769,26 +1650,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Vienna",
           "url": "https://en.wikipedia.org/wiki/University_of_Vienna",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Vienna (Q165980)",
           "url": "https://www.wikidata.org/wiki/Q165980",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Vienna, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/austria/vienna",
           "accessedAt": "2026-11-05"
@@ -1868,26 +1742,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Warsaw",
           "url": "https://en.wikipedia.org/wiki/University_of_Warsaw",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Warsaw (Q144488)",
           "url": "https://www.wikidata.org/wiki/Q144488",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Warsaw, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/poland/warsaw",
           "accessedAt": "2026-11-05"
@@ -1961,26 +1828,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Charles University",
           "url": "https://en.wikipedia.org/wiki/Charles_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Charles University (Q31519)",
           "url": "https://www.wikidata.org/wiki/Q31519",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Prague, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/czech-republic/prague",
           "accessedAt": "2026-11-05"
@@ -2060,26 +1920,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Chile",
           "url": "https://en.wikipedia.org/wiki/University_of_Chile",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Chile (Q232141)",
           "url": "https://www.wikidata.org/wiki/Q232141",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Santiago, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/chile/santiago",
           "accessedAt": "2026-11-05"
@@ -2153,26 +2006,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : McGill University",
           "url": "https://en.wikipedia.org/wiki/McGill_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : McGill University (Q201492)",
           "url": "https://www.wikidata.org/wiki/Q201492",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Montreal, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/canada/qc/montreal",
           "accessedAt": "2026-11-05"
@@ -2258,26 +2104,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Auckland",
           "url": "https://en.wikipedia.org/wiki/University_of_Auckland",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Auckland (Q492467)",
           "url": "https://www.wikidata.org/wiki/Q492467",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Auckland, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/new-zealand/auckland",
           "accessedAt": "2026-11-05"
@@ -2357,26 +2196,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : ETH Zurich",
           "url": "https://en.wikipedia.org/wiki/ETH_Zurich",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : ETH Zurich (Q11942)",
           "url": "https://www.wikidata.org/wiki/Q11942",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Zurich, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/switzerland/zurich",
           "accessedAt": "2026-11-05"
@@ -2450,26 +2282,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Oxford",
           "url": "https://en.wikipedia.org/wiki/University_of_Oxford",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Oxford (Q34433)",
           "url": "https://www.wikidata.org/wiki/Q34433",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Oxford, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/united-kingdom/eng/oxford",
           "accessedAt": "2026-11-05"
@@ -2555,26 +2380,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Uppsala University",
           "url": "https://en.wikipedia.org/wiki/Uppsala_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Uppsala University (Q185246)",
           "url": "https://www.wikidata.org/wiki/Q185246",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Uppsala, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/sweden/uppsala",
           "accessedAt": "2026-11-05"
@@ -2648,26 +2466,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Copenhagen",
           "url": "https://en.wikipedia.org/wiki/University_of_Copenhagen",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Copenhagen (Q186285)",
           "url": "https://www.wikidata.org/wiki/Q186285",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Copenhagen, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/denmark/copenhagen",
           "accessedAt": "2026-11-05"
@@ -2747,26 +2558,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Helsinki",
           "url": "https://en.wikipedia.org/wiki/University_of_Helsinki",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Helsinki (Q28695)",
           "url": "https://www.wikidata.org/wiki/Q28695",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Helsinki, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/finland/helsinki",
           "accessedAt": "2026-11-05"
@@ -2846,26 +2650,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Trinity College Dublin",
           "url": "https://en.wikipedia.org/wiki/Trinity_College_Dublin",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Trinity College Dublin (Q258464)",
           "url": "https://www.wikidata.org/wiki/Q258464",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Dublin, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/ireland/dublin",
           "accessedAt": "2026-11-05"
@@ -2945,26 +2742,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Heidelberg University",
           "url": "https://en.wikipedia.org/wiki/Heidelberg_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Heidelberg University (Q151510)",
           "url": "https://www.wikidata.org/wiki/Q151510",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Heidelberg, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/germany/bw/heidelberg",
           "accessedAt": "2026-11-05"
@@ -3044,26 +2834,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Polytechnic University of Milan",
           "url": "https://en.wikipedia.org/wiki/Polytechnic_University_of_Milan",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Polytechnic University of Milan (Q392904)",
           "url": "https://www.wikidata.org/wiki/Q392904",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Milan, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/italy/lo/milan",
           "accessedAt": "2026-11-05"
@@ -3149,26 +2932,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Lisbon",
           "url": "https://en.wikipedia.org/wiki/University_of_Lisbon",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Lisbon (Q1122926)",
           "url": "https://www.wikidata.org/wiki/Q1122926",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Lisbon, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/portugal/lisbon",
           "accessedAt": "2026-11-05"
@@ -3248,26 +3024,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Delft University of Technology",
           "url": "https://en.wikipedia.org/wiki/Delft_University_of_Technology",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Delft University of Technology (Q752663)",
           "url": "https://www.wikidata.org/wiki/Q752663",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Delft, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/netherlands/delft",
           "accessedAt": "2026-11-05"
@@ -3353,26 +3122,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Oslo",
           "url": "https://en.wikipedia.org/wiki/University_of_Oslo",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Oslo (Q486156)",
           "url": "https://www.wikidata.org/wiki/Q486156",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Oslo, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/norway/oslo",
           "accessedAt": "2026-11-05"
@@ -3452,26 +3214,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : National and Kapodistrian University of Athens",
           "url": "https://en.wikipedia.org/wiki/National_and_Kapodistrian_University_of_Athens",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : National and Kapodistrian University of Athens (Q547867)",
           "url": "https://www.wikidata.org/wiki/Q547867",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Athens, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/greece/athens",
           "accessedAt": "2026-11-05"
@@ -3551,26 +3306,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Eötvös Loránd University",
           "url": "https://en.wikipedia.org/wiki/E%C3%B6tv%C3%B6s_Lor%C3%A1nd_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Eötvös Loránd University (Q390287)",
           "url": "https://www.wikidata.org/wiki/Q390287",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Budapest, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/hungary/budapest",
           "accessedAt": "2026-11-05"
@@ -3644,26 +3392,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Bologna",
           "url": "https://en.wikipedia.org/wiki/University_of_Bologna",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Bologna (Q131262)",
           "url": "https://www.wikidata.org/wiki/Q131262",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Bologna, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/italy/er/bologna",
           "accessedAt": "2026-11-05"
@@ -3737,26 +3478,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Jagiellonian University",
           "url": "https://en.wikipedia.org/wiki/Jagiellonian_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Jagiellonian University (Q189441)",
           "url": "https://www.wikidata.org/wiki/Q189441",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Krakow, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/poland/krakow",
           "accessedAt": "2026-11-05"
@@ -3830,26 +3564,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Lund University",
           "url": "https://en.wikipedia.org/wiki/Lund_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Lund University (Q218506)",
           "url": "https://www.wikidata.org/wiki/Q218506",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Lund, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/sweden/lund",
           "accessedAt": "2026-11-05"
@@ -3935,26 +3662,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : KTH Royal Institute of Technology",
           "url": "https://en.wikipedia.org/wiki/KTH_Royal_Institute_of_Technology",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : KTH Royal Institute of Technology (Q854280)",
           "url": "https://www.wikidata.org/wiki/Q854280",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Stockholm, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/sweden/stockholm",
           "accessedAt": "2026-11-05"
@@ -4034,26 +3754,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Ghent University",
           "url": "https://en.wikipedia.org/wiki/Ghent_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Ghent University (Q1137665)",
           "url": "https://www.wikidata.org/wiki/Q1137665",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Ghent, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/belgium/ghent",
           "accessedAt": "2026-11-05"
@@ -4139,19 +3852,13 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "COORDINATES",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "COORDINATES", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Tartu",
           "url": "https://en.wikipedia.org/wiki/University_of_Tartu",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Tartu, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/estonia/tartu",
           "accessedAt": "2026-11-05"
@@ -4237,26 +3944,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Humboldt University of Berlin",
           "url": "https://en.wikipedia.org/wiki/Humboldt_University_of_Berlin",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Humboldt University of Berlin (Q152087)",
           "url": "https://www.wikidata.org/wiki/Q152087",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Berlin, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/germany/bb/berlin",
           "accessedAt": "2026-11-05"
@@ -4336,26 +4036,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Seoul National University",
           "url": "https://en.wikipedia.org/wiki/Seoul_National_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Seoul National University (Q39913)",
           "url": "https://www.wikidata.org/wiki/Q39913",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Seoul, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/south-korea/seoul",
           "accessedAt": "2026-11-05"
@@ -4429,26 +4122,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : KAIST",
           "url": "https://en.wikipedia.org/wiki/KAIST",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : KAIST (Q39949)",
           "url": "https://www.wikidata.org/wiki/Q39949",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Daejeon, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/south-korea/daejeon",
           "accessedAt": "2026-11-05"
@@ -4522,26 +4208,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Yonsei University",
           "url": "https://en.wikipedia.org/wiki/Yonsei_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Yonsei University (Q39988)",
           "url": "https://www.wikidata.org/wiki/Q39988",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Seoul, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/south-korea/seoul",
           "accessedAt": "2026-11-05"
@@ -4615,26 +4294,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Hanyang University",
           "url": "https://en.wikipedia.org/wiki/Hanyang_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Hanyang University (Q40006)",
           "url": "https://www.wikidata.org/wiki/Q40006",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Seoul, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/south-korea/seoul",
           "accessedAt": "2026-11-05"
@@ -4708,26 +4380,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Kyoto University",
           "url": "https://en.wikipedia.org/wiki/Kyoto_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Kyoto University (Q336264)",
           "url": "https://www.wikidata.org/wiki/Q336264",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Kyoto, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/japan/kyoto",
           "accessedAt": "2026-11-05"
@@ -4807,26 +4472,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Osaka",
           "url": "https://en.wikipedia.org/wiki/University_of_Osaka",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Osaka (Q651233)",
           "url": "https://www.wikidata.org/wiki/Q651233",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Osaka, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/japan/osaka",
           "accessedAt": "2026-11-05"
@@ -4900,26 +4558,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Waseda University",
           "url": "https://en.wikipedia.org/wiki/Waseda_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Waseda University (Q274486)",
           "url": "https://www.wikidata.org/wiki/Q274486",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Tokyo, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/japan/tokyo",
           "accessedAt": "2026-11-05"
@@ -4993,26 +4644,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Peking University",
           "url": "https://en.wikipedia.org/wiki/Peking_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Peking University (Q16952)",
           "url": "https://www.wikidata.org/wiki/Q16952",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Beijing, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/china/beijing",
           "accessedAt": "2026-11-05"
@@ -5092,26 +4736,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Fudan University",
           "url": "https://en.wikipedia.org/wiki/Fudan_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Fudan University (Q495015)",
           "url": "https://www.wikidata.org/wiki/Q495015",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Shanghai, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/china/shanghai",
           "accessedAt": "2026-11-05"
@@ -5191,26 +4828,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Shanghai Jiao Tong University",
           "url": "https://en.wikipedia.org/wiki/Shanghai_Jiao_Tong_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Shanghai Jiao Tong University (Q525169)",
           "url": "https://www.wikidata.org/wiki/Q525169",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Shanghai, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/china/shanghai",
           "accessedAt": "2026-11-05"
@@ -5290,26 +4920,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Hong Kong",
           "url": "https://en.wikipedia.org/wiki/University_of_Hong_Kong",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Hong Kong (Q15568)",
           "url": "https://www.wikidata.org/wiki/Q15568",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Hong Kong, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/china/hong-kong",
           "accessedAt": "2026-11-05"
@@ -5389,26 +5012,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : National Taiwan University",
           "url": "https://en.wikipedia.org/wiki/National_Taiwan_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : National Taiwan University (Q32746)",
           "url": "https://www.wikidata.org/wiki/Q32746",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Taipei, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/taiwan/taipei",
           "accessedAt": "2026-11-05"
@@ -5488,26 +5104,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Chulalongkorn University",
           "url": "https://en.wikipedia.org/wiki/Chulalongkorn_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Chulalongkorn University (Q855730)",
           "url": "https://www.wikidata.org/wiki/Q855730",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Bangkok, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/thailand/bangkok",
           "accessedAt": "2026-11-05"
@@ -5593,26 +5202,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Mahidol University",
           "url": "https://en.wikipedia.org/wiki/Mahidol_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Mahidol University (Q626804)",
           "url": "https://www.wikidata.org/wiki/Q626804",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Nakhon Pathom (ville la plus proche de Salaya référencée), mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/thailand/nakhon-pathom",
           "accessedAt": "2026-11-05"
@@ -5692,26 +5294,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Malaya",
           "url": "https://en.wikipedia.org/wiki/University_of_Malaya",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Malaya (Q1142924)",
           "url": "https://www.wikidata.org/wiki/Q1142924",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Kuala Lumpur, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/malaysia/kuala-lumpur",
           "accessedAt": "2026-11-05"
@@ -5785,26 +5380,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Indonesia",
           "url": "https://en.wikipedia.org/wiki/University_of_Indonesia",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Indonesia (Q534515)",
           "url": "https://www.wikidata.org/wiki/Q534515",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Depok, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/indonesia/depok",
           "accessedAt": "2026-11-05"
@@ -5890,26 +5478,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : IIT Bombay",
           "url": "https://en.wikipedia.org/wiki/IIT_Bombay",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : IIT Bombay (Q1661242)",
           "url": "https://www.wikidata.org/wiki/Q1661242",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Mumbai, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/india/mh/mumbai",
           "accessedAt": "2026-11-05"
@@ -5989,26 +5570,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Delhi University",
           "url": "https://en.wikipedia.org/wiki/Delhi_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Delhi University (Q665105)",
           "url": "https://www.wikidata.org/wiki/Q665105",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Delhi, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/india/hr/delhi",
           "accessedAt": "2026-11-05"
@@ -6088,26 +5662,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Vietnam National University, Hanoi",
           "url": "https://en.wikipedia.org/wiki/Vietnam_National_University,_Hanoi",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Vietnam National University, Hanoi (Q1076729)",
           "url": "https://www.wikidata.org/wiki/Q1076729",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Hanoi, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/vietnam/hanoi",
           "accessedAt": "2026-11-05"
@@ -6187,26 +5754,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Technion – Israel Institute of Technology",
           "url": "https://en.wikipedia.org/wiki/Technion_%E2%80%93_Israel_Institute_of_Technology",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Technion – Israel Institute of Technology (Q333705)",
           "url": "https://www.wikidata.org/wiki/Q333705",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Haifa, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/israel/haifa",
           "accessedAt": "2026-11-05"
@@ -6286,26 +5846,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Hebrew University of Jerusalem",
           "url": "https://en.wikipedia.org/wiki/Hebrew_University_of_Jerusalem",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Hebrew University of Jerusalem (Q174158)",
           "url": "https://www.wikidata.org/wiki/Q174158",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Jerusalem, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/israel/jerusalem",
           "accessedAt": "2026-11-05"
@@ -6391,26 +5944,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : American University of Beirut",
           "url": "https://en.wikipedia.org/wiki/American_University_of_Beirut",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : American University of Beirut (Q469482)",
           "url": "https://www.wikidata.org/wiki/Q469482",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Beirut, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/lebanon/beirut",
           "accessedAt": "2026-11-05"
@@ -6484,26 +6030,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of British Columbia",
           "url": "https://en.wikipedia.org/wiki/University_of_British_Columbia",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of British Columbia (Q391028)",
           "url": "https://www.wikidata.org/wiki/Q391028",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Vancouver, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/canada/bc/vancouver",
           "accessedAt": "2026-11-05"
@@ -6589,26 +6128,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Université de Montréal",
           "url": "https://en.wikipedia.org/wiki/Universit%C3%A9_de_Montr%C3%A9al",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Université de Montréal (Q392189)",
           "url": "https://www.wikidata.org/wiki/Q392189",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Montreal, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/canada/qc/montreal",
           "accessedAt": "2026-11-05"
@@ -6694,26 +6226,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Stanford University",
           "url": "https://en.wikipedia.org/wiki/Stanford_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Stanford University (Q41506)",
           "url": "https://www.wikidata.org/wiki/Q41506",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à San José (ville la plus proche de Stanford référencée), mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/united-states/ca/san-jose",
           "accessedAt": "2026-11-05"
@@ -6799,26 +6324,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of California, Berkeley",
           "url": "https://en.wikipedia.org/wiki/University_of_California,_Berkeley",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of California, Berkeley (Q168756)",
           "url": "https://www.wikidata.org/wiki/Q168756",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Berkeley, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/united-states/ca/berkeley",
           "accessedAt": "2026-11-05"
@@ -6904,26 +6422,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Texas at Austin",
           "url": "https://en.wikipedia.org/wiki/University_of_Texas_at_Austin",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Texas at Austin (Q49213)",
           "url": "https://www.wikidata.org/wiki/Q49213",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Austin, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/united-states/tx/austin",
           "accessedAt": "2026-11-05"
@@ -6997,26 +6508,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Chicago",
           "url": "https://en.wikipedia.org/wiki/University_of_Chicago",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Chicago (Q131252)",
           "url": "https://www.wikidata.org/wiki/Q131252",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Chicago, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/united-states/il/chicago",
           "accessedAt": "2026-11-05"
@@ -7096,26 +6600,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Harvard University",
           "url": "https://en.wikipedia.org/wiki/Harvard_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Harvard University (Q13371)",
           "url": "https://www.wikidata.org/wiki/Q13371",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Cambridge, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/united-states/ma/cambridge",
           "accessedAt": "2026-11-05"
@@ -7195,26 +6692,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : National Autonomous University of Mexico",
           "url": "https://en.wikipedia.org/wiki/National_Autonomous_University_of_Mexico",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : National Autonomous University of Mexico (Q222738)",
           "url": "https://www.wikidata.org/wiki/Q222738",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Mexico City, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/mexico/mexico",
           "accessedAt": "2026-11-05"
@@ -7294,26 +6784,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Monterrey Institute of Technology and Higher Education",
           "url": "https://en.wikipedia.org/wiki/Monterrey_Institute_of_Technology_and_Higher_Education",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Monterrey Institute of Technology and Higher Education (Q1343885)",
           "url": "https://www.wikidata.org/wiki/Q1343885",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Monterrey, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/mexico/monterrey",
           "accessedAt": "2026-11-05"
@@ -7399,26 +6882,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Buenos Aires",
           "url": "https://en.wikipedia.org/wiki/University_of_Buenos_Aires",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Buenos Aires (Q194223)",
           "url": "https://www.wikidata.org/wiki/Q194223",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Buenos Aires, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/argentina/buenos-aires",
           "accessedAt": "2026-11-05"
@@ -7498,26 +6974,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : State University of Campinas",
           "url": "https://en.wikipedia.org/wiki/State_University_of_Campinas",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : State University of Campinas (Q2060678)",
           "url": "https://www.wikidata.org/wiki/Q2060678",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Campinas, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/brazil/campinas",
           "accessedAt": "2026-11-05"
@@ -7603,26 +7072,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Federal University of Rio de Janeiro",
           "url": "https://en.wikipedia.org/wiki/Federal_University_of_Rio_de_Janeiro",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Federal University of Rio de Janeiro (Q586904)",
           "url": "https://www.wikidata.org/wiki/Q586904",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Rio de Janeiro, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/brazil/rio-de-janeiro",
           "accessedAt": "2026-11-05"
@@ -7708,26 +7170,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Pontifical Catholic University of Chile",
           "url": "https://en.wikipedia.org/wiki/Pontifical_Catholic_University_of_Chile",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Pontifical Catholic University of Chile (Q1129925)",
           "url": "https://www.wikidata.org/wiki/Q1129925",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Santiago, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/chile/santiago",
           "accessedAt": "2026-11-05"
@@ -7807,26 +7262,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : National University of Colombia",
           "url": "https://en.wikipedia.org/wiki/National_University_of_Colombia",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : National University of Colombia (Q1150419)",
           "url": "https://www.wikidata.org/wiki/Q1150419",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Bogotá, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/colombia/bogota",
           "accessedAt": "2026-11-05"
@@ -7912,26 +7360,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of the Andes (Colombia)",
           "url": "https://en.wikipedia.org/wiki/University_of_the_Andes_(Colombia)",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of the Andes (Colombia) (Q1569421)",
           "url": "https://www.wikidata.org/wiki/Q1569421",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Bogotá, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/colombia/bogota",
           "accessedAt": "2026-11-05"
@@ -8011,26 +7452,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Pontifical Catholic University of Peru",
           "url": "https://en.wikipedia.org/wiki/Pontifical_Catholic_University_of_Peru",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Pontifical Catholic University of Peru (Q200601)",
           "url": "https://www.wikidata.org/wiki/Q200601",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Lima, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/peru/lima",
           "accessedAt": "2026-11-05"
@@ -8116,26 +7550,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Federal University of Minas Gerais",
           "url": "https://en.wikipedia.org/wiki/Federal_University_of_Minas_Gerais",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Federal University of Minas Gerais (Q132140)",
           "url": "https://www.wikidata.org/wiki/Q132140",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Belo Horizonte, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/brazil/belo-horizonte",
           "accessedAt": "2026-11-05"
@@ -8215,26 +7642,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Stellenbosch University",
           "url": "https://en.wikipedia.org/wiki/Stellenbosch_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Stellenbosch University (Q1066492)",
           "url": "https://www.wikidata.org/wiki/Q1066492",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Le Cap (ville la plus proche de Stellenbosch référencée), mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/south-africa/cape-town",
           "accessedAt": "2026-11-05"
@@ -8314,26 +7734,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of the Witwatersrand",
           "url": "https://en.wikipedia.org/wiki/University_of_the_Witwatersrand",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of the Witwatersrand (Q534643)",
           "url": "https://www.wikidata.org/wiki/Q534643",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Johannesburg, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/south-africa/johannesburg",
           "accessedAt": "2026-11-05"
@@ -8413,26 +7826,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Pretoria",
           "url": "https://en.wikipedia.org/wiki/University_of_Pretoria",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Pretoria (Q604444)",
           "url": "https://www.wikidata.org/wiki/Q604444",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Pretoria, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/south-africa/pretoria",
           "accessedAt": "2026-11-05"
@@ -8512,26 +7918,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of KwaZulu-Natal",
           "url": "https://en.wikipedia.org/wiki/University_of_KwaZulu-Natal",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of KwaZulu-Natal (Q727516)",
           "url": "https://www.wikidata.org/wiki/Q727516",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Durban, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/south-africa/durban",
           "accessedAt": "2026-11-05"
@@ -8611,26 +8010,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : American University in Cairo",
           "url": "https://en.wikipedia.org/wiki/American_University_in_Cairo",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : American University in Cairo (Q469476)",
           "url": "https://www.wikidata.org/wiki/Q469476",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Cairo, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/egypt/cairo",
           "accessedAt": "2026-11-05"
@@ -8704,26 +8096,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Cairo University",
           "url": "https://en.wikipedia.org/wiki/Cairo_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Cairo University (Q194445)",
           "url": "https://www.wikidata.org/wiki/Q194445",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Giza, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/egypt/giza",
           "accessedAt": "2026-11-05"
@@ -8803,26 +8188,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Alexandria University",
           "url": "https://en.wikipedia.org/wiki/Alexandria_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Alexandria University (Q1424632)",
           "url": "https://www.wikidata.org/wiki/Q1424632",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Alexandria, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/egypt/alexandria",
           "accessedAt": "2026-11-05"
@@ -8908,26 +8286,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Mohammed V University",
           "url": "https://en.wikipedia.org/wiki/Mohammed_V_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Mohammed V University (Q1360237)",
           "url": "https://www.wikidata.org/wiki/Q1360237",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Rabat, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/morocco/rabat",
           "accessedAt": "2026-11-05"
@@ -9013,26 +8384,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Cadi Ayyad University",
           "url": "https://en.wikipedia.org/wiki/Cadi_Ayyad_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Cadi Ayyad University (Q737095)",
           "url": "https://www.wikidata.org/wiki/Q737095",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Marrakech, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/morocco/marrakesh",
           "accessedAt": "2026-11-05"
@@ -9106,26 +8470,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Al Akhawayn University",
           "url": "https://en.wikipedia.org/wiki/Al_Akhawayn_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Al Akhawayn University (Q2829294)",
           "url": "https://www.wikidata.org/wiki/Q2829294",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Meknès (ville la plus proche de Ifrane référencée), mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/morocco/meknes",
           "accessedAt": "2026-11-05"
@@ -9205,26 +8562,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Cheikh Anta Diop University",
           "url": "https://en.wikipedia.org/wiki/Cheikh_Anta_Diop_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Cheikh Anta Diop University (Q671363)",
           "url": "https://www.wikidata.org/wiki/Q671363",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Dakar, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/senegal/dakar",
           "accessedAt": "2026-11-05"
@@ -9310,26 +8660,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Sydney",
           "url": "https://en.wikipedia.org/wiki/University_of_Sydney",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Sydney (Q487556)",
           "url": "https://www.wikidata.org/wiki/Q487556",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Sydney, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/australia/sydney",
           "accessedAt": "2026-11-05"
@@ -9409,26 +8752,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Australian National University",
           "url": "https://en.wikipedia.org/wiki/Australian_National_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Australian National University (Q127990)",
           "url": "https://www.wikidata.org/wiki/Q127990",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Canberra, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/australia/canberra",
           "accessedAt": "2026-11-05"
@@ -9508,26 +8844,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of New South Wales",
           "url": "https://en.wikipedia.org/wiki/University_of_New_South_Wales",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of New South Wales (Q734764)",
           "url": "https://www.wikidata.org/wiki/Q734764",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Sydney, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/australia/sydney",
           "accessedAt": "2026-11-05"
@@ -9607,26 +8936,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Queensland",
           "url": "https://en.wikipedia.org/wiki/University_of_Queensland",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Queensland (Q866012)",
           "url": "https://www.wikidata.org/wiki/Q866012",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Brisbane, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/australia/brisbane",
           "accessedAt": "2026-11-05"
@@ -9700,26 +9022,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Monash University",
           "url": "https://en.wikipedia.org/wiki/Monash_University",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Monash University (Q598841)",
           "url": "https://www.wikidata.org/wiki/Q598841",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Melbourne, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/australia/melbourne",
           "accessedAt": "2026-11-05"
@@ -9805,26 +9120,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : Victoria University of Wellington",
           "url": "https://en.wikipedia.org/wiki/Victoria_University_of_Wellington",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : Victoria University of Wellington (Q1150437)",
           "url": "https://www.wikidata.org/wiki/Q1150437",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Wellington, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/new-zealand/wellington",
           "accessedAt": "2026-11-05"
@@ -9904,26 +9212,19 @@
       ],
       "sources": [
         {
-          "fields": [
-            "IDENTITY",
-            "DESCRIPTION"
-          ],
+          "fields": ["IDENTITY", "DESCRIPTION"],
           "title": "Wikipédia (en) : University of Cambridge",
           "url": "https://en.wikipedia.org/wiki/University_of_Cambridge",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COORDINATES"
-          ],
+          "fields": ["COORDINATES"],
           "title": "Wikidata : University of Cambridge (Q35794)",
           "url": "https://www.wikidata.org/wiki/Q35794",
           "accessedAt": "2026-11-05"
         },
         {
-          "fields": [
-            "COST_OF_LIVING"
-          ],
+          "fields": ["COST_OF_LIVING"],
           "title": "Livingcost : coût de la vie à Cambridge, mis à jour le 21/06/2026",
           "url": "https://livingcost.org/cost/united-kingdom/eng/cambridge",
           "accessedAt": "2026-11-05"

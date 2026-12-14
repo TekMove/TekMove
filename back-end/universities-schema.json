@@ -34,14 +34,7 @@
           },
           "continent": {
             "type": "string",
-            "enum": [
-              "EUROPE",
-              "ASIA",
-              "AFRICA",
-              "NORTH_AMERICA",
-              "SOUTH_AMERICA",
-              "OCEANIA"
-            ]
+            "enum": ["EUROPE", "ASIA", "AFRICA", "NORTH_AMERICA", "SOUTH_AMERICA", "OCEANIA"]
           },
           "description": {
             "type": "string"
@@ -60,10 +53,7 @@
           },
           "requiredEnglishLevelType": {
             "type": "string",
-            "enum": [
-              "TOEIC",
-              "IELTS"
-            ]
+            "enum": ["TOEIC", "IELTS"]
           },
           "requiredEnglishLevelScore": {
             "type": ["number", "null"],
