@@ -140,6 +140,40 @@ function assertConsistent(input: MatchingInput, result: MatchingResult) {
   }
 }
 
+/**
+ * Blocking pairs of round 1, counted from their definition and not by the code under test: a student
+ * and a university they wished more than their own, whose conditions they meet, with a seat that is
+ * free or taken by a student with a lower score. The inputs must not require any English score.
+ */
+function countBlockingPairs(input: MatchingInput, { outcomes }: MatchingResult) {
+  const universities = new Map(input.universities.map((university) => [university.id, university]))
+  const outcomeOf = new Map(outcomes.map((outcome) => [outcome.studentId, outcome]))
+  let count = 0
+  for (const student of input.students) {
+    const own = outcomeOf.get(student.id)
+    const preferred = student.wishes.slice(0, (own?.finalRank ?? Number.POSITIVE_INFINITY) - 1)
+    for (const universityId of preferred) {
+      const university = universities.get(universityId)
+      if (!university || Number(student.values.gpa) < university.minGpa) {
+        continue
+      }
+      const admitted = outcomes.filter((outcome) => outcome.universityId === universityId)
+      if (
+        admitted.length < university.capacity ||
+        admitted.some(({ score }) => score < (own?.score ?? 0))
+      ) {
+        count += 1
+      }
+    }
+  }
+  return count
+}
+
+const withoutEnglish = (input: MatchingInput): MatchingInput => ({
+  ...input,
+  universities: input.universities.map((university) => ({ ...university, englishScore: null })),
+})
+
 describe('Gale-Shapley', () => {
   it('never leaves a blocking pair', () => {
     for (let seed = 1; seed <= 50; seed += 1) {
@@ -148,6 +182,39 @@ describe('Gale-Shapley', () => {
       assert.equal(result.metrics.blockingPairCount, 0, `instance ${seed}`)
       assert.equal(result.metrics.isStable, true)
       assertConsistent(input, result)
+    }
+  })
+
+  it('is stable according to an independent count, which does find the blocking pairs of Boston', () => {
+    let bostonPairs = 0
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const input = withoutEnglish(randomInput(seed))
+      const galeShapley = runMatching(input, 'GALE_SHAPLEY', seed, 1)
+      assert.equal(countBlockingPairs(input, galeShapley), 0, `instance ${seed}`)
+      const boston = runMatching(input, 'BOSTON', seed, 1)
+      const pairs = countBlockingPairs(input, boston)
+      // Equal scores are separated by a draw, which only the code under test knows
+      assert.ok(pairs <= boston.metrics.blockingPairCount, `instance ${seed}`)
+      bostonPairs += pairs
+    }
+    assert.ok(bostonPairs > 0)
+  })
+
+  it('never gives a student a worse wish when a university opens more seats', () => {
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const input = randomInput(seed)
+      const [first, ...others] = input.universities
+      const larger = {
+        ...input,
+        universities: [{ ...first, capacity: first.capacity + 5 }, ...others],
+      }
+      const before = runMatching(input, 'GALE_SHAPLEY', seed, 1).outcomes
+      const after = runMatching(larger, 'GALE_SHAPLEY', seed, 1).outcomes
+      const rankOf = (rank: number | null) => rank ?? Number.POSITIVE_INFINITY
+      after.forEach(({ studentId, finalRank }, index) => {
+        assert.equal(studentId, before[index].studentId)
+        assert.ok(rankOf(finalRank) <= rankOf(before[index].finalRank), `instance ${seed}`)
+      })
     }
   })
 })
