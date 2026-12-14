@@ -3,3 +3,4 @@
 
 cd back-end
 npx prettier --write .
+git add -u
