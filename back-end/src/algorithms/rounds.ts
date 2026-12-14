@@ -96,7 +96,7 @@ function metricsOf(outcomes: StudentOutcome[], blockingPairCount: number): Match
 }
 
 /**
- * Assigns the students in successive rounds:
+ * Assigns the students in successive rounds, launched one at a time by the administrator:
  * 1. INITIAL_WISHES: the chosen algorithm on the students' own wishes.
  * 2. NEW_WISHES, while a student can still wish somewhere: each student without a university
  *    draws up to 5 new wishes among the universities that still have seats, whose entry
@@ -106,14 +106,20 @@ function metricsOf(outcomes: StudentOutcome[], blockingPairCount: number): Match
  *    entry conditions are the closest to their profile.
  * 4. ELIMINATED_STUDENTS: at the very end, the students eliminated by a rule threshold (who can
  *    wish nowhere) are placed the same way on the seats still free.
- * Every student is assigned as long as there are at least as many seats as students.
+ * Once every round is played, every student is assigned as long as there are at least as many
+ * seats as students.
+ *
+ * Only the first `roundCount` rounds are played. `nextRound` is the kind of the round that would
+ * follow, null when there is none left. A round only depends on the input, the seed and the
+ * rounds before it: playing one more round never changes the previous ones.
  */
 export function assignInRounds(
   input: MatchingInput,
   ranking: Map<string, RankedStudent>,
   algorithm: AssignmentAlgorithmName,
   solve: Solver,
-  seed: number
+  seed: number,
+  roundCount: number
 ) {
   const { nativeCriteria, universities } = input
   const remaining = new Map(universities.map(({ id, capacity }) => [id, capacity]))
@@ -143,7 +149,8 @@ export function assignInRounds(
     remaining.set(universityId, (remaining.get(universityId) ?? 0) - 1)
   }
 
-  const playWishRound = (round: number, students: SnapshotStudent[]) => {
+  const playWishRound = (kind: RoundKind, students: SnapshotStudent[]) => {
+    const round = rounds.length + 1
     const unassignedBefore = input.students.filter(isUnassigned).length
     const seatsBefore = totalSeats(remaining)
     const roundInput = {
@@ -185,7 +192,7 @@ export function assignInRounds(
 
     rounds.push({
       round,
-      kind: round === 1 ? 'INITIAL_WISHES' : 'NEW_WISHES',
+      kind,
       unassignedBefore,
       participants: students.length,
       assigned: rankCounts.reduce((sum, count) => sum + count, 0),
@@ -195,10 +202,7 @@ export function assignInRounds(
     })
   }
 
-  // Round 1: the students' own wishes.
-  playWishRound(1, input.students)
-
-  // Rounds 2+: new wishes, as long as a student can still wish a university with free seats.
+  // New wishes: the most requested universities in round 1 are the most likely to be drawn.
   const popularity = new Map(universities.map(({ id }) => [id, 1]))
   for (const student of input.students) {
     for (const universityId of student.wishes) {
@@ -220,8 +224,9 @@ export function assignInRounds(
     return eligible
   }
 
-  for (let round = 2; round <= MAX_WISH_ROUNDS; round += 1) {
-    const random = seedrandom(`${seed}:round:${round}`)
+  /** The students who can still wish a university with free seats, with their new wishes. */
+  const drawNewWishes = () => {
+    const random = seedrandom(`${seed}:round:${rounds.length + 1}`)
     const participants: SnapshotStudent[] = []
     for (const student of input.students) {
       if (!isUnassigned(student) || rankedOf(student.id).eliminated) {
@@ -240,19 +245,13 @@ export function assignInRounds(
       }
       participants.push({ ...student, wishes })
     }
-    if (participants.length === 0) {
-      break
-    }
-    playWishRound(round, participants)
+    return participants
   }
 
   // Placement rounds: each student, best score first, receives the free seat whose entry
   // conditions are the closest to their profile.
   const placeOnFreeSeats = (kind: RoundKind, students: SnapshotStudent[]) => {
     const seatsBefore = totalSeats(remaining)
-    if (students.length === 0 || seatsBefore === 0) {
-      return
-    }
     const round = rounds.length + 1
     const unassignedBefore = input.students.filter(isUnassigned).length
     let assigned = 0
@@ -319,18 +318,45 @@ export function assignInRounds(
     })
   }
 
-  // The students left are spread over the remaining seats, then, at the very end, the students
-  // eliminated by a rule threshold receive the seats still free.
-  const unassigned = input.students.filter(isUnassigned)
-  placeOnFreeSeats(
-    'REMAINING_SEATS',
-    unassigned.filter(({ id }) => !rankedOf(id).eliminated)
-  )
-  placeOnFreeSeats(
-    'ELIMINATED_STUDENTS',
-    unassigned.filter(({ id }) => rankedOf(id).eliminated)
-  )
+  /** The round to play after the ones already played, or null when there is none left. */
+  const planNextRound = (): { kind: RoundKind; students: SnapshotStudent[] } | null => {
+    if (rounds.length === 0) {
+      return { kind: 'INITIAL_WISHES', students: input.students }
+    }
+    if (totalSeats(remaining) === 0) {
+      return null
+    }
+    if (rounds.length < MAX_WISH_ROUNDS) {
+      const students = drawNewWishes()
+      if (students.length > 0) {
+        return { kind: 'NEW_WISHES', students }
+      }
+    }
+    // The students left are spread over the remaining seats, then, at the very end, the students
+    // eliminated by a rule threshold receive the seats still free.
+    const unassigned = input.students.filter(isUnassigned)
+    const eligible = unassigned.filter(({ id }) => !rankedOf(id).eliminated)
+    if (eligible.length > 0) {
+      return { kind: 'REMAINING_SEATS', students: eligible }
+    }
+    return unassigned.length > 0 ? { kind: 'ELIMINATED_STUDENTS', students: unassigned } : null
+  }
+
+  let next = planNextRound()
+  while (next !== null && rounds.length < roundCount) {
+    if (next.kind === 'INITIAL_WISHES' || next.kind === 'NEW_WISHES') {
+      playWishRound(next.kind, next.students)
+    } else {
+      placeOnFreeSeats(next.kind, next.students)
+    }
+    next = planNextRound()
+  }
 
   const allOutcomes = input.students.map(({ id }) => outcomes.get(id) as StudentOutcome)
-  return { outcomes: allOutcomes, metrics: metricsOf(allOutcomes, blockingPairCount), rounds }
+  return {
+    outcomes: allOutcomes,
+    metrics: metricsOf(allOutcomes, blockingPairCount),
+    rounds,
+    nextRound: next?.kind ?? null,
+  }
 }

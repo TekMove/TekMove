@@ -39,19 +39,22 @@ export function inputChecksum({ nativeCriteria, students, universities }: Matchi
   return checksum({ nativeCriteria, students, universities })
 }
 
+/** Plays the first `roundCount` rounds of an assignment, every round by default. */
 export function runMatching(
   input: MatchingInput,
   algorithm: AssignmentAlgorithmName,
-  seed: number
+  seed: number,
+  roundCount = Number.POSITIVE_INFINITY
 ): MatchingResult {
   const startedAt = performance.now()
   const ranking = rankStudents(input, seed)
-  const { outcomes, metrics, rounds } = assignInRounds(
+  const { outcomes, metrics, rounds, nextRound } = assignInRounds(
     input,
     ranking,
     algorithm,
     IMPLEMENTATIONS[algorithm],
-    seed
+    seed,
+    roundCount
   )
   const durationMs = round(performance.now() - startedAt, 3)
 
@@ -63,6 +66,7 @@ export function runMatching(
     outcomes,
     metrics,
     rounds,
+    nextRound,
     inputChecksum: inputChecksum(input),
     resultChecksum: checksum(pairs),
     durationMs,

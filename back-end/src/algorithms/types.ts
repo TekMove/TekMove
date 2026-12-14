@@ -64,6 +64,8 @@ export type MatchingResult = {
   outcomes: StudentOutcome[]
   metrics: MatchingMetrics
   rounds: RoundSummary[]
+  // Kind of the round that can still be played, null when the assignment is complete
+  nextRound: RoundKind | null
   inputChecksum: string
   resultChecksum: string
   durationMs: number

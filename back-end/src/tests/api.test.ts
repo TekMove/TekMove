@@ -44,6 +44,7 @@ const ADMIN_ROUTES = [
   'GET /assignment-runs/comparison',
   `GET /assignment-runs/${UNKNOWN_ID}/results`,
   `GET /assignment-runs/${UNKNOWN_ID}/statistics`,
+  `POST /assignment-runs/${UNKNOWN_ID}/rounds`,
   `POST /assignment-runs/${UNKNOWN_ID}/replay`,
   `POST /assignment-runs/${UNKNOWN_ID}/publication`,
   `DELETE /assignment-runs/${UNKNOWN_ID}/publication`,
@@ -71,8 +72,19 @@ describe('API', { skip: skipWithoutDatabase }, () => {
     const { body } = await admin.get('/api/rules')
     return body.find(({ name }: { name: string }) => name === 'Configuration par défaut')
   }
-  const run = (configurationId: string, extra: object = {}) =>
+  /** Creates a run: only its first round is played. */
+  const launch = (configurationId: string, extra: object = {}) =>
     admin.post('/api/assignment-runs', { algorithm: 'GALE_SHAPLEY', configurationId, ...extra })
+  const launchNextRound = (id: string) => admin.post(`/api/assignment-runs/${id}/rounds`)
+  /** Creates a run and launches its rounds until the last one. */
+  const run = async (configurationId: string, extra: object = {}) => {
+    let response = await launch(configurationId, extra)
+    while (response.body.nextRound) {
+      response = await launchNextRound(response.body.id)
+      assert.equal(response.status, 200)
+    }
+    return response
+  }
 
   before(async () => {
     app = await startTestApp()
@@ -488,10 +500,9 @@ describe('API', { skip: skipWithoutDatabase }, () => {
 
     it('runs a stable assignment that can be replayed identically', async () => {
       const configuration = await defaultConfiguration()
-      const { status, body } = await run(configuration.id)
+      const { body } = await run(configuration.id)
       firstRunId = body.id
 
-      assert.equal(status, 201)
       assert.equal(body.isStable, true)
       assert.equal(body.blockingPairCount, 0)
       assert.equal(body.configuration.version, 1)
@@ -530,6 +541,56 @@ describe('API', { skip: skipWithoutDatabase }, () => {
       assert.equal(statistics.body.unassigned, 0)
     })
 
+    it('plays one round per launch and never moves a student already assigned', async () => {
+      const configuration = await defaultConfiguration()
+      const launched = await launch(configuration.id)
+      const { id } = launched.body
+      assert.equal(launched.status, 201)
+      assert.equal(launched.body.rounds.length, 1)
+      assert.ok(launched.body.nextRound)
+      assert.equal(launched.body.completedAt, null)
+      assert.ok(launched.body.nonAssignedPercentage > 0)
+
+      const firstRound = async () =>
+        (await admin.get(`/api/assignment-runs/${id}/results?round=1&pageSize=100`)).body
+      const { total, items } = await firstRound()
+      assert.equal(total, launched.body.successfulAssignments)
+      const { unassigned } = (await admin.get(`/api/assignment-runs/${id}/statistics`)).body
+      assert.equal(unassigned, launched.body.studentCount - total)
+      assert.equal((await admin.post(`/api/assignment-runs/${id}/replay`)).body.identical, true)
+
+      // Two clicks at the same time: each accepted launch plays exactly one round
+      const statuses = (await Promise.all([launchNextRound(id), launchNextRound(id)])).map(
+        ({ status }) => status
+      )
+      const played = statuses.filter((status) => status === 200).length
+      const second = (await admin.get(`/api/assignment-runs/${id}`)).body
+      assert.ok(played >= 1 && statuses.every((status) => status === 200 || status === 409))
+      assert.equal(second.rounds.length, 1 + played)
+      assert.equal(second.rounds[1].kind, launched.body.nextRound)
+      assert.deepEqual(second.rounds[0], launched.body.rounds[0])
+      assert.deepEqual((await firstRound()).items, items)
+      assert.equal((await admin.delete(`/api/assignment-runs/${id}`)).status, 204)
+    })
+
+    it('publishes a run only once all its rounds are launched', async () => {
+      const configuration = await defaultConfiguration()
+      const { body: launched } = await launch(configuration.id)
+      const publication = `/api/assignment-runs/${launched.id}/publication`
+      assert.equal((await admin.post(publication)).status, 409)
+      assert.equal((await student.get('/api/me/assignment')).body.status, 'NOT_PUBLISHED')
+
+      let last = launched
+      while (last.nextRound) {
+        last = (await launchNextRound(launched.id)).body
+      }
+      assert.ok(last.completedAt)
+      assert.equal(last.nonAssignedPercentage, 0)
+      assert.equal((await launchNextRound(launched.id)).status, 409)
+      assert.equal((await launchNextRound(UNKNOWN_ID)).status, 404)
+      assert.equal((await admin.delete(`/api/assignment-runs/${launched.id}`)).status, 204)
+    })
+
     it('still checks the minimum GPA after the GPA criterion is renamed', async () => {
       const gpa = await criterionId('GPA')
       const configuration = await defaultConfiguration()
@@ -551,7 +612,6 @@ describe('API', { skip: skipWithoutDatabase }, () => {
         criterionWeights: [{ criterionId: gpa, weight: 5, minThreshold: 3.2 }],
       })
       const whatIf = await run(next.body.id, { sourceRunId: firstRunId })
-      assert.equal(whatIf.status, 201)
       assert.equal(whatIf.body.configuration.version, 2)
       assert.equal(whatIf.body.sourceRunId, firstRunId)
       // The students under the GPA threshold are placed last, on the seats still free
@@ -702,13 +762,23 @@ describe('API', { skip: skipWithoutDatabase }, () => {
       assert.equal(emptied.body.costAccommodation, 500)
     })
 
-    it('only accepts Wikimedia Commons photos with their author and licence', async () => {
+    it('accepts photos from any site, always with their source, author and licence', async () => {
       const saved = await edit({ photos: [photo] })
       assert.equal(saved.status, 200)
       assert.equal(saved.body.photos[0].credit, photo.credit)
 
+      const elsewhere = {
+        ...photo,
+        url: 'https://images.example.org/lyon.jpg',
+        credit: 'https://www.example.org/photos/lyon',
+      }
+      const mixed = await edit({ photos: [photo, elsewhere] })
+      assert.equal(mixed.status, 200)
+      assert.equal(mixed.body.photos[1].url, elsewhere.url)
+
       const refused = [
-        [{ ...photo, url: 'https://example.com/lyon.jpg' }],
+        [{ ...elsewhere, url: 'http://images.example.org/lyon.jpg' }],
+        [{ ...elsewhere, credit: undefined }],
         [{ ...photo, credit: 'https://commons.wikimedia.org/wiki/File:Other.jpg' }],
         [{ ...photo, license: '' }],
         [photo, photo, photo],
