@@ -11,6 +11,7 @@ Le référentiel est le niveau **AA** des [WCAG 2.2](https://www.w3.org/TR/WCAG2
 | [Analyse des pages](#analyse-des-pages-github-accessibility-scanner) | GitHub Accessibility Scanner (moteur axe-core) | `frontend-accessibility.yml` | Push sur `main` | Une issue GitHub par règle non respectée |
 | [Contrastes de la charte](#contrastes-de-la-charte) | `npm run check:contrast` | `frontend-ci.yml` | Pull request, push sur `main` et `dev` | Le job échoue |
 | [Tests des composants](#tests-des-composants) | Vitest et Testing Library | `frontend-ci.yml` | Pull request, push sur `main` et `dev` | Le job échoue |
+| [Parcours de bout en bout](#parcours-de-bout-en-bout) | Playwright et axe-core | `e2e.yml` | Pull request, push sur `main` et `dev` | Le job échoue |
 | [Lint](#lint) | ESLint, règles `jsx-a11y` | `frontend-ci.yml` | Pull request, push sur `main` et `dev` | Un avertissement dans le log (le job n'échoue pas) |
 
 ## Analyse des pages (GitHub Accessibility Scanner)
@@ -83,6 +84,19 @@ Plusieurs tests vérifient directement des comportements d'accessibilité :
 
 La façon d'écrire ces tests est décrite dans le [README du front](https://github.com/TekMove/TekMove/blob/main/frontend/README.md#écrire-un-test).
 
+## Parcours de bout en bout
+
+**Commande :** `npm run test:e2e` (dans `frontend/`) · **Workflow :** `e2e.yml`
+
+Les tests de bout en bout jouent des parcours dans un vrai navigateur, avec un compte connecté. Ils analysent avec axe-core (règles WCAG 2.2 A et AA) des pages que le scanner ne peut pas ouvrir :
+
+- la liste des universités de l'administration ;
+- le formulaire d'une université, vide avec ses erreurs, puis enregistré ;
+- la page d'une simulation, après son premier tour ;
+- le résultat d'un étudiant.
+
+Ils vérifient aussi que le focus va sur le récapitulatif des erreurs d'un formulaire, et sur le bilan de chaque tour lancé.
+
 ## Lint
 
 **Commande :** `npm run lint` (dans `frontend/`) · **Workflow :** `frontend-ci.yml`, étape « Lint »
@@ -147,7 +161,7 @@ Les règles à suivre en écrivant du code sont dans la section « Accessibilit�
 
 | Limite | Détail |
 |---|---|
-| Couverture du scanner | Les pages qui demandent une connexion (connexion, espace étudiant, espace administration) ne sont pas analysées par le scanner. Leurs composants sont couverts par les tests du front. |
+| Couverture du scanner | Les pages qui demandent une connexion (espace étudiant, espace administration) et la page de connexion ne sont pas analysées par le scanner. Leurs composants sont couverts par les tests du front, et quatre de ces pages par les [parcours de bout en bout](#parcours-de-bout-en-bout). |
 | Fond de la carte | Les tuiles OpenStreetMap sont des images : les noms de lieux ne sont pas lisibles par un lecteur d'écran. Les informations utiles sont dans les boutons des épingles et dans la vue Liste. |
 | Confirmations de l'administration | Supprimer et publier utilisent la boîte de confirmation native du navigateur (`window.confirm`). |
 | Grands tableaux sur mobile | La liste des destinations et les tableaux de l'administration défilent horizontalement dans leur cadre (exception prévue par le critère 1.4.10). |
@@ -160,6 +174,7 @@ Dans `frontend/` :
 npm run check:contrast   # contrastes de la charte
 npm test                 # tests du front (npm run test:coverage pour le seuil de 95 %)
 npm run lint             # lint, avec les règles jsx-a11y
+npm run test:e2e         # parcours de bout en bout, avec Docker
 ```
 
 Le GitHub Accessibility Scanner est une action GitHub : il ne tourne qu'en CI.

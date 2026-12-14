@@ -13,6 +13,7 @@ Partie web de la plateforme de mobilité internationale **TekMove** : exploratio
 | **Build & Push Docker Images** | [![Build & Push images](https://github.com/TekMove/TekMove/actions/workflows/build-images.yml/badge.svg?branch=main)](https://github.com/TekMove/TekMove/actions/workflows/build-images.yml) | [![Build & Push images](https://github.com/TekMove/TekMove/actions/workflows/build-images.yml/badge.svg?branch=dev)](https://github.com/TekMove/TekMove/actions/workflows/build-images.yml) |
 | **Deploy Public** | [![Deploy Public - Tekmove](https://github.com/TekMove/TekMove/actions/workflows/fov-deploy-public.yml/badge.svg?branch=main)](https://github.com/TekMove/TekMove/actions/workflows/fov-deploy-public.yml) | - |
 | **Frontend CI** | [![Front-end CI](https://github.com/TekMove/TekMove/actions/workflows/frontend-ci.yml/badge.svg?branch=main)](https://github.com/TekMove/TekMove/actions/workflows/frontend-ci.yml) | [![Front-end CI](https://github.com/TekMove/TekMove/actions/workflows/frontend-ci.yml/badge.svg?branch=dev)](https://github.com/TekMove/TekMove/actions/workflows/frontend-ci.yml) |
+| **End-to-end tests** | [![End-to-end tests](https://github.com/TekMove/TekMove/actions/workflows/e2e.yml/badge.svg?branch=main)](https://github.com/TekMove/TekMove/actions/workflows/e2e.yml) | [![End-to-end tests](https://github.com/TekMove/TekMove/actions/workflows/e2e.yml/badge.svg?branch=dev)](https://github.com/TekMove/TekMove/actions/workflows/e2e.yml) |
 | **Frontend Accessibility Check** | [![Frontend Accessibility Check](https://github.com/TekMove/TekMove/actions/workflows/frontend-accessibility.yml/badge.svg?branch=main)](https://github.com/TekMove/TekMove/actions/workflows/frontend-accessibility.yml) | - |
 
 ## Présentation
@@ -114,6 +115,17 @@ npm run test:coverage
 npm run lint
 npm run check:contrast
 ```
+
+### Plateforme complète (bout en bout)
+
+Dans le dossier `frontend`, avec Docker lancé. Une seule commande démarre la plateforme sur une base réservée aux tests, joue les scénarios dans un vrai navigateur, puis arrête tout :
+
+```bash
+npx playwright install chromium   # la première fois
+npm run test:e2e
+```
+
+Détails : [README du front](frontend/README.md#tests-de-bout-en-bout).
 
 ## Documentation
 

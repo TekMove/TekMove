@@ -103,25 +103,34 @@ function Field({ name, label, required, hint, errors, fieldId, className, childr
 const TEXTAREA = "w-full rounded-md border border-input bg-background p-3 text-base aria-invalid:border-2 aria-invalid:border-error"
 const SECTION_TITLE = "text-xl"
 
-/* Aperçu d'une photo : signale tout de suite un lien qui ne mène pas à une image */
-function PhotoPreview({ src, onBroken }: { src: string; onBroken: () => void }) {
-  const [broken, setBroken] = useState(false)
-  if (broken) return null
+/*
+ * Aperçu d'une photo : signale tout de suite un lien qui ne mène pas à une image.
+ * Sa place est réservée même sans image : l'aperçu s'affiche quand on quitte le champ du lien, et s'il
+ * décalait la page à ce moment-là, le clic en cours (sur « Enregistrer », par exemple) manquerait son bouton.
+ */
+function PhotoPreview({ src, onBroken }: { src: string | null; onBroken: () => void }) {
+  const [broken, setBroken] = useState<string | null>(null)
+  const shown = src !== broken && src
   return (
     <figure>
-      <Image
-        src={src}
-        alt=""
-        width={240}
-        height={135}
-        unoptimized
-        onError={() => {
-          setBroken(true)
-          onBroken()
-        }}
-        className="h-[135px] w-[240px] rounded-md object-cover"
-      />
-      <figcaption className={HINT}>Aperçu</figcaption>
+      <div className="h-[135px] w-[240px] overflow-hidden rounded-md border border-dashed border-border bg-surface">
+        {shown && (
+          <Image
+            key={shown}
+            src={shown}
+            alt=""
+            width={240}
+            height={135}
+            unoptimized
+            onError={() => {
+              setBroken(shown)
+              onBroken()
+            }}
+            className="size-full object-cover"
+          />
+        )}
+      </div>
+      <figcaption className={HINT}>{shown ? "Aperçu" : "Aperçu : aucune image"}</figcaption>
     </figure>
   )
 }
@@ -474,15 +483,12 @@ function UniversityFormView({ id, university, added }: FormViewProps) {
                   Remplir depuis Wikimedia Commons<span className="sr-only"> : {PHOTO_LABELS[index].toLowerCase()}</span>
                 </button>
                 <p role="status" className="text-sm">{photoStatus[index]}</p>
-                {preview && (
-                  <PhotoPreview
-                    key={preview}
-                    src={preview}
-                    onBroken={() =>
-                      setStatus(index, "L’image ne s’affiche pas : vérifiez que le lien mène à l’image elle-même, et non à une page, et que son site autorise son affichage ailleurs.")
-                    }
-                  />
-                )}
+                <PhotoPreview
+                  src={preview}
+                  onBroken={() =>
+                    setStatus(index, "L’image ne s’affiche pas : vérifiez que le lien mène à l’image elle-même, et non à une page, et que son site autorise son affichage ailleurs.")
+                  }
+                />
                 {file ? (
                   <p>
                     <span className="font-semibold">Page source :</span>{" "}
