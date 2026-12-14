@@ -21,7 +21,7 @@ TekMove sépare l'interface web (**Next.js**), l'API REST (**Fastify**, **Prisma
 
 * **Espace public** : page d'accueil, carte interactive et vue liste des universités partenaires, fiches détaillées, sources des données, aide/glossaire et déclaration d'accessibilité.
 * **Espace étudiant** : consultation des destinations, sélection et ordonnancement des vœux (jusqu'à 5 vœux, verrouillés à la publication des résultats) et suivi détaillé du résultat d'affectation par tour.
-* **Espace administration** : tableau de bord, régénération déterministe des étudiants, gestion des critères et des configurations de règles versionnées, exécution/comparaison/publication des simulations.
+* **Espace administration** : tableau de bord, ajout, modification et suppression des universités sans toucher au code, régénération déterministe des étudiants, gestion des critères et des configurations de règles versionnées, exécution tour par tour, comparaison et publication des simulations.
 
 ## Captures
 

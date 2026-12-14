@@ -35,6 +35,10 @@ const STUDENT_STEPS = [
 
 const ADMIN_STEPS = [
   {
+    title: "Gérer les universités",
+    text: "Dans « Universités », « Ajouter une université » et « Modifier » ouvrent un formulaire : les champs marqués d’un astérisque sont obligatoires, et les changements sont visibles tout de suite sur le site. Les photos peuvent venir de n’importe quel site, avec leur page source, leur auteur et leur licence libre. « Supprimer » est définitif : une fenêtre indique d’abord les simulations et les vœux concernés.",
+  },
+  {
     title: "Configurer les règles",
     text: "« Règles » liste les configurations. « Modifier » permet de cocher les critères pris en compte, de régler leur poids, leurs seuils éliminatoires et les malus, d’ajouter des bonus et de classer les critères de départage. Chaque enregistrement crée une nouvelle version ; les anciennes restent dans l’historique.",
   },
