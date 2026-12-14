@@ -26,7 +26,7 @@ async function getPublic<T>(path: string): Promise<T | null> {
   }
 }
 
-/** Les 100 universités, avec leurs photos et leurs sources. `null` si l'API ne répond pas. */
+/** Toutes les universités, avec leurs photos et leurs sources. `null` si l'API ne répond pas. */
 export function getUniversities() {
   return getPublic<ApiUniversity[]>("/universities")
 }

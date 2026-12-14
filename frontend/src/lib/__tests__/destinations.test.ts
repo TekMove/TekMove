@@ -73,15 +73,21 @@ describe("conversions de l'API", () => {
   })
 
   it("convertit une photo, avec des valeurs par défaut pour les crédits manquants", () => {
-    expect(toPhoto({ id: "p", url: "https://x/a.jpg", alt: "Campus" })).toEqual({
-      src: "https://x/a.jpg?width=960",
+    const url = "https://commons.wikimedia.org/wiki/Special:FilePath/A.jpg"
+    expect(toPhoto({ id: "p", url, alt: "Campus" })).toEqual({
+      src: `${url}?width=960`,
       alt: "Campus",
       author: "Auteur inconnu",
       license: "Licence non précisée",
       licenseUrl: undefined,
-      sourceUrl: "https://x/a.jpg",
+      sourceUrl: url,
       sourceName: "Wikimedia Commons",
     })
+  })
+
+  it("nomme le site d'une photo venue d'ailleurs, sans demander de miniature", () => {
+    const photo = { id: "p", url: "https://images.example.org/a.jpg", alt: "Campus", credit: "https://www.example.org/photos/a" }
+    expect(toPhoto(photo)).toMatchObject({ src: photo.url, sourceUrl: photo.credit, sourceName: "example.org" })
   })
 
   it("prépare une destination pour la carte et pour les cartes de l'accueil", () => {

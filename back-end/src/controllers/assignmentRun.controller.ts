@@ -29,6 +29,14 @@ export async function create(
   return reply.code(201).send(run)
 }
 
+export async function launchNextRound(
+  request: FastifyRequest<{ Params: AssignmentRunIdParams }>,
+  reply: FastifyReply
+) {
+  const run = await assignmentRunService.launchNextRound(request.params.id)
+  return reply.send(run)
+}
+
 export async function getResults(
   request: FastifyRequest<{
     Params: AssignmentRunIdParams

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
+import { AdminEditLink } from "@/components/destinations/admin-edit-link"
 import { DestinationPhoto } from "@/components/destinations/destination-photo"
 import { FictionBadge } from "@/components/destinations/fiction-badge"
 import { buttonVariants } from "@/components/ui/button"
@@ -99,6 +100,7 @@ export default async function UniversityPage({ params }: PageProps<"/destination
           <Link href="/destinations" className={buttonVariants({ variant: "outline" })}>
             Retour à la carte et à la liste
           </Link>
+          <AdminEditLink id={university.id} name={university.name} />
         </div>
       </header>
 
@@ -243,7 +245,9 @@ export default async function UniversityPage({ params }: PageProps<"/destination
               </div>
               <div>
                 <dt className="font-semibold">Frais de scolarité</dt>
-                <dd>{university.fees ? formatEuros(university.fees) : "Aucun"}</dd>
+                <dd>
+                  {university.fees === null ? "Non renseigné" : university.fees === 0 ? "Aucun" : formatEuros(university.fees)}
+                </dd>
               </div>
             </dl>
           </section>

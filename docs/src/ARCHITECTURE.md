@@ -24,7 +24,7 @@ Les flux principaux suivent les étapes suivantes :
 
 * **Point d'entrée HTTP et reverse proxy** : le navigateur appelle le reverse proxy Nginx, qui redirige `/api` et `/docs` vers le conteneur backend interne `/mdbook` vers le conteneur de la documentation projet et `/` vers le conteneur frontend, permettant au navigateur d'échanger avec l'API sur la même origine.
 * **Rendu et accès aux données** : le frontend Next.js peut lire les données publiques côté serveur, tandis que le backend Fastify persiste et interroge PostgreSQL via Prisma.
-* **Pipeline d'affectation** : calcule le score et la priorité des étudiants, évalue l'éligibilité par voeu (incluant la correspondance entre TOEIC et IELTS), exécute `GALE_SHAPLEY` ou `BOSTON` en tours successifs jusqu'à ce que chaque étudiant soit affecté, calcule les métriques, puis enregistre l'exécution, le résumé de chaque tour et les résultats individuels.
+* **Pipeline d'affectation** : calcule le score et la priorité des étudiants, évalue l'éligibilité par voeu (incluant la correspondance entre TOEIC et IELTS), exécute `GALE_SHAPLEY` ou `BOSTON` en tours successifs, lancés un par un par l'administrateur jusqu'à ce que chaque étudiant soit affecté, calcule les métriques, puis enregistre l'exécution, le résumé de chaque tour et les résultats individuels.
 
 ### Technologies et justifications de stack
 
@@ -50,7 +50,7 @@ La documentation **Swagger** est générée automatiquement depuis les routes et
 
 ## Modèle de données
 
-La base PostgreSQL est définie dans `schema.prisma` autour de **14 modèles** et **9 énumérations** (`UserRole`, `Continent`, `EnglishScoreType`, `DevicePlatform`, `AssignmentAlgorithm`, `CriterionValueType`, `NativeCriterion`, `BonusOperator`, `TieBreakDirection`).
+La base PostgreSQL est définie dans `schema.prisma` autour de **14 modèles** et **10 énumérations** (`UserRole`, `Continent`, `EnglishScoreType`, `DevicePlatform`, `AssignmentRoundKind`, `AssignmentAlgorithm`, `CriterionValueType`, `NativeCriterion`, `BonusOperator`, `TieBreakDirection`).
 
 ### Synthèse des modèles par domaine
 
@@ -70,10 +70,10 @@ La base PostgreSQL est définie dans `schema.prisma` autour de **14 modèles** e
 | **Moteur de règles** | `RuleCriterionWeight` | Pondération d'un critère dans une `RuleConfiguration` (`weight`, `minThreshold`, `maxThreshold`, `isPenalty`) |
 | **Moteur de règles** | `RuleBonus` | Bonus conditionnel dans une `RuleConfiguration` (`operator` : `GTE` / `LTE`, `threshold`, `points`) |
 | **Moteur de règles** | `RuleTieBreaker` | Critère de départage ordonné (`position` unique par configuration, `direction` : `DESC` / `ASC`) |
-| **Affectation** | `AlgorithmRun` | Exécution d'un algorithme (`GALE_SHAPLEY` / `BOSTON`) sur une `RuleConfiguration`, avec `seed`, empreintes (`inputChecksum`, `resultChecksum`), auto-relation `sourceRunId` (*what-if*), métriques, `rounds` (JSON, résumé de chaque tour d'affectation) et `AssignmentResult` |
+| **Affectation** | `AlgorithmRun` | Exécution d'un algorithme (`GALE_SHAPLEY` / `BOSTON`) sur une `RuleConfiguration`, avec `seed`, empreintes (`inputChecksum`, `resultChecksum`), auto-relation `sourceRunId` (*what-if*), métriques, `rounds` (JSON, résumé de chaque tour joué), `nextRound` (type du prochain tour à lancer, `null` quand l'exécution est terminée) et `AssignmentResult` |
 | **Affectation** | `AssignmentResult` | Résultat d'affectation d'un `StudentProfile` pour un `AlgorithmRun` (`universityId`, `finalRank` et `round` optionnels, `score`, `explanation` JSON) |
 
-La migration `20261210120000_assignment_rounds` ajoute `AlgorithmRun.rounds` et `AssignmentResult.round`. Elle reprend les exécutions enregistrées avant elle comme un seul tour (`INITIAL_WISHES`, résultats affectés au tour 1), et passe les places des universités de démonstration à la règle décrite dans [Sources des données](./SOURCES.md), sans toucher aux nombres de places modifiés par un administrateur. Comme toutes les migrations, elle s'applique au démarrage du conteneur backend (`prisma migrate deploy`).
+La migration `20261210120000_assignment_rounds` ajoute `AlgorithmRun.rounds` et `AssignmentResult.round`. Elle reprend les exécutions enregistrées avant elle comme un seul tour (`INITIAL_WISHES`, résultats affectés au tour 1), et passe les places des universités de démonstration à la règle décrite dans [Sources des données](./SOURCES.md), sans toucher aux nombres de places modifiés par un administrateur. La migration `20261214120000_assignment_next_round` ajoute l'énumération `AssignmentRoundKind` et la colonne `AlgorithmRun.nextRound`. Les exécutions enregistrées avant elle gardent `nextRound = null` : elles sont considérées comme terminées. Comme toutes les migrations, elles s'appliquent au démarrage du conteneur backend (`prisma migrate deploy`).
 
 ### Diagramme relationnel
 
@@ -132,7 +132,7 @@ Une configuration de règles (`RuleConfiguration`) est versionnée par `lineageI
 
 ### Principe et éligibilité
 
-L'exécution (`runMatching` dans `index.ts`) classe les étudiants, puis enchaîne des **tours d'affectation** (`assignInRounds` dans `rounds.ts`, voir [Tours successifs](#tours-successifs)). Chaque tour de vœux s'articule autour de quatre phases :
+L'exécution (`runMatching` dans `index.ts`) classe les étudiants, puis joue le nombre demandé de **tours d'affectation** (`roundCount`, `assignInRounds` dans `rounds.ts`, voir [Tours successifs](#tours-successifs)). Chaque tour de vœux s'articule autour de quatre phases :
 
 1. **Classement (`rankStudents`)** : calcule le score et la priorité de chaque étudiant à partir des règles pondérées, pénalités, bonus (`GTE` / `LTE`), critères de départage (`ASC` / `DESC`) et d'un tirage déterministe piloté par `seed` en cas d'égalité persistante.
 2. **Éligibilité (`buildEligibility`)** : détermine pour chaque voeu d'un étudiant les motifs éventuels d'inéligibilité (`RULE_THRESHOLD_NOT_MET` si éliminé par les règles, `GPA_BELOW_MINIMUM` si le GPA est absent ou inférieur à `minGpa`, `ENGLISH_BELOW_MINIMUM` si l'exigence de langue n'est pas satisfaite). Quand le score de l'étudiant provient d'un autre test (`TOEIC` vs `IELTS`), la comparaison s'appuie sur la grille **CEFR** (`A1` à `C2`, avec `TOEIC` jusqu'à `C1` et `IELTS` jusqu'à `C2`).
@@ -148,7 +148,7 @@ L'exécution (`runMatching` dans `index.ts`) classe les étudiants, puis enchaî
 
 ### Tours successifs
 
-Un seul lancement affecte tous les étudiants. `assignInRounds` enchaîne quatre types de tours, numérotés à partir de 1 :
+L'administrateur lance les tours **un par un**. Il existe quatre types de tours, joués dans cet ordre et numérotés à partir de 1 :
 
 | Tour | Type (`kind`) | Participants | Déroulement |
 |---|---|---|---|
@@ -159,12 +159,20 @@ Un seul lancement affecte tous les étudiants. `assignInRounds` enchaîne quatre
 
 Les tours de voeux s'arrêtent dès qu'aucun étudiant n'a d'université possible, et au plus tard au tour `10` (`MAX_WISH_ROUNDS`). Chaque tour de voeux affecte au moins un étudiant : un étudiant qui participe a au moins un voeu éligible dans une université qui a encore des places. Les tours `REMAINING_SEATS` et `ELIMINATED_STUDENTS`, appelés **tours de placement**, n'ont lieu que s'il reste des étudiants concernés et des places libres ; ils partagent le même code (`placeOnFreeSeats`).
 
+**Lancement tour par tour :**
+
+* `POST /api/assignment-runs` crée l'exécution et joue le tour 1. `POST /api/assignment-runs/:id/rounds` joue le tour suivant. Après chaque tour, `nextRound` donne le type du prochain, ou `null` quand il n'en reste aucun ; `completedAt` est alors renseigné.
+* **Un tour ne modifie jamais les précédents.** Jouer le tour `n` recalcule les tours `1` à `n` à partir des entrées figées (`inputSnapshot`) et de la `seed` : les `n − 1` premiers donnent le même résultat, puisque l'algorithme est déterministe. Les étudiants, voeux, règles ou universités modifiés entre deux tours ne changent donc pas une exécution en cours. Le résultat final est le même que si tous les tours avaient été joués d'un coup.
+* **Deux lancements simultanés ne jouent qu'un tour** : la mise à jour porte sur `resultChecksum`, et le second lancement reçoit un `409` si l'exécution a changé depuis sa lecture. Lancer un tour quand il n'en reste aucun donne aussi un `409`.
+* **La publication attend le dernier tour** : `POST /api/assignment-runs/:id/publication` répond `409` tant que `nextRound` n'est pas `null`. Un résultat publié ne change donc plus.
+* **Le rejeu** (`replay`) joue le même nombre de tours que l'exécution enregistrée, terminée ou non.
+
 Règles à retenir :
 
 * **Seuils de règle** : un étudiant éliminé par un seuil ne peut obtenir aucun voeu. Il participe au tour 1, où tous ses voeux sont `NOT_OBTAINED` avec le motif `RULE_THRESHOLD_NOT_MET`, ne reçoit pas de nouveaux voeux et n'est placé qu'au tour `ELIMINATED_STUDENTS`, une fois tous les autres étudiants servis. Le seuil ne le prive donc pas d'une place : il le fait passer après tout le monde.
 * **Affectation hors conditions** : dans les tours de placement, un étudiant peut recevoir une université dont il ne remplit pas toutes les conditions d'accès. Son explication liste alors ces conditions (`GPA_BELOW_MINIMUM`, `ENGLISH_BELOW_MINIMUM`) sur la ligne `OBTAINED`, avec `rank = 1` et `cutoffScore = null` ; `AssignmentResult.finalRank` vaut `null`. Le motif `RULE_THRESHOLD_NOT_MET` n'y figure pas et n'entre pas dans le choix de la place : il concerne l'étudiant, pas l'université.
-* **Métriques** : `successfulAssignments` et `nonAssignedPercentage` portent sur tous les tours. `firstChoicePercentage` et `averageRank` portent sur les voeux des étudiants, c'est-à-dire le tour 1. `blockingPairCount` additionne les paires bloquantes de chaque tour de voeux (toujours `0` avec Gale-Shapley).
-* **Résumé par tour** : `AlgorithmRun.rounds` contient un objet par tour : `round`, `kind`, `unassignedBefore` (étudiants sans place au début du tour), `participants`, `assigned`, `seatsBefore` (places libres au début du tour), `rankDistribution` (affectés selon le rang du voeu obtenu dans le tour, vide pour les tours de placement) et `outsideConditions` (affectés sans remplir toutes les conditions d'accès, tours de placement).
+* **Métriques** : `successfulAssignments` et `nonAssignedPercentage` portent sur tous les tours joués. `firstChoicePercentage` et `averageRank` portent sur les voeux des étudiants, c'est-à-dire le tour 1. `blockingPairCount` additionne les paires bloquantes de chaque tour de voeux (toujours `0` avec Gale-Shapley).
+* **Résumé par tour** : `AlgorithmRun.rounds` contient un objet par tour joué : `round`, `kind`, `unassignedBefore` (étudiants sans place au début du tour), `participants`, `assigned`, `seatsBefore` (places libres au début du tour), `rankDistribution` (affectés selon le rang du voeu obtenu dans le tour, vide pour les tours de placement) et `outsideConditions` (affectés sans remplir toutes les conditions d'accès, tours de placement).
 
 ### Comportement des algorithmes
 
@@ -237,8 +245,9 @@ Les tests automatisés (`matching.test.ts` et `scoring.test.ts`) vérifient les 
   * au tour `REMAINING_SEATS`, l'étudiant reçoit l'université aux conditions les plus proches, avec les conditions non remplies dans son explication ;
   * un étudiant éliminé par un seuil de règle n'obtient aucun voeu et n'est placé qu'au tour `ELIMINATED_STUDENTS`, après tous les autres, sur l'université aux conditions les plus proches ;
   * un étudiant ne reste sans affectation que lorsqu'il n'y a plus de place libre ;
+  * joués un par un (20 instances, les deux algorithmes), les tours donnent le même résultat que joués d'un coup, chaque tour est du type annoncé par `nextRound`, et aucune affectation déjà obtenue ne change ;
   * pour chaque exécution, une seule ligne `OBTAINED` par étudiant affecté, dans le tour où il est affecté, des tours numérotés de 1 à n, et une somme des affectés par tour égale à `successfulAssignments`.
-* **API** (`api.test.ts`) : une simulation sur la base de test affecte tous les étudiants, le filtre `round` des résultats renvoie exactement les affectés de chaque tour, et le résultat publié côté étudiant contient ses 5 voeux du tour 1 et une seule ligne `OBTAINED`.
+* **API** (`api.test.ts`) : un lancement joue un seul tour, même pour deux lancements simultanés ; la publication est refusée tant qu'il reste un tour ; une fois tous les tours lancés, la simulation sur la base de test affecte tous les étudiants, le filtre `round` des résultats renvoie exactement les affectés de chaque tour, et le résultat publié côté étudiant contient ses 5 voeux du tour 1 et une seule ligne `OBTAINED`.
 
 ## Flux de données et Docker
 
@@ -259,7 +268,14 @@ Pour plus d'informations sur le déploiement, consultez [DEPLOYMENT.md](https://
 
 * **Authentification (`auth.service.ts`)** : vérification avec hash factice en cas d'email inconnu (anti-énumération par timing), stockage du hash SHA-256 des jetons de session avec date d'expiration (`expiresAt`) et nettoyage des sessions expirées lors de la connexion.
 * **Voeux (`wish.service.ts`)** : remplacement transactionnel des voeux d'un étudiant après vérification du profil, de l'existence des universités et de l'absence d'exécution publiée (`publishedAt !== null`, qui verrouille les voeux via `ConflictError`).
-* **Exécutions et publication (`assignmentRun.service.ts`, `assignment.service.ts`)** : création transactionnelle de `AlgorithmRun` et `AssignmentResult` (depuis la base ou depuis le `inputSnapshot` d'une exécution `sourceRunId`), publication garantissant une seule exécution publiée à la fois, interdiction de supprimer une exécution publiée sans dépublication préalable, rejeu (`replay`) contrôlant `inputChecksum` et `resultChecksum`, filtre des résultats par tour (`round`), comparaison (`compare`) entre deux exécutions et consultation du résultat publié côté étudiant (`findPublishedForUser`).
+* **Exécutions et publication (`assignmentRun.service.ts`, `assignment.service.ts`)** : création transactionnelle de `AlgorithmRun` et `AssignmentResult` (depuis la base ou depuis le `inputSnapshot` d'une exécution `sourceRunId`), lancement des tours un par un (`launchNextRound`, voir [Tours successifs](#tours-successifs)), publication réservée aux exécutions terminées et garantissant une seule exécution publiée à la fois, interdiction de supprimer une exécution publiée sans dépublication préalable, rejeu (`replay`) contrôlant `inputChecksum` et `resultChecksum`, filtre des résultats par tour (`round`), comparaison (`compare`) entre deux exécutions et consultation du résultat publié côté étudiant (`findPublishedForUser`).
+* **Universités (`university.service.ts`, `university.schema.ts`)** : l'administration ajoute (`POST /api/universities`), modifie (`PATCH /api/universities/:id`) et supprime (`DELETE /api/universities/:id`) les universités. Les contrôles :
+  * **champs essentiels** obligatoires à l'ajout : identité, coordonnées, `continent`, présentation, langue, places, `minGpa`, exigence d'anglais, durée et période. Frais, coûts, photos, modules et sources sont facultatifs ; `null` vide un champ facultatif ;
+  * **cohérence** : `periodEnd` après `periodStart`, score d'anglais dans l'échelle et au pas du test (IELTS de `0` à `9` par `0,5`, TOEIC de `10` à `990` par `5`), sinon `400` ;
+  * **nom unique à l'adresse près** : deux noms qui donnent la même adresse publique (`slugify`, `back-end/src/utils/slug.ts`, même règle que le site) sont refusés (`409`), un nom sans lettre ni chiffre aussi (`400`) ;
+  * **`totalMonthlyCost` calculé** par l'API : la somme des trois coûts mensuels, ou `null` s'il en manque un ; il n'est plus accepté en entrée ;
+  * **photos sourcées** (au plus deux, campus puis ville) : `url` (l'image), `credit` (la page source), `alt`, `author` et `license` obligatoires. Les deux liens sont en `https`, de n'importe quel site, et différents l'un de l'autre. Si l'un des deux est sur `commons.wikimedia.org`, `url` doit être en `/wiki/Special:FilePath/<fichier>` et `credit` en `/wiki/File:<fichier>`, pour le **même fichier**. L'API vérifie la forme des liens, mais ne télécharge jamais l'image : c'est le navigateur du visiteur qui la charge depuis son site d'origine (voir [ADR-18](./DECISIONS.md#adr-18--photos-des-universités--tous-les-sites-acceptés-toujours-sourcées)). Le formulaire du site convertit les autres formes de lien Commons ou Wikipédia (`frontend/src/lib/commons.ts`) ;
+  * **suppression** : `GET /api/universities/:id/deletion-impact` donne, avant confirmation, la simulation publiée qui utilise l'université (ou `null`), le nombre de simulations non publiées qui l'utilisent et le nombre de vœux qui la citent. Une simulation l'utilise si son `inputSnapshot` la contient ou si l'un de ses résultats y affecte un étudiant. La suppression est refusée (`409`) tant que la simulation publiée l'utilise ; sinon, une transaction supprime les simulations qui l'utilisent, les vœux qui la citent et l'université (avec ses photos et modules), puis renumérote les vœux restants des étudiants concernés à partir de `1`, dans le même ordre (voir [ADR-19](./DECISIONS.md#adr-19--supprimer-une-université-supprime-les-simulations-non-publiées-qui-lutilisent)).
 * **Initialisation des données (`demoData.service.ts`)** : `seedDemoData` réinitialise et peuple les données de démonstration dans une transaction (hachage des mots de passe étudiants par lots de `50`), `ensureAdminFromEnv` crée le compte administrateur si absent, et `seedIfEmpty` n'initialise que si la base est vide (`universities === 0 && users === 0`).
 
 ---
@@ -274,6 +290,8 @@ Le fichier `universities.json` (associé à `./universities-schema.json`) réper
 * **Admission et calendrier** : `description`, `language`, `placesAvailable`, `minGpa`, `requiredEnglishLevelType` (`TOEIC` / `IELTS`), `requiredEnglishLevelScore`, `durationMonths`, `periodStart`, `periodEnd`.
 * **Coûts** : `fees`, `costAccommodation`, `costFood`, `costTransport`, `totalMonthlyCost`.
 * **Modules, médias et sources** : `modules` optionnels (`name`, `code`, `description`, `ECTS`), `photos` (`url`, `alt`, `caption`, `license`, `author`, `credit`) et `sources` (`fields`, `title`, `url`, `accessedAt`).
+
+Ce fichier n'est chargé que sur une base vide, ou par `npm run db:seed`, qui réinitialise toute la base. Ensuite, l'administration gère les universités depuis le site (onglet **Universités**, voir le [guide administrateur](./ADMIN_GUIDE.md#2-gestion-des-universités)), et les modifications ne sont pas reportées dans `universities.json`.
 
 ### Étudiants
 

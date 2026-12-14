@@ -50,7 +50,7 @@ function ComparisonView({ data }: { data: ApiComparison }) {
   const rows: [string, string, string, string][] = [
     ["Étudiants affectés", formatNumber(left.successfulAssignments), formatNumber(right.successfulAssignments), formatDelta(delta.successfulAssignments)],
     ["Non affectés", formatPercent(left.nonAssignedPercentage), formatPercent(right.nonAssignedPercentage), `${formatDelta(delta.nonAssignedPercentage)} pt`],
-    ["Nombre de tours", formatNumber(left.rounds.length), formatNumber(right.rounds.length), formatDelta(right.rounds.length - left.rounds.length)],
+    ["Tours lancés", formatNumber(left.rounds.length), formatNumber(right.rounds.length), formatDelta(right.rounds.length - left.rounds.length)],
     [
       "Affectés au tour 1",
       formatPercent(firstRoundShare(left)),
@@ -79,6 +79,7 @@ function ComparisonView({ data }: { data: ApiComparison }) {
     ["Paires bloquantes (instabilité)", formatNumber(left.blockingPairCount), formatNumber(right.blockingPairCount), formatDelta(delta.blockingPairCount)],
     ["Temps de calcul", `${formatNumber(left.durationMs)} ms`, `${formatNumber(right.durationMs)} ms`, `${formatDelta(delta.durationMs)} ms`],
   ]
+  const running = [left, right].flatMap((run, index) => (run.nextRound ? [{ run, name: index === 0 ? "A" : "B" }] : []))
   const changedUniversities = data.universities.filter((u) => u.delta !== 0)
 
   return (
@@ -88,6 +89,15 @@ function ComparisonView({ data }: { data: ApiComparison }) {
           ? "Les deux simulations portent sur la même population (mêmes étudiants, mêmes vœux) : les écarts viennent uniquement de l’algorithme ou des règles."
           : "Attention : les deux simulations ne portent pas sur la même population. Pour une comparaison « et si », lancez la seconde en reprenant la population de la première."}
       </p>
+
+      {running.map(({ run, name }) => (
+        <p key={name} className="mt-4 rounded-lg border-2 border-error p-4">
+          Attention : la simulation {name} est en cours, ses chiffres changeront aux prochains tours.{" "}
+          <Link href={`/admin/simulations/${run.id}`} className="link">
+            Ouvrir la simulation {name} pour lancer le tour {run.rounds.length + 1}
+          </Link>
+        </p>
+      ))}
 
       <section aria-labelledby="indicateurs-titre" className="mt-8">
         <h2 id="indicateurs-titre">Indicateurs</h2>

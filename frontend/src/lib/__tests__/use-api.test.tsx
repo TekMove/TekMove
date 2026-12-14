@@ -35,6 +35,15 @@ describe("useApi", () => {
     expect(api.fetch).not.toHaveBeenCalled()
   })
 
+  it("setData() affiche la ressource renvoyée par un enregistrement, sans requête", async () => {
+    const api = mockApi({ "GET /rules": [{ id: "r1" }] })
+    const { result } = renderHook(() => useApi<{ id: string }[]>("/rules"))
+    await waitFor(() => expect(result.current.loading).toBe(false))
+    act(() => result.current.setData([{ id: "r2" }]))
+    expect(result.current.data).toEqual([{ id: "r2" }])
+    expect(api.calls("GET /rules")).toHaveLength(1)
+  })
+
   it("reload() relance la requête", async () => {
     mockApi({ "GET /rules": sequence([{ id: "r1" }], [{ id: "r2" }]) })
     const { result } = renderHook(() => useApi("/rules"))

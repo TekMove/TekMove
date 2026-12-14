@@ -33,7 +33,7 @@ export const ROUND_KIND_LABELS: Record<RoundKind, string> = {
 export const ROUND_KIND_DESCRIPTIONS: Record<RoundKind, string> = {
   INITIAL_WISHES: "L’algorithme choisi affecte les étudiants selon les vœux qu’ils ont classés.",
   NEW_WISHES:
-    "Chaque étudiant encore sans place formule jusqu’à 5 nouveaux vœux parmi les universités qui ont encore des places, dont il remplit les conditions d’accès et qu’il n’a pas déjà demandées. Les universités les plus demandées au tour 1 ont plus de chances d’être choisies. L’algorithme choisi les affecte sur les places restantes.",
+    "Pour chaque étudiant encore sans place, la plateforme tire au sort jusqu’à 5 nouveaux vœux parmi les universités qui ont encore des places, dont il remplit les conditions d’accès et qu’il n’a pas déjà demandées. Les universités les plus demandées au tour 1 ont plus de chances d’être tirées, et la même graine donne toujours le même tirage. L’algorithme choisi affecte ensuite les étudiants selon ces vœux.",
   REMAINING_SEATS:
     "Les étudiants qui n’ont plus aucun vœu possible reçoivent, du meilleur score au plus faible, la place libre dont les conditions d’accès sont les plus proches de leur profil : le moins de conditions non remplies, puis le plus petit écart de GPA, puis le plus petit écart de niveau d’anglais.",
   ELIMINATED_STUDENTS:

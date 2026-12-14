@@ -6,6 +6,7 @@ import { SpaceNav } from "@/components/layout/space-nav"
 
 const ADMIN_LINKS = [
   { href: "/admin", label: "Tableau de bord" },
+  { href: "/admin/universites", label: "Universités" },
   { href: "/admin/regles", label: "Règles" },
   { href: "/admin/criteres", label: "Critères" },
   { href: "/admin/simulations", label: "Simulations" },

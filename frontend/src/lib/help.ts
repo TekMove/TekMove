@@ -56,10 +56,10 @@ export const GLOSSARY = [
   { term: "Répartition sur les places restantes", definition: "Tour qui suit les tours de vœux : les étudiants qui n’ont plus aucun vœu possible reçoivent, dans l’ordre de leur score, la place libre dont les conditions d’accès sont les plus proches de leur profil, même s’ils ne les remplissent pas toutes." },
   { term: "Score", definition: "Note calculée pour chaque étudiant à partir des critères et des règles ; elle classe les candidats d’une même université." },
   { term: "Seuil éliminatoire", definition: "Valeur minimale (ou maximale) d’un critère en dessous (ou au-dessus) de laquelle un étudiant est écarté de ses vœux. Il est placé tout à la fin de la simulation, sur une place restée libre." },
-  { term: "Simulation", definition: "Calcul d’une affectation complète avec un algorithme et une configuration de règles, en plusieurs tours, jusqu’à ce que chaque étudiant soit affecté. Elle peut être comparée, rejouée et publiée." },
+  { term: "Simulation", definition: "Calcul d’une affectation avec un algorithme et une configuration de règles. L’administration lance ses tours un par un, jusqu’à ce que chaque étudiant soit affecté. Elle peut être comparée, rejouée, puis publiée une fois tous ses tours lancés." },
   { term: "Stabilité", definition: "Propriété d’une affectation sans paire bloquante : personne n’a intérêt à « échanger » hors des règles." },
   { term: "Taux de demande", definition: "Nombre de premiers vœux reçus par une université divisé par son nombre de places. Au-delà de 1, elle est surdemandée." },
   { term: "TOEIC", definition: "Test d’anglais noté de 10 à 990." },
-  { term: "Tour d’affectation", definition: "Étape d’une simulation. Le tour 1 porte sur les vœux des étudiants ; les tours suivants, sur de nouveaux vœux parmi les universités qui ont encore des places ; puis les étudiants restants, et enfin ceux écartés par un seuil éliminatoire, sont répartis sur les places libres." },
+  { term: "Tour d’affectation", definition: "Étape d’une simulation, lancée par l’administration. Le tour 1 porte sur les vœux des étudiants ; les tours suivants, sur de nouveaux vœux parmi les universités qui ont encore des places ; puis les étudiants restants, et enfin ceux écartés par un seuil éliminatoire, sont répartis sur les places libres." },
   { term: "Vœu", definition: "Université choisie par un étudiant. Chaque étudiant classe 5 vœux, du plus au moins souhaité." },
 ]

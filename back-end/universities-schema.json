@@ -93,12 +93,15 @@
           },
           "photos": {
             "type": "array",
+            "maxItems": 2,
+            "description": "Au plus deux photos sourcées : le campus, puis la ville. Tous les sites sont acceptés ; pour Wikimedia Commons, url en Special:FilePath et credit vers la page File: du même fichier",
             "items": {
               "type": "object",
               "properties": {
                 "url": {
                   "type": "string",
-                  "format": "uri"
+                  "pattern": "^https://[^/?#\\s]+\\.[^/?#\\s]+/\\S+$",
+                  "description": "Lien https de l'image"
                 },
                 "alt": {
                   "type": "string",
@@ -109,16 +112,22 @@
                   "type": ["string", "null"]
                 },
                 "license": {
-                  "type": ["string", "null"]
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Licence indiquée sur la page source"
                 },
                 "author": {
-                  "type": ["string", "null"]
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Auteur à créditer, tel qu'indiqué sur la page source"
                 },
                 "credit": {
-                  "type": ["string", "null"]
+                  "type": "string",
+                  "pattern": "^https://[^/?#\\s]+\\.[^/?#\\s]+/\\S*$",
+                  "description": "Page source : page web qui présente la photo et qui fait foi pour l'auteur et la licence"
                 }
               },
-              "required": ["url", "alt"],
+              "required": ["url", "alt", "license", "author", "credit"],
               "additionalProperties": false
             }
           },

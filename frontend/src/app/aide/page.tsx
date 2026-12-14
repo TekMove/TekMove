@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const STUDENT_STEPS = [
   {
     title: "Explorer les destinations",
-    text: "Ouvrez « Destinations » : les 100 universités sont sur une carte du monde, ou dans une liste (bouton « Liste »). Filtrez par continent, pays, langue des cours, niveau d’anglais requis ou coût de la vie. Cliquez sur une épingle pour voir la fiche résumée.",
+    text: "Ouvrez « Destinations » : les universités partenaires sont sur une carte du monde, ou dans une liste (bouton « Liste »). Filtrez par continent, pays, langue des cours, niveau d’anglais requis ou coût de la vie. Cliquez sur une épingle pour voir la fiche résumée.",
   },
   {
     title: "Consulter une fiche",
@@ -35,6 +35,10 @@ const STUDENT_STEPS = [
 
 const ADMIN_STEPS = [
   {
+    title: "Gérer les universités",
+    text: "Dans « Universités », « Ajouter une université » et « Modifier » ouvrent un formulaire : les champs marqués d’un astérisque sont obligatoires, et les changements sont visibles tout de suite sur le site. Les photos peuvent venir de n’importe quel site, avec leur page source, leur auteur et leur licence libre. « Supprimer » est définitif : une fenêtre indique d’abord les simulations et les vœux concernés.",
+  },
+  {
     title: "Configurer les règles",
     text: "« Règles » liste les configurations. « Modifier » permet de cocher les critères pris en compte, de régler leur poids, leurs seuils éliminatoires et les malus, d’ajouter des bonus et de classer les critères de départage. Chaque enregistrement crée une nouvelle version ; les anciennes restent dans l’historique.",
   },
@@ -44,7 +48,7 @@ const ADMIN_STEPS = [
   },
   {
     title: "Lancer et comparer des simulations",
-    text: "Dans « Simulations », choisissez un algorithme (Gale-Shapley ou Boston), une configuration et une graine, puis « Lancer la simulation ». Pour une comparaison « et si », lancez la seconde avec la population de la première, puis utilisez « Comparer » : les indicateurs et leurs écarts s’affichent côte à côte.",
+    text: "Dans « Simulations », choisissez un algorithme (Gale-Shapley ou Boston), une configuration et une graine, puis « Lancer le tour 1 ». La page de la simulation montre les étudiants affectés à ce tour et propose de lancer le suivant, jusqu’à ce que chaque étudiant ait une place. Pour une comparaison « et si », lancez la seconde avec la population de la première, puis utilisez « Comparer » : les indicateurs et leurs écarts s’affichent côte à côte.",
   },
   {
     title: "Rejouer une affectation",
@@ -52,7 +56,7 @@ const ADMIN_STEPS = [
   },
   {
     title: "Publier les résultats",
-    text: "« Publier » rend une simulation visible des étudiants et verrouille leurs vœux. Une seule simulation peut être publiée ; « Dépublier » rouvre les vœux.",
+    text: "« Publier » rend une simulation visible des étudiants et verrouille leurs vœux. Ce bouton apparaît une fois tous les tours lancés. Une seule simulation peut être publiée ; « Dépublier » rouvre les vœux.",
   },
   {
     title: "Lire les statistiques",

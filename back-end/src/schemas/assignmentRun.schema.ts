@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { AssignmentAlgorithm } from '../generated/prisma/enums.js'
+import { AssignmentAlgorithm, AssignmentRoundKind } from '../generated/prisma/enums.js'
 import { englishScoreTypeEnum } from './common.schema.js'
 import { bonusOperatorEnum, tieBreakDirectionEnum } from './rule.schema.js'
 import { universitySummarySchema } from './university.schema.js'
@@ -65,15 +65,16 @@ export const matchingInputSchema = z.object({
   ),
 })
 
-// A run chains rounds until every student is assigned: INITIAL_WISHES (round 1, the students'
-// own wishes), NEW_WISHES (new wishes among the universities that still have seats),
-// REMAINING_SEATS (the students left are spread over the remaining seats) and, at the very end,
-// ELIMINATED_STUDENTS (the students eliminated by a rule threshold receive the seats still free).
+// The administrator launches the rounds one at a time, until every student is assigned:
+// INITIAL_WISHES (round 1, the students' own wishes), NEW_WISHES (new wishes among the
+// universities that still have seats), REMAINING_SEATS (the students left are spread over the
+// remaining seats) and, at the very end, ELIMINATED_STUDENTS (the students eliminated by a rule
+// threshold receive the seats still free).
 export const roundKindEnum = z.enum([
-  'INITIAL_WISHES',
-  'NEW_WISHES',
-  'REMAINING_SEATS',
-  'ELIMINATED_STUDENTS',
+  AssignmentRoundKind.INITIAL_WISHES,
+  AssignmentRoundKind.NEW_WISHES,
+  AssignmentRoundKind.REMAINING_SEATS,
+  AssignmentRoundKind.ELIMINATED_STUDENTS,
 ])
 
 export const roundSummarySchema = z.object({
@@ -116,7 +117,10 @@ export const assignmentRunSchema = z.object({
   averageRank: z.number().nullable(),
   blockingPairCount: z.number().int(),
   isStable: z.boolean(),
+  // Rounds already played
   rounds: z.array(roundSummarySchema),
+  // Round that can still be launched; null when the run is complete and can be published
+  nextRound: roundKindEnum.nullable(),
   durationMs: z.number(),
   inputChecksum: z.string(),
   resultChecksum: z.string(),

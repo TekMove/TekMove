@@ -3,12 +3,13 @@
 import Link from "next/link"
 import { useId, useState } from "react"
 
+import { NextRound } from "@/components/admin/next-round"
 import { RunRounds } from "@/components/admin/run-rounds"
 import { buttonVariants } from "@/components/ui/button"
 import { CONTROL, LABEL } from "@/components/ui/form"
 import { ErrorState, LoadingState } from "@/components/ui/status"
 import { ALGORITHM_LABELS, ROUND_KIND_LABELS, formatDateTime, formatNumber, formatPercent, obtainedLabel } from "@/lib/admin"
-import type { ApiAssignmentRun, ApiRoundSummary, ApiRunResults, ApiRunStatistics } from "@/lib/admin-types"
+import type { ApiAssignmentRun, ApiRunResults, ApiRunStatistics } from "@/lib/admin-types"
 import { countryLabel } from "@/lib/destinations"
 import { useApi } from "@/lib/use-api"
 
@@ -17,6 +18,15 @@ const PAGE_SIZE = 20
 export function RunDetail({ id }: { id: string }) {
   const run = useApi<ApiAssignmentRun>(`/assignment-runs/${id}`)
   const stats = useApi<ApiRunStatistics>(`/assignment-runs/${id}/statistics`)
+
+  const onPlayed = (updated: ApiAssignmentRun) => {
+    run.setData(updated)
+    stats.reload()
+  }
+  const onOutdated = () => {
+    run.reload()
+    stats.reload()
+  }
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
@@ -55,6 +65,9 @@ export function RunDetail({ id }: { id: string }) {
           <p className="mt-1 text-sm text-muted-foreground">
             Les premiers vœux et le rang moyen portent sur les vœux des étudiants, c’est-à-dire le tour 1.
           </p>
+          <NextRound run={run.data} onPlayed={onPlayed} onOutdated={onOutdated} />
+          {/* Recréé à chaque tour, pour repartir sur le bon filtre : le tour qui vient d'être joué, ou tous à la fin */}
+          <Results key={run.data.rounds.length} run={run.data} />
           <RunRounds run={run.data} />
         </>
       )}
@@ -97,17 +110,16 @@ export function RunDetail({ id }: { id: string }) {
           </section>
         </div>
       )}
-
-      <Results id={id} rounds={run.data?.rounds ?? []} />
     </div>
   )
 }
 
-function Results({ id, rounds }: { id: string; rounds: ApiRoundSummary[] }) {
+function Results({ run: { id, rounds, nextRound } }: { run: ApiAssignmentRun }) {
   const uid = useId()
   const [search, setSearch] = useState("")
   const [status, setStatus] = useState("")
-  const [round, setRound] = useState("")
+  // Simulation en cours : les étudiants affectés au dernier tour lancé ; simulation terminée : tous
+  const [round, setRound] = useState(nextRound ? String(rounds.length) : "")
   const [page, setPage] = useState(1)
   const query = new URLSearchParams({ page: String(page), pageSize: String(PAGE_SIZE) })
   if (search.trim()) query.set("search", search.trim())

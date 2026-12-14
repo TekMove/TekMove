@@ -31,6 +31,14 @@ enum DevicePlatform {
   ANDROID
 }
 
+/// Rounds of a run, in the order they are played (NEW_WISHES can be played several times)
+enum AssignmentRoundKind {
+  INITIAL_WISHES
+  NEW_WISHES
+  REMAINING_SEATS
+  ELIMINATED_STUDENTS
+}
+
 enum AssignmentAlgorithm {
   GALE_SHAPLEY
   BOSTON
@@ -318,7 +326,10 @@ model AlgorithmRun {
   isStable              Boolean
   /// One summary per assignment round (see RoundSummary in assignmentRun.schema.ts)
   rounds                Json                @default("[]") @db.JsonB
+  /// Round the administrator can still launch; null when the run is complete
+  nextRound             AssignmentRoundKind?
   startedAt             DateTime            @default(now())
+  /// When the last round was played; null while a round is left
   completedAt           DateTime?
   publishedAt           DateTime?
   assignmentResults     AssignmentResult[]

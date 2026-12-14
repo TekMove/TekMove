@@ -460,6 +460,37 @@ describe('successive rounds', () => {
     )
   })
 
+  it('plays the rounds one by one with the same result as all at once', () => {
+    for (const algorithm of ['GALE_SHAPLEY', 'BOSTON'] as const) {
+      for (let seed = 0; seed < 20; seed += 1) {
+        const input = randomInput(seed)
+        const full = runMatching(input, algorithm, seed)
+        assert.equal(full.nextRound, null)
+
+        let previous = runMatching(input, algorithm, seed, 1)
+        assert.equal(previous.rounds.length, 1)
+        while (previous.nextRound !== null) {
+          const next = runMatching(input, algorithm, seed, previous.rounds.length + 1)
+          // The launch plays the announced round and keeps the seats already obtained
+          assert.equal(next.rounds.length, previous.rounds.length + 1)
+          assert.equal(next.rounds.at(-1)?.kind, previous.nextRound)
+          assert.deepEqual(next.rounds.slice(0, -1), previous.rounds)
+          const after = new Map(next.outcomes.map((outcome) => [outcome.studentId, outcome]))
+          for (const { studentId, universityId, round } of previous.outcomes) {
+            if (universityId !== null) {
+              assert.equal(after.get(studentId)?.universityId, universityId)
+              assert.equal(after.get(studentId)?.round, round)
+            }
+          }
+          previous = next
+        }
+        assert.equal(previous.resultChecksum, full.resultChecksum)
+        assert.deepEqual(previous.outcomes, full.outcomes)
+        assert.deepEqual(previous.rounds, full.rounds)
+      }
+    }
+  })
+
   it('leaves students unassigned only when no seat is left', () => {
     const input: MatchingInput = {
       nativeCriteria: { gpa: 'gpa', ielts: null, toeic: null },
