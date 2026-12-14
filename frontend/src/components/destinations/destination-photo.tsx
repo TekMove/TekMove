@@ -31,7 +31,7 @@ export function DestinationPhoto({ photo, placeholderLabel, captionClassName }: 
     // flex-1 + légende extensible : dans une grille, la légende marine descend jusqu'en bas de la carte
     <figure className="flex flex-1 flex-col">
       <div className="relative aspect-[16/9]">
-        {/* unoptimized : le navigateur charge directement la miniature Wikimedia, sans passer par
+        {/* unoptimized : le navigateur charge l'image depuis son site d'origine, sans passer par
             l'optimiseur Next, car Wikimedia limite le débit des requêtes venant d'un même serveur. */}
         <Image src={photo.src} alt={photo.alt} fill unoptimized className="object-cover" />
       </div>

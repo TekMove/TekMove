@@ -24,6 +24,7 @@ import {
   emptyPhoto,
   emptySource,
   ENGLISH_SCALES,
+  isSecureAddress,
   monthlyTotal,
   OTHER_COUNTRY,
   PHOTO_LABELS,
@@ -102,6 +103,29 @@ function Field({ name, label, required, hint, errors, fieldId, className, childr
 const TEXTAREA = "w-full rounded-md border border-input bg-background p-3 text-base aria-invalid:border-2 aria-invalid:border-error"
 const SECTION_TITLE = "text-xl"
 
+/* Aperçu d'une photo : signale tout de suite un lien qui ne mène pas à une image */
+function PhotoPreview({ src, onBroken }: { src: string; onBroken: () => void }) {
+  const [broken, setBroken] = useState(false)
+  if (broken) return null
+  return (
+    <figure>
+      <Image
+        src={src}
+        alt=""
+        width={240}
+        height={135}
+        unoptimized
+        onError={() => {
+          setBroken(true)
+          onBroken()
+        }}
+        className="h-[135px] w-[240px] rounded-md object-cover"
+      />
+      <figcaption className={HINT}>Aperçu</figcaption>
+    </figure>
+  )
+}
+
 type FormViewProps = { id?: string; university?: ApiUniversity; added: boolean }
 
 function UniversityFormView({ id, university, added }: FormViewProps) {
@@ -114,6 +138,8 @@ function UniversityFormView({ id, university, added }: FormViewProps) {
   const [message, setMessage] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
   const [photoStatus, setPhotoStatus] = useState(["", ""])
+  // Lien de l'aperçu hors Commons : relevé à la sortie du champ, pour ne pas charger une adresse à moitié tapée
+  const [previewLinks, setPreviewLinks] = useState(() => form.photos.map((photo) => photo.link))
   const summaryRef = useRef<HTMLDivElement>(null)
   const addModuleRef = useRef<HTMLButtonElement>(null)
   const addSourceRef = useRef<HTMLButtonElement>(null)
@@ -186,7 +212,8 @@ function UniversityFormView({ id, university, added }: FormViewProps) {
 
   const prefill = async (index: number) => {
     const file = commonsFile(form.photos[index].link)
-    if (!file) return setStatus(index, "Ce lien ne désigne pas un fichier image de Wikimedia Commons : copiez l’adresse de la page du fichier.")
+    if (!file)
+      return setStatus(index, "Ce lien ne désigne pas un fichier image de Wikimedia Commons : indiquez vous-même la page source, l’auteur et la licence.")
     setStatus(index, "Lecture de Wikimedia Commons…")
     try {
       const metadata = await fetchCommonsMetadata(file)
@@ -402,9 +429,10 @@ function UniversityFormView({ id, university, added }: FormViewProps) {
       <section aria-labelledby={fieldId("photos")}>
         <h2 id={fieldId("photos")} className={SECTION_TITLE}>Photos (facultatif)</h2>
         <p className={HINT}>
-          Photos de Wikimedia Commons uniquement, sous licence libre. Ouvrez la page du fichier, copiez son adresse,
-          puis « Remplir depuis Wikimedia Commons » complète l’auteur et la licence. Pour chaque photo ajoutée, le
-          lien, le texte alternatif, l’auteur et la licence sont obligatoires.
+          Tous les sites sont acceptés, à condition que la photo soit sous licence libre (Creative Commons, domaine
+          public…) et sourcée. Pour chaque photo ajoutée, le lien, la page source, le texte alternatif, l’auteur et la
+          licence sont obligatoires. Avec un lien de Wikimedia Commons, la page source est trouvée automatiquement et
+          « Remplir depuis Wikimedia Commons » complète l’auteur et la licence.
         </p>
         <p className="mt-2">
           <a href={commonsSearch} target="_blank" rel="noreferrer" className="link">
@@ -414,18 +442,26 @@ function UniversityFormView({ id, university, added }: FormViewProps) {
         <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {form.photos.map((photo, index) => {
             const file = commonsFile(photo.link)
-            const filled = [photo.link, photo.alt, photo.author, photo.license].some((value) => value.trim())
+            const filled = [photo.link, photo.source, photo.alt, photo.author, photo.license].some((value) => value.trim())
+            const preview = file ? `${file.url}?width=480` : previewLinks[index] === photo.link && isSecureAddress(photo.link) ? photo.link.trim() : null
             const key = (name: string) => `photo-${index}-${name}`
             return (
               <fieldset key={index} className="space-y-4 rounded-lg border border-border p-4">
                 <legend className="px-1 font-semibold">{PHOTO_LABELS[index]}</legend>
-                <Field name={key("link")} label="Lien du fichier sur Wikimedia Commons" hint="Par exemple https://commons.wikimedia.org/wiki/File:Nom.jpg" {...field}>
+                <Field
+                  name={key("link")}
+                  label="Lien de l’image"
+                  hint="Clic droit sur l’image, puis « Copier l’adresse de l’image ». Sur Wikimedia Commons, l’adresse de la page du fichier suffit."
+                  {...field}
+                >
                   {(control) => (
                     <input
                       {...control}
                       type="url"
                       value={photo.link}
+                      maxLength={2000}
                       autoComplete="off"
+                      onBlur={() => setPreviewLinks(form.photos.map((current) => current.link))}
                       onChange={(event) => {
                         setPhoto(index, { link: event.target.value, caption: null })
                         setStatus(index, "")
@@ -438,11 +474,36 @@ function UniversityFormView({ id, university, added }: FormViewProps) {
                   Remplir depuis Wikimedia Commons<span className="sr-only"> : {PHOTO_LABELS[index].toLowerCase()}</span>
                 </button>
                 <p role="status" className="text-sm">{photoStatus[index]}</p>
-                {file && (
-                  <figure>
-                    <Image src={`${file.url}?width=480`} alt="" width={240} height={135} unoptimized className="h-[135px] w-[240px] rounded-md object-cover" />
-                    <figcaption className={HINT}>Aperçu</figcaption>
-                  </figure>
+                {preview && (
+                  <PhotoPreview
+                    key={preview}
+                    src={preview}
+                    onBroken={() =>
+                      setStatus(index, "L’image ne s’affiche pas : vérifiez que le lien mène à l’image elle-même, et non à une page, et que son site autorise son affichage ailleurs.")
+                    }
+                  />
+                )}
+                {file ? (
+                  <p>
+                    <span className="font-semibold">Page source :</span>{" "}
+                    <a href={file.credit} target="_blank" rel="noreferrer" className="link">
+                      page du fichier sur Wikimedia Commons<span className="sr-only"> (nouvel onglet)</span>
+                    </a>
+                  </p>
+                ) : (
+                  <Field name={key("source")} label="Page source" hint="Page web qui présente la photo, avec son auteur et sa licence." {...field}>
+                    {(control) => (
+                      <input
+                        {...control}
+                        type="url"
+                        value={photo.source}
+                        maxLength={2000}
+                        autoComplete="off"
+                        onChange={(event) => setPhoto(index, { source: event.target.value })}
+                        className={CONTROL}
+                      />
+                    )}
+                  </Field>
                 )}
                 <Field name={key("alt")} label="Texte alternatif" hint="Ce que montre la photo, pour les personnes qui ne la voient pas." {...field}>
                   {(control) => (
@@ -454,7 +515,7 @@ function UniversityFormView({ id, university, added }: FormViewProps) {
                     <input {...control} value={photo.author} maxLength={300} onChange={(event) => setPhoto(index, { author: event.target.value })} className={CONTROL} />
                   )}
                 </Field>
-                <Field name={key("license")} label="Licence" hint="Par exemple CC BY-SA 4.0." {...field}>
+                <Field name={key("license")} label="Licence" hint="Par exemple CC BY-SA 4.0, CC0 ou Domaine public." {...field}>
                   {(control) => (
                     <input {...control} value={photo.license} maxLength={100} onChange={(event) => setPhoto(index, { license: event.target.value })} className={CONTROL} />
                   )}

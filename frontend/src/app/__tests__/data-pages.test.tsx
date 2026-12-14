@@ -160,8 +160,8 @@ describe("page Sources", () => {
         continent: "OCEANIA",
         sources: undefined,
         photos: [
-          { id: "a1", url: "https://x/a.jpg", alt: "Campus", license: "Public domain", author: null, credit: null },
-          { id: "a2", url: "https://x/b.jpg", alt: "Ville", license: null, author: "B", credit: "https://x/credit" },
+          { id: "a1", url: "https://commons.wikimedia.org/wiki/Special:FilePath/A.jpg", alt: "Campus", license: "Public domain", author: null, credit: null },
+          { id: "a2", url: "https://images.example.org/b.jpg", alt: "Ville", license: null, author: "B", credit: "https://www.example.org/b" },
         ],
       }),
     ])
@@ -180,8 +180,9 @@ describe("page Sources", () => {
 
     const oceania = screen.getByRole("region", { name: "Océanie (1)" })
     expect(oceania).toHaveTextContent("Photo du campus : auteur inconnu, Public domain, via Wikimedia Commons")
-    expect(oceania).toHaveTextContent("Photo de la ville : B, licence non précisée, via Wikimedia Commons")
-    expect(within(oceania).getAllByRole("link", { name: "Wikimedia Commons" }).map((a) => a.getAttribute("href"))).toEqual(["https://x/a.jpg", "https://x/credit"])
+    expect(oceania).toHaveTextContent("Photo de la ville : B, licence non précisée, via example.org")
+    expect(within(oceania).getByRole("link", { name: "Wikimedia Commons" })).toHaveAttribute("href", "https://commons.wikimedia.org/wiki/Special:FilePath/A.jpg")
+    expect(within(oceania).getByRole("link", { name: "example.org" })).toHaveAttribute("href", "https://www.example.org/b")
   })
 
   it("omet un continent sans université", async () => {

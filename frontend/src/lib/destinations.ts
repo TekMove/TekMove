@@ -1,3 +1,4 @@
+import { hasThumbnails, isCommonsAddress } from "@/lib/commons"
 import type {
   ApiContinent,
   ApiPhoto,
@@ -203,19 +204,27 @@ export function licenseUrl(license: string): string | undefined {
   return `https://creativecommons.org/licenses/${type.toLowerCase()}/${version}/${port ? `${port}/` : ""}deed.fr`
 }
 
-/* Special:FilePath accepte ?width= et redirige vers une miniature : on évite de charger l'original. */
+/* Sur Commons, Special:FilePath accepte ?width= et redirige vers une miniature : on évite de charger l'original. */
 const PHOTO_WIDTH = 960
+
+/** Page qui présente la photo, et nom du site : « Wikimedia Commons », « unsplash.com »… */
+export function photoSource({ credit, url }: Pick<ApiPhoto, "credit" | "url">) {
+  const sourceUrl = credit ?? url
+  return {
+    sourceUrl,
+    sourceName: isCommonsAddress(sourceUrl) ? "Wikimedia Commons" : new URL(sourceUrl).hostname.replace(/^www\./, ""),
+  }
+}
 
 export function toPhoto(photo: ApiPhoto): Photo {
   const license = photo.license ?? "Licence non précisée"
   return {
-    src: `${photo.url}?width=${PHOTO_WIDTH}`,
+    src: hasThumbnails(photo.url) ? `${photo.url}?width=${PHOTO_WIDTH}` : photo.url,
     alt: photo.alt,
     author: photo.author ?? "Auteur inconnu",
     license,
     licenseUrl: licenseUrl(license),
-    sourceUrl: photo.credit ?? photo.url,
-    sourceName: "Wikimedia Commons",
+    ...photoSource(photo),
   }
 }
 

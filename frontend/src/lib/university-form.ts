@@ -1,5 +1,5 @@
 import type { UniversityBody } from "@/lib/admin-types"
-import { commonsFile } from "@/lib/commons"
+import { commonsFile, isCommonsAddress } from "@/lib/commons"
 import { COUNTRY_OPTIONS } from "@/lib/destinations"
 import { rowKey } from "@/lib/rules"
 import type { ApiContinent, ApiSourceField, ApiUniversity, EnglishTest } from "@/lib/types"
@@ -11,8 +11,10 @@ import type { ApiContinent, ApiSourceField, ApiUniversity, EnglishTest } from "@
  */
 
 export type PhotoRow = {
-  /** Lien vers le fichier sur Wikimedia Commons, tel que collé */
+  /** Lien de l'image, tel que collé ; sur Wikimedia Commons, la page du fichier suffit */
   link: string
+  /** Page qui présente la photo, son auteur et sa licence ; déduite du lien sur Wikimedia Commons */
+  source: string
   alt: string
   author: string
   license: string
@@ -74,7 +76,7 @@ export const PHOTO_LABELS = ["Photo du campus", "Photo de la ville"] as const
 const str = (value: number | null | undefined) =>
   value === null || value === undefined ? "" : String(value).replace(".", ",")
 
-export const emptyPhoto = (): PhotoRow => ({ link: "", alt: "", author: "", license: "", caption: null })
+export const emptyPhoto = (): PhotoRow => ({ link: "", source: "", alt: "", author: "", license: "", caption: null })
 export const emptyModule = (): ModuleRow => ({ key: rowKey(), name: "", code: "", ects: "", description: "" })
 export const emptySource = (): SourceRow => ({ key: rowKey(), title: "", url: "", accessedAt: "", fields: [] })
 
@@ -83,9 +85,11 @@ export function toForm(university?: ApiUniversity): UniversityForm {
   const knownCountry = !university || COUNTRY_OPTIONS.some(({ value }) => value === university.country)
   const photo = (index: number): PhotoRow => {
     const existing = university?.photos?.[index]
+    const onCommons = existing && commonsFile(existing.url)
     return existing
       ? {
-          link: existing.credit ?? existing.url,
+          link: onCommons ? (existing.credit ?? existing.url) : existing.url,
+          source: onCommons ? "" : (existing.credit ?? ""),
           alt: existing.alt,
           author: existing.author ?? "",
           license: existing.license ?? "",
@@ -171,6 +175,9 @@ const isWebAddress = (value: string) => {
   }
 }
 
+/** Adresse en https d'un site public (même règle que le back-end pour les photos) */
+export const isSecureAddress = (value: string) => isWebAddress(value) && /^https:\/\/[^/?#]+\.[^/?#]+/i.test(value.trim())
+
 /**
  * Vérifie le formulaire et le convertit en corps d'API.
  * Les erreurs sont indexées par la clé du champ concerné, pour être reliées à lui.
@@ -229,26 +236,34 @@ export function toBody(form: UniversityForm): { body?: UniversityBody; errors: R
   const costTransport = amount("costTransport", MAX_MONTHLY_COST)
 
   const photos: UniversityBody["photos"] = []
-  const filled = form.photos.map((photo) => [photo.link, photo.alt, photo.author, photo.license].some((v) => v.trim()))
+  const filled = form.photos.map((photo) => [photo.link, photo.source, photo.alt, photo.author, photo.license].some((v) => v.trim()))
   form.photos.forEach((photo, index) => {
     if (!filled[index]) return
     const label = PHOTO_LABELS[index]
     const file = commonsFile(photo.link)
-    if (!file)
-      errors[`photo-${index}-link`] =
-        `${label} : collez le lien d’un fichier image de Wikimedia Commons, par exemple https://commons.wikimedia.org/wiki/File:Nom.jpg.`
+    const { url, credit } = file ?? { url: photo.link.trim(), credit: photo.source.trim() }
+    if (!file) {
+      if (!isSecureAddress(url)) errors[`photo-${index}-link`] = `${label} : collez le lien de l’image, qui commence par https://.`
+      else if (isCommonsAddress(url))
+        errors[`photo-${index}-link`] =
+          `${label} : ce lien de Wikimedia Commons ne mène pas à une image. Copiez l’adresse de la page du fichier, par exemple https://commons.wikimedia.org/wiki/File:Nom.jpg.`
+      if (!isSecureAddress(credit) || credit === url)
+        errors[`photo-${index}-source`] =
+          `${label} : collez l’adresse de la page où la photo est présentée avec son auteur et sa licence. Elle commence par https:// et diffère du lien de l’image.`
+      else if (isCommonsAddress(credit))
+        errors[`photo-${index}-source`] = `${label} : cette photo est sur Wikimedia Commons. Collez cette adresse dans « Lien de l’image », à la place du lien actuel.`
+    }
     if (!photo.alt.trim()) errors[`photo-${index}-alt`] = `${label} : décrivez la photo pour les personnes qui ne la voient pas.`
     if (!photo.author.trim()) errors[`photo-${index}-author`] = `${label} : indiquez l’auteur de la photo.`
     if (!photo.license.trim()) errors[`photo-${index}-license`] = `${label} : indiquez la licence de la photo, par exemple CC BY-SA 4.0.`
-    if (file && photo.alt.trim() && photo.author.trim() && photo.license.trim())
-      photos.push({
-        url: file.url,
-        credit: file.credit,
-        alt: photo.alt.trim(),
-        author: photo.author.trim(),
-        license: photo.license.trim(),
-        caption: photo.caption,
-      })
+    photos.push({
+      url,
+      credit,
+      alt: photo.alt.trim(),
+      author: photo.author.trim(),
+      license: photo.license.trim(),
+      caption: photo.caption,
+    })
   })
   if (filled[1] && !filled[0])
     errors["photo-0-link"] = "La photo de la ville s’affiche après celle du campus : ajoutez d’abord la photo du campus."

@@ -51,6 +51,7 @@ describe("toForm", () => {
     })
     expect(form.photos[0]).toEqual({
       link: "https://commons.wikimedia.org/wiki/File:Tokyo.jpg",
+      source: "",
       alt: "Campus de Hongo",
       author: "Jane Doe",
       license: "CC BY-SA 4.0",
@@ -78,6 +79,19 @@ describe("toForm", () => {
     expect(form.modules).toEqual([])
     expect(form.sources).toEqual([])
   })
+
+  it("sépare le lien de l'image et la page source d'une photo hors Commons", () => {
+    const form = toForm(
+      university({
+        photos: [
+          { id: "p1", url: "https://images.example.org/a.jpg", credit: "https://www.example.org/a", alt: "A", author: "Ana", license: "CC0" },
+          { id: "p2", url: "https://images.example.org/b.jpg", alt: "B" },
+        ],
+      }),
+    )
+    expect(form.photos[0]).toMatchObject({ link: "https://images.example.org/a.jpg", source: "https://www.example.org/a" })
+    expect(form.photos[1]).toMatchObject({ link: "https://images.example.org/b.jpg", source: "" })
+  })
 })
 
 describe("toBody", () => {
@@ -87,8 +101,8 @@ describe("toBody", () => {
       costAccommodation: "500",
       costFood: "",
       photos: [
-        { link: "https://commons.wikimedia.org/wiki/File:Lyon Fourvière.jpg", alt: " Fourvière ", author: "Ana", license: "CC BY 4.0", caption: "Ancienne" },
-        { link: "", alt: "", author: "", license: "", caption: null },
+        { link: "https://commons.wikimedia.org/wiki/File:Lyon Fourvière.jpg", source: "", alt: " Fourvière ", author: "Ana", license: "CC BY 4.0", caption: "Ancienne" },
+        { link: "", source: "", alt: "", author: "", license: "", caption: null },
       ],
       modules: [{ key: "m", name: " Réseaux ", code: "RES", ects: "5", description: "TCP/IP." }],
       sources: [{ key: "s", title: "Site", url: " https://lyon.fr ", accessedAt: "2026-12-01", fields: ["IDENTITY"] }],
@@ -184,17 +198,54 @@ describe("toBody", () => {
     ])
   })
 
-  it("exige pour chaque photo ajoutée un lien Commons, un texte alternatif, un auteur et une licence", () => {
-    const photo = { link: "", alt: "", author: "", license: "", caption: null }
-    const city = { link: "https://example.com/lyon.jpg", alt: "", author: "", license: "", caption: null }
+  const photo = { link: "", source: "", alt: "", author: "", license: "", caption: null }
+  const elsewhere = {
+    link: " https://images.example.org/lyon.jpg?w=1600 ",
+    source: " https://www.example.org/photos/lyon ",
+    alt: "Fourvière",
+    author: "Ana",
+    license: "CC BY 4.0",
+    caption: null,
+  }
+
+  it("accepte une photo de n'importe quel site, avec sa page source", () => {
+    const { body, errors } = toBody(valid({ photos: [elsewhere, photo] }))
+    expect(errors).toEqual({})
+    expect(body?.photos).toEqual([
+      {
+        url: "https://images.example.org/lyon.jpg?w=1600",
+        credit: "https://www.example.org/photos/lyon",
+        alt: "Fourvière",
+        author: "Ana",
+        license: "CC BY 4.0",
+        caption: null,
+      },
+    ])
+  })
+
+  it("exige pour chaque photo ajoutée un lien, une page source, un texte alternatif, un auteur et une licence", () => {
+    const city = { ...photo, link: "lyon.jpg" }
     expect(toBody(valid({ photos: [photo, city] })).errors).toEqual({
       "photo-0-link": "La photo de la ville s’affiche après celle du campus : ajoutez d’abord la photo du campus.",
-      "photo-1-link":
-        "Photo de la ville : collez le lien d’un fichier image de Wikimedia Commons, par exemple https://commons.wikimedia.org/wiki/File:Nom.jpg.",
+      "photo-1-link": "Photo de la ville : collez le lien de l’image, qui commence par https://.",
+      "photo-1-source":
+        "Photo de la ville : collez l’adresse de la page où la photo est présentée avec son auteur et sa licence. Elle commence par https:// et diffère du lien de l’image.",
       "photo-1-alt": "Photo de la ville : décrivez la photo pour les personnes qui ne la voient pas.",
       "photo-1-author": "Photo de la ville : indiquez l’auteur de la photo.",
       "photo-1-license": "Photo de la ville : indiquez la licence de la photo, par exemple CC BY-SA 4.0.",
     })
+  })
+
+  it.each([
+    ["un lien non sécurisé", { link: "http://images.example.org/lyon.jpg" }, "photo-0-link", /commence par https/],
+    ["un lien de Commons qui n'est pas une image", { link: "https://commons.wikimedia.org/wiki/Category:Lyon" }, "photo-0-link", /ne mène pas à une image/],
+    ["une page source égale à l'image", { source: elsewhere.link }, "photo-0-source", /diffère du lien de l’image/],
+    ["une page source qui n'est pas une adresse", { source: "Flickr" }, "photo-0-source", /commence par https/],
+    ["une page source sur Commons pour une image d'ailleurs", { source: "https://commons.wikimedia.org/wiki/File:Lyon.jpg" }, "photo-0-source", /Collez cette adresse dans « Lien de l’image »/],
+  ])("refuse %s", (_, change, key, message) => {
+    const { errors } = toBody(valid({ photos: [{ ...elsewhere, ...change }, photo] }))
+    expect(Object.keys(errors)).toEqual([key])
+    expect(errors[key]).toMatch(message)
   })
 
   it("vérifie les modules et les sources ligne par ligne", () => {

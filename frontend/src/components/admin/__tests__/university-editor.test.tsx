@@ -233,8 +233,14 @@ describe("UniversityEditor : photos, modules et sources", () => {
   it("remplit l'auteur et la licence depuis Wikimedia Commons et montre un aperçu", async () => {
     mockApi({ "GET /w/api.php": commonsReply({ Artist: { value: "<a href='#'>Ana</a>" }, LicenseShortName: { value: "CC BY 4.0" } }) })
     render(<UniversityEditor />)
-    await userEvent.type(within(city()).getByLabelText("Lien du fichier sur Wikimedia Commons"), LINK)
+    await userEvent.type(within(city()).getByLabelText("Lien de l’image"), LINK)
     expect(within(city()).getByText("Aperçu")).toBeInTheDocument()
+    // La page source est déduite du lien : rien à saisir
+    expect(within(city()).queryByLabelText("Page source")).not.toBeInTheDocument()
+    expect(within(city()).getByRole("link", { name: /page du fichier sur Wikimedia Commons/ })).toHaveAttribute(
+      "href",
+      "https://commons.wikimedia.org/wiki/File:Lyon_Fourvi%C3%A8re.jpg",
+    )
     await userEvent.click(within(city()).getByRole("button", { name: /Remplir depuis Wikimedia Commons/ }))
     expect(await within(city()).findByText("Auteur et licence remplis depuis Wikimedia Commons : vérifiez-les.")).toBeInTheDocument()
     expect(within(city()).getByLabelText("Auteur")).toHaveValue("Ana")
@@ -249,15 +255,41 @@ describe("UniversityEditor : photos, modules et sources", () => {
   ])("explique le pré-remplissage impossible : %s", async (_, link, reply, message) => {
     mockApi(reply ? { "GET /w/api.php": reply } : {})
     render(<UniversityEditor />)
-    await userEvent.type(within(campus()).getByLabelText("Lien du fichier sur Wikimedia Commons"), link)
+    await userEvent.type(within(campus()).getByLabelText("Lien de l’image"), link)
     await userEvent.click(within(campus()).getByRole("button", { name: /Remplir depuis Wikimedia Commons/ }))
     expect(await within(campus()).findByText(new RegExp(message))).toBeInTheDocument()
+  })
+
+  it("accepte une photo d'un autre site, avec sa page source", async () => {
+    const api = await renderExisting({ "PATCH /universities/uni-tokyo": university() })
+    const link = within(campus()).getByLabelText("Lien de l’image")
+    await userEvent.clear(link)
+    await userEvent.type(link, "https://images.example.org/tokyo.jpg")
+    expect(within(campus()).queryByText("Aperçu")).not.toBeInTheDocument()
+    await userEvent.type(within(campus()).getByLabelText("Page source"), "https://www.example.org/photos/tokyo")
+    expect(campus().querySelector("img")).toHaveAttribute("src", "https://images.example.org/tokyo.jpg")
+    await userEvent.click(screen.getByRole("button", { name: "Enregistrer les modifications" }))
+
+    await screen.findByText(/Modifications enregistrées/)
+    expect((api.calls("PATCH /universities/uni-tokyo")[0] as { photos: unknown[] }).photos[0]).toMatchObject({
+      url: "https://images.example.org/tokyo.jpg",
+      credit: "https://www.example.org/photos/tokyo",
+    })
+  })
+
+  it("prévient quand le lien ne mène pas à une image", async () => {
+    render(<UniversityEditor />)
+    await userEvent.type(within(campus()).getByLabelText("Lien de l’image"), "https://www.example.org/photos")
+    await userEvent.tab()
+    fireEvent.error(campus().querySelector("img")!)
+    expect(within(campus()).getByText(/^L’image ne s’affiche pas : vérifiez que le lien mène à l’image elle-même/)).toBeInTheDocument()
+    expect(within(campus()).queryByText("Aperçu")).not.toBeInTheDocument()
   })
 
   it("retire une photo et rend le focus au champ du lien", async () => {
     await renderExisting()
     await userEvent.click(within(campus()).getByRole("button", { name: "Retirer la photo du campus" }))
-    const link = within(campus()).getByLabelText("Lien du fichier sur Wikimedia Commons")
+    const link = within(campus()).getByLabelText("Lien de l’image")
     expect(link).toHaveValue("")
     expect(link).toHaveFocus()
     expect(within(campus()).queryByRole("button", { name: "Retirer la photo du campus" })).not.toBeInTheDocument()

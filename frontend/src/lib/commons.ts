@@ -1,6 +1,6 @@
 /*
- * Photos des universités : Wikimedia Commons uniquement (licence libre, auteur et licence publiés
- * sur la page du fichier). L'administrateur colle un lien vers le fichier ; on en déduit :
+ * Photos des universités : tous les sites sont acceptés, avec un traitement à part pour Wikimedia
+ * Commons, dont l'auteur et la licence sont publiés. D'un lien vers un fichier de Commons, on déduit :
  * - l'adresse de l'image (Special:FilePath, qui sert aussi les miniatures avec ?width=) ;
  * - l'adresse de la page du fichier, citée dans le crédit de la photo.
  * Le back-end vérifie que ces deux adresses désignent le même fichier de Commons.
@@ -57,6 +57,18 @@ function fileName(link: string) {
   }
   return null
 }
+
+/** Adresse du site Wikimedia Commons, qu'elle désigne ou non un fichier */
+export function isCommonsAddress(link: string) {
+  try {
+    return /^commons\.(?:m\.)?wikimedia\.org$/.test(new URL(link.trim()).hostname)
+  } catch {
+    return false
+  }
+}
+
+/** L'adresse de l'image est celle d'un fichier de Commons, qui sait servir des miniatures */
+export const hasThumbnails = (url: string) => url.startsWith(`${COMMONS}${FILE_PATH}`)
 
 /** Fichier image de Commons désigné par un lien (page du fichier, image, visionneuse de Wikipédia…), ou null */
 export function commonsFile(link: string): CommonsFile | null {

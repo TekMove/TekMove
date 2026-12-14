@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { commonsFile, fetchCommonsMetadata } from "@/lib/commons"
+import { commonsFile, fetchCommonsMetadata, hasThumbnails, isCommonsAddress } from "@/lib/commons"
 import { httpError, mockApi, networkError } from "@/test/api"
 
 const FOURVIERE = {
@@ -8,6 +8,20 @@ const FOURVIERE = {
   url: "https://commons.wikimedia.org/wiki/Special:FilePath/Lyon_Fourvi%C3%A8re.jpg",
   credit: "https://commons.wikimedia.org/wiki/File:Lyon_Fourvi%C3%A8re.jpg",
 }
+
+describe("adresses de Commons", () => {
+  it("reconnaît le site, même pour une page qui n'est pas un fichier", () => {
+    expect(isCommonsAddress(" https://commons.wikimedia.org/wiki/Category:Lyon ")).toBe(true)
+    expect(isCommonsAddress("https://commons.m.wikimedia.org/wiki/File:Lyon.jpg")).toBe(true)
+    expect(isCommonsAddress("https://example.com/commons.wikimedia.org")).toBe(false)
+    expect(isCommonsAddress("Lyon")).toBe(false)
+  })
+
+  it("ne demande une miniature qu'aux images de Commons", () => {
+    expect(hasThumbnails(FOURVIERE.url)).toBe(true)
+    expect(hasThumbnails("https://images.example.org/lyon.jpg")).toBe(false)
+  })
+})
 
 describe("commonsFile", () => {
   it.each([
