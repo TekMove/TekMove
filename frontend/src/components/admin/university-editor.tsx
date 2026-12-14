@@ -438,8 +438,8 @@ function UniversityFormView({ id, university, added }: FormViewProps) {
       <section aria-labelledby={fieldId("photos")}>
         <h2 id={fieldId("photos")} className={SECTION_TITLE}>Photos (facultatif)</h2>
         <p className={HINT}>
-          Tous les sites sont acceptés, à condition que la photo soit sous licence libre (Creative Commons, domaine
-          public…) et sourcée. Pour chaque photo ajoutée, le lien, la page source, le texte alternatif, l’auteur et la
+          Les photos doivent être sous licence libre (Creative Commons, domaine public…) et sourcées. Celles prises sur
+          un moteur de recherche (Google Images…) ou sur le site d’une université sont interdites. Pour chaque photo ajoutée, le lien, la page source, le texte alternatif, l’auteur et la
           licence sont obligatoires. Avec un lien de Wikimedia Commons, la page source est trouvée automatiquement et
           « Remplir depuis Wikimedia Commons » complète l’auteur et la licence.
         </p>

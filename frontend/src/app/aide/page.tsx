@@ -36,7 +36,7 @@ const STUDENT_STEPS = [
 const ADMIN_STEPS = [
   {
     title: "Gérer les universités",
-    text: "Dans « Universités », « Ajouter une université » et « Modifier » ouvrent un formulaire : les champs marqués d’un astérisque sont obligatoires, et les changements sont visibles tout de suite sur le site. Les photos peuvent venir de n’importe quel site, avec leur page source, leur auteur et leur licence libre. « Supprimer » est définitif : une fenêtre indique d’abord les simulations et les vœux concernés.",
+    text: "Dans « Universités », « Ajouter une université » et « Modifier » ouvrent un formulaire : les champs marqués d’un astérisque sont obligatoires, et les changements sont visibles tout de suite sur le site. Les photos doivent être sous licence libre, avec leur page source, leur auteur et leur licence ; celles d’un moteur de recherche ou du site d’une université sont interdites. « Supprimer » est définitif : une fenêtre indique d’abord les simulations et les vœux concernés.",
   },
   {
     title: "Configurer les règles",
