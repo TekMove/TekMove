@@ -7,7 +7,7 @@ Le projet **TekMove** a fait usage de l'IA générative dans le cadre de son dé
 | Outil | Mode d'utilisation | Parties concernées |
 | --- | --- | --- |
 | Google Gemini | Conversation, aucun agent | Documentation, schéma JSON des universités, générateur d'étudiants |
-| Claude Code (Anthropic) | Agent dans le dépôt, avec recherche internet pour les données | Données des universités, back-end, application mobile, documentation |
+| Claude Code (Anthropic) | Agent dans le dépôt, avec recherche internet pour les données | Données des universités, back-end, front-end (palette de couleurs, tests), application mobile, documentation |
 
 ## Back-end
 
@@ -17,6 +17,13 @@ Le projet **TekMove** a fait usage de l'IA générative dans le cadre de son dé
 | Comptes et connexion (`auth`, `users`) | Claude Code, agent | Les routes `POST /api/auth/login` et `GET` des comptes ont été écrites par l'équipe. L'agent a complété le reste du CRUD des comptes (liste, modification, suppression) sur le même modèle, relu et testé par l'équipe. | [#44](https://github.com/TekMove/TekMove/pull/44) |
 | Fonction `weightedSampleWithoutReplacement` | Google Gemini, aucun agent | Génération de la fonction de mappage des vœux du générateur d'étudiants en fonction du score attribué aux universités. | [#49](https://github.com/TekMove/TekMove/pull/49) |
 | Notifications push (`back-end/src/lib/apns.ts`, `/api/me/push-tokens`) | Claude Code, agent | Première version de l'envoi des notifications APNs et de ses tests générée par l'agent, puis corrigée et intégrée par l'équipe. | [#67](https://github.com/TekMove/TekMove/pull/67) |
+
+## Front-end
+
+| Partie concernée | IA et outil | Ce qui a été fait | PR |
+| --- | --- | --- | --- |
+| Palette de couleurs de la charte graphique | Claude Code, agent | Réflexion menée avec l'IA pour définir la palette de couleurs du site. | [#38](https://github.com/TekMove/TekMove/pull/38) |
+| Tests du front-end (Vitest, Testing Library) | Claude Code, agent | Tests unitaires et tests de composants (pages, espace étudiant, administration, connexion, carte, appels à l'API), écrits en majorité par l'agent. | [#73](https://github.com/TekMove/TekMove/pull/73) et [#88](https://github.com/TekMove/TekMove/pull/88) |
 
 ## Application mobile
 
