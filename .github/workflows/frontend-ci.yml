@@ -13,6 +13,7 @@ jobs:
 
     permissions:
       contents: read
+      id-token: write
 
     defaults:
       run:
@@ -44,6 +45,17 @@ jobs:
           name: frontend-coverage
           path: frontend/coverage/
           retention-days: 14
+
+      - name: Upload coverage to Codecov
+        if: github.event_name == 'pull_request' || (github.ref == 'refs/heads/dev' && !github.event.repository.fork)
+        uses: codecov/codecov-action@v7
+        with:
+          disable_search: true
+          fail_ci_if_error: true
+          files: frontend/coverage/lcov.info
+          flags: frontend
+          use_oidc: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+
       - name: Check color contrast (WCAG 2.2 AA)
         run: npm run check:contrast
       - name: Build
