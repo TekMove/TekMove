@@ -142,12 +142,17 @@ Les sources Markdown sont dans `docs/src/` et publiées via **mdBook** :
 * [Architecture](docs/src/ARCHITECTURE.md)
 * [Déploiement](docs/src/DEPLOYMENT.md)
 * [Contribuer](docs/src/CONTRIBUTING.md)
+* [Roadmap](docs/src/ROADMAP.md)
 * [Sources des données](docs/src/SOURCES.md)
 * [CI/CD](docs/src/CICD.md)
 * [Couverture de tests](docs/src/COVERAGE.md)
 * [Décisions d'architecture (ADR)](docs/src/DECISIONS.md)
 * [Audit d'accessibilité](docs/src/ACCESSIBILITY_AUDIT.md)
 * [Guide d'accessibilité web](docs/src/ACCESSIBILITY_GUIDE.md)
+
+## Usage de l'IA
+
+Le projet a utilisé **Claude Code** et **Google Gemini** pour une partie du code, des tests, des données et de la documentation. Le détail, partie par partie, est dans la [déclaration d'usage de l'IA](docs/src/AI_DISCLOSURE.md).
 
 ## Instance publique
 
@@ -165,6 +170,8 @@ Le projet est automatiquement déployé sur un Proxmox self-hosted par un membre
 * **Déploiement & qualité** : Docker Compose · PostgreSQL 18 · mdBook · Nginx · GitHub Actions
 
 ## Contribuer
+
+**Nouveau sur le projet ?** Commencez par une [`good first issue`](docs/src/CONTRIBUTING.md#première-contribution), une tâche courte pensée pour une première contribution.
 
 Une branche par issue, une PR reliée à son issue (`Closes #N`) ciblant `dev`, commits au format Conventional Commits (`ADD:`, `UPDATE:`, `FIX:`, `RM:`, `DOC:`, `REFACT:`, `TEST:`, `MERGE:`).
 

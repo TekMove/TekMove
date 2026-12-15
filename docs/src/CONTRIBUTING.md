@@ -3,6 +3,32 @@
 Bienvenue dans le guide de contribution de **TekMove**.
 Ce document décrit les conventions et les bonnes pratiques à suivre pour collaborer efficacement sur le projet.
 
+## Première contribution
+
+Vous découvrez le projet ? Les issues avec le label **`good first issue`** sont là pour vous : elles sont courtes et ne demandent pas de connaître tout le code.
+
+| Issue | Dépôt | Domaine |
+| --- | --- | --- |
+| [#137 : Ajouter un lien « Passer la carte »](https://github.com/TekMove/TekMove/issues/137) | Web | Front-end, accessibilité |
+| [#138 : Exporter les résultats en CSV](https://github.com/TekMove/TekMove/issues/138) | Web | Front-end |
+| [#12 : Ouvrir une destination dans Plans](https://github.com/TekMove/TekMoveMobile/issues/12) | Mobile | Application iOS |
+
+La liste à jour est sur GitHub, pour le [web](https://github.com/TekMove/TekMove/issues?q=is%3Aopen+label%3A%22good+first+issue%22) et pour le [mobile](https://github.com/TekMove/TekMoveMobile/issues?q=is%3Aopen+label%3A%22good+first+issue%22).
+
+Pour commencer :
+
+1. Installez et lancez la plateforme avec le [README](https://github.com/TekMove/TekMove/blob/main/README.md#installation). Les données de démo sont chargées automatiquement.
+2. Commentez l'issue choisie pour prévenir l'équipe.
+3. Créez une branche, puis suivez les étapes de [Proposer un changement](#proposer-un-changement-pull-requests).
+
+| Je cherche… | Où regarder |
+| --- | --- |
+| Où se trouve quoi dans le code | [Front-end](https://github.com/TekMove/TekMove/blob/main/frontend/README.md#où-se-trouve-quoi), [back-end](https://github.com/TekMove/TekMove/blob/main/back-end/README.md#architecture) |
+| Comment ajouter un critère | [Procédure d'ajout d'un critère](./ARCHITECTURE.md#procédure-dajout-dun-critère) |
+| Comment lancer un seul test | [Front-end](https://github.com/TekMove/TekMove/blob/main/frontend/README.md#scripts), [back-end](https://github.com/TekMove/TekMove/blob/main/back-end/README.md#tests) |
+| Comment lancer l'application iOS sur simulateur | [README mobile](https://github.com/TekMove/TekMoveMobile/blob/dev/README.md#lancer-lapplication) |
+| Ce qu'il reste à faire | [Roadmap](./ROADMAP.md) |
+
 ## Structure du projet
 
 Ce dépôt regroupe le développement de la partie **Web** de TekMove. Pour l'application mobile, veuillez consulter le dépôt [TekMove Mobile](https://github.com/TekMove/TekMoveMobile).
