@@ -11,7 +11,6 @@ Vous découvrez le projet ? Les issues avec le label **`good first issue`** sont
 | --- | --- | --- |
 | [#137 : Ajouter un lien « Passer la carte »](https://github.com/TekMove/TekMove/issues/137) | Web | Front-end, accessibilité |
 | [#138 : Exporter les résultats en CSV](https://github.com/TekMove/TekMove/issues/138) | Web | Front-end |
-| [#136 : Bloquer la CI du back sous 90 % de couverture](https://github.com/TekMove/TekMove/issues/136) | Web | Back-end, CI |
 | [#12 : Ouvrir une destination dans Plans](https://github.com/TekMove/TekMoveMobile/issues/12) | Mobile | Application iOS |
 
 La liste à jour est sur GitHub, pour le [web](https://github.com/TekMove/TekMove/issues?q=is%3Aopen+label%3A%22good+first+issue%22) et pour le [mobile](https://github.com/TekMove/TekMoveMobile/issues?q=is%3Aopen+label%3A%22good+first+issue%22).
