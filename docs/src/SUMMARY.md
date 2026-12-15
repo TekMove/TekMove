@@ -4,6 +4,7 @@
 - [Guide Administrateur](./ADMIN_GUIDE.md)
 - [Sources des données](./SOURCES.md)
 - [Audit d'accessibilité](./ACCESSIBILITY_AUDIT.md)
+- [Guide d'accessibilité web](./ACCESSIBILITY_GUIDE.md)
 - [Utilisation de l'IA](./AI_DISCLOSURE.md)
 - [Deployment](./DEPLOYMENT.md)
 - [Architecture](./ARCHITECTURE.md)

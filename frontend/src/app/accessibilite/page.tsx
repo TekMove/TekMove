@@ -12,7 +12,7 @@ export const metadata: Metadata = {
  * Déclaration d'accessibilité (sujet, bloc 03-A), sur le modèle de la déclaration RGAA.
  * À METTRE À JOUR quand les contrôles changent : date, résultats et limites.
  */
-const LAST_UPDATE = "7 décembre 2026"
+const LAST_UPDATE = "15 décembre 2026"
 
 /* Compte rendu détaillé de l'audit, dans la documentation mdbook (docs/src/ACCESSIBILITY_AUDIT.md) */
 const AUDIT_REPORT_URL = "/mdbook/ACCESSIBILITY_AUDIT.html"
@@ -59,8 +59,9 @@ export default function AccessibilityPage() {
         </p>
         <p className="mt-4 rounded-lg border-2 border-navy p-4">
           La plateforme est <strong>partiellement conforme</strong> : sa conformité est vérifiée par des
-          contrôles automatiques, mais aucun audit manuel au clavier et au lecteur d’écran n’a été réalisé,
-          ni sur le site, ni sur l’application iOS.
+          contrôles automatiques et par un audit manuel du site au clavier. Le site est conçu pour être
+          compatible avec les lecteurs d’écran, mais il n’a pas été testé avec un lecteur d’écran réel.
+          L’application iOS n’a pas fait l’objet d’un audit manuel.
         </p>
       </section>
 
@@ -91,6 +92,12 @@ export default function AccessibilityPage() {
           leur nom accessible, comme un lecteur d’écran. Ils vérifient aussi le lien d’évitement, les
           erreurs de formulaire reliées à leur champ, le placement du focus et l’utilisation de la carte
           au clavier.
+        </p>
+        <h3 className="mt-6">Audit manuel au clavier</h3>
+        <p className="mt-2">
+          Le 15 décembre 2026, les 22 pages du site ont été parcourues au clavier, sans souris : aucun piège
+          au clavier, et un focus visible sur chaque élément. Les informations transmises aux lecteurs
+          d’écran (rôles, noms, descriptions) ont été contrôlées dans le navigateur.
         </p>
       </section>
 

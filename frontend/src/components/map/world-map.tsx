@@ -152,10 +152,14 @@ export default function WorldMap({
     }
     map.addLayer(clusters)
 
-    // Leaflet gère Entrée ; on ajoute Espace, attendu sur un bouton
+    // Un bouton s'active avec Entrée et Espace. Leaflet ne gère ni l'un ni l'autre sur une épingle
+    // sans popup ; markercluster gère déjà Entrée sur un groupe : on n'y ajoute qu'Espace.
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement
-      if (event.key === " " && target.matches(".map-pin, .map-cluster")) {
+      const activates =
+        (event.key === "Enter" && target.matches(".map-pin")) ||
+        (event.key === " " && target.matches(".map-pin, .map-cluster"))
+      if (activates) {
         event.preventDefault()
         target.click()
       }

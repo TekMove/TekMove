@@ -113,4 +113,7 @@ Règles suivies dans tout le code :
   explicite (`grid-cols-1`) pour tenir au zoom de 200 % ;
 - animations coupées si `prefers-reduced-motion`.
 
+Les exemples de code et la méthode de test au clavier et au lecteur d’écran sont dans le
+[guide d’accessibilité web](../docs/src/ACCESSIBILITY_GUIDE.md).
+
 La déclaration publique est la page `/accessibilite`.
