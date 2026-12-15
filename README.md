@@ -17,6 +17,7 @@ L'application mobile (iOS) des étudiants est dans un autre dépôt : [TekMove M
 | **Frontend CI** | [![Front-end CI](https://github.com/TekMove/TekMove/actions/workflows/frontend-ci.yml/badge.svg?branch=main)](https://github.com/TekMove/TekMove/actions/workflows/frontend-ci.yml) | [![Front-end CI](https://github.com/TekMove/TekMove/actions/workflows/frontend-ci.yml/badge.svg?branch=dev)](https://github.com/TekMove/TekMove/actions/workflows/frontend-ci.yml) |
 | **End-to-end tests** | [![End-to-end tests](https://github.com/TekMove/TekMove/actions/workflows/e2e.yml/badge.svg?branch=main)](https://github.com/TekMove/TekMove/actions/workflows/e2e.yml) | [![End-to-end tests](https://github.com/TekMove/TekMove/actions/workflows/e2e.yml/badge.svg?branch=dev)](https://github.com/TekMove/TekMove/actions/workflows/e2e.yml) |
 | **Frontend Accessibility Check** | [![Frontend Accessibility Check](https://github.com/TekMove/TekMove/actions/workflows/frontend-accessibility.yml/badge.svg?branch=main)](https://github.com/TekMove/TekMove/actions/workflows/frontend-accessibility.yml) | - |
+| **Codecov Coverage Report** | [![codecov](https://codecov.io/gh/TekMove/TekMove/branch/main/graph/badge.svg?token=T6L3ZQ2NZV)](https://codecov.io/gh/TekMove/TekMove) | [![codecov](https://codecov.io/gh/TekMove/TekMove/branch/dev/graph/badge.svg?token=T6L3ZQ2NZV)](https://codecov.io/gh/TekMove/TekMove) |
 
 ## Présentation
 
