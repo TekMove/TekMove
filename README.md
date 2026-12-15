@@ -2,6 +2,8 @@
 
 Partie web de la plateforme de mobilité internationale **TekMove** : exploration des destinations partenaires (carte interactive et liste), classement et gestion des vœux étudiants, administration des critères/règles, et simulations d'affectation multi-tours (**Gale-Shapley** et **Boston**).
 
+L'application mobile (iOS) des étudiants est dans un autre dépôt : [TekMove Mobile](https://github.com/TekMove/TekMoveMobile). Elle utilise la même API que le site.
+
 > [!NOTE]
 > Projet pédagogique : partenariats fictifs (les universités et données réelles associées sont sourcées, tandis que les accords d'échange, l'école ECCSYS et certains paramètres/modules sont fictifs).
 
@@ -13,7 +15,9 @@ Partie web de la plateforme de mobilité internationale **TekMove** : exploratio
 | **Build & Push Docker Images** | [![Build & Push images](https://github.com/TekMove/TekMove/actions/workflows/build-images.yml/badge.svg?branch=main)](https://github.com/TekMove/TekMove/actions/workflows/build-images.yml) | [![Build & Push images](https://github.com/TekMove/TekMove/actions/workflows/build-images.yml/badge.svg?branch=dev)](https://github.com/TekMove/TekMove/actions/workflows/build-images.yml) |
 | **Deploy Public** | [![Deploy Public - Tekmove](https://github.com/TekMove/TekMove/actions/workflows/fov-deploy-public.yml/badge.svg?branch=main)](https://github.com/TekMove/TekMove/actions/workflows/fov-deploy-public.yml) | - |
 | **Frontend CI** | [![Front-end CI](https://github.com/TekMove/TekMove/actions/workflows/frontend-ci.yml/badge.svg?branch=main)](https://github.com/TekMove/TekMove/actions/workflows/frontend-ci.yml) | [![Front-end CI](https://github.com/TekMove/TekMove/actions/workflows/frontend-ci.yml/badge.svg?branch=dev)](https://github.com/TekMove/TekMove/actions/workflows/frontend-ci.yml) |
+| **End-to-end tests** | [![End-to-end tests](https://github.com/TekMove/TekMove/actions/workflows/e2e.yml/badge.svg?branch=main)](https://github.com/TekMove/TekMove/actions/workflows/e2e.yml) | [![End-to-end tests](https://github.com/TekMove/TekMove/actions/workflows/e2e.yml/badge.svg?branch=dev)](https://github.com/TekMove/TekMove/actions/workflows/e2e.yml) |
 | **Frontend Accessibility Check** | [![Frontend Accessibility Check](https://github.com/TekMove/TekMove/actions/workflows/frontend-accessibility.yml/badge.svg?branch=main)](https://github.com/TekMove/TekMove/actions/workflows/frontend-accessibility.yml) | - |
+| **Codecov Coverage Report** | [![codecov](https://codecov.io/gh/TekMove/TekMove/branch/main/graph/badge.svg?token=T6L3ZQ2NZV)](https://codecov.io/gh/TekMove/TekMove) | [![codecov](https://codecov.io/gh/TekMove/TekMove/branch/dev/graph/badge.svg?token=T6L3ZQ2NZV)](https://codecov.io/gh/TekMove/TekMove) |
 
 ## Présentation
 
@@ -68,7 +72,7 @@ docker compose up --build
 Pour utiliser les images préconstruites publiées sur GHCR (après authentification sur `ghcr.io`) :
 
 ```bash
-docker compose -f docker-compose-ci.yml up
+docker compose -f docker-compose.ci.yml up
 ```
 
 Accès locaux une fois les services démarrés :
@@ -114,6 +118,17 @@ npm run test:coverage
 npm run lint
 npm run check:contrast
 ```
+
+### Plateforme complète (bout en bout)
+
+Dans le dossier `frontend`, avec Docker lancé. Une seule commande démarre la plateforme sur une base réservée aux tests, joue les scénarios dans un vrai navigateur, puis arrête tout :
+
+```bash
+npx playwright install chromium   # la première fois
+npm run test:e2e
+```
+
+Détails : [README du front](frontend/README.md#tests-de-bout-en-bout).
 
 ## Documentation
 

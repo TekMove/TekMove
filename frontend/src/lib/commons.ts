@@ -1,6 +1,6 @@
 /*
- * Photos des universités : tous les sites sont acceptés, avec un traitement à part pour Wikimedia
- * Commons, dont l'auteur et la licence sont publiés. D'un lien vers un fichier de Commons, on déduit :
+ * Photos des universités : sous licence libre et sourcées, de Wikimedia Commons ou d'un autre site
+ * (sauf un moteur de recherche ou le site d'une université). Traitement à part pour Commons, dont l'auteur et la licence sont publiés. D'un lien vers un fichier de Commons, on déduit :
  * - l'adresse de l'image (Special:FilePath, qui sert aussi les miniatures avec ?width=) ;
  * - l'adresse de la page du fichier, citée dans le crédit de la photo.
  * Le back-end vérifie que ces deux adresses désignent le même fichier de Commons.

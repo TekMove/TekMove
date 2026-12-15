@@ -68,7 +68,24 @@
 
 ---
 
-### 5. Identification et Correction des Problèmes d'Accessibilité (Frontend Accessibility Check)
+### 5. Tests de bout en bout (End-to-end tests)
+**Workflow :** `e2e.yml`
+
+**Déclencheurs :** Pull Request et Push vers les branches `main` et `dev`.
+
+**Objectif :** Vérifier que le site, l'API et la base de données fonctionnent ensemble, en jouant les parcours de l'administration et des étudiants dans un vrai navigateur.
+
+**Processus :**
+*   **Préparation :** Installation des dépendances du front et de Chromium.
+*   **Plateforme :** Playwright construit les images et démarre la plateforme complète avec `docker-compose.e2e.yml` (base en mémoire, aucun secret nécessaire), puis l'arrête à la fin.
+*   **Parcours :** Ajout, modification et suppression d'une université ; affectation avec Gale-Shapley et Boston, du vœu de l'étudiant à son résultat. Les pages d'administration et de résultat ouvertes par ces parcours sont aussi analysées avec axe (WCAG 2.2 AA).
+*   **En cas d'échec :** Un test est rejoué une fois. Les journaux de la plateforme s'affichent dans le job, et l'artefact `e2e-report` contient les captures d'écran et les traces.
+
+Pour lancer ces tests en local, voir le [README du front](https://github.com/TekMove/TekMove/blob/main/frontend/README.md#tests-de-bout-en-bout).
+
+---
+
+### 6. Identification et Correction des Problèmes d'Accessibilité (Frontend Accessibility Check)
 **Workflow :** `frontend-accessibility.yml`
 
 **Déclencheurs :** Push vers la branche `main` et vers la branche `70-ci-check-accessibilité-wcag`.

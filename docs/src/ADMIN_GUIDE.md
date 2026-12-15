@@ -66,7 +66,12 @@ Après l'ajout, la fiche s'ouvre en modification avec le message « Université 
 
 Chaque université peut avoir deux photos, affichées en haut de sa fiche : **la photo du campus**, puis **la photo de la ville**. La photo de la ville ne peut pas être ajoutée sans celle du campus.
 
-Les photos peuvent venir de **n'importe quel site**, à condition d'être **sous licence libre** (Creative Commons, domaine public…) et **sourcées**. Pour chaque photo ajoutée, ces champs sont obligatoires :
+Les photos peuvent venir de Wikimedia Commons ou d'un autre site, à condition d'être **sous licence libre** (Creative Commons, domaine public…) et **sourcées**. Deux origines sont **interdites**, même en citant l'auteur :
+
+* **un moteur de recherche** (Google Images, Bing Images…) : il affiche des photos prises sur d'autres sites, sans garantir leur licence. Si une photo trouvée ainsi vous intéresse, ouvrez sa page d'origine et vérifiez qu'elle respecte ces règles ;
+* **le site d'une université** : ses photos lui appartiennent.
+
+Le formulaire ne bloque pas ces liens : c'est à vous de vérifier d'où vient la photo. Pour chaque photo ajoutée, ces champs sont obligatoires :
 
 | Champ | Ce qu'il faut saisir |
 |---|---|
@@ -76,7 +81,7 @@ Les photos peuvent venir de **n'importe quel site**, à condition d'être **sous
 | **Auteur** | Le nom de l'auteur, tel qu'indiqué sur la page source. |
 | **Licence** | La licence indiquée sur la page source (par exemple `CC BY-SA 4.0`, `CC0` ou `Domaine public`). |
 
-Si l'aperçu est remplacé par le message « L'image ne s'affiche pas », le lien mène à une page et non à une image, ou le site d'origine interdit d'afficher ses images ailleurs : choisissez un autre lien, sinon la photo ne s'affichera pas non plus sur la fiche publique.
+Si l'aperçu reste vide et que le message « L'image ne s'affiche pas » apparaît, le lien mène à une page et non à une image, ou le site d'origine interdit d'afficher ses images ailleurs : choisissez un autre lien, sinon la photo ne s'affichera pas non plus sur la fiche publique.
 
 **Avec Wikimedia Commons, c'est plus rapide** : toutes ses photos sont sous licence libre, et le formulaire remplit presque tout.
 
@@ -304,7 +309,7 @@ Sélectionnez deux exécutions (par exemple une simulation **Boston** et une sim
 * **Proportion de premiers voeux obtenus** (tour 1)
 * **Rang moyen obtenu** (tour 1)
 * **Nombre de paires bloquantes** (indicateur de stabilité)
-* **Temps de calcul** (en millisecondes)
+* **Temps de calcul** (en millisecondes) : environ 20 à 40 ms pour 1000 étudiants, presque identique pour les deux algorithmes. Il couvre tous les tours lancés, donc comparez des simulations terminées (voir [Temps de calcul](ARCHITECTURE.md#temps-de-calcul)).
 * **Écarts d'affectation par université**
 * **Écarts d'affectation par étudiant** (changements d'université, avec le tour et le rang du voeu obtenu, ou « places restantes »).
 

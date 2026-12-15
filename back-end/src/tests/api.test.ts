@@ -814,6 +814,63 @@ describe('API', { skip: skipWithoutDatabase }, () => {
       )
     })
 
+    it('requires every essential field, one by one', async () => {
+      for (const field of Object.keys(essentials)) {
+        // An empty English score means that no score is required
+        if (field === 'requiredEnglishLevelScore') {
+          continue
+        }
+        const { status } = await admin.post('/api/universities', {
+          ...essentials,
+          name: `Sans ${field}`,
+          [field]: undefined,
+        })
+        assert.equal(status, 400, field)
+      }
+    })
+
+    it('answers 404 for an unknown destination and 400 for an invalid identifier', async () => {
+      const unknown = `/api/universities/${UNKNOWN_ID}`
+      assert.equal((await admin.patch(unknown, { placesAvailable: 3 })).status, 404)
+      assert.equal((await admin.delete(unknown)).status, 404)
+      assert.equal((await admin.get(`${unknown}/deletion-impact`)).status, 404)
+      assert.equal((await admin.delete('/api/universities/not-an-id')).status, 400)
+    })
+
+    it('counts a new or edited destination only in the simulations launched afterwards', async () => {
+      const configuration = await defaultConfiguration()
+      const { body: earlier } = await run(configuration.id)
+      const { body: added } = await admin.post('/api/universities', {
+        ...essentials,
+        name: 'Université ajoutée entre deux simulations',
+        placesAvailable: 7,
+      })
+      const { body: later } = await run(configuration.id)
+      const capacityIn = async (runId: string) =>
+        (await admin.get(`/api/assignment-runs/${runId}/statistics`)).body.universities.find(
+          ({ universityId }: { universityId: string }) => universityId === added.id
+        )?.capacity
+
+      assert.equal(await capacityIn(earlier.id), undefined)
+      assert.equal(await capacityIn(later.id), 7)
+
+      await admin.patch(`/api/universities/${added.id}`, { placesAvailable: 2 })
+      assert.equal(await capacityIn(later.id), 7)
+      const { body: latest } = await run(configuration.id)
+      assert.equal(await capacityIn(latest.id), 2)
+      for (const { id } of [earlier, later, latest]) {
+        assert.equal((await admin.post(`/api/assignment-runs/${id}/replay`)).body.identical, true)
+      }
+
+      // Deleting it only removes the simulations that use it
+      const impactUrl = `/api/universities/${added.id}/deletion-impact`
+      assert.equal((await admin.get(impactUrl)).body.simulations, 2)
+      assert.equal((await admin.delete(`/api/universities/${added.id}`)).status, 204)
+      assert.equal((await admin.get(`/api/assignment-runs/${later.id}`)).status, 404)
+      assert.equal((await admin.get(`/api/assignment-runs/${latest.id}`)).status, 404)
+      assert.equal((await admin.delete(`/api/assignment-runs/${earlier.id}`)).status, 204)
+    })
+
     it('deletes a destination that nothing uses', async () => {
       const impact = await admin.get(`/api/universities/${createdId}/deletion-impact`)
       assert.deepEqual(impact.body, { publishedRun: null, simulations: 0, students: 0 })

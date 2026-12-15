@@ -23,7 +23,7 @@ Le détail technique de chaque brique est dans [Architecture](./ARCHITECTURE.md)
 | [ADR-15](#adr-15--accessibilité-wcag-22-aa-vérifiée-automatiquement) | Accessibilité WCAG 2.2 AA, vérifiée automatiquement | Qualité |
 | [ADR-16](#adr-16--documentation-en-mdbook-servie-avec-la-plateforme) | Documentation en mdBook, servie avec la plateforme | Documentation |
 | [ADR-17](#adr-17--des-tours-successifs-pour-affecter-chaque-étudiant) | Des tours successifs pour affecter chaque étudiant | Métier |
-| [ADR-18](#adr-18--photos-des-universités--tous-les-sites-acceptés-toujours-sourcées) | Photos des universités : tous les sites acceptés, toujours sourcées | Données |
+| [ADR-18](#adr-18--photos-des-universités--sous-licence-libre-et-toujours-sourcées) | Photos des universités : sous licence libre et toujours sourcées | Données |
 | [ADR-19](#adr-19--supprimer-une-université-supprime-les-simulations-non-publiées-qui-lutilisent) | Supprimer une université supprime les simulations non publiées qui l'utilisent | Métier |
 | [ADR-20](#adr-20--ladministrateur-lance-les-tours-un-par-un) | L'administrateur lance les tours un par un | Métier |
 
@@ -98,7 +98,7 @@ Le détail technique de chaque brique est dans [Architecture](./ARCHITECTURE.md)
   * le site web seul, dont la mise en page s'adapte aux petits écrans ;
   * une application multiplateforme (React Native, Flutter) ;
   * une application native iOS en **Swift**.
-* **Choix retenu** : une application native iOS en Swift, qui appelle la même API que le site (voir [ADR-01](#adr-01--une-api-commune-au-site-web-et-à-lapplication-mobile)). Elle n'est pas dans ce dépôt.
+* **Choix retenu** : une application native iOS en Swift, qui appelle la même API que le site (voir [ADR-01](#adr-01--une-api-commune-au-site-web-et-à-lapplication-mobile)). Elle est dans un autre dépôt, [TekMove Mobile](https://github.com/TekMove/TekMoveMobile).
 * **Conséquences** :
   * accès direct aux fonctions d'iOS : notifications push, VoiceOver, tailles de texte dynamiques ;
   * pas d'application Android : sur Android, on utilise le site web, qui s'adapte aux petits écrans. Le modèle `PushToken` prévoit déjà les deux plateformes (`IOS`, `ANDROID`) ;
@@ -174,6 +174,7 @@ Le détail technique de chaque brique est dans [Architecture](./ARCHITECTURE.md)
 * **Options envisagées** : vérifications et déploiement à la main ; une plateforme de CI/CD externe ; GitHub Actions, intégré au dépôt.
 * **Choix retenu** : **GitHub Actions**, avec un workflow par rôle :
   * lint, typage et tests de l'API et du site sur chaque pull request ;
+  * tests de bout en bout sur la plateforme complète, dans un vrai navigateur, sur chaque pull request ;
   * images Docker publiées sur le registre de GitHub (GHCR) ;
   * déploiement par un runner auto-hébergé à chaque fusion sur `main` ;
   * analyse d'accessibilité des pages publiques.
@@ -228,19 +229,20 @@ Le détail technique de chaque brique est dans [Architecture](./ARCHITECTURE.md)
   * la réponse de `GET /api/me/assignment` change pour l'application mobile : `assignment.rank` peut valoir `null` (tours de placement), `assignment.round` et `assignment.kind` (`INITIAL_WISHES`, `NEW_WISHES`, `REMAINING_SEATS` ou `ELIMINATED_STUDENTS`) sont ajoutés, et chaque vœu porte son tour (`round`) ;
   * le résultat reste reproductible : les nouveaux vœux sont tirés avec la graine de la simulation.
 
-## ADR-18 : Photos des universités : tous les sites acceptés, toujours sourcées
+## ADR-18 : Photos des universités : sous licence libre et toujours sourcées
 
-* **Contexte** : l'administration peut ajouter et modifier les universités depuis le site, photos comprises. Les 200 photos du jeu de données viennent de Wikimedia Commons, avec un auteur et une licence vérifiés sur la page de chaque fichier (voir [Sources des données](./SOURCES.md#photos)). Le sujet demande des photos sous licence libre, avec auteur, licence et texte alternatif. Une première version du formulaire n'acceptait que Wikimedia Commons : la revue de code a jugé cette limite trop stricte, car de bonnes photos libres sont publiées ailleurs.
+* **Contexte** : l'administration peut ajouter et modifier les universités depuis le site, photos comprises. Les 200 photos du jeu de données viennent de Wikimedia Commons, avec un auteur et une licence vérifiés sur la page de chaque fichier (voir [Sources des données](./SOURCES.md#photos)). Le sujet demande des photos sous licence libre, avec auteur, licence et texte alternatif, et interdit celles prises sur un moteur de recherche ou sur le site d'une université. Une première version du formulaire n'acceptait que Wikimedia Commons : la revue de code a jugé cette limite trop stricte, car de bonnes photos libres sont publiées ailleurs.
 * **Options envisagées** :
   * un lien vers n'importe quelle image, avec un crédit facultatif ;
   * un lien et le nom de l'auteur, sans la licence ;
   * un lien vers n'importe quelle image, avec la page source, l'auteur et la licence obligatoires ;
   * Wikimedia Commons uniquement, avec l'auteur et la licence remplis depuis Commons ;
   * le téléversement des photos sur le serveur.
-* **Choix retenu** : **tous les sites sont acceptés, à condition que la photo soit sourcée**. Le lien de l'image, la page source, l'auteur, la licence et le texte alternatif sont obligatoires, dans le formulaire comme dans l'API. La licence reste demandée en plus du lien et de l'auteur : ceux-ci prouvent d'où vient la photo, pas que son auteur autorise à la réutiliser. Wikimedia Commons garde un traitement à part, plus rapide : l'administrateur colle la page du fichier (ou un lien de Wikipédia ou de `upload.wikimedia.org`), le site en déduit l'image et la page source, et le bouton « Remplir depuis Wikimedia Commons » lit l'auteur et la licence dans l'API publique de Commons (`extmetadata` : `Artist`, `LicenseShortName`). L'API vérifie alors que les deux liens désignent le même fichier.
+* **Choix retenu** : **une photo peut venir d'un autre site que Commons, à condition d'être sous licence libre et sourcée**. Les moteurs de recherche et les sites des universités restent interdits. Le lien de l'image, la page source, l'auteur, la licence et le texte alternatif sont obligatoires, dans le formulaire comme dans l'API. La licence reste demandée en plus du lien et de l'auteur : ceux-ci prouvent d'où vient la photo, pas que son auteur autorise à la réutiliser. Wikimedia Commons garde un traitement à part, plus rapide : l'administrateur colle la page du fichier (ou un lien de Wikipédia ou de `upload.wikimedia.org`), le site en déduit l'image et la page source, et le bouton « Remplir depuis Wikimedia Commons » lit l'auteur et la licence dans l'API publique de Commons (`extmetadata` : `Artist`, `LicenseShortName`). L'API vérifie alors que les deux liens désignent le même fichier.
 * **Conséquences** :
   * chaque photo a un crédit vérifiable, affiché comme ceux du jeu de données, avec le nom du site d'origine ;
   * hors de Commons, rien ne garantit automatiquement que la licence est libre ou bien recopiée : c'est à l'administrateur de le vérifier sur la page source, et le guide le lui rappelle ;
+  * le formulaire et l'API ne bloquent pas les liens d'un moteur de recherche ou du site d'une université : le formulaire, la page d'aide et le guide rappellent qu'ils sont interdits ;
   * c'est compatible avec la licence du projet (PolyForm Strict) : les photos ne sont pas dans le dépôt et gardent leur propre licence (voir [Licence des photos et licence du projet](./SOURCES.md#licence-des-photos-et-licence-du-projet)) ;
   * aucun fichier n'est stocké ni téléversé sur le serveur, et l'API ne télécharge pas les images : le navigateur du visiteur les charge depuis leur site d'origine, qui voit donc sa requête ;
   * une photo disparaît de la fiche si son site la supprime, la déplace ou interdit son affichage ailleurs. Le formulaire montre un aperçu et prévient quand l'image ne s'affiche pas ;
