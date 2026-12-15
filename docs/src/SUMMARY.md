@@ -9,6 +9,7 @@
 - [Deployment](./DEPLOYMENT.md)
 - [Architecture](./ARCHITECTURE.md)
 - [Contributing](./CONTRIBUTING.md)
+- [Roadmap](./ROADMAP.md)
 - [CI/CD](./CICD.md)
 - [Couverture de tests](./COVERAGE.md)
 - [Decisions](./DECISIONS.md)

@@ -142,6 +142,7 @@ Les sources Markdown sont dans `docs/src/` et publiées via **mdBook** :
 * [Architecture](docs/src/ARCHITECTURE.md)
 * [Déploiement](docs/src/DEPLOYMENT.md)
 * [Contribuer](docs/src/CONTRIBUTING.md)
+* [Roadmap](docs/src/ROADMAP.md)
 * [Sources des données](docs/src/SOURCES.md)
 * [CI/CD](docs/src/CICD.md)
 * [Couverture de tests](docs/src/COVERAGE.md)
