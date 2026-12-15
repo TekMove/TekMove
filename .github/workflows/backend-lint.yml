@@ -71,8 +71,8 @@ jobs:
         run: npm run format:check
       - name: Check types
         run: npm run typecheck
-      - name: Run tests
-        run: npm test
+      - name: Run tests with coverage
+        run: npm test && npm run test:coverage
 
       - name: Upload coverage to Codecov
         if: github.event_name == 'pull_request' || (github.ref == 'refs/heads/dev' && !github.event.repository.fork)
