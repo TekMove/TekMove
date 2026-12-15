@@ -171,6 +171,8 @@ Le projet est automatiquement déployé sur un Proxmox self-hosted par un membre
 
 ## Contribuer
 
+**Nouveau sur le projet ?** Commencez par une [`good first issue`](docs/src/CONTRIBUTING.md#première-contribution), une tâche courte pensée pour une première contribution.
+
 Une branche par issue, une PR reliée à son issue (`Closes #N`) ciblant `dev`, commits au format Conventional Commits (`ADD:`, `UPDATE:`, `FIX:`, `RM:`, `DOC:`, `REFACT:`, `TEST:`, `MERGE:`).
 
 Consultez [CONTRIBUTING.md](docs/src/CONTRIBUTING.md) et [CICD.md](docs/src/CICD.md) pour plus de détails.

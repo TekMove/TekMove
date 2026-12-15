@@ -84,11 +84,11 @@ Ces idées vont au-delà du sujet et ne sont pas planifiées :
 
 - **Interface en anglais**, sur le site puis sur mobile, pour les étudiants internationaux.
 - **Application Android**, qui utiliserait la même API.
-- **Export des résultats** en CSV pour l'administration.
+- **Export des résultats** en CSV pour l'administration ([#138](https://github.com/TekMove/TekMove/issues/138)).
 - **Période de saisie des vœux**, avec une date d'ouverture et une date de clôture.
 - **Troisième algorithme** d'affectation, pour enrichir le comparatif.
 - **Thème sombre**, avec des contrastes vérifiés comme ceux du thème clair.
 
 ## Contribuer
 
-Pour une première contribution, choisir une issue avec le label `good first issue`, sur le dépôt [web](https://github.com/TekMove/TekMove/issues?q=is%3Aopen+label%3A%22good+first+issue%22) ou [mobile](https://github.com/TekMove/TekMoveMobile/issues?q=is%3Aopen+label%3A%22good+first+issue%22), puis suivre le [guide de contribution](./CONTRIBUTING.md).
+Pour une première contribution, choisir une issue avec le label `good first issue`, sur le dépôt [web](https://github.com/TekMove/TekMove/issues?q=is%3Aopen+label%3A%22good+first+issue%22) ou [mobile](https://github.com/TekMove/TekMoveMobile/issues?q=is%3Aopen+label%3A%22good+first+issue%22), puis suivre le [guide de contribution](./CONTRIBUTING.md#première-contribution).
