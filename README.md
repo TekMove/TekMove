@@ -98,6 +98,8 @@ npm run student:password -- student1@eccsys.com
 
 ## Tests
 
+Objectif : au moins 90 % de couverture pour le front-end et le back-end, suivie avec Codecov ([détails](docs/src/COVERAGE.md)).
+
 ### Backend
 
 Dans le dossier `back-end` :
@@ -142,6 +144,7 @@ Les sources Markdown sont dans `docs/src/` et publiées via **mdBook** :
 * [Contribuer](docs/src/CONTRIBUTING.md)
 * [Sources des données](docs/src/SOURCES.md)
 * [CI/CD](docs/src/CICD.md)
+* [Couverture de tests](docs/src/COVERAGE.md)
 * [Décisions d'architecture (ADR)](docs/src/DECISIONS.md)
 * [Audit d'accessibilité](docs/src/ACCESSIBILITY_AUDIT.md)
 * [Guide d'accessibilité web](docs/src/ACCESSIBILITY_GUIDE.md)

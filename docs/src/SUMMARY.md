@@ -10,4 +10,5 @@
 - [Architecture](./ARCHITECTURE.md)
 - [Contributing](./CONTRIBUTING.md)
 - [CI/CD](./CICD.md)
+- [Couverture de tests](./COVERAGE.md)
 - [Decisions](./DECISIONS.md)
