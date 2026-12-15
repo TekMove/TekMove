@@ -150,6 +150,10 @@ Les sources Markdown sont dans `docs/src/` et publiées via **mdBook** :
 * [Audit d'accessibilité](docs/src/ACCESSIBILITY_AUDIT.md)
 * [Guide d'accessibilité web](docs/src/ACCESSIBILITY_GUIDE.md)
 
+## Usage de l'IA
+
+Le projet a utilisé **Claude Code** et **Google Gemini** pour une partie du code, des tests, des données et de la documentation. Le détail, partie par partie, est dans la [déclaration d'usage de l'IA](docs/src/AI_DISCLOSURE.md).
+
 ## Instance publique
 
 Le projet est automatiquement déployé sur un Proxmox self-hosted par un membre de l'équipe lors d'une fusion sur `main` :

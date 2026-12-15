@@ -73,7 +73,6 @@ Cette page résume ce qui a été fait sur TekMove et ce qu'il reste à faire ju
 | Tâche | Issue |
 |---|---|
 | `CHANGELOG.md` | [#90](https://github.com/TekMove/TekMove/issues/90) |
-| Déclaration de l'usage de l'IA dans le README, avec un lien vers la [page dédiée](./AI_DISCLOSURE.md) | À créer |
 | Fin de la documentation technique | [#26](https://github.com/TekMove/TekMove/issues/26) |
 | Placement du focus et annonces aux lecteurs d'écran après une action, sur le site | À créer |
 | Nouvelle version du web et première version du mobile, taguées | [#14](https://github.com/TekMove/TekMove/issues/14) |
