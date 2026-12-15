@@ -1,6 +1,8 @@
 # Audit d'accessibilité
 
-Ce document décrit les contrôles d'accessibilité en place sur le site web TekMove : ceux qui tournent en intégration continue (CI), et les [fonctionnalités d'accessibilité](#fonctionnalités-daccessibilité) du site.
+Ce document décrit les contrôles d'accessibilité en place sur le site web TekMove : ceux qui tournent en intégration continue (CI), l'[audit manuel](#audit-manuel), et les [fonctionnalités d'accessibilité](#fonctionnalités-daccessibilité) du site.
+
+Pour savoir comment tester une page et quelles règles suivre en codant, voir le [Guide d'accessibilité web](./ACCESSIBILITY_GUIDE.md).
 
 Le référentiel est le niveau **AA** des [WCAG 2.2](https://www.w3.org/TR/WCAG22/), transposé en France par le [RGAA](https://accessibilite.numerique.gouv.fr/). La synthèse publique est la déclaration d'accessibilité du site, page `/accessibilite` ([`frontend/src/app/accessibilite/page.tsx`](https://github.com/TekMove/TekMove/blob/main/frontend/src/app/accessibilite/page.tsx)).
 
@@ -13,6 +15,7 @@ Le référentiel est le niveau **AA** des [WCAG 2.2](https://www.w3.org/TR/WCAG2
 | [Tests des composants](#tests-des-composants) | Vitest et Testing Library | `frontend-ci.yml` | Pull request, push sur `main` et `dev` | Le job échoue |
 | [Parcours de bout en bout](#parcours-de-bout-en-bout) | Playwright et axe-core | `e2e.yml` | Pull request, push sur `main` et `dev` | Le job échoue |
 | [Lint](#lint) | ESLint, règles `jsx-a11y` | `frontend-ci.yml` | Pull request, push sur `main` et `dev` | Un avertissement dans le log (le job n'échoue pas) |
+| [Audit manuel](#audit-manuel) | Clavier et arbre d'accessibilité du navigateur | Aucun | À la main | Une correction à faire |
 
 ## Analyse des pages (GitHub Accessibility Scanner)
 
@@ -103,9 +106,59 @@ Ils vérifient aussi que le focus va sur le récapitulatif des erreurs d'un form
 
 La configuration `eslint-config-next/core-web-vitals` active six règles du plugin `jsx-a11y` : `alt-text` (texte alternatif des images), et `aria-props`, `aria-proptypes`, `aria-unsupported-elements`, `role-has-required-aria-props`, `role-supports-aria-props` (attributs ARIA valides et adaptés au rôle). Ce sont des **avertissements** : ils s'affichent dans le log de la CI mais ne la font pas échouer.
 
+## Audit manuel
+
+| Partie | État | Date |
+|---|---|---|
+| [Au clavier](#au-clavier) | Fait | 15 décembre 2026 |
+| [Compatibilité avec les lecteurs d'écran](#compatibilité-avec-les-lecteurs-décran) | Vérifiée dans le code et l'arbre d'accessibilité, sans lecteur d'écran réel | 15 décembre 2026 |
+
+### Méthode
+
+L'audit a été mené avec Claude Code sur la plateforme des tests de bout en bout (Chromium 156, fenêtre de 1280 × 720). De vraies frappes de touches ont été envoyées au navigateur par un script, sans souris, et l'élément qui avait le focus a été relevé après chaque frappe.
+
+- **Pages :** les 22 pages du site (7 publiques, 3 de l'espace étudiant, 12 de l'administration), parcourues avec Tab du début à la fin.
+- **Parcours :** connexion avec erreurs, carte et filtres, classement des vœux, critères, règles, simulations (lancer, publier, supprimer), universités (rechercher, ajouter, supprimer).
+- **Affichage :** 14 pages à 320 px de large et à l'équivalent d'un zoom de 200 %, avec l'espacement de texte du critère 1.4.12.
+- **Informations transmises aux lecteurs d'écran :** rôle, nom, description et état de chaque élément, lus dans l'arbre d'accessibilité de Chromium.
+
+Limites : un seul navigateur a été utilisé, les tuiles de la carte étaient remplacées par un fond uni, et l'arbre d'accessibilité ne dit pas ce qu'un lecteur d'écran prononce réellement.
+
+### Au clavier
+
+**Ce qui fonctionne**
+
+- Aucun piège au clavier : sur les 22 pages, Tab va du premier au dernier élément.
+- Tous les éléments atteints ont un nom et l'anneau de focus de 3 px.
+- Le lien d'évitement est le premier élément et mène au contenu.
+- Les formulaires de connexion, de vœux, de règles et d'université placent le focus sur le récapitulatif des erreurs, dont les liens mènent aux champs.
+- Sur la carte, la fiche ouverte reçoit le focus ; Échap et « Fermer » le rendent à l'épingle.
+- Après chaque tour de simulation, le focus va sur le bilan du tour.
+- Aucune page testée ne défile horizontalement à 320 px ni à 200 %.
+- Un seul `<h1>` par page, aucun saut de niveau de titre, aucune image sans attribut `alt`.
+
+### Compatibilité avec les lecteurs d'écran
+
+Le site est **conçu pour être compatible** avec les lecteurs d'écran (NVDA, VoiceOver…). Un lecteur d'écran s'appuie sur la structure et les textes de la page, et le site les fournit :
+
+| Moyen mis en place | Ce que le lecteur d'écran en fait | Vérifié par |
+|---|---|---|
+| Textes alternatifs des photos, décorations masquées | Décrit les photos et ignore le reste | Tests des composants, axe-core, audit manuel |
+| Titres hiérarchisés, un seul `<h1>` par page | Permet de passer d'un titre à l'autre | Audit manuel |
+| Régions, navigation et sections nommées | Permet d'aller directement à une partie de la page | Audit manuel |
+| Nom et rôle de chaque lien, bouton et champ | Annonce à quoi sert l'élément | Tests des composants, axe-core, audit manuel |
+| Erreurs reliées à leur champ | Lit l'erreur en arrivant sur le champ | Tests des composants, audit manuel |
+| Légendes et en-têtes de tableaux | Situe chaque cellule | Audit manuel |
+| Messages d'état (`role="status"`, `role="alert"`) | Annonce un résultat sans déplacer le focus | Tests des composants, audit manuel |
+| Langue de la page (`lang="fr"`) | Choisit la bonne voix | axe-core, audit manuel |
+
+**Ce que la CI vérifie.** Elle ne lance pas de lecteur d'écran. Elle contrôle les informations qu'il utilise : les tests des composants cherchent les éléments par leur rôle et leur nom accessible, et axe-core vérifie les règles WCAG dans un vrai navigateur.
+
+**Limite.** L'équipe ne dispose pas de lecteur d'écran : le site n'a pas été écouté avec NVDA ou VoiceOver.
+
 ## Fonctionnalités d'accessibilité
 
-Les fonctionnalités suivantes sont en place sur le site. Les contrôles décrits plus haut les vérifient ; la page `/accessibilite` en donne la version destinée aux utilisateurs.
+Les fonctionnalités suivantes sont en place sur le site. Les contrôles automatiques décrits plus haut les vérifient en partie ; la page `/accessibilite` en donne la version destinée aux utilisateurs.
 
 ### Navigation au clavier
 

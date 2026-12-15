@@ -144,6 +144,7 @@ Les sources Markdown sont dans `docs/src/` et publiées via **mdBook** :
 * [CI/CD](docs/src/CICD.md)
 * [Décisions d'architecture (ADR)](docs/src/DECISIONS.md)
 * [Audit d'accessibilité](docs/src/ACCESSIBILITY_AUDIT.md)
+* [Guide d'accessibilité web](docs/src/ACCESSIBILITY_GUIDE.md)
 
 ## Instance publique
 
