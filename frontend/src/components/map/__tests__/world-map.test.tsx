@@ -79,14 +79,16 @@ describe("WorldMap", () => {
     expect(icon.html).toContain("Groupe de 7 universités : zoomer pour les afficher")
   })
 
-  it("sélectionne une université au clic ou avec Espace, pas avec une autre touche", () => {
+  it("sélectionne une université au clic, avec Entrée ou avec Espace, pas avec une autre touche", () => {
     const { onSelect } = renderMap()
     fireEvent.click(pin("usp")!)
     expect(onSelect).toHaveBeenLastCalledWith("usp")
     onSelect.mockClear()
-    fireEvent.keyDown(pin("sorbonne")!, { key: " " })
-    expect(onSelect).toHaveBeenCalledWith("sorbonne")
-    onSelect.mockClear()
+    for (const key of ["Enter", " "]) {
+      fireEvent.keyDown(pin("sorbonne")!, { key })
+      expect(onSelect).toHaveBeenCalledExactlyOnceWith("sorbonne")
+      onSelect.mockClear()
+    }
     fireEvent.keyDown(pin("sorbonne")!, { key: "a" })
     fireEvent.keyDown(screen.getByRole("region"), { key: " " })
     expect(onSelect).not.toHaveBeenCalled()

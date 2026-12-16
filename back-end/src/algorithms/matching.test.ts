@@ -577,6 +577,46 @@ describe('successive rounds', () => {
     assert.equal(eliminated?.universityId, null)
     assert.equal(result.rounds.length, 1)
   })
+
+  it('never assigns a wish for a university missing from the snapshot', () => {
+    const input: MatchingInput = {
+      nativeCriteria: { gpa: 'gpa', ielts: null, toeic: null },
+      rules: [GPA_RULE],
+      bonuses: [],
+      tieBreakers: [],
+      students: [{ id: 'a', values: { gpa: 3 }, wishes: ['deleted', 'A'] }],
+      universities: [{ id: 'A', capacity: 1, minGpa: 0, englishType: 'IELTS', englishScore: null }],
+    }
+
+    for (const algorithm of ['GALE_SHAPLEY', 'BOSTON'] as const) {
+      const { outcomes, metrics } = runMatching(input, algorithm, 1)
+      assert.equal(outcomes[0].universityId, 'A')
+      assert.equal(outcomes[0].finalRank, 2)
+      assert.deepEqual(outcomes[0].explanation[0], {
+        round: 1,
+        rank: 1,
+        universityId: 'deleted',
+        outcome: 'NOT_OBTAINED',
+        reasons: ['CAPACITY_REACHED'],
+        cutoffScore: null,
+      })
+      assert.equal(metrics.blockingPairCount, 0)
+    }
+  })
+
+  it('gives empty metrics when there is no student', () => {
+    const result = runMatching({ ...randomInput(1), students: [] }, 'BOSTON', 1)
+    assert.deepEqual(result.metrics, {
+      studentCount: 0,
+      successfulAssignments: 0,
+      firstChoicePercentage: 0,
+      nonAssignedPercentage: 0,
+      averageRank: null,
+      blockingPairCount: 0,
+      isStable: true,
+    })
+    assert.equal(result.nextRound, null)
+  })
 })
 
 describe('reproducibility', () => {
