@@ -1,15 +1,24 @@
 # Couverture de tests
 
-L'objectif est d'au moins **90 % de couverture**, pour le front-end comme pour le back-end. La couverture mesure la part du code exécutée par les tests.
+L'objectif est d'au moins **95 % de couverture**, pour le front-end comme pour le back-end. La couverture mesure la part du code exécutée par les tests.
 
 ## Objectifs
 
-| Partie | Objectif | Mesuré le 15 décembre 2026 | Contrôle en CI |
+| Partie | Objectif | Mesuré en décembre 2026 | Contrôle en CI |
 |---|---|---|---|
-| Front-end | 90 % | Lignes 99,9 %, branches 98,5 %, fonctions 98,7 % | Le job échoue sous 95 %, un seuil plus strict que l'objectif |
-| Back-end | 90 % | Lignes 98,7 %, branches 91,6 %, fonctions 96,9 % | Suivi avec Codecov, sans seuil bloquant |
+| Front-end | 95 % | Lignes 99,9 %, branches 98,5 %, fonctions 98,7 % | Bloque la PR sous 95 % |
+| Back-end | 95 % | Lignes 99,8 %, branches 96,3 %, fonctions 99,6 % | Bloque la PR sous 95 % |
 
-Le seuil du front-end est défini dans [`frontend/vitest.config.mts`](https://github.com/TekMove/TekMove/blob/main/frontend/vitest.config.mts). Les tests de bout en bout ne sont pas comptés.
+Le seuil s'applique séparément aux lignes, aux branches et aux fonctions (et aux instructions pour le front-end). Il est défini dans :
+
+- **Front-end** : `thresholds` dans [`frontend/vitest.config.mts`](https://github.com/TekMove/TekMove/blob/main/frontend/vitest.config.mts) ;
+- **Back-end** : les options `--test-coverage-lines`, `--test-coverage-branches` et `--test-coverage-functions` du script `test:coverage`, dans [`back-end/package.json`](https://github.com/TekMove/TekMove/blob/main/back-end/package.json).
+
+Les tests de bout en bout ne sont pas comptés. Pour le back-end, les fichiers de test et le client Prisma généré sont exclus, et les fichiers qu'aucun test ne charge (`server.ts`, `scripts/`) n'apparaissent pas dans le rapport.
+
+## Blocage des pull requests
+
+Sous 95 %, au front-end comme au back-end, **la pull request ne peut pas être fusionnée**, ni dans `dev` ni dans `main` : le job de tests échoue, et les règles de ces deux branches exigent qu'il réussisse. La liste des vérifications exigées est dans [CI/CD](./CICD.md#vérifications-obligatoires-avant-fusion).
 
 ## Codecov
 
@@ -41,7 +50,7 @@ docker compose exec db createdb -U tekmove tekmove_test
 TEST_DATABASE_URL=postgresql://tekmove:tekmove@localhost:5432/tekmove_test npm run test:coverage
 ```
 
-Sans `TEST_DATABASE_URL`, les tests de l'API ne sont pas lancés et la couverture affichée est plus basse.
+Sans `TEST_DATABASE_URL`, la plupart des tests de l'API ne sont pas lancés : la couverture passe sous 95 % et la commande échoue.
 
 ## Si la couverture baisse
 

@@ -9,7 +9,7 @@ Vous découvrez le projet ? Les issues avec le label **`good first issue`** sont
 
 | Issue | Dépôt | Domaine |
 | --- | --- | --- |
-| [#137 : Ajouter un lien « Passer la carte »](https://github.com/TekMove/TekMove/issues/137) | Web | Front-end, accessibilité |
+| [#137 : Proposer d'autres destinations en bas d'une fiche](https://github.com/TekMove/TekMove/issues/137) | Web | Front-end |
 | [#138 : Exporter les résultats en CSV](https://github.com/TekMove/TekMove/issues/138) | Web | Front-end |
 | [#12 : Ouvrir une destination dans Plans](https://github.com/TekMove/TekMoveMobile/issues/12) | Mobile | Application iOS |
 
@@ -82,7 +82,7 @@ PREFIX: Message concis
 3. **Protection de `main` :** La branche principale `main` est strictement réservée aux versions stables fusionnées depuis `dev`. **Aucun commit direct n'est autorisé sur `main`.**
 4. **Validation :** Avant d'être fusionnée dans `dev`, toute PR doit :
    * Être liée à un ticket/issue existant et avoir un responsable (*Assignee*).
-   * Passer avec succès l'ensemble des vérifications automatiques (CI GitHub Actions).
+   * Passer avec succès l'ensemble des vérifications automatiques (CI GitHub Actions). Sinon, GitHub **bloque la fusion**, y compris quand la couverture de tests du front-end ou du back-end passe sous 95 % ([détails](./CICD.md#vérifications-obligatoires-avant-fusion)).
    * Être approuvée par au moins un autre membre de l'équipe.
 
 
