@@ -9,7 +9,7 @@ Vous découvrez le projet ? Les issues avec le label **`good first issue`** sont
 
 | Issue | Dépôt | Domaine |
 | --- | --- | --- |
-| [#137 : Ajouter un lien « Passer la carte »](https://github.com/TekMove/TekMove/issues/137) | Web | Front-end, accessibilité |
+| [#137 : Proposer d'autres destinations en bas d'une fiche](https://github.com/TekMove/TekMove/issues/137) | Web | Front-end |
 | [#138 : Exporter les résultats en CSV](https://github.com/TekMove/TekMove/issues/138) | Web | Front-end |
 | [#12 : Ouvrir une destination dans Plans](https://github.com/TekMove/TekMoveMobile/issues/12) | Mobile | Application iOS |
 

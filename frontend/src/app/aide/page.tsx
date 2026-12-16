@@ -151,7 +151,7 @@ export default function HelpPage() {
         <h2 id="accessibilite-titre">Accessibilité</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5">
           <li>Tout le site s’utilise au clavier : Tab pour avancer, Maj + Tab pour reculer, Entrée ou Espace pour activer.</li>
-          <li>Sur la carte, chaque épingle est un bouton ; le lien « Passer la carte » et la vue « Liste » offrent une alternative complète.</li>
+          <li>Sur la carte, chaque épingle est un bouton ; la vue « Liste » présente les mêmes informations sans passer par la carte.</li>
           <li>Le site reste lisible au zoom de 200 % et sur téléphone, et réduit ses animations si votre système le demande.</li>
         </ul>
         <p className="mt-4">
