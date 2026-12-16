@@ -181,7 +181,7 @@ Le détail technique de chaque brique est dans [Architecture](./ARCHITECTURE.md)
 
   Les branches suivent le flux `branche d'issue → dev → main` (voir [Contributing](./CONTRIBUTING.md)).
 * **Conséquences** :
-  * une pull request dont le lint, le typage ou les tests échouent est visible avant la revue ; les tests de l'API et du site échouent sous 95 % de couverture ;
+  * une pull request dont le lint, le typage ou les tests échouent ne peut pas être fusionnée dans `dev` ni dans `main` ; les tests de l'API et du site échouent sous 95 % de couverture ;
   * `main` contient toujours la version déployée ;
   * les secrets de production sont stockés dans l'environnement GitHub, pas dans le dépôt.
 

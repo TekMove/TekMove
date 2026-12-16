@@ -2,6 +2,21 @@
 
 **Objectif :** Mettre en place un pipeline continu (CI/CD) utilisant les workflows GitHub Actions pour automatiser la validation (linting, tests, conformité) et le déploiement de la solution backend et frontend.
 
+### Vérifications obligatoires avant fusion
+
+Une pull request vers `dev` ou `main` **ne peut pas être fusionnée** tant que ces quatre vérifications n'ont pas réussi :
+
+| Vérification | Workflow | Contenu |
+| --- | --- | --- |
+| `eslint` | `backend-lint.yml` | Lint du back-end |
+| `test` | `backend-lint.yml` | Formatage, types, tests et build du back-end, **couverture d'au moins 95 %** |
+| `check` | `frontend-ci.yml` | Lint, types, tests, contraste et build du front-end, **couverture d'au moins 95 %** |
+| `e2e` | `e2e.yml` | Parcours de bout en bout |
+
+Ce blocage est réglé sur GitHub, dans **Settings → Rules → Rulesets** (`dev-1` et `main-1`). Si un job est renommé, il faut aussi mettre à jour ces règles.
+
+---
+
 ### 1. Validation du Backend (Backend Lint)
 **Workflow :** `backend-lint.yml`
 

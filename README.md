@@ -98,7 +98,7 @@ npm run student:password -- student1@eccsys.com
 
 ## Tests
 
-Objectif : au moins 95 % de couverture pour le front-end et le back-end. La CI échoue en dessous, et Codecov suit l'évolution ([détails](docs/src/COVERAGE.md)).
+Objectif : au moins 95 % de couverture pour le front-end et le back-end. En dessous, la CI échoue et la pull request vers `dev` ou `main` est bloquée. Codecov suit l'évolution ([détails](docs/src/COVERAGE.md)).
 
 ### Backend
 
