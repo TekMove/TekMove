@@ -228,6 +228,7 @@ Un seul fichier : `node --import tsx --test src/algorithms/scoring.test.ts`.
 | `npm run lint`                        | ESLint                                                         |
 | `npm run format:check`                | Vérifie le formatage Prettier (`npm run format` pour corriger) |
 | `npm test`                            | Tests unitaires et tests d'API                                 |
+| `npm run test:coverage`               | Mêmes tests avec la couverture ; échoue sous 95 %              |
 | `npm run db:migrate`                  | `prisma migrate dev`                                           |
 | `npm run db:generate`                 | Régénère le client Prisma                                      |
 | `npm run db:studio`                   | Prisma Studio                                                  |

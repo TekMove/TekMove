@@ -12,7 +12,7 @@
 **Processus :**
 *   **Linting :** Exécution de la validation de syntaxe et des styles du code TypeScript/JavaScript en utilisant `eslint` dans le répertoire `back-end`.
 
-*   **Tests Unitaires & Intégration :** Mise en place d'un service de base de données PostgreSQL pour les tests. Les étapes incluent l'installation des dépendances, la génération du client Prisma, le contrôle du formatage (`npm run format:check`), la vérification des types (`npm run typecheck`) et l'exécution des tests (`npm test`).
+*   **Tests Unitaires & Intégration :** Mise en place d'un service de base de données PostgreSQL pour les tests. Les étapes incluent l'installation des dépendances, la génération du client Prisma, le contrôle du formatage (`npm run format:check`), la vérification des types (`npm run typecheck`) et l'exécution des tests (`npm test`), puis la mesure de couverture (`npm run test:coverage`) : le job échoue si la couverture passe sous 95 %.
 
 *   **Build :** Compilation de la solution backend pour générer les artefacts nécessaires.
 
